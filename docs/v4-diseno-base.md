@@ -146,10 +146,31 @@ Dirección del usuario (2 dic), a partir del logo de la división: todavía no h
 - **Neutros:** blanco #F4F5F5, gris claro #CDD1D3, gris PRODI #ADB3B5 y gris etiqueta #838889, los de grupoprodi.com. El subtítulo del logo usa un gris lavanda, #C1C7E1, que se reserva para el logo.
 - **Logo:** `sitio/assets/marca/prodi-sports-entertainment.png` (726 × 189, fondo transparente), entregado por el usuario el 2 dic.
 - **Tokens:** `--rojo`, `--pericos`, `--gira`, `--aztlan`, `--filiaz`, `--acs`, cada uno con `-100`, `-300`, `-700` y `-900`, en `base.css`. `--atlas` apunta a `--rojo`.
-- **Proporción:** sigue en revisión, es la siguiente decisión. Con el rojo como segundo color, el reparto de 60 % negro, 20 % blanco y 20 % de marca se replantea.
+
+### Proporción y transiciones — en revisión (2 dic)
+
+Dirección del usuario: el negro es la base; sobre la marcha, más rojo en elementos extra discretos, para que entre los colores sea el que más pesa; transiciones de color discretas, sobre todo por el lado oscuro, con contrastes en claro, para que el negro no se sienta tan sólido. Referencias: theinfinitysocks.com, Twice, charlesleclerc.com y ousmaneballondor.fr.
+
+**Lo que se midió en las referencias (2 dic, a 1440 px):**
+
+| Referencia | Cómo evita el negro plano |
+|---|---|
+| Infinity Socks | Cinco negros cálidos muy cercanos que se alternan por sección (#0B0A08 a #161310), focos de luz radial desde arriba y viñetas; una sola sección clara (crema #EDE4D2) de contraste |
+| Charles Leclerc | Negro azulado #000016 con secciones claras #F1F1F1 y tarjetas #E3E3E3; el rojo Ferrari aparece en franjas diagonales y detalles chicos |
+| Ousmane Dembélé | Cada capítulo toma la versión oscura del color de su club como fondo: Rennes #610505, Barça #05192E, PSG #091A34; un capítulo claro (amarillo Dortmund) y crema al inicio y al final |
+| Twice | Negro y un solo acento, mucho aire |
+
+**Propuesta:**
+- **Proporción:** negro 55 % (incluye los negros de color), rojo 15 %, marcas 10 % y claros 20 %.
+- **Negros de color (950):** un tono por color con luminosidad de 0.18 en OKLCH: se leen como negro pero traen su color. Rojo #2A0002, verde #001706, azul #020E2F, morado #19042E, rosa #260213, coral #250606. Más un segundo negro neutro, #0E0E0E, para alternar sin cambiar de color. El gris PRODI encima sigue en 9:1.
+- **Transiciones:** cada capítulo entra desde el negro con un degradado largo hacia su 950 y su 900, y sale de vuelta al negro. El 500 solo en detalles y en un momento de impacto por página.
+- **Rojo discreto:** etiquetas con cuadro rojo, numeración en rojo, reglas y barras finas, una esquina diagonal (como Leclerc), subrayados y estados activos. Y focos: luz tenue del color desde arriba (como Infinity Socks).
+- **Claros:** blanco y los 100 en pausas, tarjetas y pie.
+- **Tokens:** `--negro-2` y los `-950` en `base.css`; clases `.tono-rojo`, `.tono-pericos`, etc., con `.tr-entra`, `.tr-sale`, `.fondo-950`, `.fondo-900` y `.foco`.
+- El cambio de color al hacer scroll (como en el sitio de Dembélé) es de la etapa de animación; aquí se define la paleta y dónde cambia.
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. Paleta **aprobada el 2 dic**: negro, rojo del logo para PRODI y Atlas, y un color por marca con claros y oscuros. Siguiente: proporción; después, retícula y esqueleto.
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. Paleta **aprobada el 2 dic**: negro, rojo del logo para PRODI y Atlas, y un color por marca con claros y oscuros. En revisión: proporción y transiciones (negro 55 %, rojo 15 %, marcas 10 %, claros 20 %; negros de color y transiciones por el lado oscuro). Después: retícula y esqueleto.
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.

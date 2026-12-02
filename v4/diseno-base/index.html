@@ -282,6 +282,42 @@
   .ratio .c i:nth-child(1) { background: var(--atlas); } .ratio .c i:nth-child(2) { background: var(--pericos); } .ratio .c i:nth-child(3) { background: var(--gira); }
   .ratio .c i:nth-child(4) { background: var(--aztlan); } .ratio .c i:nth-child(5) { background: var(--filiaz); } .ratio .c i:nth-child(6) { background: var(--acs); }
   .ratio-l { grid-column: 1 / -1; display: grid; grid-template-columns: 60fr 20fr 20fr; margin-top: 10px; font-size: 13px; color: var(--gris); gap: 12px; }
+  .ratio.r2 .n { flex: 55; background: linear-gradient(90deg, var(--negro) 0%, var(--negro) 55%, var(--rojo-950) 80%, var(--pericos-950)); }
+  .ratio.r2 .r { flex: 15; background: linear-gradient(90deg, var(--rojo-900), var(--rojo)); color: #fff; }
+  .ratio.r2 .c { flex: 10; }
+  .ratio.r2 .b { flex: 20; }
+  .ratio-l.r2 { grid-template-columns: 55fr 15fr 10fr 20fr; font-size: 12px; line-height: 1.4; }
+  .ratio-l.r2 .pc { display: none; color: var(--blanco); font-weight: 500; }
+  @media (max-width: 760px) { .ratio.r2 { height: 64px; } .ratio.r2 > div > span, .ratio.r2 b { display: none; } .ratio-l.r2 { grid-template-columns: 1fr; gap: 6px; } .ratio-l.r2 .pc { display: inline; } }
+  .trans { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 40px; margin-top: clamp(48px, 5vw, 80px); }
+  .trans .col { display: grid; gap: 14px; align-content: start; }
+  .trans .col:first-child { grid-column: 1 / span 7; } .trans .col:last-child { grid-column: 9 / -1; }
+  .reco { outline: 1px solid var(--linea); }
+  .reco > div { position: relative; min-height: 132px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .reco > div.mini { min-height: 96px; justify-content: center; }
+  .reco > div.mini .t-etiqueta { color: var(--gris-claro); }
+  .reco b { font: var(--w-titulo, 400) clamp(22px, 2.2vw, 34px)/1.05 var(--f-titulo); letter-spacing: var(--ls-3, -.025em); }
+  .reco em { position: absolute; right: 18px; bottom: 14px; font: 400 clamp(36px, 4vw, 60px)/.9 var(--f-texto); letter-spacing: -.03em; font-style: normal; }
+  .reco .linea { position: absolute; left: 18px; bottom: 0; width: 72px; height: 3px; background: var(--rojo); }
+  .disc { position: relative; overflow: hidden; background: var(--negro); outline: 1px solid var(--linea); padding: 26px 22px 30px; display: grid; gap: 22px; }
+  .disc .esq { position: absolute; top: 0; right: 0; width: 120px; height: 120px; background: linear-gradient(225deg, var(--rojo) 0 18%, transparent 18% 24%, var(--rojo-700) 24% 30%, transparent 30%); }
+  .disc .lbl { display: inline-flex; align-items: center; gap: 10px; color: var(--gris-claro); }
+  .disc .lbl i { width: 8px; height: 8px; background: var(--rojo); }
+  .disc .t-2 { font-size: clamp(30px, 2.8vw, 44px); max-width: 12ch; }
+  .disc .regla { height: 1px; background: linear-gradient(90deg, var(--rojo) 0 64px, var(--linea) 64px); }
+  .disc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 13px; color: var(--gris); }
+  .disc ol b { display: block; color: var(--rojo); font-weight: 500; font-size: 12px; margin-bottom: 4px; }
+  .disc ol li:first-child { color: var(--blanco); }
+  .disc .barra { height: 2px; background: var(--linea); } .disc .barra span { display: block; height: 100%; background: var(--rojo); }
+  .disc .sub-r { color: var(--blanco); font-size: 15px; text-decoration: none; justify-self: start; padding-bottom: 4px; border-bottom: 1px solid var(--rojo); }
+  .notas { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .notas b { color: var(--blanco); font-weight: 500; }
+  .negros { grid-column: 1 / -1; display: grid; gap: 14px; margin-top: clamp(40px, 4vw, 64px); }
+  .negros .nr { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .negros .nr i { font-style: normal; min-height: 110px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; outline: 1px solid var(--linea); font: 500 11px/1.2 ui-monospace, Menlo, monospace; color: var(--gris); }
+  .negros .nr i b { font: 500 13px/1 var(--f-texto); color: var(--blanco); }
+  .negros .t-chico { max-width: 70ch; }
+  @media (max-width: 860px) { .trans .col:first-child, .trans .col:last-child { grid-column: 1 / -1; } .negros .nr { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   .contrast { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .contrast div { padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; }
@@ -649,9 +685,62 @@
       <div class="rr"><span class="rn"><b>Coral</b>Así Como Suena</span><div class="rc"><i style="background:#FEEBE9;color:#0a0a0a"><b>100</b>#FEEBE9</i><i style="background:#FEABA5;color:#0a0a0a"><b>300</b>#FEABA5</i><i class="base" style="background:#F26A67;color:#0a0a0a"><b>500 · base</b>#F26A67</i><i style="background:#982C2E;color:#fff"><b>700</b>#982C2E</i><i style="background:#4A0B0E;color:#fff"><b>900</b>#4A0B0E</i></div></div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.5 Proporción</span><p class="t-chico">Como se acordó al inicio: negro protagonista, blanco en partes y color solo de cada marca. En esta etapa el color sale de los capítulos de marca; en la de fotos y video, las imágenes llevarán buena parte de ese 20 %.</p></div>
-    <div class="ratio"><div class="n"><span data-bn="Azul noche y superficies">Negro y carbón</span><b>60 %</b></div><div class="b"><span>Blanco</span><b>20 %</b></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="ratio-l"><span>Fondos, tarjetas, apertura</span><span>Pausas y pie</span><span>Marcas: capítulos, cifras y fotos</span></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.5 Proporción y transiciones</span><p class="t-chico">En revisión. El negro es la base, pero no un negro plano: cambia de tono por el lado oscuro con el color de cada capítulo y se contrasta con claros. Entre los colores, el rojo es el que más pesa, sobre todo con detalles chicos y repetidos.</p></div>
+    <div class="ratio r2">
+      <div class="n"><span>Negro y negros de color</span><b>55 %</b></div>
+      <div class="r"><span>Rojo</span><b>15 %</b></div>
+      <div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="b"><span>Claros</span><b>20 %</b></div>
+    </div>
+    <div class="ratio-l r2"><span><b class="pc">Negro 55 % · </b>Base de todo el sitio. Cada capítulo se tiñe hacia el 950 y el 900 de su color</span><span><b class="pc">Rojo 15 % · </b>Detalles, fondos 700 y 900, un momento de impacto por página</span><span>Marcas: 10 %, en su capítulo</span><span><b class="pc">Claros 20 % · </b>Blanco y 100: pausas, tarjetas y pie</span></div>
+
+    <div class="trans">
+      <div class="col">
+        <span class="t-etiqueta">Recorrido de una página</span>
+        <div class="reco">
+          <div style="background:var(--negro)"><span class="t-etiqueta">Negro · apertura</span><b>Aquí jugamos de local.</b></div>
+          <div class="tono-rojo tr-entra mini"><span class="t-etiqueta">Transición larga: negro → rojo 950 → rojo 900</span></div>
+          <div class="tono-rojo fondo-900 foco"><span class="t-etiqueta" style="color:var(--rojo-300)">Rojo 900 con foco · capítulo PRODI y Atlas</span><b>Del plano a la tribuna.</b><i class="linea"></i></div>
+          <div style="background:var(--rojo)"><span class="t-etiqueta" style="color:#fff">Rojo 500 · momento de impacto, uno por página</span><b style="color:#fff">40,000 lugares.</b></div>
+          <div class="tono-rojo tr-sale mini"><span class="t-etiqueta">De vuelta al negro</span></div>
+          <div style="background:var(--blanco);color:var(--negro)"><span class="t-etiqueta" style="color:var(--tinta-3)">Claro · pausa</span><b>Más allá del marcador.</b><i class="linea"></i></div>
+          <div class="tono-pericos tr-entra mini"><span class="t-etiqueta">Negro → verde 950 → verde 900</span></div>
+          <div class="tono-pericos fondo-900 foco"><span class="t-etiqueta" style="color:var(--pericos-300)">Verde 900 · capítulo Pericos</span><b>Del rescate al campeonato.</b><em style="color:var(--pericos-300)">2023</em></div>
+          <div class="tono-pericos tr-sale mini"><span class="t-etiqueta">De vuelta al negro</span></div>
+          <div style="background:var(--negro-2)"><span class="t-etiqueta">Negro 2 · para alternar sin cambiar de color</span><b>Lo que una marca sola no puede hacer.</b></div>
+          <div style="background:var(--blanco);color:var(--negro)"><span class="t-etiqueta" style="color:var(--tinta-3)">Claro · cierre y pie</span><b>Aquí jugamos de local.</b></div>
+        </div>
+      </div>
+      <div class="col">
+        <span class="t-etiqueta">Rojo discreto: lo que le da peso</span>
+        <div class="disc">
+          <div class="esq"></div>
+          <span class="t-etiqueta lbl"><i></i>01 · El papel de PRODI</span>
+          <p class="t-2">Lo que se juega y lo que se vive.</p>
+          <div class="regla"></div>
+          <ol><li><b>01</b>Funda</li><li><b>02</b>Incorpora</li><li><b>03</b>Construye</li><li><b>04</b>Opera</li></ol>
+          <div class="barra"><span style="width:62%"></span></div>
+          <a href="#" class="sub-r">Conoce el Nuevo Estadio Atlas</a>
+        </div>
+        <ul class="t-chico notas">
+          <li><b>Etiquetas</b> con un cuadro rojo y numeración en rojo.</li>
+          <li><b>Reglas y barras</b> finas: avance, separadores, líneas de tiempo.</li>
+          <li><b>Una esquina diagonal</b> en rojo, como las franjas de Leclerc.</li>
+          <li><b>Subrayados y estados activos</b> en rojo.</li>
+          <li><b>Focos</b>: luz tenue del color desde arriba, como en Infinity Socks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="negros">
+      <span class="t-etiqueta">Negros de color · 950</span>
+      <div class="nr">
+        <i style="background:var(--negro)"><b>Negro</b>#0A0A0A</i><i style="background:var(--negro-2)"><b>Negro 2</b>#0E0E0E</i>
+        <i style="background:var(--rojo-950)"><b>Rojo</b>#2A0002</i><i style="background:var(--pericos-950)"><b>Verde</b>#001706</i><i style="background:var(--gira-950)"><b>Azul</b>#020E2F</i>
+        <i style="background:var(--aztlan-950)"><b>Morado</b>#19042E</i><i style="background:var(--filiaz-950)"><b>Rosa</b>#260213</i><i style="background:var(--acs-950)"><b>Coral</b>#250606</i>
+      </div>
+      <p class="t-chico">Se leen como negro, pero cada uno trae su color: el gris PRODI encima sigue en 9 : 1. El cambio de color al hacer scroll, como en el sitio de Dembélé, llega en la etapa de animación; aquí se define la paleta y dónde cambia.</p>
+    </div>
 
     <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.6 Contraste</span><p class="t-chico">Las combinaciones que usa el sistema cumplen el nivel AA de lectura. El rojo 500 con texto blanco queda justo debajo (4.4 : 1): blanco solo en títulos y cifras grandes; en texto chico, negro o el rojo 700.</p></div>
     <div class="contrast">
@@ -681,7 +770,7 @@
       <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue Regular (400) en frase normal, tracking de −0.025 a −0.045 em: los títulos de grupoprodi.com. La jerarquía la dan el tamaño y el tracking cerrado.</p><span class="st ok">Aprobada · 2 dic</span></li>
       <li><h4>Tipografía de texto</h4><p>Como grupoprodi.com: Helvetica Neue en regular y medium, sin ligera, cuerpo de hasta 18 px y etiquetas en Inter. Los detalles se pulen sobre la marcha.</p><span class="st ok">Aprobada · 2 dic</span></li>
       <li><h4>Paleta</h4><p>Negro neutro de base. Segundo color: el rojo del logo, #F2002A, compartido por PRODI y Atlas. Por marca: verde Pericos, azul Gira, morado Aztlán, rosa FILIAZ y coral Así Como Suena, cada uno con claros y oscuros.</p><span class="st ok">Aprobada · 2 dic</span></li>
-      <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
+      <li><h4>Proporción y transiciones</h4><p>Negro 55 % (con negros de color), rojo 15 %, marcas 10 % y claros 20 %. Cada capítulo se tiñe por el lado oscuro hacia el 950 y el 900 de su color; el rojo gana peso con detalles chicos y repetidos.</p><span class="st rev">En revisión</span></li>
     </ol>
   </div>
 </section>

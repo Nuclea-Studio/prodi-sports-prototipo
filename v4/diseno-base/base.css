@@ -9,6 +9,7 @@
 :root {
   /* ---- Color base ---- */
   --negro: #0a0a0a;        /* fondo principal; negro neutro aprobado el 2 dic */
+  --negro-2: #0e0e0e;      /* segundo negro, para alternar secciones sin cambiar de color */
   --carbon: #141414;       /* tarjetas y superficies */
   --carbon-2: #1c1c1c;
   --linea: rgba(244, 245, 245, .12);
@@ -26,18 +27,18 @@
      y, con sus variantes, también de fondo para alternar secciones.
      Texto encima: blanco solo en tamaños grandes (4.4:1); en texto chico,
      negro (4.5:1) o el rojo 700 con blanco (8:1). */
-  --rojo: #f2002a; --rojo-100: #feebe9; --rojo-300: #ff948d; --rojo-700: #a50019; --rojo-900: #4f0007;
+  --rojo: #f2002a; --rojo-100: #feebe9; --rojo-300: #ff948d; --rojo-700: #a50019; --rojo-900: #4f0007; --rojo-950: #2a0002;
   --logo-gris: #c1c7e1;    /* gris lavanda del subtítulo del logo; solo en el logo */
 
   /* ---- Color de marca, con claros y oscuros (100 · 300 · 500 · 700 · 900) ----
      Escalas calculadas en OKLCH: mismo tono, luminosidad escalonada.
      Los 300 se leen sobre negro (más de 8:1); los 700 y 900 llevan texto blanco. */
   --atlas: var(--rojo);
-  --pericos: #00a54f; --pericos-100: #e4f6e7; --pericos-300: #89ce99; --pericos-700: #036a31; --pericos-900: #013013;
-  --gira: #2563eb; --gira-100: #e9f0fe; --gira-300: #81acff; --gira-700: #0738a6; --gira-900: #041f5f;
-  --aztlan: #9333ea; --aztlan-100: #f3edfe; --aztlan-300: #c296fe; --aztlan-700: #6300a6; --aztlan-900: #35025c;
-  --filiaz: #ec4899; --filiaz-100: #feeaf1; --filiaz-300: #fe9bc4; --filiaz-700: #9c105e; --filiaz-900: #4b002a;
-  --acs: #f26a67; --acs-100: #feebe9; --acs-300: #feaba5; --acs-700: #982c2e; --acs-900: #4a0b0e;
+  --pericos: #00a54f; --pericos-100: #e4f6e7; --pericos-300: #89ce99; --pericos-700: #036a31; --pericos-900: #013013; --pericos-950: #001706;
+  --gira: #2563eb; --gira-100: #e9f0fe; --gira-300: #81acff; --gira-700: #0738a6; --gira-900: #041f5f; --gira-950: #020e2f;
+  --aztlan: #9333ea; --aztlan-100: #f3edfe; --aztlan-300: #c296fe; --aztlan-700: #6300a6; --aztlan-900: #35025c; --aztlan-950: #19042e;
+  --filiaz: #ec4899; --filiaz-100: #feeaf1; --filiaz-300: #fe9bc4; --filiaz-700: #9c105e; --filiaz-900: #4b002a; --filiaz-950: #260213;
+  --acs: #f26a67; --acs-100: #feebe9; --acs-300: #feaba5; --acs-700: #982c2e; --acs-900: #4a0b0e; --acs-950: #250606;
 
   /* ---- Retícula ---- */
   --cols: 12;
@@ -88,6 +89,24 @@
 .texto-grupo .t-chico { font-size: 15px; line-height: 1.45; }
 .texto-grupo .t-etiqueta { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
 .texto-grupo .t-cifra { font-weight: 400; letter-spacing: -.03em; }
+
+/* ---- Transiciones discretas por el lado oscuro (en revisión) ----
+   El negro no es plano: cada capítulo se tiñe hacia el 950 (negro con color)
+   y el 900 de su marca, y vuelve al negro. El 500 queda para detalles y un
+   momento de impacto por página. Referencias: Infinity Socks, Leclerc,
+   ousmaneballondor.fr y Twice. */
+.tono-rojo    { --t300: var(--rojo-300);    --t500: var(--rojo);    --t900: var(--rojo-900);    --t950: var(--rojo-950); }
+.tono-pericos { --t300: var(--pericos-300); --t500: var(--pericos); --t900: var(--pericos-900); --t950: var(--pericos-950); }
+.tono-gira    { --t300: var(--gira-300);    --t500: var(--gira);    --t900: var(--gira-900);    --t950: var(--gira-950); }
+.tono-aztlan  { --t300: var(--aztlan-300);  --t500: var(--aztlan);  --t900: var(--aztlan-900);  --t950: var(--aztlan-950); }
+.tono-filiaz  { --t300: var(--filiaz-300);  --t500: var(--filiaz);  --t900: var(--filiaz-900);  --t950: var(--filiaz-950); }
+.tono-acs     { --t300: var(--acs-300);     --t500: var(--acs);     --t900: var(--acs-900);     --t950: var(--acs-950); }
+.tr-entra { background: linear-gradient(180deg, var(--negro) 0%, var(--t950, var(--rojo-950)) 55%, var(--t900, var(--rojo-900)) 100%); }
+.tr-sale  { background: linear-gradient(180deg, var(--t900, var(--rojo-900)) 0%, var(--t950, var(--rojo-950)) 45%, var(--negro) 100%); }
+.fondo-950 { background-color: var(--t950, var(--rojo-950)); }
+.fondo-900 { background-color: var(--t900, var(--rojo-900)); }
+/* Foco: luz tenue del color desde arriba, como los reflectores de Infinity Socks */
+.foco { background-image: radial-gradient(70% 60% at 50% 0%, color-mix(in oklab, var(--t500, var(--rojo)) 26%, transparent), transparent 72%); }
 
 /* Retícula de 12 columnas a ancho completo */
 .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); }
