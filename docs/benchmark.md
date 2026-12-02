@@ -14,6 +14,16 @@ Estado: **benchmark completo, aún no se construye**.
 >
 > Referencia viva: `estilo/index.html` (dirección en uso) y `estilo/sistema.html` (sistema).
 
+> **v3 (1 dic 2026):** la propuesta v2 se sentía básica. La v3 agrega:
+> - un **hilo conductor de partículas 3D** (Three.js): balón al cargar → polvo en el hero → ícono de cada marca (estadio del Atlas tipo escaneo, pelota con costuras, bola de golf con tee, rueda de la fortuna, ecualizador, libro);
+> - **hero con la imagen dentro de "LOCAL"** que crece hasta volverse pantalla completa (NYNJ + Ousmane);
+> - **"Construimos país"** en contorno que se rellena mientras llegan fotos fijas (Ousmane);
+> - **escena de marcas** fijada con fondo que se tiñe del color de cada marca, textos que entran por máscara y foto superpuesta (LoFli, Infinity);
+> - **Nuevo Estadio** que se abre a pantalla completa;
+> - **agenda arrastrable** (Leclerc), **menú a pantalla completa** en dos tonos, **cursor con etiqueta**, botones magnéticos, indicador de sección en la navegación y **pie con la marca rellena de foto** (Palomino).
+>
+> Tipografía de impacto: Archivo Expanded Black, solo para palabras cortas y cifras.
+
 ---
 
 ## 1. Dirección general (lo que pide el benchmark)
