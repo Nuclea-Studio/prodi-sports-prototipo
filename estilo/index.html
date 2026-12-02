@@ -27,8 +27,8 @@
   --k-14:rgba(5,5,5,.14);
 
   /* color de marca (provisional hasta recibir cada manual) */
-  --atlas:#D3132A; --pericos:#008A45; --golf:#1E4F9C;
-  --aztlan:#F07A1A; --acs:#F2C230; --filiaz:#7A5AF0;
+  --atlas:#E3001B; --pericos:#00A54F; --golf:#2563EB;
+  --aztlan:#FF7A00; --acs:#FFC629; --filiaz:#8B5CF6;
 
   --display:"Antonio","Formula Condensed","Oswald",sans-serif;
   --text:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;
@@ -52,7 +52,7 @@ body.loading{overflow:hidden}
 .d{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:-.012em;line-height:.84}
 .label{font:500 11px/1.2 var(--text);letter-spacing:.16em;text-transform:uppercase}
 .muted{color:var(--g-40)}
-.grade{filter:grayscale(.25) contrast(1.06) brightness(.92)}
+.grade{filter:saturate(1.15) contrast(1.08)}
 
 /* ---------- carga ---------- */
 .loader{position:fixed;inset:0;z-index:150;background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:var(--gx)}
@@ -90,7 +90,7 @@ body.loading{overflow:hidden}
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--black)}
 .hero .media{position:absolute;inset:0;overflow:hidden}
 .hero .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,.15) 55%,rgba(5,5,5,.92) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.45) 0%,rgba(5,5,5,0) 22%,rgba(5,5,5,0) 50%,rgba(5,5,5,.85) 100%)}
 .hero .top-l{position:absolute;z-index:2;left:var(--gx);top:96px;display:flex;gap:28px}
 .hero .content{position:absolute;z-index:2;left:var(--gx);right:var(--gx);bottom:clamp(28px,5vh,56px);display:grid;gap:28px;align-items:end}
 @media(min-width:980px){.hero .content{grid-template-columns:minmax(0,1fr) 340px}}
@@ -129,13 +129,17 @@ body.loading{overflow:hidden}
 .row .meta,.row .yr{color:var(--g-60);font-size:13px}
 .row .yr{font-variant-numeric:tabular-nums}
 .row .ar{justify-self:end;width:40px;height:40px;border-radius:50%;border:1px solid var(--g-14);display:grid;place-items:center;transition:background .5s var(--ease),border-color .5s,color .5s}
-.row .bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.row{isolation:isolate}
+.row .n{color:var(--c)}
+.row .bar{position:absolute;inset:0 calc(var(--gx) * -1);z-index:-1;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--ease)}
+.row.on .meta,.row.on .yr,.row.on .n{color:var(--white)}
+.brands{transition:background-color 1s var(--ease)}
 .row .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:middle}
 .brands.hovering .row{opacity:.28}
 .brands.hovering .row.on{opacity:1}
 .row.on .nm{transform:translateX(18px)}
-.row.on .bar{transform:scaleX(1)}
-.row.on .ar{background:var(--c);border-color:var(--c);color:var(--white)}
+.row.on .bar{transform:scaleY(1)}
+.row.on .ar{background:var(--white);border-color:var(--white);color:var(--black)}
 .row .thumb{display:none}
 @media(max-width:979px){
   .row .meta,.row .yr{display:none}
@@ -149,7 +153,8 @@ body.loading{overflow:hidden}
 .follow .slide{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
 .follow .slide.on{opacity:1}
 .follow .slide img{width:100%;height:100%;object-fit:cover}
-.follow .slide::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:.32}
+.follow{box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.follow .slide img{filter:saturate(1.15) contrast(1.06)}
 .follow .slide.logo{display:grid;place-items:center;background:var(--c)}
 .follow .slide.logo img{width:70%;height:auto;object-fit:contain}
 .follow .slide.logo::after{display:none}
@@ -179,15 +184,18 @@ body.loading{overflow:hidden}
 .paper .lead-row p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--k-60);max-width:28em}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 20px}
 .stat{border-top:1px solid var(--k-14);padding-top:18px;display:flex;flex-direction:column;gap:10px;padding-bottom:36px}
-.stat b{font:700 clamp(64px,7vw,120px)/.82 var(--display);letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.stat b{font:700 clamp(64px,7vw,120px)/.82 var(--display);letter-spacing:-.015em;font-variant-numeric:tabular-nums;color:var(--c,var(--black))}
+.stat{border-top-color:var(--c,var(--k-14))!important;border-top-width:2px!important}
+.stat .who{font:500 11px/1.2 var(--text);letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--k-60))}
 .stat b sup{font-size:.36em;vertical-align:top;margin-left:4px;position:relative;top:.2em}
 .stat span{font-size:14px;color:var(--k-60);max-width:16em}
 .paper .foot-note{font-size:12px;color:rgba(5,5,5,.42);margin-top:6px}
 .aud{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:clamp(90px,14vh,170px)}
 .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;padding:24px;border-radius:6px;overflow:hidden;color:var(--white);isolation:isolate;background:var(--black)}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.05) brightness(.8);transform:scale(1.04);transition:filter .9s var(--ease),transform 1.2s var(--ease)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(1.1) contrast(1.05);transform:scale(1.04);transition:filter .9s var(--ease),transform 1.2s var(--ease)}
 .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,5,.25),rgba(5,5,5,0) 40%,rgba(5,5,5,.85))}
-.card:hover img{filter:grayscale(0) contrast(1.05) brightness(.85);transform:scale(1.1)}
+.card:hover img{filter:saturate(1.25) contrast(1.08);transform:scale(1.1)}
+.card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c,var(--white));z-index:1}
 .card .t{display:flex;justify-content:space-between;align-items:flex-start}
 .card h3{font:700 clamp(38px,3.4vw,54px)/.88 var(--display);text-transform:uppercase}
 .card p{color:var(--g-90);font-size:14px;line-height:1.45;margin-top:12px;max-width:22em}
@@ -304,18 +312,18 @@ footer{padding:0 var(--gx);border-top:1px solid var(--g-14)}
     <p>Cada año, millones de personas viven nuestros estadios, parques y torneos. Para las marcas, es una audiencia; para las ciudades, es vida pública.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b data-to="4.87" data-dec="2">0</b><span>millones de asistentes al año</span></div>
-    <div class="stat"><b data-to="110">0</b><span>años de historia del Atlas</span></div>
-    <div class="stat"><b data-to="50">0</b><span>torneos de golf profesional</span></div>
-    <div class="stat"><b data-to="16">0</b><span>estados con presencia de la Gira</span></div>
-    <div class="stat"><b data-to="58">0</b><span>mil m² de Aztlán en Chapultepec</span></div>
+    <div class="stat"><span class="who">Toda la división</span><b data-to="4.87" data-dec="2">0</b><span>millones de asistentes al año</span></div>
+    <div class="stat" style="--c:var(--atlas)"><span class="who">Atlas FC</span><b data-to="110">0</b><span>años de historia</span></div>
+    <div class="stat" style="--c:var(--golf)"><span class="who">Gira de Golf</span><b data-to="50">0</b><span>torneos profesionales</span></div>
+    <div class="stat" style="--c:var(--golf)"><span class="who">Gira de Golf</span><b data-to="16">0</b><span>estados con presencia</span></div>
+    <div class="stat" style="--c:var(--aztlan)"><span class="who">Aztlán</span><b data-to="58">0</b><span>mil m² en Chapultepec</span></div>
   </div>
   <p class="foot-note">Cifras preliminares, por validar con la división.</p>
 
   <div class="aud">
-    <a class="card" href="#"><img src="../sitio/assets/fotos/nuevo-estadio-atlas-plaza-aficionados.jpg" alt=""><div class="t"><span class="label">01</span><span class="ar">→</span></div><div><h3>Para marcas</h3><p>Patrocinios y activaciones que cruzan seis plataformas y una sola audiencia.</p></div></a>
-    <a class="card" href="#"><img src="../sitio/assets/fotos/render-interior-nuevo-estadio-atlas.jpg" alt=""><div class="t"><span class="label">02</span><span class="ar">→</span></div><div><h3>Para ciudades e inversión</h3><p>Infraestructura deportiva que genera empleo, movilidad y espacio público.</p></div></a>
-    <a class="card" href="#"><img src="../sitio/assets/fotos/aztlan-parque-urbano-juegos.jpg" alt=""><div class="t"><span class="label">03</span><span class="ar">→</span></div><div><h3>Para la afición</h3><p>Partidos, torneos y eventos de todas nuestras marcas en una sola agenda.</p></div></a>
+    <a class="card" href="#" style="--c:var(--atlas)"><img src="../sitio/assets/fotos/nuevo-estadio-atlas-plaza-aficionados.jpg" alt=""><div class="t"><span class="label">01</span><span class="ar">→</span></div><div><h3>Para marcas</h3><p>Patrocinios y activaciones que cruzan seis plataformas y una sola audiencia.</p></div></a>
+    <a class="card" href="#" style="--c:var(--golf)"><img src="../sitio/assets/fotos/render-interior-nuevo-estadio-atlas.jpg" alt=""><div class="t"><span class="label">02</span><span class="ar">→</span></div><div><h3>Para ciudades e inversión</h3><p>Infraestructura deportiva que genera empleo, movilidad y espacio público.</p></div></a>
+    <a class="card" href="#" style="--c:var(--aztlan)"><img src="../sitio/assets/fotos/aztlan-parque-urbano-juegos.jpg" alt=""><div class="t"><span class="label">03</span><span class="ar">→</span></div><div><h3>Para la afición</h3><p>Partidos, torneos y eventos de todas nuestras marcas en una sola agenda.</p></div></a>
   </div>
 </section>
 
@@ -392,7 +400,7 @@ footer{padding:0 var(--gx);border-top:1px solid var(--g-14)}
   rise('.brands .head h2'); rise('.paper h2'); rise('.closing h2');
 
   /* ---------- marcas: filas que entran + imagen que sigue al cursor ---------- */
-  gsap.from('.row', { y: 50, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.brands', start: 'top 70%' } });
+  gsap.from('.row', { y: 50, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: .07, clearProps: 'opacity,visibility,transform', scrollTrigger: { trigger: '.brands', start: 'top 70%' } });
   const brands = document.getElementById('marcas'), follow = document.getElementById('follow');
   const slides = [...follow.children];
   const fx = gsap.quickTo(follow, 'x', { duration: .7, ease: 'power3' }), fy = gsap.quickTo(follow, 'y', { duration: .7, ease: 'power3' });
@@ -403,15 +411,19 @@ footer{padding:0 var(--gx);border-top:1px solid var(--g-14)}
     brands.querySelectorAll('.row').forEach(r => {
       r.addEventListener('mouseenter', () => {
         brands.classList.add('hovering'); r.classList.add('on');
+        brands.style.backgroundColor = `color-mix(in srgb, ${getComputedStyle(r).getPropertyValue('--c')} 16%, #050505)`;
         slides.forEach((s, i) => s.classList.toggle('on', i == r.dataset.i));
         gsap.to(follow, { opacity: 1, scale: 1, duration: .6, ease: 'expo.out' });
       });
       r.addEventListener('mouseleave', () => {
-        r.classList.remove('on'); brands.classList.remove('hovering');
+        r.classList.remove('on'); brands.classList.remove('hovering'); brands.style.backgroundColor = '';
         gsap.to(follow, { opacity: 0, scale: .85, duration: .5, ease: 'expo.out' });
       });
     });
   }
+
+  /* en táctil: la fila que pasa por el centro se enciende con su color */
+  if (!fine) brands.querySelectorAll('.row').forEach(r => ScrollTrigger.create({ trigger: r, start: 'top 58%', end: 'bottom 42%', toggleClass: 'on' }));
 
   /* ---------- proyecto insignia: la ventana se abre a pantalla completa ---------- */
   const ftl = gsap.timeline({ scrollTrigger: { trigger: '#estadio', start: 'top top', end: '+=180%', pin: true, scrub: 1 } });
