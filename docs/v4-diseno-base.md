@@ -27,7 +27,12 @@ El diseño base se define junto con el usuario, punto por punto. Este primer pun
   - E · Lista
   - F · Capítulo de marca, con la variante "puertas"
   - G · Cierre y pie
-- **Esqueleto:** cada sección del wireframe tiene asignado su módulo y su tono (negro, blanco o color de marca). Todas las páginas cierran en blanco. El detalle está en la hoja, §1.4.
+- **Esqueleto (actualizado el 2 dic con la paleta aprobada; en revisión):** cada sección del wireframe con su módulo y su tono.
+  - Tonos: negro, negro 2, capítulo de color (entra desde el negro hacia el 950 y el 900 de su marca, con el 500 en detalles), impacto 500 (uno por página), claro, y apertura con foco rojo.
+  - **Inicio:** apertura con foco rojo · tesis en negro · nuestro papel en claro · plataformas y ecosistema en negro 2 · Nuevo Estadio Atlas como capítulo rojo con el impacto (40,000 lugares) · dónde estamos en negro · impacto en claro · aliados en negro · contacto tiñéndose a rojo 950 · cierre y pie en claro.
+  - **Deporte:** apertura con foco rojo · Atlas, el club y la casa, como capítulo rojo con el impacto (2030) · Pericos en verde oscuro · Gira en azul oscuro · cómo trabajamos en claro · alianzas en negro · pie en claro.
+  - **Entretenimiento:** apertura con foco rojo · Aztlán en morado oscuro con su impacto (33 atracciones) · FILIAZ en rosa oscuro · Así Como Suena en coral oscuro · el modelo en claro · alianzas en negro 2 · pie en claro.
+  - El impacto de cada página va en el color de su marca insignia: rojo en Inicio y Deporte (Atlas), morado en Entretenimiento (Aztlán). El rojo sigue pesando más por los detalles y las aperturas.
 
 ## 2. Tipografía
 
@@ -147,7 +152,7 @@ Dirección del usuario (2 dic), a partir del logo de la división: todavía no h
 - **Logo:** `sitio/assets/marca/prodi-sports-entertainment.png` (726 × 189, fondo transparente), entregado por el usuario el 2 dic.
 - **Tokens:** `--rojo`, `--pericos`, `--gira`, `--aztlan`, `--filiaz`, `--acs`, cada uno con `-100`, `-300`, `-700` y `-900`, en `base.css`. `--atlas` apunta a `--rojo`.
 
-### Proporción y transiciones — en revisión (2 dic)
+### Proporción y transiciones — aprobada el 2 dic
 
 Dirección del usuario: el negro es la base; sobre la marcha, más rojo en elementos extra discretos, para que entre los colores sea el que más pesa; transiciones de color discretas, sobre todo por el lado oscuro, con contrastes en claro, para que el negro no se sienta tan sólido. Referencias: theinfinitysocks.com, Twice, charlesleclerc.com y ousmaneballondor.fr.
 
@@ -171,6 +176,6 @@ Dirección del usuario: el negro es la base; sobre la marcha, más rojo en eleme
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. Paleta **aprobada el 2 dic**: negro, rojo del logo para PRODI y Atlas, y un color por marca con claros y oscuros. En revisión: proporción y transiciones (negro 55 %, rojo 15 %, marcas 10 %, claros 20 %; negros de color y transiciones por el lado oscuro). Después: retícula y esqueleto.
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. Paleta **aprobada el 2 dic**: negro, rojo del logo para PRODI y Atlas, y un color por marca con claros y oscuros. Proporción y transiciones **aprobadas el 2 dic**. En revisión, últimas del paso 1: retícula (sin cambios) y esqueleto (actualizado con la paleta).
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.
