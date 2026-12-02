@@ -70,6 +70,17 @@
   --ls-d: -.045em; --ls-1: -.045em; --ls-2: -.04em; --ls-3: -.025em;
 }
 
+/* ---- Texto: ajuste como grupoprodi.com (en revisión) ----
+   Medido en grupoprodi.com a 1440 px: solo regular y medium, intro de
+   18.7 px a 1.5, cuerpo de 18 px a 1.6, notas de 15 px, etiquetas en Inter
+   y cifras en regular. Sin ligera. */
+.texto-grupo .t-frase { font-size: clamp(24px, 2.25vw, 32px); line-height: 1.24; letter-spacing: -.02em; }
+.texto-grupo .t-intro { font-weight: 400; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.5; letter-spacing: 0; }
+.texto-grupo .t-cuerpo { font-size: clamp(16px, 1.25vw, 18px); }
+.texto-grupo .t-chico { font-size: 15px; line-height: 1.45; }
+.texto-grupo .t-etiqueta { font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
+.texto-grupo .t-cifra { font-weight: 400; letter-spacing: -.03em; }
+
 /* Retícula de 12 columnas a ancho completo */
 .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); }
 

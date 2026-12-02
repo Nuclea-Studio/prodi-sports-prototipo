@@ -27,6 +27,16 @@
     --lh-d: .98; --lh-1: 1; --lh-2: 1.02; --lh-3: 1.08; --ls-d: -.03em; --ls-1: -.025em; --ls-2: -.02em; --ls-3: -.01em; }
   body.titulos-helvetica { --fs-sample: clamp(56px, 10vw, 168px); }
   body[data-fuente="helvetica-mayus"] { --fs-sample: clamp(44px, 7vw, 116px); }
+  /* Comparación de la tipografía de texto */
+  .cmp { grid-column: 1 / -1; border-top: 1px solid var(--linea); margin-top: 6px; }
+  .cmp > div { display: grid; grid-template-columns: 160px repeat(2, minmax(0, 1fr)); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: 13px; line-height: 1.5; color: var(--gris); }
+  .cmp > div:first-child { color: var(--gris-etiqueta); font: 500 11px/1.3 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; }
+  .cmp > div > span:first-child { color: var(--blanco); font-weight: 500; }
+  .cmp > div:first-child > span { color: inherit; font-weight: inherit; }
+  .cmp .dif { color: var(--blanco); }
+  body:not(.texto-grupo) .cmp > div > span:nth-child(2), body.texto-grupo .cmp > div > span:nth-child(3) { box-shadow: inset 2px 0 0 var(--rojo); padding-left: 12px; }
+  @media (max-width: 760px) { .cmp > div { grid-template-columns: 1fr; gap: 4px; } .cmp > div:first-child { display: none; } .cmp > div > span:nth-child(2)::before { content: 'Original: '; color: var(--gris-etiqueta); } .cmp > div > span:nth-child(3)::before { content: 'grupoprodi.com: '; color: var(--gris-etiqueta); } }
+  body.texto-grupo .scale .fila-frase .v b { color: var(--blanco); font-weight: 500; }
   /* Escalera de pesos (solo camino B) */
   .pesos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); margin-top: 34px; }
   .pesos > div { border-top: 1px solid var(--linea); padding-top: 14px; }
@@ -266,6 +276,8 @@
   .approve h4 { margin: 0; font-size: 18px; font-weight: 500; }
   .approve p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--tinta-2); }
   .approve .st { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); border: 1px solid var(--linea-clara); padding: 7px 10px; justify-self: start; }
+  .approve .st.ok { background: var(--negro); color: var(--blanco); border-color: var(--negro); }
+  .approve .st.rev { border-color: var(--rojo); color: var(--negro); }
   @media (max-width: 860px) { .approve li { grid-template-columns: 50px 1fr; } .approve p, .approve .st { grid-column: 2; } }
 
   .foot { padding: 40px 0 56px; border-top: 1px solid var(--linea); }
@@ -449,13 +461,13 @@
         <div class="name"><b>Helvetica Neue</b><span class="t-etiqueta">Texto</span></div>
         <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
         <p class="t-cuerpo">Un club, un parque, un torneo: son parte de la identidad de una comunidad y, como cualquier infraestructura, necesitan visión, inversión y operación de largo plazo para permanecer.</p>
-        <p class="spec-l">Ligera para las intros, regular para el texto corrido, en gris. Es la misma pila de grupoprodi.com: Helvetica Neue en Apple e Inter en Windows y Android.</p>
+        <p class="spec-l" data-tx-grupo="Todo en regular, como grupoprodi.com: la intro se distingue por un gris más claro y un poco más de tamaño; el texto corrido va de 16 a 18 px en gris PRODI. Helvetica Neue en Apple e Inter en Windows y Android.">Ligera para las intros, regular para el texto corrido, en gris. Es la misma pila de grupoprodi.com: Helvetica Neue en Apple e Inter en Windows y Android.</p>
       </div>
       <div class="voice">
-        <div class="name"><b>Helvetica Neue</b><span class="t-etiqueta">Etiquetas y cifras</span></div>
+        <div class="name"><b data-tx-grupo="Inter y Helvetica Neue">Helvetica Neue</b><span class="t-etiqueta">Etiquetas y cifras</span></div>
         <span class="t-etiqueta">Nuevo Estadio Atlas · Ciudad UdeG</span>
         <div><span class="t-cifra">40,000</span><p class="t-chico" style="margin-top:10px">lugares, con primer partido en 2030.</p></div>
-        <p class="spec-l">Etiquetas de 11 px en mayúsculas a +0.14 em, como grupoprodi.com. Cifras grandes en peso ligero y tracking cerrado, como las de Palomino.</p>
+        <p class="spec-l" data-tx-grupo="Etiquetas en Inter de 11 px en mayúsculas a +0.14 em, igual que grupoprodi.com. Cifras grandes en regular con tracking cerrado, como las del grupo.">Etiquetas de 11 px en mayúsculas a +0.14 em, como grupoprodi.com. Cifras grandes en peso ligero y tracking cerrado, como las de Palomino.</p>
       </div>
     </div>
 
@@ -494,21 +506,41 @@
       <p class="t-chico" data-fnote2>Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.</p>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.3 Escala</span><p class="t-chico">Diez estilos para todo el sitio. Los tamaños se ajustan solos entre móvil y escritorio.</p></div>
+    <div class="sub" style="border-color:var(--linea)" id="texto"><span class="t-3">2.3 La tipografía de texto</span><p class="t-chico">En revisión. Con los títulos en Regular, comparamos la propuesta original con lo que usa grupoprodi.com, medido en su sitio a 1440 px. Cambia de opción y toda la hoja se actualiza.</p></div>
+    <div class="switch" role="group" aria-label="Tipografía de texto">
+      <span class="lab"><b>Texto</b>Helvetica Neue</span>
+      <div class="grp">
+        <button type="button" data-texto="original" aria-pressed="true">Propuesta original</button>
+        <button type="button" data-texto="grupo" aria-pressed="false">Como grupoprodi.com <small>recomendada</small></button>
+      </div>
+    </div>
+    <div class="cmp">
+      <div><span>Estilo</span><span>Propuesta original</span><span>grupoprodi.com, medido · ajuste</span></div>
+      <div><span>Pesos en uso</span><span>Ligera 300 · regular 400 · medium 500</span><span class="dif">Regular 400 y medium 500. Sin ligera</span></div>
+      <div><span>Intro</span><span>Ligera · 20 a 30 px · interlineado 1.25</span><span class="dif">Regular · 18.7 px · 1.5 · gris claro #CDD1D3 → 18 a 20 px</span></div>
+      <div><span>Cuerpo</span><span>16 a 17 px · 1.6 · gris #ADB3B5</span><span class="dif">18 px · 1.6 · gris #ADB3B5 (16 px en textos secundarios) → 16 a 18 px</span></div>
+      <div><span>Chico</span><span>14 px · 1.5</span><span class="dif">15 px · 1.45</span></div>
+      <div><span>Etiqueta</span><span>Helvetica Neue · 11 px · medium · +0.14 em</span><span class="dif">Inter · 11 px · medium · +0.14 em</span></div>
+      <div><span>Cifra</span><span>Ligera · 56 a 104 px · −0.04 em</span><span class="dif">Regular · 59 px · −0.03 em → mismos tamaños, en regular</span></div>
+      <div><span>Frase</span><span>28 a 56 px · 1.04 · −0.03 em: casi igual al Título 3</span><span class="dif">32 px · 1.24 · −0.02 em: un párrafo grande, no un título → 24 a 32 px</span></div>
+      <div><span>Botón</span><span>Medium · 15 px</span><span>Medium · 15 px (igual)</span></div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.4 Escala</span><p class="t-chico">Diez estilos para todo el sitio. Los tamaños se ajustan solos entre móvil y escritorio.</p></div>
     <div class="scale">
       <div><span class="k">Display<span>Títulos</span></span><p class="t-display ex" style="font-size:clamp(56px,7vw,120px)">De local.</p><span class="v"><span data-sv="d">80 → 240 px · interlineado 1</span><br>Solo en la apertura de cada página</span></div>
       <div><span class="k">Título 1<span>Títulos</span></span><p class="t-1 ex wrap">Volvimos a Chapultepec.</p><span class="v"><span data-sv="1">60 → 150 px · 1.06</span><br>Apertura de páginas y capítulos</span></div>
       <div><span class="k">Título 2<span>Títulos</span></span><p class="t-2 ex wrap">Del plano a la tribuna.</p><span class="v"><span data-sv="2">48 → 104 px · 1.06</span><br>Título de sección</span></div>
       <div><span class="k">Título 3<span>Títulos</span></span><p class="t-3 ex wrap">Un circuito que México no tenía.</p><span class="v"><span data-sv="3">28 → 42 px · 1.1</span><br>Tarjetas y subtítulos</span></div>
-      <div><span class="k">Frase<span>Texto</span></span><p class="t-frase ex wrap">Es volver a encender la rueda de Chapultepec.</p><span class="v">28 → 56 px · 1.04 · −0.03 em<br>Frases de manifiesto, como grupoprodi.com</span></div>
-      <div><span class="k">Intro<span>Texto · ligera</span></span><p class="t-intro ex wrap">Lo que dejan nuestros proyectos cuando termina el partido o cierra el parque.</p><span class="v">20 → 30 px · 1.25 · −0.01 em<br>Primer párrafo de cada sección</span></div>
-      <div><span class="k">Cuerpo<span>Texto</span></span><p class="t-cuerpo ex wrap">En diciembre de 2018, cuando el equipo estaba por quedarse fuera de la temporada siguiente, lo incorporamos al grupo.</p><span class="v">16 → 17 px · 1.6 · gris #ADB3B5<br>Texto corrido</span></div>
-      <div><span class="k">Chico<span>Texto</span></span><p class="t-chico ex wrap">Boletos, calendario, plantilla y noticias del club.</p><span class="v">14 px · 1.5<br>Notas y descripciones de cifras</span></div>
-      <div><span class="k">Etiqueta<span>Texto · media</span></span><p class="t-etiqueta ex">El papel de PRODI · Pericos de Puebla · 2018</p><span class="v">11 px · +0.14 em · mayúsculas<br>Encabezados de sección y metadatos</span></div>
-      <div><span class="k">Cifra<span>Texto · ligera</span></span><p class="t-cifra ex">4.87 millones</p><span class="v">56 → 104 px · 0.9 · −0.04 em<br>Datos grandes</span></div>
+      <div class="fila-frase"><span class="k">Frase<span>Texto</span></span><p class="t-frase ex wrap">Es volver a encender la rueda de Chapultepec.</p><span class="v" data-tx-grupo="24 → 32 px · 1.24 · −0.02 em<br>Frase de apertura de sección, como grupoprodi.com: se lee como párrafo grande, no como título">28 → 56 px · 1.04 · −0.03 em<br>Frases de manifiesto, como grupoprodi.com</span></div>
+      <div><span class="k">Intro<span data-tx-grupo="Texto · regular">Texto · ligera</span></span><p class="t-intro ex wrap">Lo que dejan nuestros proyectos cuando termina el partido o cierra el parque.</p><span class="v" data-tx-grupo="18 → 20 px · 1.5 · gris claro #CDD1D3<br>Primer párrafo de cada sección">20 → 30 px · 1.25 · −0.01 em<br>Primer párrafo de cada sección</span></div>
+      <div><span class="k">Cuerpo<span>Texto</span></span><p class="t-cuerpo ex wrap">En diciembre de 2018, cuando el equipo estaba por quedarse fuera de la temporada siguiente, lo incorporamos al grupo.</p><span class="v" data-tx-grupo="16 → 18 px · 1.6 · gris #ADB3B5<br>Texto corrido">16 → 17 px · 1.6 · gris #ADB3B5<br>Texto corrido</span></div>
+      <div><span class="k">Chico<span>Texto</span></span><p class="t-chico ex wrap">Boletos, calendario, plantilla y noticias del club.</p><span class="v" data-tx-grupo="15 px · 1.45<br>Notas y descripciones de cifras">14 px · 1.5<br>Notas y descripciones de cifras</span></div>
+      <div><span class="k">Etiqueta<span data-tx-grupo="Inter · media">Texto · media</span></span><p class="t-etiqueta ex">El papel de PRODI · Pericos de Puebla · 2018</p><span class="v" data-tx-grupo="Inter · 11 px · +0.14 em · mayúsculas<br>Encabezados de sección y metadatos, como grupoprodi.com">11 px · +0.14 em · mayúsculas<br>Encabezados de sección y metadatos</span></div>
+      <div><span class="k">Cifra<span data-tx-grupo="Texto · regular">Texto · ligera</span></span><p class="t-cifra ex">4.87 millones</p><span class="v" data-tx-grupo="56 → 104 px · 0.9 · −0.03 em<br>Datos grandes, en regular como grupoprodi.com">56 → 104 px · 0.9 · −0.04 em<br>Datos grandes</span></div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.4 Reglas</span><p class="t-chico">Lo que mantiene la limpieza.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.5 Reglas</span><p class="t-chico">Lo que mantiene la limpieza.</p></div>
     <div class="rules">
       <div data-rule1><b>Títulos siempre en mayúsculas</b><p class="t-chico">Con tracking 0 y como máximo dos tonos. Nunca en minúsculas ni en cursiva. Los acentos nunca tocan la línea de arriba.</p></div>
       <div><b>El texto corrido nunca en blanco puro</b><p class="t-chico">Va en gris PRODI. El blanco se reserva para títulos y cifras.</p></div>
@@ -518,7 +550,7 @@
       <div><b>Cursiva solo en pies de foto</b><p class="t-chico">Como los pies de Palomino: chicos, en gris claro, junto a la imagen.</p></div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.5 Muestra en contexto</span><p class="t-chico">Las tres voces juntas con el texto real del Inicio, sin fotos. No es el diseño de la página: es para juzgar la tipografía y el color en uso.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.6 Muestra en contexto</span><p class="t-chico">Las tres voces juntas con el texto real del Inicio, sin fotos. No es el diseño de la página: es para juzgar la tipografía y el color en uso.</p></div>
     <div class="sample">
       <div class="top"><span class="t-etiqueta">Grupo PRODI · Deporte y Entretenimiento</span><span class="t-etiqueta">Guadalajara · Puebla · Ciudad de México</span></div>
       <p class="t-display">Aquí jugamos<br><span class="g">de local.</span></p>
@@ -598,8 +630,8 @@
     <ol class="approve" style="margin-top:clamp(40px,4vw,64px)">
       <li><h4>Retícula</h4><p>12 columnas a ancho completo, margen de 20 a 40 px y separación de 12 a 20 px.</p><span class="st">Propuesta</span></li>
       <li><h4>Esqueleto y tonos</h4><p>Siete módulos y el tono de cada sección en las tres páginas; todas cierran en blanco.</p><span class="st">Propuesta</span></li>
-      <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue Regular (400) en frase normal, tracking de −0.025 a −0.045 em: los títulos de grupoprodi.com. La jerarquía la dan el tamaño y el tracking cerrado.</p><span class="st">Propuesta</span></li>
-      <li><h4>Tipografía de texto</h4><p>Helvetica Neue con Inter de respaldo, la misma pila de grupoprodi.com, en tres usos: intro ligera, texto corrido y etiquetas.</p><span class="st">Propuesta</span></li>
+      <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue Regular (400) en frase normal, tracking de −0.025 a −0.045 em: los títulos de grupoprodi.com. La jerarquía la dan el tamaño y el tracking cerrado.</p><span class="st ok">Aprobada · 2 dic</span></li>
+      <li><h4>Tipografía de texto</h4><p>Helvetica Neue con Inter de respaldo, la misma pila de grupoprodi.com. A decidir: la propuesta original (intro y cifras en ligera) o el ajuste como grupoprodi.com (solo regular y medium, cuerpo de hasta 18 px y etiquetas en Inter).</p><span class="st rev">En revisión</span></li>
       <li><h4>Paleta</h4><p>Negro neutro, blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st">Propuesta</span></li>
       <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
     </ol>
@@ -630,6 +662,7 @@
       'helvetica-regular': ['Helvetica Neue Regular', 'Exactamente como los títulos de grupoprodi.com: peso regular y tracking muy cerrado. Se siente del mismo grupo, sobria y segura. La fuerza deportiva la ponen el tamaño, las fotos y el color de cada marca.', 'B']
     };
     const $ = s => document.querySelector(s);
+    const G = () => document.body.classList.contains('texto-grupo');
     const setRule = (sel, b, p) => { const el = $(sel); el.querySelector('b').textContent = b; el.querySelector('p').textContent = p; };
     const apply = (f) => {
       if (!V[f]) f = 'helvetica-regular';
@@ -644,13 +677,15 @@
       $('[data-fnote2]').textContent = path === 'A' ? TWICE : WIN;
       $('[data-fspec]').innerHTML = path === 'A' ? A_SPEC : B_SPEC(PESO[f], (getComputedStyle(document.body).getPropertyValue('--lh-d').trim() || '.95').replace(/^\./, '0.'));
       $('[data-h2voces]').innerHTML = path === 'A' ? 'Dos familias,<br><span class="g">tres voces.</span>' : 'Una familia,<br><span class="g">tres voces.</span>';
-      $('[data-voces]').textContent = path === 'A' ? 'Una condensada bold para los títulos, como Twice, y Helvetica Neue para todo lo demás, como grupoprodi.com. Nada más: la limpieza viene de usar poco.' : (f === 'helvetica-regular' ? 'Helvetica Neue para todo, como grupoprodi.com: regular en títulos y texto, ligera en intros y cifras. La jerarquía la dan el tamaño y el tracking cerrado; la limpieza, usar poco.' : `Helvetica Neue para todo, como grupoprodi.com: ${PESO_CORTO[f]} en los títulos, ligera en intros y cifras, regular en el texto. La limpieza viene de usar poco.`);
+      $('[data-voces]').textContent = path === 'A' ? 'Una condensada bold para los títulos, como Twice, y Helvetica Neue para todo lo demás, como grupoprodi.com. Nada más: la limpieza viene de usar poco.' : (f === 'helvetica-regular' && G() ? 'Helvetica Neue para todo, como grupoprodi.com, en dos pesos: regular para títulos, texto y cifras, y medium para botones y etiquetas, que van en Inter como en el sitio del grupo. La jerarquía la dan el tamaño y el color.' : f === 'helvetica-regular' ? 'Helvetica Neue para todo, como grupoprodi.com: regular en títulos y texto, ligera en intros y cifras. La jerarquía la dan el tamaño y el tracking cerrado; la limpieza, usar poco.' : `Helvetica Neue para todo, como grupoprodi.com: ${PESO_CORTO[f]} en los títulos, ligera en intros y cifras, regular en el texto. La limpieza viene de usar poco.`);
       if (f === 'helvetica-mayus' || path === 'A') setRule('[data-rule1]', 'Títulos siempre en mayúsculas', 'Con tracking de títulos y como máximo dos tonos. Nunca en cursiva. Los acentos nunca tocan la línea de arriba.');
       else setRule('[data-rule1]', 'Títulos en frase normal', 'Mayúscula solo al inicio y en nombres propios, como grupoprodi.com. Como máximo dos tonos y nunca en cursiva.');
       if (path === 'A') setRule('[data-rule3]', 'Una sola condensada', 'La condensada solo en títulos. Botones, menús y etiquetas van en Helvetica.');
+      else if (G()) setRule('[data-rule3]', 'Dos pesos, como grupoprodi.com', 'Regular para leer, medium para botones y etiquetas. Sin ligera: el orden lo dan el tamaño, el color y el tracking cerrado de los títulos.');
       else if (f === 'helvetica-regular') setRule('[data-rule3]', 'Una sola familia', 'Todo en Helvetica. Títulos y texto en regular: el orden lo dan el tamaño y el tracking cerrado de los títulos. Ligera en intros y cifras.');
       else setRule('[data-rule3]', 'Una sola familia', `Todo en Helvetica. El orden lo dan el peso y el tamaño: ${PESO_CORTO[f]} solo en títulos, ligera en intros y cifras.`);
       if (path === 'A') setRule('[data-rule5]', 'Cifras ligeras, títulos pesados', 'El contraste de peso entre las dos familias ordena la página sin usar color.');
+      else if (G()) setRule('[data-rule5]', 'Tamaño, no peso', 'Títulos y cifras grandes en el mismo peso que el texto. Lo que importa se ve por su tamaño y por su color, nunca por engrosarlo.');
       else if (f === 'helvetica-regular') setRule('[data-rule5]', 'Cifras ligeras, títulos grandes', 'Sin cambiar de familia ni de color: el tamaño de los títulos y la ligera de cifras e intros ordenan la página.');
       else setRule('[data-rule5]', 'Cifras ligeras, títulos con peso', 'Dentro de la misma familia, el contraste entre la ligera y el peso de los títulos ordena la página sin usar color.');
       scaleV();
@@ -673,6 +708,7 @@
     const sync = () => {
       const q = new URLSearchParams(location.search);
       q.set('titulos', document.body.dataset.fuente);
+      if (G()) q.set('texto', 'grupo'); else q.delete('texto');
       if (document.body.classList.contains('win')) q.set('vista', 'windows'); else q.delete('vista');
       history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
     };
@@ -681,6 +717,16 @@
     win.addEventListener('change', () => { document.body.classList.toggle('win', win.checked); sync(); });
     const q0 = new URLSearchParams(location.search);
     if (q0.get('vista') === 'windows') { win.checked = true; document.body.classList.add('win'); }
+    const setTexto = (t) => {
+      document.body.classList.toggle('texto-grupo', t === 'grupo');
+      document.querySelectorAll('[data-texto]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.texto === (t === 'grupo' ? 'grupo' : 'original'))));
+      document.querySelectorAll('[data-tx-grupo]').forEach(el => {
+        if (el.dataset.txOrig === undefined) el.dataset.txOrig = el.innerHTML;
+        el.innerHTML = t === 'grupo' ? el.dataset.txGrupo : el.dataset.txOrig;
+      });
+    };
+    document.querySelectorAll('[data-texto]').forEach(b => b.addEventListener('click', () => { setTexto(b.dataset.texto); apply(document.body.dataset.fuente); }));
+    setTexto(q0.get('texto'));
     apply(q0.get('titulos') || 'helvetica-regular');
     const rb = document.querySelector('[data-reticula]');
     rb.addEventListener('click', () => {

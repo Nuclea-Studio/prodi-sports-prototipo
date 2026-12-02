@@ -54,7 +54,7 @@ El diseño base se define junto con el usuario, punto por punto. Este primer pun
 
 La de Twice es Formula Condensed (Pangram Pangram), de pago. Se puede licenciar para producción sin cambiar el sistema.
 
-### Alternativa B · Títulos en Helvetica, como grupoprodi.com (pedida por el usuario el 2 dic) — **elegida**
+### Alternativa B · Títulos en Helvetica, como grupoprodi.com (pedida por el usuario el 2 dic) — **aprobada el 2 dic**
 
 Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo. De Twice se toma el peso y el tracking cerrado.
 
@@ -72,7 +72,7 @@ Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo
 - **En Windows y Android** no existe Helvetica Neue, y "Helvetica" se sustituye por Arial. Por eso la pila de títulos es Helvetica Neue → Inter Tight → Helvetica → Arial, y la de texto, Helvetica Neue → Inter → Helvetica → Arial. Inter es el respaldo que ya usa grupoprodi.com; Inter Tight es su versión para tamaños grandes.
 - **En la hoja:**
   - Debajo del espécimen hay una comparación de pesos lado a lado (Regular, Medium y Bold) con la misma frase; la línea roja marca el peso activo.
-  - La escala (§2.3) muestra los valores de la opción activa.
+  - La escala (§2.4) muestra los valores de la opción activa.
   - La casilla "Ver como en Windows y Android" muestra cómo se ve sin Helvetica Neue.
   - El enlace se puede compartir con la opción elegida: `?titulos=helvetica-medium` (o `helvetica`, `helvetica-mayus`, `helvetica-regular`, `anton`) y `&vista=windows`.
 - **Reglas que cambian con B:**
@@ -95,6 +95,25 @@ Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo
 | Chico | 14 px | 1.5 | — |
 | Etiqueta | 11 px | — | +0.14 em |
 | Cifra | 56–104 px | 0.9 | −0.04 em |
+
+### Tipografía de texto — en revisión (2 dic)
+
+Con los títulos en Regular, la propuesta original de texto se comparó con grupoprodi.com, medido en su sitio a 1440 px. En la hoja, §2.3, hay un selector entre las dos opciones (`?texto=grupo` muestra el ajuste).
+
+| Estilo | Propuesta original | grupoprodi.com, medido | Ajuste propuesto |
+|---|---|---|---|
+| Pesos en uso | Ligera 300, regular 400, medium 500 | Regular 400 y medium 500, sin ligera | Igual que grupoprodi.com |
+| Intro | Ligera, 20–30 px, 1.25 | Regular, 18.7 px, 1.5, #CDD1D3 | Regular, 18–20 px, 1.5 |
+| Cuerpo | 16–17 px, 1.6, #ADB3B5 | 18 px, 1.6, #ADB3B5 (16 px en secundarios) | 16–18 px, 1.6 |
+| Chico | 14 px, 1.5 | 15 px, 1.45 | 15 px, 1.45 |
+| Etiqueta | Helvetica Neue 11 px, 500, +0.14 em | Inter 11 px, 500, +0.14 em | Inter, como el grupo |
+| Cifra | Ligera, 56–104 px, −0.04 em | Regular, 59 px, −0.03 em | Regular, 56–104 px, −0.03 em |
+| Frase | 28–56 px, 1.04, −0.03 em (casi igual al Título 3) | 32 px, 1.24, −0.02 em (párrafo grande) | 24–32 px, 1.24, −0.02 em |
+| Botón | Medium, 15 px | Medium, 15 px | Sin cambio |
+
+- **Recomendación:** el ajuste. Con títulos en Regular, la ligera agregaba un tercer peso que grupoprodi.com no usa, y la Frase se confundía con el Título 3. El ajuste deja dos pesos y separa la Frase por interlineado: se lee como párrafo grande, no como título.
+- **Lo que se pierde:** el contraste de la ligera en intros y cifras, que venía de Palomino.
+- **Tokens:** clase `.texto-grupo` en `base.css`. Si se aprueba, pasa a ser el valor por defecto.
 
 **Reglas** (camino B):
 - Títulos en frase normal, con dos tonos como máximo.
@@ -130,6 +149,6 @@ Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Títulos: **camino B elegido**, Helvetica Neue Regular (400) en frase normal, como grupoprodi.com.
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Títulos: **aprobados el 2 dic**, Helvetica Neue Regular (400) en frase normal, como grupoprodi.com. Siguiente decisión, en revisión: la tipografía de texto (propuesta original o ajuste como grupoprodi.com).
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.
