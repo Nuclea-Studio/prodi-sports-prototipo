@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de estilo · PRODI Sports &amp; Entertainment Group</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS — PRODI Sports & Entertainment Group · v1 (provisional)
+   ============================================================ */
+:root{
+  --ink:#06181A;          /* fondo base: verde-azul tinta */
+  --ink-2:#0D2225;        /* fondo alterno */
+  --surface:#16302F;      /* tarjetas, menú */
+  --line:rgba(192,206,204,.18);
+  --mint:#C0CECC;         /* texto base (gris menta) */
+  --mint-80:rgba(192,206,204,.8);
+  --mint-45:rgba(192,206,204,.45);
+  --bone:#F1F1EC;         /* blanco roto, primer tono de titular */
+  --red:#F0384B;          /* acento del grupo (único acento) */
+
+  /* color por marca — provisional, sustituir por el manual de cada marca */
+  --atlas:#C8102E;  --atlas-deep:#2A0A0F;
+  --pericos:#00874A; --pericos-deep:#062A1B;
+  --golf:#3E7A4F;   --golf-deep:#0D2418;
+  --aztlan:#E8662A; --aztlan-deep:#2B1408;
+  --acs:#E9B949;    --acs-deep:#251D0A;
+  --filiaz:#6E5BD9; --filiaz-deep:#16122E;
+
+  --f-display:"Antonio","Formula Condensed","Oswald",Impact,sans-serif;
+  --f-text:"Helvetica Neue",Helvetica,"Inter",Arial,sans-serif;
+  --f-mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,monospace;
+
+  --title-xl:clamp(4.5rem,15vw,15rem);
+  --title-l:clamp(3.25rem,9vw,9rem);
+  --title-m:clamp(2.25rem,5vw,4.75rem);
+  --gutter:clamp(16px,3vw,48px);
+  --ease:cubic-bezier(.2,1,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color-scheme:dark}
+body{background:var(--ink);color:var(--mint);font:400 16px/1.55 var(--f-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--red);color:var(--bone)}
+
+/* grano global */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+body.no-grain .grain{display:none}
+
+/* tipografía utilitaria */
+.display{font-family:var(--f-display);font-weight:700;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;color:var(--bone)}
+.tone2{color:var(--mint-45)}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--mint-80)}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--red)}
+.lead{font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:var(--mint-80);max-width:34em;text-wrap:pretty}
+
+/* layout */
+.wrap{padding:0 var(--gutter)}
+section{position:relative}
+.sec{padding-top:clamp(96px,14vh,180px);padding-bottom:clamp(96px,14vh,180px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:clamp(48px,8vh,96px)}
+.sec-head .num{color:var(--mint-45)}
+@media(min-width:900px){.sec-head{grid-template-columns:220px minmax(0,1fr)}}
+hr.rule{border:0;border-top:1px solid var(--line)}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gutter) 28px;background:linear-gradient(180deg,rgba(6,24,26,.85),rgba(6,24,26,0));pointer-events:none}
+.top a,.top button{pointer-events:auto}
+.brandmark{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:.9;letter-spacing:.02em;color:var(--bone);text-decoration:none;text-transform:uppercase}
+.brandmark small{display:block;font-weight:400;color:var(--mint-45)}
+.top-r{display:flex;gap:10px;align-items:center}
+
+/* ---------- botones ---------- */
+.btn{--h:44px;display:inline-flex;align-items:stretch;height:var(--h);border:1px solid var(--line);background:var(--bone);color:var(--ink);text-decoration:none;font:600 13px/1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;border-radius:2px;overflow:hidden;cursor:pointer;transition:transform .5s var(--ease)}
+.btn .ic{width:var(--h);display:grid;place-items:center;background:var(--ink);color:var(--red);font:700 20px/1 var(--f-text);transition:background .4s var(--ease),color .4s}
+.btn .lb{display:flex;align-items:center;padding:0 18px;white-space:nowrap}
+.btn:hover .ic{background:var(--red);color:var(--bone)}
+.btn.ghost{background:transparent;color:var(--bone)}
+.btn.ghost .ic{background:transparent;border-right:1px solid var(--line)}
+.btn.sm{--h:34px;font-size:11px}
+.plus{width:48px;height:48px;border-radius:4px;background:var(--red);color:var(--bone);display:grid;place-items:center;font:400 28px/1 var(--f-text);border:0;cursor:pointer;transform:skewX(-8deg);transition:transform .4s var(--ease)}
+.plus:hover{transform:skewX(-8deg) rotate(90deg)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font:500 12px/1 var(--f-text);color:var(--mint)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--red))}
+.toggle{font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--mint-80);border:1px solid var(--line);height:34px;padding:0 12px;border-radius:2px;cursor:pointer}
+.toggle[aria-pressed="true"]{color:var(--bone);border-color:var(--mint-45)}
+
+/* ---------- marcador ---------- */
+.score{position:fixed;right:var(--gutter);bottom:18px;z-index:80;display:flex;align-items:center;gap:14px;padding:10px 14px;background:rgba(6,24,26,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:2px}
+.score .dig{font:500 30px/1 var(--f-mono);color:var(--red);letter-spacing:.02em;min-width:2ch;text-shadow:0 0 12px rgba(240,56,75,.45)}
+.score .txt{display:flex;flex-direction:column;gap:4px}
+.score .nm{font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bone)}
+.score .ct{font:400 10px/1 var(--f-mono);letter-spacing:.14em;color:var(--mint-45)}
+.score .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--red);width:0}
+
+/* ---------- 01 portada ---------- */
+.hero{height:100svh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:-6%;background:#0b1214 url("../sitio/assets/fotos/atlas-fc-cancha-humo-luces.jpg") center/cover;transform-origin:center;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,26,.35) 0%,rgba(6,24,26,.1) 35%,rgba(6,24,26,.85) 82%,var(--ink) 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .in{position:relative;z-index:2;width:100%;padding:0 var(--gutter) clamp(84px,12vh,120px)}
+.hero h1{font-size:var(--title-xl)}
+.hero h1 span{display:block}
+.hero h1 .l2{padding-left:12vw}
+.hero h1 .l3{padding-left:24vw}
+.hero .meta{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-top:28px}
+.hero .meta p{max-width:30em;color:var(--mint)}
+
+/* ---------- 02 principio ---------- */
+.manifest-text{font-family:var(--f-display);font-weight:600;text-transform:uppercase;font-size:var(--title-m);line-height:.98;color:var(--bone);max-width:16em}
+.manifest-text .w{opacity:.14;display:inline-block}
+
+/* ---------- 03 tipografía ---------- */
+.type-grid{display:grid;gap:clamp(40px,6vw,72px)}
+.type-row{display:grid;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+@media(min-width:900px){.type-row{grid-template-columns:220px minmax(0,1fr)}}
+.type-row .who{display:flex;flex-direction:column;gap:6px}
+.type-row .who b{font:600 15px/1.2 var(--f-text);color:var(--bone)}
+.type-row .who span{font-size:13px;color:var(--mint-45)}
+.spec-xl{font-size:clamp(4rem,13vw,12rem)}
+.spec-scale{display:flex;flex-direction:column;gap:8px}
+.spec-scale div{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.spec-scale .tag{min-width:86px}
+.spec-text p{font-size:clamp(18px,1.6vw,24px);line-height:1.45;color:var(--mint);max-width:32em}
+.spec-text p + p{font-size:16px;color:var(--mint-80);margin-top:14px}
+.spec-mono{display:flex;flex-wrap:wrap;gap:28px;font-family:var(--f-mono);color:var(--bone)}
+.spec-mono div{display:flex;flex-direction:column;gap:6px}
+.spec-mono strong{font-size:clamp(34px,4vw,56px);font-weight:500;color:var(--red);line-height:1}
+
+/* ---------- 04 color ---------- */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--ink-2)}
+.sw .c{height:120px;background:var(--c)}
+.sw .i{padding:12px;display:flex;flex-direction:column;gap:4px}
+.sw .i b{font:600 13px/1.2 var(--f-text);color:var(--bone)}
+.sw .i span{font:400 11px/1.3 var(--f-mono);color:var(--mint-45);letter-spacing:.06em}
+.ratio{display:grid;grid-template-columns:72fr 18fr 7fr 3fr;height:56px;margin-top:28px;border-radius:2px;overflow:hidden}
+.ratio div{display:flex;align-items:flex-end;padding:8px;font:500 10px/1 var(--f-mono);letter-spacing:.1em}
+.brand-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:56px}
+.brand-sw .b{border-radius:2px;overflow:hidden;border:1px solid var(--line)}
+.brand-sw .b .top2{height:84px;background:var(--c);display:grid;place-items:center}
+.brand-sw .b .top2 img{max-height:54px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.brand-sw .b .bot{height:40px;background:var(--d);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font:500 10px/1 var(--f-mono);letter-spacing:.1em;color:var(--bone)}
+.note{margin-top:18px;font-size:13px;color:var(--mint-45)}
+
+/* ---------- 05 componentes ---------- */
+.comp-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.panel{border:1px solid var(--line);background:var(--ink-2);border-radius:2px;padding:28px;display:flex;flex-direction:column;gap:20px;min-height:240px}
+.panel > .mono{color:var(--mint-45)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.event{background:#BFD5E6;color:#071315;border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:10px;max-width:320px}
+.event .t{display:flex;justify-content:space-between;font:600 11px/1 var(--f-mono);letter-spacing:.12em}
+.event .h{font:700 46px/.9 var(--f-display);text-transform:uppercase}
+.event p{font-size:14px;line-height:1.35}
+.event .a{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.event.red{background:var(--red);color:var(--bone)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;margin-top:12px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .track{display:flex;gap:clamp(48px,7vw,110px);width:max-content;animation:mq 36s linear infinite;align-items:center}
+.marquee img{height:clamp(38px,4.6vw,58px);width:auto;filter:brightness(0) invert(.84) sepia(.08) hue-rotate(120deg);opacity:.62;transition:opacity .3s,filter .3s}
+.marquee img:hover{filter:none;opacity:1}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line)}
+.stat{padding:22px 0 0;display:flex;flex-direction:column;gap:6px}
+.stat b{font:700 clamp(54px,6vw,92px)/.86 var(--f-display);color:var(--bone)}
+.stat b small{font-size:.42em;color:var(--mint-45);margin-left:4px}
+.stat span{font-size:13px;color:var(--mint-80);max-width:16em}
+
+/* ---------- 06 textura y luz ---------- */
+.aud{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.aud a{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;display:grid;place-items:center;text-decoration:none;isolation:isolate}
+.aud a::before{content:"";position:absolute;inset:-20px;background:var(--img) center/cover;filter:blur(14px) saturate(1.1);transform:scale(1.05);transition:filter .7s var(--ease),transform .9s var(--ease);z-index:-2}
+.aud a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,24,26,.05),rgba(6,24,26,.75));z-index:-1}
+.aud a:hover::before{filter:blur(4px);transform:scale(1.12)}
+.aud a span{font:700 clamp(30px,3vw,44px)/.9 var(--f-display);text-transform:uppercase;color:var(--bone);text-align:center;padding:0 16px}
+.fade-demo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:12px}
+.fade-demo figure{position:relative;aspect-ratio:16/10;border-radius:2px;overflow:hidden;background:var(--ink-2)}
+.fade-demo img{width:100%;height:100%;object-fit:cover}
+.fade-demo figure.f img{filter:saturate(.8) contrast(1.05)}
+.fade-demo figure.f::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 35% 35%,transparent 20%,rgba(6,24,26,.6) 60%,var(--ink) 95%),linear-gradient(0deg,var(--ink) 5%,transparent 60%)}
+.fade-demo figcaption{position:absolute;left:14px;bottom:12px;z-index:2;color:var(--bone)}
+
+/* ---------- 07 efectos ---------- */
+.fx-label{position:absolute;top:84px;left:var(--gutter);z-index:5;color:var(--mint-80)}
+/* a) manifiesto horizontal */
+.hscroll{height:100svh;overflow:hidden;display:flex;align-items:center}
+.hscroll .bg{position:absolute;inset:0;background:url("../sitio/assets/fotos/atlas-fc-celebracion-gol.jpg") center/cover;filter:saturate(.85)}
+.hscroll::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,24,26,.75),rgba(6,24,26,.35) 50%,rgba(6,24,26,.75))}
+.hscroll h2{position:relative;z-index:2;white-space:nowrap;font-size:clamp(6rem,22vw,22rem);font-style:italic;transform:skewX(-6deg);padding-left:100vw}
+/* b) máscara */
+.maskfx{height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--ink)}
+.maskfx .full{position:absolute;inset:0;background:url("../sitio/assets/fotos/atlas-fc-estadio-cancha.jpg") center/cover;opacity:0}
+.maskfx .word{position:relative;font:700 clamp(7rem,30vw,30rem)/.8 var(--f-display);text-transform:uppercase;background:url("../sitio/assets/fotos/atlas-fc-estadio-cancha.jpg") center/cover;-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform}
+.maskfx .cap{position:absolute;bottom:clamp(84px,12vh,120px);left:var(--gutter);right:var(--gutter);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;z-index:3}
+/* c) recorrido de marcas */
+.tour{transition:background-color 1.2s var(--ease);background:var(--ink)}
+.tour .brand{min-height:100svh;display:grid;align-items:center;padding:120px var(--gutter);gap:40px;position:relative}
+@media(min-width:900px){.tour .brand{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.tour .brand h3{font-size:var(--title-l)}
+.tour .brand .lg{height:64px;width:auto;margin-bottom:24px;filter:brightness(0) invert(.92)}
+.tour .brand .ph{max-height:72svh}
+.tour .brand .ph{position:relative;aspect-ratio:4/5;border-radius:2px;overflow:hidden;max-height:76vh;justify-self:end;width:min(100%,520px)}
+.tour .brand .ph img{width:100%;height:115%;object-fit:cover}
+.tour .brand .ph.logo{display:grid;place-items:center;background:var(--c)}
+.tour .brand .ph.logo img{width:62%;height:auto;object-fit:contain}
+.tour .brand .tag{display:flex;gap:10px;align-items:center;margin-bottom:18px;color:var(--mint-80)}
+.tour .brand .tag i{width:10px;height:10px;background:var(--c)}
+.tour .brand p{margin-top:22px}
+/* d) galería en profundidad */
+.depth{height:100svh;overflow:hidden;perspective:900px;background:radial-gradient(80% 60% at 50% 50%,#0f2a2c 0%,var(--ink) 70%)}
+.depth .streaks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(192,206,204,.05) 120px 122px)}
+.depth .stage{position:absolute;inset:0;transform-style:preserve-3d}
+.depth .card{position:absolute;left:50%;top:50%;width:min(56vw,420px);aspect-ratio:3/4;margin:calc(min(56vw,420px)*-0.666) 0 0 calc(min(56vw,420px)*-0.5);border-radius:4px;overflow:hidden;background:var(--surface);box-shadow:0 30px 80px rgba(0,0,0,.5);will-change:transform,opacity}
+.depth .card img{width:100%;height:100%;object-fit:cover}
+.depth .card figcaption{position:absolute;left:12px;bottom:10px;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.depth .title{position:absolute;bottom:clamp(84px,12vh,120px);left:var(--gutter);z-index:3;font-size:var(--title-m)}
+
+/* ---------- 08 pie ---------- */
+.foot{padding:120px var(--gutter) 28px;border-top:1px solid var(--line);background:var(--ink)}
+.foot .cols{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:80px}
+.foot .cols div{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.foot .cols a{text-decoration:none;color:var(--mint-80);transition:color .3s}
+.foot .cols a:hover{color:var(--bone)}
+.foot .cols .mono{color:var(--mint-45);margin-bottom:6px}
+.foot .big{font:700 clamp(5rem,27vw,30rem)/.78 var(--f-display);text-transform:uppercase;letter-spacing:-.02em;background:url("../sitio/assets/fotos/atlas-fc-estadio-cancha.jpg") 50% 70%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;filter:saturate(1.1)}
+.foot .sig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:24px;color:var(--mint-45);font-size:12px}
+.foot .sig img{height:22px;width:auto;display:inline-block;vertical-align:middle;margin-left:8px;filter:brightness(0) invert(.84)}
+
+@media(max-width:720px){
+  .hero h1 .l2{padding-left:8vw}.hero h1 .l3{padding-left:16vw}
+  .score{bottom:12px;right:12px;padding:8px 10px;gap:10px}
+  .score .dig{font-size:24px}
+  .top .toggle{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .grain,.hero .bg,.marquee .track{animation:none}
+  .manifest-text .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brandmark" href="#portada">PRODI Sports<br>&amp; Entertainment <small>Group</small></a>
+  <div class="top-r">
+    <button class="toggle" id="grainBtn" aria-pressed="true">Grano</button>
+    <span class="mono" style="color:var(--mint-45)">Hoja de estilo · v1</span>
+  </div>
+</header>
+
+<div class="score" aria-hidden="true">
+  <span class="dig" id="scDig">01</span>
+  <span class="txt"><span class="nm" id="scNm">Portada</span><span class="ct" id="scCt">01 / 08</span></span>
+  <span class="bar" id="scBar"></span>
+</div>
+
+<main>
+<!-- 01 PORTADA -->
+<section class="hero" id="portada" data-sec="Portada">
+  <div class="bg"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="in">
+    <span class="mono eyebrow">Un negocio de Grupo PRODI</span>
+    <h1 class="display" style="margin-top:20px">
+      <span class="l1">Aquí</span>
+      <span class="l2 tone2">jugamos</span>
+      <span class="l3">de local</span>
+    </h1>
+    <div class="meta">
+      <p>Construimos, operamos y llenamos de vida los espacios donde México se encuentra. Seis marcas, una sola afición.</p>
+      <div class="row">
+        <a class="btn" href="#tour"><span class="ic">*</span><span class="lb">Conoce nuestras marcas</span></a>
+        <a class="btn ghost" href="#componentes"><span class="ic">→</span><span class="lb">Haz alianza</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 PRINCIPIO -->
+<section class="sec wrap" id="principio" data-sec="Principio">
+  <div class="sec-head">
+    <span class="mono num">02 — Principio rector</span>
+    <span class="mono eyebrow">Equilibrio</span>
+  </div>
+  <p class="manifest-text" id="manifest">Una base neutra y serena, tono a tono, sobre la que explotan los momentos de cada marca: el gol, el batazo, el swing, la noche en la feria. Lo neutro da descanso. Lo visual da impacto.</p>
+</section>
+
+<!-- 03 TIPOGRAFÍA -->
+<section class="sec wrap" id="tipografia" data-sec="Tipografía">
+  <div class="sec-head">
+    <span class="mono num">03 — Tipografía</span>
+    <p class="lead">Tres niveles. Titulares altos y condensados en dos tonos; una grotesca tipo Helvetica que nos une a grupoprodi.com; y mono para datos, como un marcador.</p>
+  </div>
+  <div class="type-grid">
+    <div class="type-row">
+      <div class="who"><b>Titulares</b><span>Antonio Bold (provisional, libre)<br>Producción: Formula Condensed, por licenciar</span></div>
+      <div>
+        <div class="display spec-xl">Pasión <span class="tone2">de local</span></div>
+        <div class="spec-scale" style="margin-top:28px">
+          <div><span class="mono tag tone2">XL</span><span class="display" style="font-size:72px">Atlas 110</span></div>
+          <div><span class="mono tag tone2">L</span><span class="display" style="font-size:48px">Nuevo estadio 2030</span></div>
+          <div><span class="mono tag tone2">M</span><span class="display" style="font-size:32px">Gira de Golf Profesional</span></div>
+          <div><span class="mono tag tone2">S</span><span class="display" style="font-size:22px;font-weight:600;letter-spacing:.02em">Próximo partido · Jornada 12</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="who"><b>Secundaria · textos</b><span>Helvetica Neue (sistema)<br>Respaldo: Inter</span></div>
+      <div class="spec-text">
+        <p>Desde Guadalajara, Puebla y la Ciudad de México, reunimos cada año a 4.87 millones de personas alrededor de lo que las identifica.</p>
+        <p>Texto corrido al 80 % de opacidad sobre fondo tinta. Medida cómoda de 60 a 70 caracteres por línea. Nunca centrado en bloques largos.</p>
+      </div>
+    </div>
+    <div class="type-row">
+      <div class="who"><b>Datos y etiquetas</b><span>JetBrains Mono</span></div>
+      <div class="spec-mono">
+        <div><strong>4.87M</strong><span class="mono" style="color:var(--mint-45)">Asistentes / año</span></div>
+        <div><strong>110</strong><span class="mono" style="color:var(--mint-45)">Años del Atlas</span></div>
+        <div><strong>58K</strong><span class="mono" style="color:var(--mint-45)">m² Aztlán</span></div>
+        <div><strong>2030</strong><span class="mono" style="color:var(--mint-45)">Nuevo estadio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COLOR -->
+<section class="sec wrap" id="color" data-sec="Color">
+  <div class="sec-head">
+    <span class="mono num">04 — Color</span>
+    <p class="lead">Tono a tono: verde-azul tinta con gris menta. Un solo acento, el rojo del grupo, usado con medida. El color fuerte lo pone cada marca, solo dentro de su espacio.</p>
+  </div>
+  <div class="sw-grid">
+    <div class="sw" style="--c:var(--ink)"><div class="c"></div><div class="i"><b>Tinta</b><span>#06181A · fondo base</span></div></div>
+    <div class="sw" style="--c:var(--ink-2)"><div class="c"></div><div class="i"><b>Tinta 2</b><span>#0D2225 · alterno</span></div></div>
+    <div class="sw" style="--c:var(--surface)"><div class="c"></div><div class="i"><b>Superficie</b><span>#16302F · tarjetas</span></div></div>
+    <div class="sw" style="--c:var(--mint)"><div class="c"></div><div class="i"><b>Menta</b><span>#C0CECC · texto</span></div></div>
+    <div class="sw" style="--c:var(--bone)"><div class="c"></div><div class="i"><b>Hueso</b><span>#F1F1EC · titulares</span></div></div>
+    <div class="sw" style="--c:var(--red)"><div class="c"></div><div class="i"><b>Rojo PRODI</b><span>#F0384B · único acento</span></div></div>
+  </div>
+  <div class="ratio" aria-label="Proporción de uso">
+    <div style="background:var(--ink);color:var(--mint-45);border:1px solid var(--line)">Tinta 72 %</div>
+    <div style="background:var(--surface);color:var(--mint-80)">Superficie 18 %</div>
+    <div style="background:var(--mint);color:var(--ink)">7 %</div>
+    <div style="background:var(--red)"></div>
+  </div>
+  <div class="brand-sw">
+    <div class="b" style="--c:var(--atlas);--d:var(--atlas-deep)"><div class="top2"><img src="../sitio/assets/logos/atlas-fc.png" alt="Atlas FC"></div><div class="bot"><span>Atlas</span><span>01</span></div></div>
+    <div class="b" style="--c:var(--pericos);--d:var(--pericos-deep)"><div class="top2"><img src="../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla"></div><div class="bot"><span>Pericos</span><span>02</span></div></div>
+    <div class="b" style="--c:var(--golf);--d:var(--golf-deep)"><div class="top2"><img src="../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana"></div><div class="bot"><span>Gira de Golf</span><span>03</span></div></div>
+    <div class="b" style="--c:var(--aztlan);--d:var(--aztlan-deep)"><div class="top2"><img src="../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano"></div><div class="bot"><span>Aztlán</span><span>04</span></div></div>
+    <div class="b" style="--c:var(--acs);--d:var(--acs-deep)"><div class="top2"><img src="../sitio/assets/logos/asi-como-suena-dark.png" alt="Así Como Suena"></div><div class="bot"><span>Así Como Suena</span><span>05</span></div></div>
+    <div class="b" style="--c:var(--filiaz);--d:var(--filiaz-deep)"><div class="top2"><img src="../sitio/assets/logos/filiaz.png" alt="FILIAZ"></div><div class="bot"><span>FILIAZ</span><span>06</span></div></div>
+  </div>
+  <p class="note">Colores de marca provisionales: se sustituyen por los del manual de cada marca. La franja oscura de cada tarjeta es el fondo al que transiciona el sitio al entrar a esa marca.</p>
+</section>
+
+<!-- 05 COMPONENTES -->
+<section class="sec wrap" id="componentes" data-sec="Componentes">
+  <div class="sec-head">
+    <span class="mono num">05 — Componentes</span>
+    <p class="lead">Piezas base que se repiten en todo el sitio.</p>
+  </div>
+  <div class="comp-grid">
+    <div class="panel">
+      <span class="mono">Botones</span>
+      <div class="row"><a class="btn" href="#"><span class="ic">*</span><span class="lb">Haz alianza</span></a></div>
+      <div class="row"><a class="btn ghost" href="#"><span class="ic">→</span><span class="lb">Sitio oficial</span></a><a class="btn sm" href="#"><span class="ic">*</span><span class="lb">Ver más</span></a></div>
+      <div class="row"><button class="plus" aria-label="Abrir">+</button><span style="font-size:13px;color:var(--mint-45)">Acceso rápido fijo (menú / contacto)</span></div>
+    </div>
+    <div class="panel">
+      <span class="mono">Etiquetas</span>
+      <div class="row">
+        <span class="chip" style="--c:var(--atlas)"><i></i>Fútbol · Guadalajara</span>
+        <span class="chip" style="--c:var(--pericos)"><i></i>Béisbol · Puebla</span>
+        <span class="chip" style="--c:var(--golf)"><i></i>Golf · 16 estados</span>
+        <span class="chip" style="--c:var(--aztlan)"><i></i>Entretenimiento · CDMX</span>
+      </div>
+      <span class="mono eyebrow">Sección destacada</span>
+    </div>
+    <div class="panel">
+      <span class="mono">Tarjeta de próximo evento (menú)</span>
+      <div class="event red">
+        <div class="t"><span>Liga MX</span><span>Jornada 12</span></div>
+        <div class="h">Atlas vs. —</div>
+        <p>Estadio Jalisco · Sábado 21:00 h</p>
+        <div class="a"><span>Ver agenda</span><span>→</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-row" style="margin-top:72px">
+    <div class="stat"><b>4.87<small>M</small></b><span>asistentes al año a nuestra infraestructura</span></div>
+    <div class="stat"><b>110</b><span>años de historia del Atlas</span></div>
+    <div class="stat"><b>50<small>+</small></b><span>torneos de golf profesional</span></div>
+    <div class="stat"><b>16</b><span>estados con presencia de la Gira</span></div>
+    <div class="stat"><b>58<small>K</small></b><span>m² de Aztlán en Chapultepec</span></div>
+  </div>
+  <p class="note">Cifras de la estructura anterior, por validar con la división.</p>
+
+  <div class="marquee" aria-label="Nuestras marcas">
+    <div class="track" id="mqTrack">
+      <img src="../sitio/assets/logos/atlas-fc.png" alt="Atlas FC">
+      <img src="../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla">
+      <img src="../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana">
+      <img src="../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano">
+      <img src="../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena">
+      <img src="../sitio/assets/logos/filiaz.png" alt="FILIAZ">
+    </div>
+  </div>
+</section>
+
+<!-- 06 TEXTURA Y LUZ -->
+<section class="sec wrap" id="textura" data-sec="Textura y luz">
+  <div class="sec-head">
+    <span class="mono num">06 — Textura y luz</span>
+    <p class="lead">Grano en todo el sitio, fotos que se funden con el fondo y desenfoque ligero cuando hay texto encima. Pasa el cursor por las tarjetas.</p>
+  </div>
+  <div class="aud">
+    <a href="#" style="--img:url('../sitio/assets/fotos/nuevo-estadio-atlas-plaza-aficionados.jpg')"><span>Para marcas</span></a>
+    <a href="#" style="--img:url('../sitio/assets/fotos/render-interior-nuevo-estadio-atlas.jpg')"><span>Para gobiernos e inversionistas</span></a>
+    <a href="#" style="--img:url('../sitio/assets/fotos/aztlan-parque-urbano-juegos.jpg')"><span>Para aficionados</span></a>
+  </div>
+  <div class="fade-demo">
+    <figure><img src="../sitio/assets/fotos/pericos-de-puebla-bateador.jpg" alt=""><figcaption class="mono">Sin tratamiento</figcaption></figure>
+    <figure class="f"><img src="../sitio/assets/fotos/pericos-de-puebla-bateador.jpg" alt=""><figcaption class="mono">Fundido a tinta + grano</figcaption></figure>
+  </div>
+</section>
+
+<!-- 07 EFECTOS -->
+<section class="hscroll" id="fx-manifiesto" data-sec="Efecto · Manifiesto">
+  <div class="bg"></div>
+  <span class="mono eyebrow fx-label">07a — Manifiesto que cruza la pantalla</span>
+  <h2 class="display" id="hText">Aquí se vive el deporte — Aquí se construye país —</h2>
+</section>
+
+<section class="maskfx" id="fx-mascara" data-sec="Efecto · Máscara">
+  <div class="full"></div>
+  <span class="mono eyebrow fx-label">07b — Imagen (o video) dentro de la letra</span>
+  <div class="word" id="maskWord">Atlas</div>
+  <div class="cap"><span class="display" style="font-size:var(--title-m)">110 años <span class="tone2">de historia</span></span><span class="mono" style="align-self:flex-end;color:var(--mint-80)">En el prototipo: video del partido</span></div>
+</section>
+
+<section class="tour" id="tour" data-sec="Efecto · Recorrido">
+  <span class="mono eyebrow fx-label" style="position:sticky;top:84px;display:inline-flex;margin-top:84px">07c — El fondo cambia suave al entrar a cada marca</span>
+  <article class="brand" data-bg="#2A0A0F" style="--c:var(--atlas)">
+    <div><div class="tag mono"><i></i>01 / 06 · Fútbol · Guadalajara</div><img class="lg" src="../sitio/assets/logos/atlas-fc.png" alt="Atlas FC"><h3 class="display">Atlas <span class="tone2">FC</span></h3><p class="lead">110 años de historia y un nuevo estadio en Ciudad UdeG, previsto para 2030.</p><div class="row" style="margin-top:28px"><a class="btn sm" href="#"><span class="ic">*</span><span class="lb">Ver más</span></a><a class="btn sm ghost" href="#"><span class="ic">↗</span><span class="lb">Sitio oficial</span></a></div></div>
+    <figure class="ph"><img data-par src="../sitio/assets/fotos/atlas-fc-celebracion-gol.jpg" alt="Celebración de gol del Atlas"></figure>
+  </article>
+  <article class="brand" data-bg="#062A1B" style="--c:var(--pericos)">
+    <div><div class="tag mono"><i></i>02 / 06 · Béisbol · Puebla</div><img class="lg" src="../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla"><h3 class="display">Pericos <span class="tone2">de Puebla</span></h3><p class="lead">Una de las franquicias más históricas de la Liga Mexicana de Béisbol.</p></div>
+    <figure class="ph"><img data-par src="../sitio/assets/fotos/pericos-de-puebla-bateador.jpg" alt="Bateador de Pericos"></figure>
+  </article>
+  <article class="brand" data-bg="#0D2418" style="--c:var(--golf)">
+    <div><div class="tag mono"><i></i>03 / 06 · Golf · desde 2017</div><img class="lg" src="../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana"><h3 class="display">Gira <span class="tone2">de Golf</span></h3><p class="lead">El circuito profesional de golf de México.</p></div>
+    <figure class="ph"><img data-par src="../sitio/assets/historia/historia-2017-gira-de-golf.jpg" alt="Gira de Golf Profesional Mexicana"></figure>
+  </article>
+  <article class="brand" data-bg="#2B1408" style="--c:var(--aztlan)">
+    <div><div class="tag mono"><i></i>04 / 06 · Entretenimiento · CDMX</div><img class="lg" src="../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano"><h3 class="display">Aztlán <span class="tone2">Parque Urbano</span></h3><p class="lead">58 mil m² en la Segunda Sección del Bosque de Chapultepec.</p></div>
+    <figure class="ph"><img data-par src="../sitio/assets/historia/historia-2020-aztlan-noche.jpg" alt="Aztlán de noche"></figure>
+  </article>
+  <article class="brand" data-bg="#251D0A" style="--c:var(--acs)">
+    <div><div class="tag mono"><i></i>05 / 06 · Contenido</div><h3 class="display">Así Como <span class="tone2">Suena</span></h3><p class="lead">Podcasts y producción sonora que cuentan el país.</p></div>
+    <figure class="ph logo"><img src="../sitio/assets/logos/asi-como-suena-dark.png" alt="Así Como Suena"></figure>
+  </article>
+  <article class="brand" data-bg="#16122E" style="--c:var(--filiaz)">
+    <div><div class="tag mono"><i></i>06 / 06 · Cultura</div><h3 class="display">FILIAZ</h3><p class="lead">Feria internacional del libro infantil y juvenil en Aztlán.</p></div>
+    <figure class="ph logo"><img src="../sitio/assets/logos/filiaz.png" alt="FILIAZ"></figure>
+  </article>
+</section>
+
+<section class="depth" id="fx-profundidad" data-sec="Efecto · Profundidad">
+  <div class="streaks"></div>
+  <span class="mono eyebrow fx-label">07d — Momentos que vienen hacia ti</span>
+  <div class="stage" id="stage">
+    <figure class="card"><img src="../sitio/assets/historia/historia-2026-atlas-fc.jpg" alt=""><figcaption class="mono">Atlas · 2026</figcaption></figure>
+    <figure class="card"><img src="../sitio/assets/historia/historia-2018-pericos-de-puebla.jpg" alt=""><figcaption class="mono">Pericos · 2018</figcaption></figure>
+    <figure class="card"><img src="../sitio/assets/historia/historia-2017-gira-de-golf.jpg" alt=""><figcaption class="mono">Golf · 2017</figcaption></figure>
+    <figure class="card"><img src="../sitio/assets/fotos/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt=""><figcaption class="mono">Aztlán · 2024</figcaption></figure>
+    <figure class="card"><img src="../sitio/assets/fotos/atlas-fc-cancha-humo-luces.jpg" alt=""><figcaption class="mono">Afición · Jalisco</figcaption></figure>
+    <figure class="card"><img src="../sitio/assets/fotos/render-interior-nuevo-estadio-atlas.jpg" alt=""><figcaption class="mono">Nuevo estadio · 2030</figcaption></figure>
+  </div>
+  <h2 class="display title">Una afición, <span class="tone2">seis plataformas</span></h2>
+</section>
+</main>
+
+<!-- 08 PIE -->
+<footer class="foot" id="pie" data-sec="Pie">
+  <div class="cols">
+    <div><span class="mono">Marcas</span><a href="#">Atlas FC</a><a href="#">Pericos de Puebla</a><a href="#">Gira de Golf</a><a href="#">Aztlán</a><a href="#">Así Como Suena</a><a href="#">FILIAZ</a></div>
+    <div><span class="mono">Sitio</span><a href="#">Infraestructura</a><a href="#">Alianzas comerciales</a><a href="#">Impacto</a><a href="#">Agenda</a><a href="#">Noticias</a></div>
+    <div><span class="mono">Contacto</span><a href="#">Patrocinios</a><a href="#">Eventos</a><a href="#">Prensa</a><a href="#">Talento</a></div>
+    <div><span class="mono">Legal</span><a href="#">Aviso de privacidad</a><a href="#">Términos</a></div>
+  </div>
+  <div class="big" aria-hidden="true">PRODI</div>
+  <div class="sig"><span>© 2026 PRODI Sports &amp; Entertainment Group</span><span>Un negocio de <img src="../sitio/assets/marca/prodi-logo.svg" alt="Grupo PRODI"></span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.2.3/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* botón de grano */
+  const gb = document.getElementById('grainBtn');
+  gb.addEventListener('click', () => {
+    const on = gb.getAttribute('aria-pressed') !== 'true';
+    gb.setAttribute('aria-pressed', on);
+    document.body.classList.toggle('no-grain', !on);
+  });
+
+  /* duplicar marquesina para el loop */
+  const mq = document.getElementById('mqTrack');
+  mq.innerHTML += mq.innerHTML;
+  [...mq.children].slice(6).forEach(i => i.setAttribute('aria-hidden', 'true'));
+
+  /* partículas de polvo en la portada */
+  const cv = document.getElementById('dust'), cx = cv.getContext('2d');
+  let W, H, P = [];
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    P = Array.from({ length: Math.round(W * H / 14000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .3, vx: (Math.random() - .5) * .15, vy: -Math.random() * .25 - .05, a: Math.random() * .5 + .15 }));
+  };
+  size(); addEventListener('resize', size);
+  const tick = () => {
+    cx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283); cx.fillStyle = `rgba(241,241,236,${p.a})`; cx.fill();
+    }
+    if (!reduce) requestAnimationFrame(tick);
+  };
+  tick();
+
+  if (!window.gsap) return; /* sin red: la página se ve completa, sin animación */
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* desplazamiento suave */
+  if (!reduce && window.Lenis) {
+    const lenis = new Lenis({ lerp: .1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t && a.getAttribute('href').length > 1) { e.preventDefault(); lenis.scrollTo(t); }
+    }));
+  }
+
+  /* marcador de secciones (se crea al final, ya con las secciones fijadas medidas) */
+  const scoreboard = () => {
+    const secs = [...document.querySelectorAll('[data-sec]')];
+    const dig = document.getElementById('scDig'), nm = document.getElementById('scNm'), ct = document.getElementById('scCt'), bar = document.getElementById('scBar');
+    const total = String(secs.length).padStart(2, '0');
+    secs.forEach((s, i) => {
+      const box = s.parentElement.classList.contains('pin-spacer') ? s.parentElement : s;
+      ScrollTrigger.create({
+        trigger: box, start: 'top 55%', end: 'bottom 55%',
+        onToggle: self => { if (self.isActive) { const n = String(i + 1).padStart(2, '0'); dig.textContent = n; nm.textContent = s.dataset.sec; ct.textContent = n + ' / ' + total; } }
+      });
+    });
+    gsap.to(bar, { width: '100%', ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+  };
+
+  if (reduce) { scoreboard(); return; }
+
+  /* portada: entrada del titular */
+  const hs = new SplitText('.hero h1 span', { type: 'chars', mask: 'chars' });
+  hs.masks.forEach(m => { m.style.paddingTop = '.16em'; m.style.marginTop = '-.16em'; });
+  gsap.from(hs.chars, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .025, delay: .2, onComplete: () => hs.revert() });
+  gsap.to('.hero h1 .l2', { xPercent: -8, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero h1 .l3', { xPercent: -16, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* principio: palabras que se encienden */
+  const ms = new SplitText('#manifest', { type: 'words', wordsClass: 'w' });
+  gsap.to(ms.words, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#manifest', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+
+  /* titulares de sección: subida con máscara */
+  document.querySelectorAll('.spec-xl, .stat b, .tour .brand h3').forEach(el => {
+    const st = new SplitText(el, { type: 'lines', mask: 'lines' });
+    st.masks.forEach(m => { m.style.paddingTop = '.16em'; m.style.marginTop = '-.16em'; });
+    gsap.from(st.lines, { yPercent: 105, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: el, start: 'top 85%' }, onComplete: () => st.revert() });
+  });
+
+  /* 07a manifiesto horizontal */
+  const ht = document.getElementById('hText');
+  gsap.to(ht, { x: () => -(ht.scrollWidth), ease: 'none', scrollTrigger: { trigger: '#fx-manifiesto', start: 'top top', end: () => '+=' + ht.scrollWidth * .5, pin: true, scrub: true, invalidateOnRefresh: true } });
+
+  /* 07b máscara: la letra crece hasta volverse la imagen */
+  gsap.timeline({ scrollTrigger: { trigger: '#fx-mascara', start: 'top top', end: '+=160%', pin: true, scrub: true } })
+    .to('#maskWord', { scale: 14, ease: 'power2.in' })
+    .to('#fx-mascara .full', { opacity: 1, ease: 'none', duration: .35 }, .62)
+    .to('#maskWord', { opacity: 0, ease: 'none', duration: .25 }, .72)
+    .from('#fx-mascara .cap', { autoAlpha: 0, y: 30, duration: .3 }, .7);
+
+  /* 07c recorrido: fondo que cambia suave + foto con paralaje */
+  const tour = document.getElementById('tour');
+  document.querySelectorAll('.tour .brand').forEach(b => {
+    ScrollTrigger.create({ trigger: b, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) tour.style.backgroundColor = b.dataset.bg; } });
+    const img = b.querySelector('[data-par]');
+    if (img) gsap.fromTo(img, { yPercent: -8 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from(b.querySelector('.ph'), { clipPath: 'inset(100% 0 0 0)', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 70%' } });
+  });
+  ScrollTrigger.create({ trigger: tour, start: 'top bottom', end: 'bottom top', onLeave: () => tour.style.backgroundColor = '', onLeaveBack: () => tour.style.backgroundColor = '' });
+
+  /* 07d profundidad: tarjetas que vienen hacia ti */
+  const cards = gsap.utils.toArray('#stage .card');
+  const pos = [[-30, -8], [26, 10], [-18, 14], [30, -12], [-6, -2], [12, 6]];
+  const dtl = gsap.timeline({ scrollTrigger: { trigger: '#fx-profundidad', start: 'top top', end: '+=260%', pin: true, scrub: true } });
+  cards.forEach((c, i) => {
+    gsap.set(c, { xPercent: pos[i][0] * 3, yPercent: pos[i][1] * 3, z: -2600, opacity: 0, rotateY: pos[i][0] > 0 ? -8 : 8 });
+    dtl.to(c, { z: 700, opacity: 1, ease: 'none', duration: 1 }, i * .42)
+       .to(c, { opacity: 0, duration: .18, ease: 'none' }, i * .42 + .82);
+  });
+  gsap.from('#fx-profundidad .title', { autoAlpha: 0, y: 40, scrollTrigger: { trigger: '#fx-profundidad', start: 'top 40%' } });
+
+  scoreboard();
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
