@@ -321,6 +321,167 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
 .sig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:22px 0;border-top:1px solid var(--g-14);font-size:12px;color:var(--g-40)}
 .sig img{height:18px;width:auto;display:inline-block;vertical-align:-4px;margin-left:10px;filter:brightness(0) invert(1);opacity:.7}
 
+
+/* ================= FICHA DE MARCA (panel lateral) ================= */
+.drawer{position:fixed;inset:0;z-index:140;visibility:hidden}
+.dr-back{position:absolute;inset:0;background:rgba(5,5,5,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0}
+.dr-panel{position:absolute;top:0;right:0;bottom:0;width:min(640px,100vw);background:var(--black-2);border-left:1px solid var(--g-14);display:flex;flex-direction:column}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--g-14)}
+.dr-close{width:42px;height:42px;border-radius:50%;border:1px solid var(--g-14);display:grid;place-items:center;font-size:15px;transition:background .4s var(--ease),color .4s,transform .6s var(--ease)}
+.dr-close:hover{background:var(--white);color:var(--black);transform:rotate(90deg)}
+.dr-body{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.dr-hero{position:relative;background:var(--c);padding:30px 22px 26px;min-height:230px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;overflow:hidden}
+.dr-hero h2{font:700 clamp(54px,7vw,96px)/.84 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.dr-hero .meta{margin-bottom:14px;opacity:.85}
+.dr-hero img{height:clamp(64px,8vw,96px);width:auto;filter:brightness(0) invert(1);flex:none}
+.dr-hero.light{color:var(--black)}
+.dr-hero.light img{filter:brightness(0)}
+.dr-gal{display:flex;gap:10px;overflow-x:auto;padding:16px 22px 4px;scroll-padding:0 22px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.dr-gal::-webkit-scrollbar{display:none}
+.dr-gal figure{flex:0 0 80%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;scroll-snap-align:start;background:var(--c)}
+.dr-gal figure:only-child{flex-basis:100%}
+.dr-gal img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
+.dr-gal figure.logo{display:grid;place-items:center}
+.dr-gal figure.logo img{width:56%;height:auto;object-fit:contain;filter:none}
+.dr-sec{padding:24px 22px;border-top:1px solid var(--g-14)}
+.dr-sec:first-of-type{border-top:0}
+.dr-sec > .label{display:block;color:var(--g-40);margin-bottom:14px}
+.dr-about{font-size:17px;line-height:1.55;color:var(--g-90)}
+.dr-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.dr-facts b{display:block;font-family:var(--ext);font-weight:900;font-stretch:125%;font-size:clamp(30px,3vw,44px);line-height:.85;letter-spacing:-.03em;color:var(--c)}
+.dr-facts span{display:block;margin-top:6px;font-size:13px;color:var(--g-60)}
+.dr-where{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.dr-where b{font:700 30px/.9 var(--display);text-transform:uppercase}
+.dr-where p{color:var(--g-60);font-size:14px;margin-top:6px}
+.dr-ev{list-style:none}
+.dr-ev li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--g-14)}
+.dr-ev li:first-child{border-top:0}
+.dr-ev b{font-family:var(--ext);font-weight:900;font-stretch:125%;font-size:40px;line-height:.8;letter-spacing:-.04em;color:var(--c)}
+.dr-ev small{display:block;font:500 10px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--g-40);margin-top:6px}
+.dr-ev strong{display:block;font:700 22px/.95 var(--display);text-transform:uppercase}
+.dr-ev span{font-size:13px;color:var(--g-60)}
+.dr-empty{color:var(--g-60);font-size:14px}
+.dr-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+
+/* ================= SEDES (mapa de puntos) ================= */
+.sedes{position:relative;background:var(--black);padding:clamp(110px,16vh,190px) var(--gx) clamp(90px,12vh,140px)}
+.sedes .head{display:grid;gap:28px;align-items:end;margin-bottom:clamp(40px,7vh,72px)}
+@media(min-width:980px){.sedes .head{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.sedes h2{font-size:clamp(56px,8.4vw,150px)}
+.sedes h2 .ln + .ln span{color:var(--g-40)}
+.sedes .head p{color:var(--g-60);font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:28em}
+.map-wrap{display:grid;gap:24px;align-items:start}
+@media(min-width:980px){.map-wrap{grid-template-columns:minmax(0,1fr) 380px}}
+.map{position:relative;border:1px solid var(--g-14);border-radius:12px;background:radial-gradient(70% 60% at 42% 45%,#121212 0%,var(--black) 80%);overflow:hidden;aspect-ratio:1000/640}
+.map-svg,.map-svg svg{width:100%;height:100%;display:block}
+.map .dot{fill:rgba(255,255,255,.2);transition:fill .7s var(--ease)}
+.map.golf .dot{fill:rgba(37,99,235,.5)}
+.pin{cursor:pointer;transition:opacity .5s var(--ease)}
+.pin .halo{fill:var(--c);opacity:.18}
+.pin .ring{fill:none;stroke:var(--c);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ping 2.6s var(--ease) infinite}
+.pin .core{fill:var(--c);stroke:var(--black);stroke-width:2}
+.pin.future .core{fill:var(--black);stroke:var(--c);stroke-width:2.5}
+.pin text{font:600 13px var(--text);letter-spacing:.06em;text-transform:uppercase;fill:#fff;paint-order:stroke;stroke:rgba(5,5,5,.85);stroke-width:4px;opacity:0;transition:opacity .3s}
+.pin:hover text,.pin.on text{opacity:1}
+.pin.on .halo{opacity:.35}
+.pin.off{opacity:.12;pointer-events:none}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.8);opacity:0}}
+.map .legend{position:absolute;left:16px;bottom:14px;display:flex;gap:6px 16px;flex-wrap:wrap;font:500 10.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--g-60);pointer-events:none}
+.map .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.map .fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--g-60);font-size:14px;padding:20px;text-align:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--g-14);font:500 12px/1 var(--text);letter-spacing:.04em;color:var(--g-60);transition:background .4s var(--ease),color .4s,border-color .4s}
+.filters button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.filters button:hover{color:var(--white);border-color:var(--g-40)}
+.filters button.on{background:var(--white);color:var(--black);border-color:var(--white)}
+.vcard{border-radius:12px;background:var(--black-2);border:1px solid var(--g-14);overflow:hidden}
+.vcard .bar{height:6px;background:var(--c,var(--white));transition:background .5s}
+.vcard .in{padding:22px;display:flex;flex-direction:column;gap:14px}
+.vcard h3{font:700 clamp(34px,3vw,46px)/.9 var(--display);text-transform:uppercase}
+.vcard p{color:var(--g-60);font-size:14px;line-height:1.5}
+.vstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vstats b{display:block;font-family:var(--ext);font-weight:900;font-stretch:125%;font-size:36px;line-height:.85;letter-spacing:-.04em}
+.vstats span{font-size:12px;color:var(--g-60)}
+.vlist{list-style:none}
+.vlist button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--g-14);text-align:left;font-size:14px;color:var(--g-90);transition:color .3s,padding .5s var(--ease)}
+.vlist button:hover{color:var(--white);padding-left:6px}
+.vlist button span{display:flex;align-items:center;gap:10px}
+.vlist button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.vlist small{color:var(--g-40);font-size:12px}
+.vcard .acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.map-note{margin-top:14px;font-size:12px;color:var(--g-40);line-height:1.5}
+
+/* ================= FORMATOS DE ALIANZA ================= */
+.formats{margin-top:clamp(80px,12vh,150px)}
+.fhead{display:grid;gap:24px;align-items:end;margin-bottom:36px}
+@media(min-width:980px){.fhead{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.fhead h3{font:700 clamp(46px,6.4vw,112px)/.86 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.fhead h3 .soft{color:rgba(5,5,5,.28)}
+.fhead p{color:var(--k-60);font-size:clamp(16px,1.2vw,18px);line-height:1.5;max-width:28em}
+.frow{border-top:1px solid var(--k-14)}
+.frow:last-child{border-bottom:1px solid var(--k-14)}
+.frow > button{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto 46px;align-items:center;gap:18px;padding:22px 0;text-align:left}
+.frow .n{font:500 11px/1 var(--text);letter-spacing:.16em;color:rgba(5,5,5,.45)}
+.frow .t{font:700 clamp(32px,4vw,66px)/.9 var(--display);text-transform:uppercase;letter-spacing:-.01em;transition:transform .7s var(--ease)}
+.frow > button:hover .t{transform:translateX(10px)}
+.frow .dots{display:flex;gap:6px}
+.frow .dots i,.frow .chips i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.frow .pm{width:46px;height:46px;border-radius:50%;border:1px solid var(--k-14);display:grid;place-items:center;font-size:22px;transition:transform .6s var(--ease),background .4s,color .4s,border-color .4s}
+.frow.open .pm{transform:rotate(45deg);background:var(--black);border-color:var(--black);color:var(--white)}
+.frow .body{height:0;overflow:hidden}
+.frow .bin{display:grid;gap:24px;padding:0 0 30px 82px}
+@media(min-width:980px){.frow .bin{grid-template-columns:minmax(0,1fr) 400px;align-items:start}}
+.frow .bin p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:var(--k-60);max-width:30em}
+.frow .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.frow .chips span{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--k-14);display:inline-flex;align-items:center;gap:8px;font-size:12.5px}
+.frow .bin figure{aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.frow .bin img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
+@media(max-width:720px){.frow > button{grid-template-columns:34px minmax(0,1fr) 42px;gap:12px}.frow .dots{display:none}.frow .bin{padding-left:0}}
+.fcta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
+.fcta p{color:var(--k-60);font-size:15px}
+
+/* ================= CONTACTO ================= */
+.contact{position:relative;background:var(--black);padding:clamp(120px,18vh,200px) var(--gx) clamp(90px,12vh,140px);overflow:hidden;isolation:isolate}
+.contact .bg{position:absolute;inset:0;z-index:-1}
+.contact .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
+.contact .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.95) 0%,rgba(5,5,5,.78) 48%,rgba(5,5,5,.55) 100%),linear-gradient(0deg,rgba(5,5,5,.9),rgba(5,5,5,0) 40%)}
+.contact .grid{display:grid;gap:48px;align-items:start}
+@media(min-width:1080px){.contact .grid{grid-template-columns:minmax(0,1fr) minmax(0,580px)}}
+.contact h2{font-size:clamp(76px,12vw,220px)}
+.contact h2 .soft{color:var(--g-40)}
+.cintro p{color:var(--g-60);max-width:26em;font-size:clamp(16px,1.25vw,19px);line-height:1.5;margin-top:28px}
+.form{background:rgba(14,14,14,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--g-14);border-radius:16px;padding:clamp(22px,2.6vw,36px)}
+.fields{display:flex;flex-direction:column;gap:20px}
+.motivos{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.motivos legend{width:100%;margin-bottom:12px}
+.motivos label{position:relative}
+.motivos input{position:absolute;opacity:0;pointer-events:none}
+.motivos span{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--g-14);font:500 13px/1 var(--text);cursor:pointer;transition:background .4s var(--ease),color .4s,border-color .4s}
+.motivos span:hover{border-color:var(--g-40)}
+.motivos input:checked + span{background:var(--white);color:var(--black);border-color:var(--white)}
+.motivos input:focus-visible + span{outline:2px solid var(--white);outline-offset:2px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field .label{color:var(--g-40)}
+.field input,.field textarea{background:transparent;border:0;border-bottom:1px solid var(--g-40);color:var(--white);font:400 17px/1.4 var(--text);padding:8px 0 10px;outline:none;border-radius:0;transition:border-color .3s}
+.field input:focus,.field textarea:focus{border-color:var(--white)}
+.field textarea{resize:vertical;min-height:84px}
+.field textarea::placeholder{color:var(--g-40)}
+.field.err input,.field.err textarea{border-color:#FF4D5E}
+.row2f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:600px){.row2f{grid-template-columns:minmax(0,1fr)}}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--g-60);line-height:1.45}
+.consent input{accent-color:var(--white);width:16px;height:16px;margin-top:1px;flex:none}
+.consent.err{color:#FF4D5E}
+.msg-err{color:#FF4D5E;font-size:13px;min-height:1.2em;margin:-6px 0 -4px}
+.form .send{align-self:flex-start}
+.sent{display:none;flex-direction:column;gap:14px;align-items:flex-start;padding:10px 0}
+.sent .check{width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--black);display:grid;place-items:center;font-size:28px}
+.sent h3{font:700 clamp(40px,4vw,64px)/.9 var(--display);text-transform:uppercase}
+.sent p{color:var(--g-90);font-size:16px;line-height:1.5}
+.sent .proto{color:var(--g-40);font-size:13px}
+.form.done .fields{display:none}
+.form.done .sent{display:flex}
+
 @media (prefers-reduced-motion: reduce){
   .statement .big .w{color:var(--white)}
   .cw{--p:100%!important}
@@ -345,7 +506,7 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
   </div>
   <ul>
     <li><a href="#marcas">Marcas</a></li>
-    <li><a href="#estadio">Infraestructura</a></li>
+    <li><a href="#sedes">Sedes</a></li>
     <li><a href="#alianzas">Alianzas</a></li>
     <li><a href="#agenda">Agenda</a></li>
   </ul>
@@ -360,13 +521,21 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
   </div>
   <nav class="links">
     <a href="#marcas"><span class="ln"><span>Marcas</span></span><small>06</small></a>
+    <a href="#sedes"><span class="ln"><span>Sedes</span></span></a>
     <a href="#estadio"><span class="ln"><span>Infraestructura</span></span></a>
     <a href="#alianzas"><span class="ln"><span>Alianzas</span></span></a>
     <a href="#agenda"><span class="ln"><span>Agenda</span></span></a>
-    <a href="#"><span class="ln"><span>Noticias</span></span></a>
     <a href="#contacto"><span class="ln"><span>Contacto</span></span></a>
   </nav>
 </div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-back" data-close></div>
+  <div class="dr-panel" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+    <header class="dr-head"><span class="label" id="drLabel">Ficha</span><button class="dr-close" data-close aria-label="Cerrar ficha">✕</button></header>
+    <div class="dr-body" id="drBody" data-lenis-prevent></div>
+  </div>
+</aside>
 
 <main id="top">
 <!-- 1 · HERO: la imagen vive dentro de la palabra -->
@@ -432,8 +601,34 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
   </div>
 </section>
 
-<!-- 6 · BLANCO -->
-<section class="paper" id="alianzas" data-ch="06" data-chname="Alianzas">
+<!-- 6 · SEDES -->
+<section class="sedes" id="sedes" data-ch="06" data-chname="Sedes">
+  <div class="head">
+    <h2 class="d"><span class="ln"><span>Dónde</span></span><span class="ln"><span>se vive</span></span></h2>
+    <p>Estadios, parques y torneos en tres ciudades y una gira que recorre el país. Toca una sede para conocerla.</p>
+  </div>
+  <div class="map-wrap">
+    <div class="map" id="map" data-cursor="Explora">
+      <div id="mapSvg" class="map-svg"></div>
+      <div class="legend"><span><i style="background:var(--atlas)"></i>Atlas FC</span><span><i style="background:var(--pericos)"></i>Pericos</span><span><i style="background:var(--aztlan)"></i>Aztlán</span><span><i style="background:var(--filiaz)"></i>FILIAZ</span><span><i style="border:1.5px solid var(--atlas);background:transparent"></i>En proyecto</span></div>
+    </div>
+    <div class="map-side">
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por marca">
+        <button class="on" data-f="all">Todas</button>
+        <button data-f="0" style="--c:var(--atlas)"><i></i>Atlas</button>
+        <button data-f="1" style="--c:var(--pericos)"><i></i>Pericos</button>
+        <button data-f="2" style="--c:var(--golf)"><i></i>Golf</button>
+        <button data-f="3" style="--c:var(--aztlan)"><i></i>Aztlán</button>
+        <button data-f="5" style="--c:var(--filiaz)"><i></i>FILIAZ</button>
+      </div>
+      <div class="vcard" id="vcard"></div>
+      <p class="map-note">Ubicaciones aproximadas. Así Como Suena es contenido: se escucha en todas las plataformas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · BLANCO -->
+<section class="paper" id="alianzas" data-ch="07" data-chname="Alianzas">
   <div class="lead-row">
     <h2 class="d"><span class="ln"><span>Una afición</span></span><span class="ln"><span class="soft">de 4.87 millones</span></span></h2>
     <p>Cada año, millones de personas viven nuestros estadios, parques y torneos. Para las marcas es una audiencia; para las ciudades, vida pública.</p>
@@ -454,15 +649,35 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
     <img src="../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena">
     <img src="../sitio/assets/logos/filiaz.png" alt="FILIAZ">
   </div></div>
-  <div class="aud">
-    <a class="card" href="#" data-cursor="Ver" style="--c:var(--atlas)"><img src="../sitio/assets/fotos/nuevo-estadio-atlas-plaza-aficionados.jpg" alt=""><div class="t"><span class="label">01</span><span class="ar">→</span></div><div><h3>Para marcas</h3><p>Patrocinios y activaciones que cruzan seis plataformas y una sola audiencia.</p></div></a>
-    <a class="card" href="#" data-cursor="Ver" style="--c:var(--golf)"><img src="../sitio/assets/fotos/render-interior-nuevo-estadio-atlas.jpg" alt=""><div class="t"><span class="label">02</span><span class="ar">→</span></div><div><h3>Para ciudades e inversión</h3><p>Infraestructura deportiva que genera empleo, movilidad y espacio público.</p></div></a>
-    <a class="card" href="#" data-cursor="Ver" style="--c:var(--aztlan)"><img src="../sitio/assets/fotos/aztlan-parque-urbano-juegos.jpg" alt=""><div class="t"><span class="label">03</span><span class="ar">→</span></div><div><h3>Para la afición</h3><p>Partidos, torneos y eventos de todas nuestras marcas en una sola agenda.</p></div></a>
+  <div class="formats">
+    <div class="fhead">
+      <h3><span class="ln"><span>Formas de</span></span><span class="ln"><span class="soft">jugar juntos</span></span></h3>
+      <p>Una sola conversación para estar en el estadio, en la tribuna, en el contenido y en la experiencia. Armamos cada alianza a la medida de la marca.</p>
+    </div>
+    <div class="frows" id="frows">
+      <div class="frow">
+        <button aria-expanded="true"><span class="n">01</span><span class="t">Estadio y naming</span><span class="dots"><i style="--c:var(--atlas)"></i><i style="--c:var(--pericos)"></i><i style="--c:var(--aztlan)"></i></span><span class="pm">+</span></button>
+        <div class="body"><div class="bin"><div><p>Presencia permanente en la infraestructura: naming, zonas, palcos, señalización y espacios de marca en estadios y parques, incluido el Nuevo Estadio Atlas.</p><div class="chips"><span><i style="--c:var(--atlas)"></i>Atlas FC</span><span><i style="--c:var(--pericos)"></i>Pericos</span><span><i style="--c:var(--aztlan)"></i>Aztlán</span></div></div><figure><img src="../sitio/assets/fotos/nuevo-estadio-atlas-plaza-aficionados.jpg" alt=""></figure></div></div>
+      </div>
+      <div class="frow">
+        <button aria-expanded="false"><span class="n">02</span><span class="t">Patrocinio cruzado</span><span class="dots"><i style="--c:var(--atlas)"></i><i style="--c:var(--pericos)"></i><i style="--c:var(--golf)"></i></span><span class="pm">+</span></button>
+        <div class="body"><div class="bin"><div><p>Un solo acuerdo que recorre varias marcas y temporadas: futbol, béisbol y golf profesional, con una audiencia que suma millones de asistentes al año.</p><div class="chips"><span><i style="--c:var(--atlas)"></i>Atlas FC</span><span><i style="--c:var(--pericos)"></i>Pericos</span><span><i style="--c:var(--golf)"></i>Gira de Golf</span></div></div><figure><img src="../sitio/assets/fotos/atlas-fc-cancha-humo-luces.jpg" alt=""></figure></div></div>
+      </div>
+      <div class="frow">
+        <button aria-expanded="false"><span class="n">03</span><span class="t">Contenido y medios</span><span class="dots"><i style="--c:var(--acs)"></i><i style="--c:var(--atlas)"></i><i style="--c:var(--filiaz)"></i></span><span class="pm">+</span></button>
+        <div class="body"><div class="bin"><div><p>Historias, series y podcasts con Así Como Suena y los canales de cada marca, para que la marca sea parte del relato y no solo del espacio.</p><div class="chips"><span><i style="--c:var(--acs)"></i>Así Como Suena</span><span><i style="--c:var(--atlas)"></i>Atlas FC</span><span><i style="--c:var(--filiaz)"></i>FILIAZ</span></div></div><figure><img src="../sitio/assets/historia/historia-2026-atlas-fc.jpg" alt=""></figure></div></div>
+      </div>
+      <div class="frow">
+        <button aria-expanded="false"><span class="n">04</span><span class="t">Experiencias y activaciones</span><span class="dots"><i style="--c:var(--aztlan)"></i><i style="--c:var(--filiaz)"></i><i style="--c:var(--golf)"></i></span><span class="pm">+</span></button>
+        <div class="body"><div class="bin"><div><p>Eventos, hospitalidad y activaciones en sitio para convivir con la afición en vivo: noches en Aztlán, torneos de golf y ferias para familias.</p><div class="chips"><span><i style="--c:var(--aztlan)"></i>Aztlán</span><span><i style="--c:var(--filiaz)"></i>FILIAZ</span><span><i style="--c:var(--golf)"></i>Gira de Golf</span></div></div><figure><img src="../sitio/assets/fotos/aztlan-parque-urbano-juegos.jpg" alt=""></figure></div></div>
+      </div>
+    </div>
+    <div class="fcta"><p>Te enviamos el dossier con audiencias, formatos y disponibilidad.</p><a class="btn dark magnet" href="#contacto" data-motivo="Patrocinios" data-cursor="Dossier">Solicitar dossier <i>→</i></a></div>
   </div>
 </section>
 
 <!-- 7 · AGENDA -->
-<section class="agenda" id="agenda" data-ch="07" data-chname="Agenda">
+<section class="agenda" id="agenda" data-ch="08" data-chname="Agenda">
   <div class="head">
     <h2 class="d"><span class="ln"><span>Próximos</span></span><span class="ln"><span>en casa</span></span></h2>
     <div class="hr"><span class="label muted">Agenda de ejemplo</span><span class="label">Arrastra →</span></div>
@@ -470,18 +685,50 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
   <div class="track" id="track" data-lenis-prevent data-cursor="Arrastra"></div>
 </section>
 
-<!-- 8 · CIERRE -->
-<section class="closing" id="contacto" data-ch="08" data-chname="Contacto">
-  <span class="label muted">Hagamos equipo</span>
-  <h2 class="d" style="margin-top:22px"><span class="ln"><span>Juguemos</span></span><span class="ln"><span class="soft">de local</span></span></h2>
-  <div class="row2">
-    <p>Patrocinios, eventos, prensa o talento: cuéntanos qué quieres construir con nosotros.</p>
-    <a class="btn magnet" href="#" data-cursor="Hablemos">Haz alianza con nosotros <i>→</i></a>
+<!-- 9 · CONTACTO -->
+<section class="contact" id="contacto" data-ch="09" data-chname="Contacto">
+  <div class="bg" aria-hidden="true"><img src="../sitio/assets/fotos/nuevo-estadio-atlas-plaza-aficionados.jpg" alt=""></div>
+  <div class="grid">
+    <div class="cintro">
+      <span class="label muted">Hagamos equipo</span>
+      <h2 class="d" style="margin-top:22px"><span class="ln"><span>Juguemos</span></span><span class="ln"><span class="soft">de local</span></span></h2>
+      <p>Patrocinios, eventos, prensa o talento: cuéntanos qué quieres construir y te contactamos con la persona correcta.</p>
+    </div>
+    <form class="form" id="cform" novalidate>
+      <div class="fields">
+        <fieldset class="motivos"><legend class="label muted">Motivo</legend>
+          <label><input type="radio" name="motivo" value="Patrocinios" checked><span>Patrocinios</span></label>
+          <label><input type="radio" name="motivo" value="Eventos"><span>Eventos</span></label>
+          <label><input type="radio" name="motivo" value="Prensa"><span>Prensa</span></label>
+          <label><input type="radio" name="motivo" value="Talento"><span>Talento</span></label>
+          <label><input type="radio" name="motivo" value="Otro"><span>Otro</span></label>
+        </fieldset>
+        <div class="row2f">
+          <label class="field"><span class="label">Nombre</span><input name="nombre" autocomplete="name" required></label>
+          <label class="field"><span class="label">Empresa</span><input name="empresa" autocomplete="organization"></label>
+        </div>
+        <div class="row2f">
+          <label class="field"><span class="label">Correo</span><input name="correo" type="email" autocomplete="email" required></label>
+          <label class="field"><span class="label">Teléfono · opcional</span><input name="tel" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span class="label">Mensaje</span><textarea name="mensaje" rows="3" required placeholder="Cuéntanos brevemente qué tienes en mente"></textarea></label>
+        <label class="consent"><input type="checkbox" name="aviso" required><span>Acepto el <a href="#" class="tlink">aviso de privacidad</a>.</span></label>
+        <p class="msg-err" id="formErr" role="alert"></p>
+        <button class="btn magnet send" type="submit" data-cursor="Enviar">Enviar mensaje <i>→</i></button>
+      </div>
+      <div class="sent" aria-live="polite">
+        <span class="check">✓</span>
+        <h3>Gracias, <span id="sentName"></span></h3>
+        <p>Recibimos tu mensaje sobre <b id="sentMotivo"></b>. Te contactaremos pronto.</p>
+        <p class="proto">Prototipo: este formulario todavía no envía información a ningún lado.</p>
+        <button type="button" class="tlink" id="sentAgain">Enviar otro mensaje</button>
+      </div>
+    </form>
   </div>
 </section>
 </main>
 
-<footer data-ch="08" data-chname="Contacto">
+<footer data-ch="09" data-chname="Contacto">
   <div class="fcols">
     <div><span class="label">Marcas</span><a href="atlas.html">Atlas FC</a><a href="#marcas">Pericos de Puebla</a><a href="#marcas">Gira de Golf</a><a href="#marcas">Aztlán</a><a href="#marcas">Así Como Suena</a><a href="#marcas">FILIAZ</a></div>
     <div><span class="label">División</span><a href="#estadio">Infraestructura</a><a href="#alianzas">Alianzas</a><a href="#">Impacto</a><a href="#agenda">Agenda</a><a href="#">Noticias</a></div>
@@ -529,6 +776,36 @@ const EVENTS = [
   { d: '24', m: 'Ene · Sáb', b: 2, k: 'Golf profesional', t: 'Torneo de la Gira', p: 'Sede por anunciar', logo: 'gira-golf-profesional-mexicana.png' },
   { d: '07', m: 'Feb · Sáb', b: 1, k: 'LMB', t: 'Pericos · Pretemporada', p: 'Estadio Hermanos Serdán', logo: 'pericos-de-puebla.png' }
 ];
+
+/* Fichas ampliadas por marca (mismo orden que BRANDS) */
+const DET = [
+  { gal: ['fotos/atlas-fc-celebracion-gol.jpg', 'historia/historia-2026-atlas-fc.jpg', 'fotos/nuevo-estadio-atlas-plaza-aficionados.jpg', 'fotos/render-interior-nuevo-estadio-atlas.jpg'], logo: 'atlas-fc.png',
+    about: 'Fundado en 1916 en Guadalajara, el Atlas es uno de los clubes más antiguos y queridos del futbol mexicano. Conocido como La Academia por su tradición formadora, conquistó el bicampeonato en 2021 y 2022 y prepara su nuevo estadio en Ciudad UdeG.',
+    facts: [['1916', 'Fundación'], ['3', 'Títulos de liga'], ['2030', 'Nuevo estadio'], ['Liga MX', 'Varonil y Femenil']] },
+  { gal: ['fotos/pericos-de-puebla-bateador.jpg', 'historia/historia-2018-pericos-de-puebla.jpg'], logo: 'pericos-de-puebla.png',
+    about: 'Una de las franquicias más históricas de la Liga Mexicana de Béisbol, con sede en Puebla y una historia que se remonta a la década de 1940. Su afición es de las más apasionadas del país. Forma parte del grupo desde 2018.',
+    facts: [['LMB', 'Liga Mexicana de Béisbol'], ['1940s', 'Origen'], ['2018', 'Se suma al grupo'], ['Puebla', 'Sede']] },
+  { gal: ['historia/historia-2017-gira-de-golf.jpg'], logo: 'gira-golf-profesional-mexicana.png',
+    about: 'El circuito profesional de golf de México: una gira de torneos en distintas sedes del país que impulsa a jugadores profesionales y a las nuevas generaciones. Parte del grupo desde 2017.',
+    facts: [['2017', 'En el grupo'], ['50+', 'Torneos'], ['16', 'Estados'], ['Pro', 'Circuito profesional']] },
+  { gal: ['historia/historia-2020-aztlan-noche.jpg', 'fotos/aztlan-parque-urbano-juegos.jpg', 'fotos/aztlan-parque-urbano-obra-rueda-fortuna.jpg'], logo: 'parque-aztlan.png',
+    about: 'Parque urbano de nueva generación en la Segunda Sección del Bosque de Chapultepec, en el sitio de la antigua Feria de Chapultepec. Reabrió en 2024 con atracciones, gastronomía y espacios de convivencia.',
+    facts: [['58K', 'm² de parque'], ['2024', 'Reapertura'], ['CDMX', 'Chapultepec'], ['Familias', 'Para todo público']] },
+  { gal: [], logo: 'asi-como-suena-dark.png', light: true,
+    about: 'Plataforma mexicana de podcasts y producción sonora. Reúne a reporteros, productores y creadores para contar historias del país con periodismo, cultura, entretenimiento y narrativa original.',
+    facts: [['Audio', 'Producción original'], ['MX', 'Historias del país'], ['Podcast', 'Formato principal'], ['Creadores', 'Red de talento']] },
+  { gal: ['fotos/aztlan-parque-urbano-juegos.jpg'], logo: 'filiaz.png',
+    about: 'Feria internacional que fomenta la lectura en niñas, niños y jóvenes. Desde Aztlán reúne a editoriales, autores, ilustradores y creadores con presentaciones, talleres, narraciones y actividades artísticas.',
+    facts: [['2025', 'En Aztlán'], ['Infantil', 'y juvenil'], ['Internacional', 'Editoriales y autores'], ['Talleres', 'Narraciones y arte']] }
+];
+/* Sedes del mapa (ubicaciones aproximadas) */
+const VENUES = [
+  { b: 0, name: 'Estadio Jalisco', short: 'Estadio Jalisco', city: 'Guadalajara, Jalisco', lat: 20.705, lon: -103.328, desc: 'Casa del Atlas FC en la Liga MX.', off: [8, 10] },
+  { b: 0, name: 'Nuevo Estadio Atlas', short: 'Nuevo Estadio', city: 'Ciudad UdeG, Zapopan', lat: 20.739, lon: -103.383, desc: 'Proyecto insignia de la división, con apertura prevista para 2030.', off: [-8, -10], future: true },
+  { b: 1, name: 'Estadio Hermanos Serdán', short: 'Hermanos Serdán', city: 'Puebla, Puebla', lat: 19.08, lon: -98.166, desc: 'Casa de los Pericos de Puebla en la Liga Mexicana de Béisbol.', off: [6, 6] },
+  { b: 3, name: 'Aztlán Parque Urbano', short: 'Aztlán', city: 'Bosque de Chapultepec, CDMX', lat: 19.415, lon: -99.201, desc: '58 mil m² de parque en la Segunda Sección del Bosque de Chapultepec.', off: [-6, 6] },
+  { b: 5, name: 'FILIAZ', short: 'FILIAZ', city: 'Aztlán, CDMX', lat: 19.415, lon: -99.201, desc: 'Feria internacional del libro infantil y juvenil, dentro de Aztlán.', off: [10, -10] }
+];
 const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16), f = c => Math.round(5 + (c - 5) * a); return `rgb(${f(n >> 16 & 255)},${f(n >> 8 & 255)},${f(n & 255)})`; };
 
 /* ====================================================================
@@ -549,9 +826,9 @@ BRANDS.forEach((b, i) => {
       <p class="pdesc a">${b.desc}</p>
       <div class="pfoot a">
         <div class="pfacts">${b.facts.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
-        <div class="pcta">${b.href
-          ? `<a class="btn c magnet" href="${b.href}" data-cursor="Ver">${b.cta} <i>→</i></a><a class="tlink" href="${b.site || '#'}" target="_blank" rel="noopener">Sitio oficial ↗</a>`
-          : `<a class="btn c magnet" href="${b.site || '#'}" target="_blank" rel="noopener" data-cursor="Visitar">Sitio oficial <i>↗</i></a>`}</div>
+        <div class="pcta"><button class="btn c magnet" data-ficha="${i}" data-cursor="Ficha">Ver ficha <i>+</i></button>${b.href
+          ? `<a class="tlink" href="${b.href}">Página del Atlas →</a>`
+          : `<a class="tlink" href="${b.site || '#'}" target="_blank" rel="noopener">Sitio oficial ↗</a>`}</div>
       </div>
     </article>`);
   pcards.insertAdjacentHTML('beforeend', b.logo
@@ -936,7 +1213,7 @@ ftl.to('#flagFrame', { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'power2.i
 
 /* ---------- títulos con subida enmascarada ---------- */
 const rise = sel => $$(sel).forEach(el => gsap.from(el.querySelectorAll('.ln > span'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: el, start: 'top 88%' } }));
-rise('.paper h2'); rise('.agenda h2'); rise('.closing h2');
+rise('.paper h2'); rise('.agenda h2'); rise('.contact h2'); rise('.sedes h2'); rise('.fhead h3');
 
 /* ---------- 6 · BLANCO ---------- */
 $$('.stat b').forEach(b => {
@@ -944,7 +1221,6 @@ $$('.stat b').forEach(b => {
   ScrollTrigger.create({ trigger: b, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 2, ease: 'expo.out', onUpdate: () => b.textContent = o.v.toFixed(dec) + suf }) });
 });
 gsap.from('.stat', { y: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.stats', start: 'top 88%' } });
-gsap.from('.card', { y: 80, autoAlpha: 0, duration: 1.3, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.aud', start: 'top 88%' } });
 const nav = $('#nav');
 ScrollTrigger.create({ trigger: '.paper', start: 'top 40px', end: 'bottom 40px', onToggle: s => nav.classList.toggle('on-paper', s.isActive) });
 
@@ -961,6 +1237,163 @@ gsap.from('.ev', { x: 140, autoAlpha: 0, duration: 1.3, ease: 'expo.out', stagge
 
 /* ---------- pie ---------- */
 gsap.fromTo('#wm', { yPercent: 75, backgroundPosition: '50% 0%' }, { yPercent: 0, backgroundPosition: '50% 60%', ease: 'none', scrollTrigger: { trigger: '.wordmark', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+
+/* ---------- FICHA DE MARCA ---------- */
+const drawer = $('#drawer'), drPanel = $('.dr-panel', drawer), drBack = $('.dr-back', drawer), drBody = $('#drBody'), drLabel = $('#drLabel');
+let drOpen = false;
+gsap.set(drPanel, { xPercent: 100 });
+function openDrawer(i) {
+  const b = BRANDS[i], d = DET[i], evs = EVENTS.filter(e => e.b === i), venue = VENUES.find(v => v.b === i);
+  drawer.style.setProperty('--c', b.color);
+  drLabel.textContent = `Ficha · 0${i + 1} / 06`;
+  const gal = d.gal.length ? d.gal.map(g => `<figure><img src="${IMG + g}" alt=""></figure>`).join('') : `<figure class="logo"><img src="${IMG}logos/${d.logo}" alt=""></figure>`;
+  drBody.innerHTML = `
+    <div class="dr-hero${d.light ? ' light' : ''}"><div><span class="label meta">${b.meta}</span><h2 id="drTitle">${b.n1}${b.n2 ? '<br>' + b.n2 : ''}</h2></div><img src="${IMG}logos/${d.logo}" alt=""></div>
+    <div class="dr-gal">${gal}</div>
+    <section class="dr-sec"><span class="label">La marca</span><p class="dr-about">${d.about}</p></section>
+    <section class="dr-sec"><span class="label">Datos clave</span><div class="dr-facts">${d.facts.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></section>
+    <section class="dr-sec"><span class="label">Dónde</span><div class="dr-where">${venue
+      ? `<div><b>${venue.name}</b><p>${venue.city}</p></div><button class="tlink" data-map="${i}">Ver en el mapa →</button>`
+      : i === 2 ? `<div><b>16 estados</b><p>Sedes por confirmar con el calendario de la Gira</p></div><button class="tlink" data-map="2">Ver en el mapa →</button>`
+      : `<div><b>En todas las plataformas</b><p>Contenido para escuchar donde estés</p></div>`}</div></section>
+    <section class="dr-sec"><span class="label">Próximamente · ejemplo</span>${evs.length
+      ? `<ul class="dr-ev">${evs.map(e => `<li><div><b>${e.d}</b><small>${e.m}</small></div><div><strong>${e.t}</strong><span>${e.p}</span></div></li>`).join('')}</ul>`
+      : '<p class="dr-empty">Sin eventos publicados.</p>'}</section>
+    <section class="dr-sec"><div class="dr-links">${b.href ? `<a class="btn c" href="${b.href}">Página del Atlas <i>→</i></a>` : ''}<a class="${b.href ? 'tlink' : 'btn c'}" href="${b.site || '#'}" target="_blank" rel="noopener">Sitio oficial ${b.href ? '↗' : '<i>↗</i>'}</a></div></section>`;
+  drBody.scrollTop = 0;
+  drOpen = true; drawer.setAttribute('aria-hidden', 'false'); lenis && lenis.stop();
+  gsap.set(drawer, { visibility: 'visible' });
+  gsap.to(drBack, { opacity: 1, duration: .5, ease: 'power2.out' });
+  gsap.fromTo(drPanel, { xPercent: 100 }, { xPercent: 0, duration: .9, ease: 'expo.out' });
+  gsap.from(drBody.children, { y: 34, autoAlpha: 0, duration: .9, ease: 'expo.out', stagger: .05, delay: .18 });
+  setTimeout(() => $('.dr-close', drawer).focus({ preventScroll: true }), 50);
+}
+function closeDrawer() {
+  if (!drOpen) return; drOpen = false; drawer.setAttribute('aria-hidden', 'true'); lenis && lenis.start();
+  gsap.to(drBack, { opacity: 0, duration: .4 });
+  gsap.to(drPanel, { xPercent: 100, duration: .6, ease: 'expo.in', onComplete: () => gsap.set(drawer, { visibility: 'hidden' }) });
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-ficha]'); if (f) { e.preventDefault(); openDrawer(+f.dataset.ficha); return; }
+  if (e.target.closest('[data-close]')) { closeDrawer(); return; }
+  const m = e.target.closest('[data-map]');
+  if (m) { e.preventDefault(); const k = +m.dataset.map; closeDrawer(); setTimeout(() => { goTo($('#sedes').getBoundingClientRect().top + scrollY + 2); setFilter(String(k)); }, 450); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && drOpen) closeDrawer(); });
+
+/* ---------- MAPA: DÓNDE SE VIVE ---------- */
+const mapEl = $('#map'), mapSvg = $('#mapSvg'), vcard = $('#vcard'), fBtns = $$('#filters button');
+let pins = [], mapFilter = 'all';
+function cardOverview() {
+  vcard.style.removeProperty('--c');
+  vcard.innerHTML = `<div class="bar"></div><div class="in"><span class="label muted">La división en el mapa</span>
+    <div class="vstats"><div><b>3</b><span>ciudades</span></div><div><b>4</b><span>sedes</span></div><div><b>16</b><span>estados con la Gira</span></div></div>
+    <ul class="vlist">${VENUES.map((v, k) => `<li><button data-v="${k}" style="--c:${BRANDS[v.b].color}"><span><i></i>${v.name}</span><small>${v.city.split(',')[0]}</small></button></li>`).join('')}</ul></div>`;
+}
+function cardVenue(k) {
+  const v = VENUES[k], b = BRANDS[v.b];
+  vcard.style.setProperty('--c', b.color);
+  vcard.innerHTML = `<div class="bar"></div><div class="in"><span class="label" style="color:${b.color}">${b.s}${v.future ? ' · En proyecto' : ''}</span><h3>${v.name}</h3><p>${v.city}. ${v.desc}</p>
+    <div class="acts"><button class="btn c" data-ficha="${v.b}">Ver ficha <i>+</i></button><button class="tlink" data-all>Ver todas las sedes</button></div></div>`;
+  gsap.from(vcard.querySelectorAll('.in > *'), { y: 16, autoAlpha: 0, duration: .6, ease: 'expo.out', stagger: .05 });
+}
+function cardGolf() {
+  vcard.style.setProperty('--c', BRANDS[2].color);
+  vcard.innerHTML = `<div class="bar"></div><div class="in"><span class="label" style="color:${BRANDS[2].color}">Gira de Golf</span><h3>16 estados</h3><p>La Gira recorre campos de todo el país. Las sedes se mostrarán aquí con el calendario oficial de cada temporada.</p>
+    <div class="acts"><button class="btn c" data-ficha="2">Ver ficha <i>+</i></button><button class="tlink" data-all>Ver todas las sedes</button></div></div>`;
+  gsap.from(vcard.querySelectorAll('.in > *'), { y: 16, autoAlpha: 0, duration: .6, ease: 'expo.out', stagger: .05 });
+}
+function selectVenue(k) { pins.forEach((p, j) => p.classList.toggle('on', j === k)); cardVenue(k); }
+function setFilter(f) {
+  mapFilter = f;
+  fBtns.forEach(b => b.classList.toggle('on', b.dataset.f === f));
+  mapEl.classList.toggle('golf', f === '2');
+  pins.forEach((p, j) => { p.classList.toggle('off', f !== 'all' && String(VENUES[j].b) !== f); p.classList.remove('on'); });
+  if (f === 'all') cardOverview();
+  else if (f === '2') cardGolf();
+  else { const k = VENUES.findIndex(v => String(v.b) === f); if (k >= 0) selectVenue(k); }
+}
+fBtns.forEach(b => b.addEventListener('click', () => setFilter(b.dataset.f)));
+vcard.addEventListener('click', e => { const v = e.target.closest('[data-v]'); if (v) selectVenue(+v.dataset.v); if (e.target.closest('[data-all]')) setFilter('all'); });
+cardOverview();
+async function buildMap() {
+  try {
+    const [{ feature }, world] = await Promise.all([
+      import('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm'),
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r => r.json())
+    ]);
+    const mx = feature(world, world.objects.countries).features.find(f => f.id === '484');
+    const polys = mx.geometry.type === 'Polygon' ? [mx.geometry.coordinates] : mx.geometry.coordinates;
+    const merc = ([lon, lat]) => [lon * Math.PI / 180, Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    polys.forEach(p => p[0].forEach(c => { const [x, y] = merc(c); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+    const W = 1000, pad = 34, sc = (W - 2 * pad) / (x1 - x0), H = Math.round((y1 - y0) * sc + 2 * pad);
+    const P = c => { const [x, y] = merc(c); return [pad + (x - x0) * sc, pad + (y1 - y) * sc]; };
+    const rings = polys.map(p => p.map(r => r.map(P)));
+    const inRing = (x, y, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; };
+    const inside = (x, y) => rings.some(poly => inRing(x, y, poly[0]) && !poly.slice(1).some(h => inRing(x, y, h)));
+    const step = mobile() ? 14 : 10, dots = [];
+    for (let row = 0, y = step / 2; y < H; y += step * .866, row++) for (let x = (row % 2 ? step / 2 : 0); x < W; x += step) if (inside(x, y)) dots.push(`<circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mobile() ? 2.8 : 2.2}"/>`);
+    const pinsSvg = VENUES.map((v, k) => { const [x, y] = P([v.lon, v.lat]); const left = x > W * .7; return `<g class="pin${v.future ? ' future' : ''}" data-pin="${k}" style="--c:${BRANDS[v.b].color}" transform="translate(${(x + v.off[0]).toFixed(1)} ${(y + v.off[1]).toFixed(1)})"><circle class="halo" r="17"/><circle class="ring" r="9"/><circle class="core" r="6.5"/><text x="${left ? -16 : 16}" y="5" text-anchor="${left ? 'end' : 'start'}">${v.short}</text></g>`; }).join('');
+    mapEl.style.aspectRatio = `${W} / ${H}`;
+    mapSvg.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de México con las sedes de la división">${dots.join('')}${pinsSvg}</svg>`;
+    pins = $$('.pin', mapSvg);
+    pins.forEach((p, k) => { p.addEventListener('click', () => selectVenue(k)); if (fine) p.addEventListener('mouseenter', () => { if (mapFilter === 'all' || String(VENUES[k].b) === mapFilter) selectVenue(k); }); });
+    const dotEls = $$('.dot', mapSvg);
+    gsap.set(dotEls, { opacity: 0 }); gsap.set(pins, { opacity: 0 });
+    ScrollTrigger.create({ trigger: mapEl, start: 'top 80%', once: true, onEnter: () => {
+      gsap.to(dotEls, { opacity: 1, duration: .5, ease: 'power2.out', stagger: (k, el) => +el.getAttribute('cx') / W * 1.3 });
+      gsap.to(pins, { opacity: 1, duration: .6, stagger: .15, delay: 1.1, clearProps: 'opacity' });
+    } });
+    ScrollTrigger.refresh();
+  } catch (err) {
+    mapSvg.innerHTML = '<p class="fallback">El mapa necesita conexión para cargarse. Las sedes están en la lista.</p>';
+  }
+}
+buildMap();
+gsap.from('.map-side > *', { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.map-wrap', start: 'top 85%' } });
+
+/* ---------- FORMATOS DE ALIANZA ---------- */
+const frows = $$('.frow');
+function openRow(r) {
+  frows.forEach(x => {
+    const body = $('.body', x), btn = $('button', x);
+    if (x === r) { x.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); gsap.to(body, { height: 'auto', duration: .8, ease: 'expo.out' }); }
+    else if (x.classList.contains('open')) { x.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); gsap.to(body, { height: 0, duration: .6, ease: 'expo.out' }); }
+  });
+  setTimeout(() => ScrollTrigger.refresh(), 900);
+}
+frows.forEach(r => $('button', r).addEventListener('click', () => {
+  if (r.classList.contains('open')) { r.classList.remove('open'); $('button', r).setAttribute('aria-expanded', 'false'); gsap.to($('.body', r), { height: 0, duration: .6, ease: 'expo.out' }); setTimeout(() => ScrollTrigger.refresh(), 700); }
+  else openRow(r);
+}));
+frows[0].classList.add('open'); gsap.set($('.body', frows[0]), { height: 'auto' });
+gsap.from('.frow', { y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '#frows', start: 'top 88%' } });
+
+/* ---------- CONTACTO ---------- */
+const cform = $('#cform'), formErr = $('#formErr');
+$$('[data-motivo]').forEach(a => a.addEventListener('click', () => {
+  const r = cform.querySelector(`input[name="motivo"][value="${a.dataset.motivo}"]`); if (r) r.checked = true;
+  const msg = cform.elements.mensaje; if (!msg.value) msg.value = 'Me interesa recibir el dossier de alianzas.';
+}));
+cform.addEventListener('submit', e => {
+  e.preventDefault();
+  const el = cform.elements, bad = [];
+  [['nombre', v => v.trim().length > 1], ['correo', v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())], ['mensaje', v => v.trim().length > 4]].forEach(([n, ok]) => {
+    const f = el[n].closest('.field'), good = ok(el[n].value); f.classList.toggle('err', !good); if (!good) bad.push(n);
+  });
+  const consent = el.aviso.closest('.consent'); consent.classList.toggle('err', !el.aviso.checked); if (!el.aviso.checked) bad.push('aviso');
+  if (bad.length) { formErr.textContent = 'Revisa los campos marcados para continuar.'; el[bad[0]].focus(); return; }
+  formErr.textContent = '';
+  $('#sentName').textContent = el.nombre.value.trim().split(' ')[0];
+  $('#sentMotivo').textContent = el.motivo.value.toLowerCase();
+  cform.classList.add('done');
+  gsap.from('.sent > *', { y: 24, autoAlpha: 0, duration: .8, ease: 'expo.out', stagger: .07 });
+  ScrollTrigger.refresh();
+});
+cform.addEventListener('input', e => { const f = e.target.closest('.field, .consent'); if (f) f.classList.remove('err'); });
+$('#sentAgain').addEventListener('click', () => { cform.reset(); cform.classList.remove('done'); ScrollTrigger.refresh(); });
 
 /* ---------- capítulos (después de crear las secciones fijas) ---------- */
 $$('[data-ch]').forEach(s => {

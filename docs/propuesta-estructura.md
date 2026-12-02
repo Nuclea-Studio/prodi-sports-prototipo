@@ -112,3 +112,13 @@ Una sola plantilla para las seis: todas se ven como un mismo ecosistema y cada u
 2. **Agenda:** ¿se alimenta a mano o de los calendarios de cada marca?
 3. **Formularios de contacto:** ¿a qué correo o servicio llegan? (servicio propio, nunca el de grupoprodi.com).
 4. **Material:** videos, modelos 3D y logos en vector (ver `docs/benchmark.md` §7).
+
+
+## 10. Contenido sumado al Inicio (1 dic 2026)
+En lugar de páginas por marca, el Inicio ganó cuatro bloques:
+1. **Ficha ampliada por marca:** botón "Ver ficha" en cada marca abre un panel lateral con galería, texto, datos clave, sede ("Ver en el mapa"), próximos eventos (ejemplo) y enlaces (página del Atlas / sitio oficial).
+2. **Mapa "Dónde se vive":** mapa de puntos de México (datos geográficos abiertos de world-atlas) con las sedes y filtros por marca: Estadio Jalisco, Nuevo Estadio Atlas (en proyecto), Estadio Hermanos Serdán, Aztlán y FILIAZ. La Gira de Golf se muestra como presencia en 16 estados con sedes por confirmar. Ubicaciones aproximadas.
+3. **Formas de jugar juntos:** cuatro formatos de alianza desplegables (Estadio y naming, Patrocinio cruzado, Contenido y medios, Experiencias y activaciones) con las marcas que participan y botón "Solicitar dossier" que lleva al contacto con el motivo ya elegido.
+4. **Contacto con motivo:** formulario (Patrocinios, Eventos, Prensa, Talento, Otro) con validación y confirmación. **Prototipo: no envía datos a ningún lado**; falta definir a qué correo o servicio propio llegarán (nunca el de grupoprodi.com).
+
+Pendientes: direcciones de los sitios oficiales de Atlas, Pericos, Gira de Golf, Así Como Suena y FILIAZ; coordenadas exactas de las sedes; sedes reales de la Gira; aviso de privacidad de la división.
