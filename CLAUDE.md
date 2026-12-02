@@ -25,3 +25,9 @@ Solo imágenes, sin código ni configuración:
 ## Reglas técnicas heredadas
 - Héroes con video: capa base inmediata con color + póster JPEG ligero (≤1600px, ~250 KB); `<video muted loop playsInline autoPlay preload="auto" poster>` con `src` directo; aparecer con opacidad solo cuando ya reproduce.
 - Videos H.264 MP4 con faststart, ~1080p, idealmente < 6 MB. Fotos pesadas: JPEG comprimido, nunca PNG original.
+
+## Elementos aprobados que se conservan
+- **Partículas 3D (Three.js)**, aprobadas por el usuario el 1 dic 2026. No quitarlas ni simplificarlas al agregar contenido:
+  - Inicio (`estilo/index.html`): esfera en la carga → polvo en el hero → figura por marca en la escena de marcas (estadio, pelota de béisbol, bola de golf, rueda de la fortuna, ecualizador, libro).
+  - Atlas (`estilo/atlas.html`): escudo armado con partículas en la carga y escaneo en nube de puntos del nuevo estadio.
+- Si un cambio toca la carga, el hero o la escena de marcas, verificar en el navegador que las partículas sigan funcionando.
