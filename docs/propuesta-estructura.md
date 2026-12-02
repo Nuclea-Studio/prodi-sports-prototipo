@@ -1,0 +1,105 @@
+# Propuesta de estructura — Sitio de la División Deporte y Entretenimiento
+
+Borrador v1 · 1 de diciembre de 2026 · Referencia: `referencias/estructura-anterior.pdf`
+
+---
+
+## 1. Punto de partida
+
+**Qué tenía la estructura anterior (una sola página):**
+hero "Aquí jugamos de local" → franja de logos → galería "Crear experiencias que reúnen a las personas" → dibujo del Estadio Ciudad UdeG → 6 cifras → ficha de las 6 marcas → nota de Atlas 2026 → "Participamos en la construcción del México del futuro" → otras plataformas del grupo → pie de página.
+
+**Qué le falta:**
+- Habla de marcas sueltas, no de **por qué juntas valen más**. Parece un catálogo.
+- No dice **para quién es** el sitio: no hay nada para patrocinadores, gobiernos o socios, ni una forma de contactar según el interés.
+- El estadio aparece como una ilustración, no como lo que es: el **proyecto insignia** de la división.
+- Una sola página: ninguna marca tiene un espacio propio y no hay noticias, agenda ni contacto.
+
+## 2. La idea central (la visión PRODI aplicada al deporte)
+
+Grupo PRODI se define como el grupo que **imagina, promueve, financia, desarrolla y opera infraestructura** para construir país. Para esta división eso se traduce en:
+
+> **No solo tenemos equipos y eventos: construimos y operamos los lugares donde México vive el deporte y el entretenimiento.**
+
+Lo que ningún club ni promotor por sí solo puede decir: la división junta **las cuatro piezas de la cadena**.
+
+| Pieza | Qué es | Marcas |
+|---|---|---|
+| **Infraestructura** | Los lugares: estadios y parques | Nuevo Estadio Atlas (Ciudad UdeG, 2030) · Aztlán Parque Urbano (58 mil m²) |
+| **Propiedades deportivas** | Los equipos y los torneos | Atlas FC · Pericos de Puebla · Gira de Golf Profesional Mexicana |
+| **Experiencias y cultura** | Lo que se vive en esos lugares | Aztlán · FILIAZ |
+| **Contenido** | Las historias que se cuentan | Así Como Suena |
+
+Todo suma una sola audiencia: **4.87 millones de asistentes al año**. Ese es el argumento para patrocinadores, socios y gobiernos.
+
+**Frase rectora (propuesta):** *"Aquí jugamos de local"* se queda (es buena), con un subtítulo que explique la tesis: *"Construimos, operamos y llenamos de vida los espacios donde México se encuentra."*
+
+## 3. ¿Para quién es el sitio?
+
+El sitio de la división **no compite con los sitios de cada marca**: el aficionado que busca boletos va a atlasfc.com.mx, aztlanferiadechapultepec.com.mx, etc. Este sitio es el **punto de vista de negocio**, igual que grupoprodi.com, pero enfocado en deporte.
+
+| Público | Qué busca | Dónde lo encuentra |
+|---|---|---|
+| Patrocinadores y marcas | Alcance, audiencias, paquetes que crucen marcas | **Alianzas comerciales** |
+| Gobiernos, universidades, inversionistas | Proyectos, impacto, seriedad | **Infraestructura**, **Impacto** |
+| Prensa | Noticias oficiales, contacto, materiales | **Noticias** |
+| Aficionados y familias | Saber qué hay y a dónde ir | **Agenda** y enlaces a cada marca |
+| Talento | Trabajar en la división | **Contacto** (bolsa de trabajo) |
+
+## 4. Mapa del sitio propuesto
+
+```
+Inicio
+├── Nuestras marcas
+│   ├── Atlas FC
+│   ├── Pericos de Puebla
+│   ├── Gira de Golf Profesional Mexicana
+│   ├── Aztlán Parque Urbano
+│   ├── FILIAZ
+│   └── Así Como Suena
+├── Infraestructura
+│   ├── Nuevo Estadio Atlas · Ciudad UdeG (proyecto insignia)
+│   └── Aztlán · Bosque de Chapultepec
+├── Alianzas comerciales      ← nuevo, clave para el negocio
+├── Impacto y comunidad       ← nuevo
+├── Agenda                    ← nuevo: partidos, torneos y eventos en un solo calendario
+├── Noticias
+└── Contacto (patrocinios · eventos · prensa · talento)
+```
+
+Pie de página con la firma **"Un negocio de Grupo PRODI"** y enlace a grupoprodi.com, solo como **enlace externo**: sin código, sin servicios y sin datos compartidos con el sitio del grupo.
+
+## 5. La página de Inicio, sección por sección
+
+1. **Hero manifiesto:** "Aquí jugamos de local" con video corto que mezcle los momentos de las 6 marcas (gol, bateo, golf, rueda de la fortuna, lectura, micrófono). Botones: *Conoce nuestras marcas* · *Haz alianza con nosotros*.
+2. **La tesis en una frase**, con las cuatro piezas (infraestructura → propiedades → experiencias → contenido) como un diagrama simple que conecta las marcas.
+3. **Cifras con contexto**, no solo números: 4.87 M asistentes al año · 110 años del Atlas · 58 mil m² de Aztlán · 2030 nuevo estadio · presencia en N estados (dato del golf) · torneos al año. *(Validar cada cifra con la división.)*
+4. **Las seis marcas**, una tarjeta grande por marca: foto, una línea, ciudad y año de incorporación, y dos botones: *Ver más* (página interna) y *Sitio oficial* (enlace externo).
+5. **Proyecto insignia — Nuevo Estadio Atlas:** la sección más fuerte de la página. Render, línea del tiempo hasta 2030, qué cambia para Guadalajara (empleo, movilidad, derrama, espacio público). Aquí se ve la diferencia PRODI: **infraestructura**.
+6. **Mapa de presencia:** Guadalajara (Atlas), Puebla (Pericos), CDMX (Aztlán, FILIAZ) y las sedes de la Gira de Golf.
+7. **Para marcas y patrocinadores:** "Una audiencia, seis plataformas". Por qué conviene patrocinar a través de la división: paquetes que cruzan marcas, activaciones en sitio y contenido. Botón a *Alianzas comerciales*.
+8. **Impacto y comunidad:** fuerzas básicas, lectura infantil (FILIAZ), espacio público recuperado (Aztlán) y empleo. *(Pedir contenido real a la división.)*
+9. **Agenda destacada:** los próximos 3 a 5 eventos de cualquier marca.
+10. **Noticias:** las últimas 3 notas.
+11. **Cierre:** *"Participamos en la construcción del México del futuro"* (se conserva de la estructura anterior) + firma de Grupo PRODI.
+
+## 6. Página tipo de cada marca (plantilla común)
+
+Hero con foto y logo → qué es (2 párrafos) → cifras de la marca → historia / línea del tiempo → infraestructura asociada (si aplica) → oportunidades de alianza con esa marca → galería → noticias de la marca → **botón al sitio oficial**.
+
+Una sola plantilla para las seis: todas se ven como un mismo ecosistema y cada una conserva su color y su logo.
+
+## 7. Identidad visual
+
+- Base heredada de PRODI: Helvetica Neue, fondo oscuro, rojo de la plataforma `#F0384B` como acento principal.
+- Cada marca aporta su color en su tarjeta y en su página (verde de Pericos, rojinegro del Atlas, etc.), sin romper la base.
+- Tono: más energía y emoción que el sitio corporativo (fotos de afición y movimiento), con la misma seriedad en los datos.
+
+## 8. Decisiones abiertas para el equipo
+
+1. **Nombre y dominio de la división:** ¿"Deporte y Entretenimiento", "PRODI Sports & Entertainment Group" u otro? ¿Dominio propio?
+2. **Idiomas:** ¿español e inglés desde el prototipo?
+3. **Alcance del prototipo:** recomiendo **Inicio + una página de marca (Atlas) + Alianzas comerciales** para validar el concepto antes de hacer el resto.
+4. **Cifras y textos:** validar con la división (torneos de golf, estados, asistentes por marca).
+5. **Agenda:** ¿se alimenta a mano o de los calendarios de cada marca?
+6. **Formularios de contacto:** ¿a qué correo o servicio llegan? (servicio propio, nunca el de grupoprodi.com).
