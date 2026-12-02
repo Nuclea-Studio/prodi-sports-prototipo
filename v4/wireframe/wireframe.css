@@ -252,3 +252,27 @@ body.no-notas .v::after { display: none; }
 .ficha h4 { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 .ficha p { margin: 0; }
 body.no-notas .nota, body.no-notas .ficha { display: none; }
+
+/* Anáfora "Es…" (tesis del Inicio) */
+.es { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1.5px solid var(--ink); }
+.es li { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.es li p { margin: 0; font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; letter-spacing: -.01em; line-height: 1.2; max-width: none; }
+.es li span { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mid); }
+@media (max-width: 760px) { .es li { grid-template-columns: 1fr; } }
+
+/* Cifras pequeñas dentro de las puertas */
+.door ul.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; }
+.door ul.mini li { border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 8px 0 0; font-size: 12px; color: var(--mid); }
+.door ul.mini li b { display: block; font-size: 18px; color: var(--ink); }
+
+/* Conexiones del ecosistema */
+.link { background: var(--paper); border: 1px solid var(--line); padding: 20px; }
+.link .pair { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; border: 1px solid var(--ink); border-radius: 99px; padding: 4px 10px; }
+.link h3 { font-size: 20px; margin: 16px 0 8px; }
+.link p { font-size: 14px; color: #333; margin: 0; }
+.link .ex { display: block; margin-top: 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.afi { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.afi li { font-size: 14px; padding-left: 18px; position: relative; }
+.afi li::before { content: '→'; position: absolute; left: 0; }
+.bridge { display: inline-block; margin-top: 30px; font-size: 18px; font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; }
+@media (max-width: 560px) { .afi { grid-template-columns: 1fr; } }

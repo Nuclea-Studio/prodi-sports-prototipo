@@ -28,11 +28,14 @@ Solo imágenes, sin código ni configuración:
 
 ## Proceso actual: v4 por etapas (desde 2 dic 2026)
 El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo visual sin una base narrativa sólida.
-1. **Narrativa y copy** → wireframe en grises con notas (`v4/`, estrategia en `docs/v4-narrativa.md`). ← etapa actual
-2. Estructura visual (maqueta de baja fidelidad).
-3. Diseño (negro protagonista, color por marca).
-4. Movimiento (partículas del respaldo, video, transiciones).
-- No adelantar diseño ni animación en una etapa que no lo pide; cada etapa se aprueba antes de pasar a la siguiente.
+1. **Narrativa y copy** → wireframe en grises con notas (`v4/wireframe/`, estrategia en `docs/v4-narrativa.md`). ← etapa actual (pulida el 2 dic)
+2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia.
+3. Fotos y video.
+4. Animaciones: simples y generales, y complejas (partículas del respaldo).
+5. Pulido final.
+- No adelantar una etapa: cada una se aprueba antes de pasar a la siguiente.
+- Es una propuesta: no se valida nada con PRODI por ahora; se trabaja con lo que ya hay (grupoprodi.com y fuentes públicas) y se pule después. Sin marcas de "validar" en las páginas.
+- Grupo PRODI y Mota-Engil México son el mismo grupo: lo atribuido a Mota-Engil México (p. ej. Aztlán) se cuenta como de PRODI.
 - Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento. No hay páginas por marca.
 - Ángulo de todo el texto: **el papel de PRODI** en cada marca (funda, incorpora, construye, opera), no lo que ya cuentan los sitios oficiales. Tono: el de grupoprodi.com con más pulso; "la emoción abre, PRODI explica".
 

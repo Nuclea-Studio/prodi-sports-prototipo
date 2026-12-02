@@ -12,12 +12,13 @@ Proceso escalonado:
 
 | Etapa | Qué se decide | Entregable |
 |---|---|---|
-| **1. Narrativa y copy** (esta) | Objetivo, públicos, mensaje, tono, estructura y texto real | Wireframe en grises con notas |
-| 2. Estructura visual | Jerarquía, ritmo, tamaño de cada bloque, móvil | Maqueta de baja fidelidad |
-| 3. Diseño | Negro protagonista, color por marca, tipografía, fotografía | Diseño de alta fidelidad |
-| 4. Movimiento | Partículas 3D (del respaldo), video, transiciones | Prototipo interactivo |
+| **1. Narrativa y copy** (esta) | Objetivo, públicos, mensaje, tono, estructura y texto real | Wireframe en grises con notas (`v4/wireframe/`) |
+| 2. Diseño base | Tipografía, color, retícula y componentes, definidos **junto con el usuario, punto por punto** | Páginas con diseño, sin fotos ni animación |
+| 3. Fotos y video | Selección y tratamiento de imagen, video de apertura | Páginas con material real |
+| 4. Animaciones | Simples y generales (transiciones, aparición) y complejas (partículas 3D del respaldo) | Prototipo interactivo |
+| 5. Pulido final | Detalle, rendimiento, móvil | Prototipo terminado |
 
-Cada etapa se aprueba antes de pasar a la siguiente.
+Cada etapa se aprueba antes de pasar a la siguiente. El diseño base no se adelanta: se define en conjunto.
 
 ## 1. La pregunta de partida
 
@@ -139,21 +140,23 @@ Inicio            ¿Por qué PRODI está aquí y qué hace?
                   Aztlán → FILIAZ → Así Como Suena
 ```
 
-**Inicio:**
-1. Apertura
-2. Tesis
-3. Nuestro papel (ciclo completo)
-4. Dos plataformas
-5. Proyecto insignia
-6. Dónde estamos
-7. Para aliados
-8. Contacto
-9. Cierre
+**Inicio** (11 secciones; pulido el 2 dic para enganchar más, sin recortar):
+1. Apertura, con franja de logos de las seis marcas
+2. Tesis: "Lo que nos identifica también se construye", con la anáfora "Es…" del Manifiesto y una historia real por marca
+3. Nuestro papel: "Del plano a la tribuna", el ciclo completo con un caso y una cifra por paso
+4. Dos plataformas: "Lo que se juega y lo que se vive", con tres cifras por puerta
+5. Ecosistema: "Lo que una marca sola no puede hacer" (estadio × Línea 3, Aztlán × Necaxa, Gira × Atlas, Aztlán × FILIAZ)
+6. Proyecto insignia: Nuevo Estadio Atlas
+7. Dónde estamos, con un dato por ciudad
+8. Impacto: "Más allá del marcador"
+9. Para aliados, con cifras de audiencia y formatos
+10. Contacto
+11. Cierre
 
 **Deporte:**
 1. Apertura
-2. Atlas FC
-3. Nuevo Estadio Atlas
+2. Atlas FC · parte 1: el club (con la visión de PRODI y lo que la afición puede esperar)
+3. Atlas FC · parte 2: la casa (Nuevo Estadio Atlas). Son las dos secciones más grandes del sitio y se leen como una sola historia.
 4. Pericos de Puebla
 5. Gira de Golf
 6. Cómo trabajamos en el deporte
@@ -161,17 +164,17 @@ Inicio            ¿Por qué PRODI está aquí y qué hace?
 
 **Entretenimiento:**
 1. Apertura
-2. Aztlán (con la historia 1964 → 1993 → 2020 → 2024)
+2. Aztlán (con la historia 1964 → 1993 → 2020 → 2021 → 2024)
 3. FILIAZ
 4. Así Como Suena
 5. El modelo (lugar, programación, contenido)
 6. Alianzas en el entretenimiento
 
-En el wireframe, cada sección lleva una nota amarilla con "por qué está aquí" y "qué pregunta responde". Los datos sin confirmar van subrayados en rojo con la marca "validar".
+En el wireframe, cada sección lleva una nota amarilla con "por qué está aquí" y "qué pregunta responde".
 
 ## 7. Datos que usa el wireframe y su fuente
 
-Investigación de fuentes públicas hecha el 2 dic 2026. Todo dato con la marca "validar" en el wireframe debe confirmarlo la división antes de publicarse.
+Investigación de fuentes públicas hecha el 2 dic 2026. **Decisión del proyecto (2 dic):** el sitio es una propuesta que trabaja con lo que ya hay; no se valida nada con PRODI en esta etapa y todo se puede pulir después. Las tablas siguientes quedan como referencia.
 
 | Marca | Dato | Fuente |
 |---|---|---|
@@ -198,14 +201,10 @@ Conviene corregirlas allá antes de publicar este sitio, para que ambos digan lo
 4. **Pericos:** solo menciona la Liga Invernal 2022 y omite el campeonato de la Liga Mexicana de Béisbol de 2023, que es el dato más fuerte.
 5. **Ecosistema:** sin JavaScript (como lo leen los buscadores), las fichas de marca aparecen como plantillas vacías (`{{ sel.desc }}`). Afecta al SEO.
 
-## 9. Decisiones abiertas para la división
+## 9. Para pulir después
 
-1. **Cómo nombrar el papel de PRODI donde la prensa nombra a otra empresa o persona:**
-   - **Aztlán:** la prensa nombra a Mota-Engil México, que PRODI fundó en 2008, y a Thor Urbana.
-   - **Concesión de 1993:** la prensa la atribuye a GECSA.
-   - **Pericos:** la prensa habla de la compra de José Miguel Bejos o de su familia.
-   - **Así Como Suena y FILIAZ:** solo grupoprodi.com las liga al grupo.
-2. **Citas de directivos:** el wireframe usa una paráfrasis de José Miguel Bejos. Hay que sustituirla por una cita exacta aprobada y confirmar el cargo que se usa, porque la prensa le da cargos distintos. Por precaución, el texto no personaliza logros en directivos: existe cobertura crítica en prensa sobre contratos públicos.
-3. **Compromisos en el deporte** (sección 6 de Deporte) y **formatos de alianza:** validarlos con la división y con el área comercial.
+1. **Atribución:** Grupo PRODI y Mota-Engil México son el mismo grupo (indicación del usuario, 2 dic), así que lo que la prensa atribuye a Mota-Engil México (Aztlán) se cuenta como de PRODI. Pericos, FILIAZ y Así Como Suena se cuentan como aparecen en grupoprodi.com.
+2. **Citas de directivos:** el wireframe presenta la visión del Atlas como postura del grupo, sin comillas. Si se quiere una cita con nombre, hay que usar la frase exacta aprobada y confirmar el cargo que se usa, porque la prensa le da cargos distintos. Por precaución, el texto no personaliza logros en directivos: existe cobertura crítica en prensa sobre contratos públicos.
+3. **Compromisos en el deporte** (sección 6 de Deporte) y **formatos de alianza:** afinarlos con la división y con el área comercial.
 4. **Contacto:** a qué correo o servicio propio llega el formulario y quién atiende cada motivo.
 5. **Prensa:** confirmar si se enlaza la sala de prensa de grupoprodi.com, que hoy está vacía, o si la división tendrá la suya.
