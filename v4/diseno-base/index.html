@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño base · Paso 1 · PRODI Sports &amp; Entertainment Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  /* ---------- Maquetación de la hoja (no es parte del sistema) ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--negro); color: var(--blanco); font-family: var(--f-texto); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* Alternativas de títulos (comparador) */
+  /* Cada alternativa con el interlineado que necesita para verse igual de cerrada sin que choquen los acentos */
+  body[data-fuente="bebas"] { --f-titulo: 'Bebas Neue', 'Arial Narrow', sans-serif; --w-titulo: 400; --ls-titulo: .004em; --lh-d: .86; --lh-1: .9; --lh-2: .92; --lh-3: .96; }
+  body[data-fuente="oswald"] { --f-titulo: 'Oswald', 'Arial Narrow', sans-serif; --w-titulo: 700; --ls-titulo: -.01em; --lh-d: 1.02; --lh-1: 1.1; --lh-2: 1.1; --lh-3: 1.14; }
+  body[data-fuente="barlow"] { --f-titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif; --w-titulo: 800; --ls-titulo: -.005em; --lh-d: .86; --lh-1: .92; --lh-2: .94; --lh-3: .98; }
+
+  /* Barra de la hoja */
+  .bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; height: 56px; padding: 0 var(--m); background: rgba(10,10,10,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+  .bar b { font: 500 13px/1 var(--f-texto); }
+  .bar nav { display: flex; gap: 18px; margin-left: auto; }
+  .bar nav a { text-decoration: none; font-size: 13px; color: var(--gris); }
+  .bar nav a:hover { color: var(--blanco); }
+  .bar button { font: 500 12px/1 var(--f-texto); color: var(--negro); background: var(--blanco); border: 0; padding: 8px 12px; cursor: pointer; }
+  body.reticula .bar button { background: var(--rojo); }
+  @media (max-width: 860px) { .bar nav { display: none; } .bar button { margin-left: auto; } }
+
+  /* Retícula superpuesta */
+  .overlay { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; }
+  .overlay .grid { height: 100%; }
+  .overlay i { background: rgba(240, 56, 75, .09); border-left: 1px solid rgba(240,56,75,.25); border-right: 1px solid rgba(240,56,75,.25); }
+  body.reticula .overlay { display: block; }
+
+  .sec { padding: var(--sec) 0; position: relative; }
+  .head { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-bottom: clamp(28px, 3.4vw, 52px); }
+  .head::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
+  .claro .head::after { background: var(--linea-clara); }
+  .head .t-etiqueta b { color: var(--blanco); font-weight: 600; }
+  .claro .head .t-etiqueta b { color: var(--negro); }
+  .full { grid-column: 1 / -1; }
+  .sub { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; margin: clamp(64px, 7vw, 112px) 0 28px; padding-top: 20px; border-top: 1px solid var(--linea); }
+  .claro .sub { border-color: var(--linea-clara); }
+  .sub .t-3 { flex: none; }
+  .sub .t-chico { max-width: 56ch; margin-left: auto; }
+  @media (max-width: 860px) { .sub { flex-direction: column; gap: 10px; } .sub .t-chico { margin-left: 0; } }
+
+  /* Portada */
+  .portada { min-height: calc(100svh - 56px); display: flex; flex-direction: column; padding: 28px 0 40px; }
+  .portada .grid { width: 100%; }
+  .portada .top { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; }
+  .portada .t-display { grid-column: 1 / -1; margin-top: auto; }
+  .portada .low { margin-top: clamp(28px, 3vw, 44px); row-gap: 20px; }
+  .portada .low .t-intro { grid-column: 1 / span 6; max-width: 30ch; }
+  .portada .low .t-cuerpo { grid-column: 8 / -1; max-width: 46ch; align-self: end; }
+  .portada .fill { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+  @media (max-width: 860px) { .portada .low .t-intro, .portada .low .t-cuerpo { grid-column: 1 / -1; } }
+
+  /* Referencias */
+  .refs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); margin-top: clamp(40px, 4vw, 64px); }
+  .ref { background: var(--carbon); padding: clamp(22px, 2vw, 32px); display: flex; flex-direction: column; gap: 18px; min-height: 520px; }
+  .ref .n { display: flex; justify-content: space-between; align-items: baseline; }
+  .ref .demo { height: 150px; display: flex; align-items: flex-end; border-bottom: 1px solid var(--linea); padding-bottom: 18px; overflow: hidden; }
+  .ref ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ref li { font-size: 15px; line-height: 1.45; color: var(--gris-claro); padding-left: 18px; position: relative; }
+  .ref li::before { content: '—'; position: absolute; left: 0; color: var(--gris-etiqueta); }
+  .ref .med { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--linea); display: grid; gap: 6px; }
+  .ref .med span { font-size: 12px; color: var(--gris-etiqueta); }
+  .mini-col { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; width: 100%; height: 100%; }
+  .mini-col .txt { display: flex; flex-direction: column; gap: 5px; padding-top: 6px; }
+  .mini-col .txt i { height: 5px; background: #3a3a3a; }
+  .mini-col .mos { display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1.2fr 1fr; gap: 6px; }
+  .mini-col .mos i { background: #2c2c2c; }
+  .mini-col .mos i:first-child { grid-row: span 2; }
+  @media (max-width: 960px) { .refs { grid-template-columns: 1fr; } .ref { min-height: 0; } }
+
+  /* 1.1 Retícula */
+  .cols-demo { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); height: 220px; margin: 0 calc(var(--m) * -1); padding: 0 var(--m); background: #e9ebeb; }
+  .cols-demo i { background: rgba(240, 56, 75, .14); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; font: 500 11px/1 var(--f-texto); font-style: normal; color: var(--rojo); }
+  .cols-demo .lbl { position: absolute; top: 50%; font: 500 10px/1 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-3); writing-mode: vertical-rl; transform: translate(-50%, -50%) rotate(180deg); }
+  .cols-demo .lbl.l { left: calc(var(--m) / 2); } .cols-demo .lbl.r { left: auto; right: calc(var(--m) / 2); transform: translate(50%, -50%) rotate(180deg); }
+  .specs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); margin-top: 28px; }
+  .spec { border-top: 1px solid var(--linea-clara); padding-top: 14px; }
+  .spec b { display: block; font: 300 clamp(30px, 2.8vw, 44px)/1 var(--f-texto); letter-spacing: -.03em; }
+  .spec span { display: block; margin-top: 8px; font-size: 14px; color: var(--tinta-2); line-height: 1.45; }
+  @media (max-width: 860px) { .specs { grid-template-columns: 1fr 1fr; } .cols-demo i:nth-child(n+5) { font-size: 0; } }
+
+  /* 1.2 Ritmo */
+  .rhythm { grid-column: 1 / -1; display: grid; gap: 8px; }
+  .rhythm div { display: grid; grid-template-columns: 60px 200px 1fr; gap: 16px; align-items: center; font-size: 13px; color: var(--tinta-2); }
+  .rhythm div b { font-weight: 500; color: var(--negro); }
+  .rhythm div i { height: 14px; background: var(--negro); }
+  @media (max-width: 760px) { .rhythm div { grid-template-columns: 54px 1fr; } .rhythm div span { grid-column: 2; } }
+
+  /* 1.3 Módulos */
+  .mods { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); }
+  .mod { display: flex; flex-direction: column; gap: 12px; }
+  .mod .pic { aspect-ratio: 16 / 11; background: var(--negro); padding: 10px; display: grid; gap: 5px; position: relative; overflow: hidden; }
+  .mod .pic.light { background: #fff; outline: 1px solid var(--linea-clara); }
+  .mod .pic i { display: block; background: #2a2a2a; }
+  .mod .pic.light i { background: #d9dcdc; }
+  .mod .pic .tt { background: var(--blanco); }
+  .mod .pic.light .tt { background: var(--negro); }
+  .mod .pic .ac { background: var(--rojo); }
+  .mod .pic .br { background: var(--atlas); }
+  .mod h4 { margin: 0; font: 500 15px/1.3 var(--f-texto); }
+  .mod h4 span { font-family: var(--f-titulo); font-weight: var(--w-titulo, 400); font-size: 22px; margin-right: 6px; }
+  .mod p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-2); }
+  .mod .from { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); }
+  @media (max-width: 1100px) { .mods { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .mods { grid-template-columns: 1fr; } }
+
+  /* 1.4 Esqueleto */
+  .skel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); align-items: start; }
+  .skel h4 { margin: 0 0 12px; display: flex; justify-content: space-between; align-items: baseline; font: 500 13px/1 var(--f-texto); }
+  .skel h4 span { font-family: var(--f-titulo); font-weight: var(--w-titulo, 400); font-size: 34px; text-transform: uppercase; }
+  .skel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  .skel li { display: flex; justify-content: space-between; align-items: center; height: 42px; padding: 0 14px; font-size: 13px; background: var(--negro); color: var(--blanco); }
+  .skel li em { font-style: normal; font-size: 11px; letter-spacing: .1em; opacity: .65; }
+  .skel li.w { background: #fff; color: var(--negro); outline: 1px solid var(--linea-clara); }
+  .skel li.c { background: var(--c); color: var(--on, #fff); }
+  .skel li.tall { height: 64px; }
+  .legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; font-size: 13px; color: var(--tinta-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 14px; height: 14px; display: inline-block; outline: 1px solid var(--linea-clara); }
+  @media (max-width: 960px) { .skel { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* 2 Tipografía */
+  .voices { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--g); }
+  .voice { background: var(--carbon); padding: clamp(22px, 2vw, 32px); display: flex; flex-direction: column; gap: 18px; min-height: 420px; }
+  .voice .name { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .voice .name b { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+  .voice .spec-l { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--linea); font-size: 13px; line-height: 1.55; color: var(--gris); }
+  @media (max-width: 960px) { .voices { grid-template-columns: 1fr; } .voice { min-height: 0; } }
+
+  .switch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .switch button { font: 500 14px/1 var(--f-texto); color: var(--gris-claro); background: transparent; border: 1px solid var(--linea); padding: 12px 16px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
+  .switch button small { font-size: 11px; opacity: .7; margin-left: 6px; }
+  .specimen { grid-column: 1 / -1; padding: clamp(28px, 3vw, 48px) 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+  .specimen .t-display { word-break: normal; }
+  .specimen .row2 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); margin-top: 34px; row-gap: 20px; }
+  .specimen .row2 .t-2 { grid-column: 1 / span 8; }
+  .specimen .row2 .glyphs { grid-column: 9 / -1; align-self: end; display: grid; gap: 10px; }
+  .specimen .glyphs .t-3 { color: var(--gris); }
+  .fnote { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); margin-top: 22px; }
+  .fnote p { grid-column: 1 / span 7; }
+  .fnote .t-chico:last-child { grid-column: 9 / -1; }
+  @media (max-width: 860px) { .specimen .row2 .t-2, .specimen .row2 .glyphs, .fnote p, .fnote .t-chico:last-child { grid-column: 1 / -1; } }
+
+  .scale { grid-column: 1 / -1; border-top: 1px solid var(--linea); }
+  .scale > div { display: grid; grid-template-columns: 180px minmax(0, 1fr) 260px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linea); }
+  .scale .k { font-size: 13px; font-weight: 500; }
+  .scale .k span { display: block; margin-top: 4px; font-weight: 400; color: var(--gris-etiqueta); }
+  .scale .v { font-size: 12px; line-height: 1.6; color: var(--gris); }
+  .scale .ex { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .scale .ex.wrap { white-space: normal; }
+  @media (max-width: 960px) { .scale > div { grid-template-columns: 1fr; gap: 10px; } }
+
+  .rules { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); counter-reset: r; }
+  .rules div { border-top: 1px solid var(--linea); padding-top: 16px; counter-increment: r; }
+  .claro .rules div { border-color: var(--linea-clara); }
+  .rules div::before { content: counter(r, decimal-leading-zero); display: block; margin-bottom: 10px; font: 500 11px/1 var(--f-texto); letter-spacing: .14em; color: var(--gris-etiqueta); }
+  .rules b { display: block; font-weight: 500; font-size: 16px; margin-bottom: 6px; }
+  @media (max-width: 860px) { .rules { grid-template-columns: 1fr; } }
+
+  /* Muestra en contexto */
+  .sample { grid-column: 1 / -1; background: #000; border: 1px solid var(--linea); padding: clamp(24px, 3vw, 48px); }
+  .sample .top { display: flex; justify-content: space-between; gap: 16px; }
+  .sample .t-display { margin-top: clamp(60px, 7vw, 120px); font-size: clamp(64px, 11.5vw, 200px); }
+  .sample .low { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 28px; margin-top: 32px; align-items: end; }
+  .sample .low .t-intro { grid-column: 1 / span 5; max-width: 30ch; }
+  .sample .low .stat { grid-column: 7 / span 3; }
+  .sample .low .stat .t-chico { margin-top: 10px; }
+  .sample .low .cta { grid-column: 10 / -1; justify-self: end; }
+  .es-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: center; margin-top: clamp(48px, 5vw, 80px); padding: 26px 0 26px 22px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); position: relative; }
+  .es-row::before { content: ''; position: absolute; left: 0; top: 26px; bottom: 26px; width: 3px; background: var(--pericos); }
+  .es-row .t-frase { grid-column: 1 / span 8; font-size: clamp(24px, 2.8vw, 44px); }
+  .es-row .who { grid-column: 9 / span 2; }
+  .es-row .t-cifra { grid-column: 11 / -1; text-align: right; color: var(--pericos); font-size: clamp(40px, 4vw, 64px); }
+  @media (max-width: 860px) {
+    .sample .low .t-intro, .sample .low .stat, .sample .low .cta { grid-column: 1 / -1; justify-self: start; }
+    .es-row .t-frase, .es-row .who, .es-row .t-cifra { grid-column: 1 / -1; text-align: left; }
+    .es-row { row-gap: 12px; }
+  }
+
+  /* 3 Color */
+  .sw { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .sw div { min-height: 230px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; font-size: 13px; line-height: 1.4; }
+  .sw b { display: block; font-size: 15px; font-weight: 500; }
+  .sw code { font: 500 12px/1 ui-monospace, Menlo, monospace; letter-spacing: .02em; }
+  .sw span { display: block; margin-top: 8px; opacity: .78; }
+  .sw .wide { grid-column: span 2; }
+  @media (max-width: 1100px) { .sw { grid-template-columns: repeat(4, 1fr); } .sw .wide { grid-column: span 2; } }
+  @media (max-width: 620px) { .sw { grid-template-columns: 1fr 1fr; } .sw div { min-height: 170px; } }
+
+  .accent { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 24px; align-items: center; }
+  .accent .chip-r { grid-column: 1 / span 3; aspect-ratio: 1; background: var(--rojo); color: var(--negro); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  .accent .chip-r b { font-size: 15px; font-weight: 500; }
+  .accent .uses { grid-column: 5 / -1; display: grid; gap: 22px; }
+  .accent .uses .demo-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding: 22px 0; border-top: 1px solid var(--linea); }
+  .accent .tabs { display: flex; gap: 22px; font-size: 14px; color: var(--gris); }
+  .accent .tabs span:first-child { color: var(--blanco); box-shadow: 0 2px 0 var(--rojo); padding-bottom: 6px; }
+  @media (max-width: 860px) { .accent .chip-r { grid-column: 1 / span 6; } .accent .uses { grid-column: 1 / -1; } }
+
+  .brands { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .brand { background: var(--c); color: var(--on); min-height: 330px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .brand img { height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left; filter: brightness(0) invert(1); margin-bottom: auto; }
+  .brand.dk img { filter: brightness(0); }
+  .brand b { font-size: 16px; font-weight: 500; }
+  .brand code { font: 500 12px/1 ui-monospace, Menlo, monospace; }
+  .brand span { font-size: 12px; line-height: 1.4; opacity: .85; }
+  @media (max-width: 1100px) { .brands { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .brands { grid-template-columns: 1fr 1fr; } .brand { min-height: 260px; } }
+
+  .ratio { grid-column: 1 / -1; display: flex; height: 120px; }
+  .ratio div { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; font-size: 13px; }
+  .ratio b { font: 300 clamp(28px, 3vw, 44px)/1 var(--f-texto); letter-spacing: -.03em; }
+  .ratio .n { flex: 60; background: #000; outline: 1px solid var(--linea); }
+  .ratio .b { flex: 20; background: var(--blanco); color: var(--negro); }
+  .ratio .c { flex: 20; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0; }
+  .ratio .c i:nth-child(1) { background: var(--atlas); } .ratio .c i:nth-child(2) { background: var(--pericos); } .ratio .c i:nth-child(3) { background: var(--gira); }
+  .ratio .c i:nth-child(4) { background: var(--aztlan); } .ratio .c i:nth-child(5) { background: var(--filiaz); } .ratio .c i:nth-child(6) { background: var(--acs); }
+  .ratio-l { grid-column: 1 / -1; display: grid; grid-template-columns: 60fr 20fr 20fr; margin-top: 10px; font-size: 13px; color: var(--gris); gap: 12px; }
+
+  .contrast { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .contrast div { padding: 16px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; }
+  .contrast b { font: 300 32px/1 var(--f-texto); letter-spacing: -.03em; }
+  .contrast span { font-size: 12px; opacity: .8; }
+  @media (max-width: 860px) { .contrast { grid-template-columns: 1fr 1fr; } }
+
+  /* Para aprobar */
+  .approve { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea-clara); counter-reset: a; }
+  .approve li { counter-increment: a; display: grid; grid-template-columns: 70px 1fr 1.4fr 150px; gap: 20px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--linea-clara); }
+  .approve li::before { content: counter(a, decimal-leading-zero); font-family: var(--f-titulo); font-weight: var(--w-titulo, 400); font-size: 34px; line-height: 1; }
+  .approve h4 { margin: 0; font-size: 18px; font-weight: 500; }
+  .approve p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--tinta-2); }
+  .approve .st { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-3); border: 1px solid var(--linea-clara); padding: 7px 10px; justify-self: start; }
+  @media (max-width: 860px) { .approve li { grid-template-columns: 50px 1fr; } .approve p, .approve .st { grid-column: 2; } }
+
+  .foot { padding: 40px 0 56px; border-top: 1px solid var(--linea); }
+  .foot .grid > * { grid-column: 1 / -1; }
+</style>
+</head>
+<body data-fuente="anton">
+
+<div class="overlay" aria-hidden="true"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<div class="bar">
+  <b>Diseño base · Paso 1</b>
+  <nav><a href="#referencias">Referencias</a><a href="#estructura">Estructura</a><a href="#tipografia">Tipografía</a><a href="#color">Color</a><a href="#aprobar">Para aprobar</a><a href="../wireframe/index.html">Wireframe ↗</a></nav>
+  <button type="button" data-reticula>Ver retícula</button>
+</div>
+
+<!-- PORTADA -->
+<header class="portada">
+  <div class="grid"><div class="top"><span class="t-etiqueta">PRODI Sports &amp; Entertainment Group · v4</span><span class="t-etiqueta">Estructura · Tipografía · Color</span></div></div>
+  <div class="fill">
+    <div class="grid"><h1 class="t-display">Diseño <span class="g">base.</span></h1></div>
+    <div class="grid low">
+      <p class="t-intro">Una base limpia y sobria, para que la emoción la pongan las marcas, las fotos y el video.</p>
+      <p class="t-cuerpo">Paso 1 de la etapa de diseño: la estructura general, la tipografía y el color, aplicados al texto real del wireframe. Todavía sin fotos ni animación: eso llega en las siguientes etapas.</p>
+    </div>
+  </div>
+</header>
+
+<!-- 00 REFERENCIAS -->
+<section class="sec" id="referencias">
+  <div class="grid">
+    <div class="head"><span class="t-etiqueta"><b>00</b> · Referencias</span></div>
+    <h2 class="t-2 full">Tres referencias,<br><span class="g">un solo equilibrio.</span></h2>
+    <div class="refs">
+      <article class="ref">
+        <div class="n"><span class="t-3">Twice</span><span class="t-etiqueta">01</span></div>
+        <div class="demo"><span class="t-2" style="font-size:clamp(52px,4.6vw,76px)">Título bold</span></div>
+        <ul><li>Títulos en una condensada bold, en mayúsculas y con poco tracking.</li><li>Limpieza: solo dos tipografías, pocos colores y un acento.</li><li>El acento vive en detalles, no en fondos.</li></ul>
+        <div class="med"><span class="t-etiqueta">Medido en su sitio</span><span>Formula Condensed 700 · interlineado 0.86 · tracking normal</span><span>Texto en Neue Haas Grotesk, la grotesca de la que nace Helvetica</span></div>
+      </article>
+      <article class="ref">
+        <div class="n"><span class="t-3">Grupo PRODI</span><span class="t-etiqueta">02</span></div>
+        <div class="demo"><span class="t-frase" style="font-size:clamp(40px,3.6vw,60px);letter-spacing:-.025em">Construir país.</span></div>
+        <ul><li>Helvetica Neue para todo el texto: es el lazo visual con el grupo.</li><li>Sus grises de texto y sus etiquetas pequeñas en mayúsculas.</li><li>Minimalismo: mucho aire y una idea por bloque.</li></ul>
+        <div class="med"><span class="t-etiqueta">Medido en su sitio</span><span>Helvetica Neue, con Inter de respaldo · texto #ADB3B5 · títulos #F4F5F5</span><span>Etiquetas de 11 px a +0.14 em · frases grandes a −0.025 em</span></div>
+      </article>
+      <article class="ref">
+        <div class="n"><span class="t-3">Palomino</span><span class="t-etiqueta">03</span></div>
+        <div class="demo"><div class="mini-col"><div class="txt"><i style="width:90%"></i><i style="width:76%"></i><i style="width:84%"></i></div><div class="mos"><i></i><i></i><i></i></div></div></div>
+        <ul><li>El equilibrio: profesional y tranquilo, con momentos de impacto.</li><li>Collages: texto fijo a un lado y un mosaico de fotos de distintos tamaños.</li><li>Negro con grano y un pie en blanco como pausa final.</li></ul>
+        <div class="med"><span class="t-etiqueta">Medido en su sitio</span><span>Retícula de 12 columnas · separación y margen de 20 px</span><span>Host Grotesk 300 y 600 · tarjetas de cifras en gris carbón</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 01 ESTRUCTURA -->
+<section class="sec claro" id="estructura">
+  <div class="grid">
+    <div class="head"><span class="t-etiqueta"><b>01</b> · Estructura general</span></div>
+    <h2 class="t-2 full">Ancho completo,<br><span class="g">doce columnas.</span></h2>
+
+    <div class="sub"><span class="t-3">1.1 Retícula</span><p class="t-chico">Como Palomino: la página ocupa todo el ancho de borde a borde y se ordena en 12 columnas. El texto no se estira con la pantalla: lo limita su medida, no un contenedor.</p></div>
+    <div class="cols-demo"><span class="lbl l">Margen</span><span class="lbl r">Margen</span><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div>
+    <div class="specs">
+      <div class="spec"><b>12</b><span>columnas en todas las pantallas. En móvil, cada bloque ocupa las 12 y queda una sola columna de lectura.</span></div>
+      <div class="spec"><b>20 → 40 px</b><span>de margen lateral, de móvil a escritorio.</span></div>
+      <div class="spec"><b>12 → 20 px</b><span>de separación entre columnas.</span></div>
+      <div class="spec"><b>34 · 60</b><span>caracteres por línea como máximo: intro y texto corrido.</span></div>
+    </div>
+
+    <div class="sub"><span class="t-3">1.2 Ritmo vertical</span><p class="t-chico">Una sola escala de espacios para todo el sitio. El aire entre secciones es generoso, como en grupoprodi.com, para que cada bloque se lea solo.</p></div>
+    <div class="rhythm">
+      <div><b>4</b><i style="width:4px"></i><span>Entre una etiqueta y su línea</span></div>
+      <div><b>8</b><i style="width:8px"></i><span>Entre elementos de una tarjeta</span></div>
+      <div><b>16</b><i style="width:16px"></i><span>Entre párrafos</span></div>
+      <div><b>24</b><i style="width:24px"></i><span>Entre título y texto</span></div>
+      <div><b>48</b><i style="width:48px"></i><span>Entre grupos dentro de una sección</span></div>
+      <div><b>96</b><i style="width:96px"></i><span>Entre secciones, en móvil</span></div>
+      <div><b>176</b><i style="width:176px"></i><span>Entre secciones, en escritorio</span></div>
+    </div>
+
+    <div class="sub"><span class="t-3">1.3 Siete módulos</span><p class="t-chico">Todo el sitio se arma con siete tipos de bloque. Repetirlos da orden; cambiar su tono (negro, blanco o color de marca) da ritmo.</p></div>
+    <div class="mods">
+      <div class="mod">
+        <div class="pic" style="grid-template-rows:8px 1fr 34px 14px;grid-template-columns:1fr 1fr"><i style="grid-column:1/-1;width:30%;background:#3a3a3a"></i><span></span><i class="tt" style="grid-column:1/-1"></i><i style="width:70%"></i><i class="ac" style="width:28px;justify-self:end"></i></div>
+        <h4><span>A</span>Apertura</h4><p>Pantalla completa: etiqueta arriba, título gigante abajo, intro y botón.</p><span class="from">Twice · Palomino</span>
+      </div>
+      <div class="mod">
+        <div class="pic light" style="grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr;align-content:start;row-gap:10px;padding-top:18px"><i class="tt" style="grid-column:1/span 8;height:30px"></i><i class="tt" style="grid-column:1/span 5;height:30px;background:#9aa0a3"></i><span style="grid-column:1/-1"></span><i style="grid-column:6/span 6;height:6px"></i><i style="grid-column:6/span 5;height:6px"></i><i style="grid-column:6/span 6;height:6px"></i></div>
+        <h4><span>B</span>Título y texto</h4><p>Título a 8 columnas y texto desfasado a la derecha, en 5 o 6.</p><span class="from">grupoprodi.com</span>
+      </div>
+      <div class="mod">
+        <div class="pic" style="grid-template-columns:4fr 8fr"><div style="display:flex;flex-direction:column;gap:5px;padding-top:6px"><i style="height:6px;width:90%"></i><i style="height:6px;width:70%"></i><i style="height:6px;width:80%"></i></div><div style="display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1.3fr 1fr;gap:5px"><i style="grid-row:span 2;background:#3a3a3a"></i><i style="background:#333"></i><i style="background:#2d2d2d"></i></div></div>
+        <h4><span>C</span>Collage</h4><p>Texto fijo a 4 columnas y mosaico de fotos a 8, con tamaños distintos.</p><span class="from">Palomino</span>
+      </div>
+      <div class="mod">
+        <div class="pic" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr"><div style="background:#1d1d1d;display:grid;grid-template-rows:4px 1fr 4px;padding:6px;gap:4px"><i style="width:6px;background:#555"></i><i style="justify-self:end;align-self:center;width:62%;height:12px;background:#9aa0a3"></i><i style="justify-self:end;width:40%;background:#444"></i></div><div style="background:#1d1d1d;display:grid;grid-template-rows:4px 1fr 4px;padding:6px;gap:4px"><i style="width:6px;background:#555"></i><i style="justify-self:end;align-self:center;width:62%;height:12px;background:#9aa0a3"></i><i style="justify-self:end;width:40%;background:#444"></i></div><div style="background:#1d1d1d;display:grid;grid-template-rows:4px 1fr 4px;padding:6px;gap:4px"><i style="width:6px;background:#555"></i><i style="justify-self:end;align-self:center;width:62%;height:12px;background:#9aa0a3"></i><i style="justify-self:end;width:40%;background:#444"></i></div><div style="background:#1d1d1d;display:grid;grid-template-rows:4px 1fr 4px;padding:6px;gap:4px"><i style="width:6px;background:#555"></i><i style="justify-self:end;align-self:center;width:62%;height:12px;background:#9aa0a3"></i><i style="justify-self:end;width:40%;background:#444"></i></div><div style="background:#1d1d1d;display:grid;grid-template-rows:4px 1fr 4px;padding:6px;gap:4px"><i style="width:6px;background:#555"></i><i style="justify-self:end;align-self:center;width:62%;height:12px;background:#9aa0a3"></i><i style="justify-self:end;width:40%;background:#444"></i></div><div style="background:#1d1d1d;display:grid;grid-template-rows:4px 1fr 4px;padding:6px;gap:4px"><i style="width:6px;background:#555"></i><i style="justify-self:end;align-self:center;width:62%;height:12px;background:#9aa0a3"></i><i style="justify-self:end;width:40%;background:#444"></i></div></div>
+        <h4><span>D</span>Cifras</h4><p>Tarjetas carbón: índice arriba, número grande ligero y etiqueta abajo.</p><span class="from">Palomino</span>
+      </div>
+      <div class="mod">
+        <div class="pic" style="grid-template-rows:repeat(4,1fr)"><div style="display:grid;grid-template-columns:20px 1fr 1.4fr 30px;gap:8px;align-items:center;border-top:1px solid #333"><i style="height:8px"></i><i class="tt" style="height:12px"></i><i style="height:6px"></i><i class="br" style="height:8px"></i></div><div style="display:grid;grid-template-columns:20px 1fr 1.4fr 30px;gap:8px;align-items:center;border-top:1px solid #333"><i style="height:8px"></i><i class="tt" style="height:12px"></i><i style="height:6px"></i><i style="height:8px;background:var(--pericos)"></i></div><div style="display:grid;grid-template-columns:20px 1fr 1.4fr 30px;gap:8px;align-items:center;border-top:1px solid #333"><i style="height:8px"></i><i class="tt" style="height:12px"></i><i style="height:6px"></i><i style="height:8px;background:var(--gira)"></i></div><div style="border-top:1px solid #333"></div></div>
+        <h4><span>E</span>Lista</h4><p>Filas con índice, título, texto y marcas. Para la tesis "Es…", el ciclo y las alianzas.</p><span class="from">Twice</span>
+      </div>
+      <div class="mod">
+        <div class="pic" style="grid-template-columns:5fr 7fr;background:#0a0a0a"><i class="br" style="opacity:.85"></i><div style="display:flex;flex-direction:column;gap:6px;padding-top:4px"><i style="height:6px;width:40%;background:var(--atlas)"></i><i class="tt" style="height:26px"></i><i style="height:6px;width:85%"></i><i style="height:6px;width:70%"></i><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px"><i style="height:16px"></i><i style="height:16px"></i></div></div></div>
+        <h4><span>F</span>Capítulo de marca</h4><p>Imagen a 5 columnas y contenido a 7, con el color de la marca. Puede ir a color completo.</p><span class="from">Propio · Palomino</span>
+      </div>
+      <div class="mod">
+        <div class="pic light" style="grid-template-rows:auto 1fr auto;padding:12px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"><i style="height:30px"></i><i style="height:30px"></i><i style="height:30px"></i><i style="height:30px"></i></div><span></span><i class="tt" style="height:34px"></i></div>
+        <h4><span>G</span>Cierre y pie</h4><p>Fondo blanco, columnas de enlaces y la marca en grande al final.</p><span class="from">Palomino</span>
+      </div>
+      <div class="mod">
+        <div class="pic" style="grid-template-columns:1fr 1fr;gap:8px;padding:12px"><div style="border:1px solid #333;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:8px"><i class="tt" style="height:16px;width:60%"></i><i style="height:5px"></i></div><div style="border:1px solid #333;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:8px"><i class="tt" style="height:16px;width:70%"></i><i style="height:5px"></i></div></div>
+        <h4><span>+</span>Variante: puertas</h4><p>Dos bloques grandes lado a lado para elegir camino: Deporte y Entretenimiento.</p><span class="from">Derivado de F</span>
+      </div>
+    </div>
+
+    <div class="sub"><span class="t-3">1.4 Esqueleto de las tres páginas</span><p class="t-chico">Cada sección del wireframe con su módulo y su tono. El negro domina; el blanco aparece como pausa; el color de marca solo en su capítulo. Todas las páginas cierran en blanco.</p></div>
+    <div class="skel">
+      <div>
+        <h4><span>Inicio</span>11 secciones + pie</h4>
+        <ol>
+          <li class="tall">01 Apertura <em>A</em></li>
+          <li>02 Tesis "Es…" <em>E</em></li>
+          <li class="w">03 Nuestro papel <em>B + E</em></li>
+          <li>04 Dos plataformas <em>Puertas</em></li>
+          <li class="w">05 Ecosistema <em>D</em></li>
+          <li class="c" style="--c:var(--atlas)">06 Proyecto insignia <em>F</em></li>
+          <li>07 Dónde estamos <em>C</em></li>
+          <li>08 Impacto <em>D</em></li>
+          <li>09 Para aliados <em>E</em></li>
+          <li>10 Contacto <em>B</em></li>
+          <li class="w tall">11 Cierre y pie <em>G</em></li>
+        </ol>
+      </div>
+      <div>
+        <h4><span>Deporte</span>7 secciones + pie</h4>
+        <ol>
+          <li class="tall">01 Apertura <em>A</em></li>
+          <li class="tall" style="box-shadow:inset 3px 0 0 var(--atlas)">02 Atlas · el club <em>F</em></li>
+          <li class="c tall" style="--c:var(--atlas)">03 Atlas · la casa <em>F color</em></li>
+          <li class="w" style="box-shadow:inset 3px 0 0 var(--pericos)">04 Pericos <em>F</em></li>
+          <li style="box-shadow:inset 3px 0 0 var(--gira)">05 Gira de Golf <em>F</em></li>
+          <li class="w">06 Cómo trabajamos <em>D</em></li>
+          <li>07 Alianzas <em>B</em></li>
+          <li class="w tall">Pie <em>G</em></li>
+        </ol>
+      </div>
+      <div>
+        <h4><span>Entretenimiento</span>6 secciones + pie</h4>
+        <ol>
+          <li class="tall">01 Apertura <em>A</em></li>
+          <li class="tall" style="box-shadow:inset 3px 0 0 var(--aztlan)">02 Aztlán <em>F + C</em></li>
+          <li class="w" style="box-shadow:inset 3px 0 0 var(--filiaz)">03 FILIAZ <em>F</em></li>
+          <li style="box-shadow:inset 3px 0 0 var(--acs)">04 Así Como Suena <em>F</em></li>
+          <li class="w">05 El modelo <em>D</em></li>
+          <li>06 Alianzas <em>B</em></li>
+          <li class="w tall">Pie <em>G</em></li>
+        </ol>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:#0a0a0a"></i>Negro</span><span><i style="background:#fff"></i>Blanco</span><span><i style="background:var(--atlas)"></i>Color de marca completo</span><span><i style="background:#0a0a0a;box-shadow:inset 3px 0 0 var(--pericos)"></i>Negro o blanco con acento de marca</span></div>
+  </div>
+</section>
+
+<!-- 02 TIPOGRAFÍA -->
+<section class="sec" id="tipografia">
+  <div class="grid">
+    <div class="head"><span class="t-etiqueta"><b>02</b> · Tipografía</span></div>
+    <h2 class="t-2 full">Dos familias,<br><span class="g">tres voces.</span></h2>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.1 Las tres voces</span><p class="t-chico">Una condensada bold para los títulos, como Twice, y Helvetica Neue para todo lo demás, como grupoprodi.com. Nada más: la limpieza viene de usar poco.</p></div>
+    <div class="voices">
+      <div class="voice">
+        <div class="name"><b data-fname>Anton</b><span class="t-etiqueta">Títulos</span></div>
+        <p class="t-1">Aquí jugamos<br><span class="g">de local.</span></p>
+        <p class="spec-l">Siempre en mayúsculas · tracking 0 · interlineado 1 a 1.1: como sus mayúsculas son muy altas, se ve tan cerrado como el 0.86 de Twice y deja espacio a los acentos · un título puede llevar dos tonos: blanco y gris PRODI. <br>Viene de Twice.</p>
+      </div>
+      <div class="voice">
+        <div class="name"><b>Helvetica Neue</b><span class="t-etiqueta">Texto</span></div>
+        <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
+        <p class="t-cuerpo">Un club, un parque, un torneo: son parte de la identidad de una comunidad y, como cualquier infraestructura, necesitan visión, inversión y operación de largo plazo para permanecer.</p>
+        <p class="spec-l">Ligera para las intros, regular para el texto corrido, en gris. Es la misma pila de grupoprodi.com: Helvetica Neue en Apple e Inter en Windows y Android.</p>
+      </div>
+      <div class="voice">
+        <div class="name"><b>Helvetica Neue</b><span class="t-etiqueta">Etiquetas y cifras</span></div>
+        <span class="t-etiqueta">Nuevo Estadio Atlas · Ciudad UdeG</span>
+        <div><span class="t-cifra">40,000</span><p class="t-chico" style="margin-top:10px">lugares, con primer partido en 2030.</p></div>
+        <p class="spec-l">Etiquetas de 11 px en mayúsculas a +0.14 em, como grupoprodi.com. Cifras grandes en peso ligero y tracking cerrado, como las de Palomino.</p>
+      </div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.2 La tipografía de títulos</span><p class="t-chico">La de Twice es Formula Condensed, de pago (Pangram Pangram). Estas son cuatro alternativas libres; cambia entre ellas y la hoja completa se actualiza.</p></div>
+    <div class="switch" role="group" aria-label="Tipografía de títulos">
+      <button type="button" data-f="anton" aria-pressed="true">Anton <small>recomendada</small></button>
+      <button type="button" data-f="bebas" aria-pressed="false">Bebas Neue</button>
+      <button type="button" data-f="oswald" aria-pressed="false">Oswald</button>
+      <button type="button" data-f="barlow" aria-pressed="false">Barlow Condensed</button>
+    </div>
+    <div class="specimen">
+      <p class="t-display">Aquí jugamos <span class="g">de local.</span></p>
+      <div class="row2">
+        <p class="t-2">Lo que nos identifica <span class="g">también se construye.</span></p>
+        <div class="glyphs"><p class="t-3">Á É Í Ó Ú Ñ ¿?</p><p class="t-3">1916 · 2030 · 40,000</p></div>
+      </div>
+    </div>
+    <div class="fnote">
+      <p class="t-intro" data-fnote>La más cercana a Formula Condensed: alta, condensada y pesada. Da la fuerza de Twice y convive bien con Helvetica.</p>
+      <p class="t-chico">Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.</p>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.3 Escala</span><p class="t-chico">Diez estilos para todo el sitio. Los tamaños se ajustan solos entre móvil y escritorio.</p></div>
+    <div class="scale">
+      <div><span class="k">Display<span>Títulos</span></span><p class="t-display ex" style="font-size:clamp(56px,7vw,120px)">De local.</p><span class="v">80 → 240 px · interlineado 1<br>Solo en la apertura de cada página</span></div>
+      <div><span class="k">Título 1<span>Títulos</span></span><p class="t-1 ex wrap">Volvimos a Chapultepec.</p><span class="v">60 → 150 px · 1.06<br>Apertura de páginas y capítulos</span></div>
+      <div><span class="k">Título 2<span>Títulos</span></span><p class="t-2 ex wrap">Del plano a la tribuna.</p><span class="v">48 → 104 px · 1.06<br>Título de sección</span></div>
+      <div><span class="k">Título 3<span>Títulos</span></span><p class="t-3 ex wrap">Un circuito que México no tenía.</p><span class="v">28 → 42 px · 1.1<br>Tarjetas y subtítulos</span></div>
+      <div><span class="k">Frase<span>Texto</span></span><p class="t-frase ex wrap">Es volver a encender la rueda de Chapultepec.</p><span class="v">28 → 56 px · 1.04 · −0.03 em<br>Frases de manifiesto, como grupoprodi.com</span></div>
+      <div><span class="k">Intro<span>Texto · ligera</span></span><p class="t-intro ex wrap">Lo que dejan nuestros proyectos cuando termina el partido o cierra el parque.</p><span class="v">20 → 30 px · 1.25 · −0.01 em<br>Primer párrafo de cada sección</span></div>
+      <div><span class="k">Cuerpo<span>Texto</span></span><p class="t-cuerpo ex wrap">En diciembre de 2018, cuando el equipo estaba por quedarse fuera de la temporada siguiente, lo incorporamos al grupo.</p><span class="v">16 → 17 px · 1.6 · gris #ADB3B5<br>Texto corrido</span></div>
+      <div><span class="k">Chico<span>Texto</span></span><p class="t-chico ex wrap">Boletos, calendario, plantilla y noticias del club.</p><span class="v">14 px · 1.5<br>Notas y descripciones de cifras</span></div>
+      <div><span class="k">Etiqueta<span>Texto · media</span></span><p class="t-etiqueta ex">El papel de PRODI · Pericos de Puebla · 2018</p><span class="v">11 px · +0.14 em · mayúsculas<br>Encabezados de sección y metadatos</span></div>
+      <div><span class="k">Cifra<span>Texto · ligera</span></span><p class="t-cifra ex">4.87 millones</p><span class="v">56 → 104 px · 0.9 · −0.04 em<br>Datos grandes</span></div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.4 Reglas</span><p class="t-chico">Lo que mantiene la limpieza.</p></div>
+    <div class="rules">
+      <div><b>Títulos siempre en mayúsculas</b><p class="t-chico">Con tracking 0 y como máximo dos tonos. Nunca en minúsculas ni en cursiva. Los acentos nunca tocan la línea de arriba.</p></div>
+      <div><b>El texto corrido nunca en blanco puro</b><p class="t-chico">Va en gris PRODI. El blanco se reserva para títulos y cifras.</p></div>
+      <div><b>Una sola condensada</b><p class="t-chico">La condensada solo en títulos. Botones, menús y etiquetas van en Helvetica.</p></div>
+      <div><b>Medida corta</b><p class="t-chico">Intros de hasta 34 caracteres por línea y texto corrido de hasta 60.</p></div>
+      <div><b>Cifras ligeras, títulos pesados</b><p class="t-chico">El contraste de peso entre las dos familias ordena la página sin usar color.</p></div>
+      <div><b>Cursiva solo en pies de foto</b><p class="t-chico">Como los pies de Palomino: chicos, en gris claro, junto a la imagen.</p></div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.5 Muestra en contexto</span><p class="t-chico">Las tres voces juntas con el texto real del Inicio, sin fotos. No es el diseño de la página: es para juzgar la tipografía y el color en uso.</p></div>
+    <div class="sample">
+      <div class="top"><span class="t-etiqueta">Grupo PRODI · Deporte y Entretenimiento</span><span class="t-etiqueta">Guadalajara · Puebla · Ciudad de México</span></div>
+      <p class="t-display">Aquí jugamos <span class="g">de local.</span></p>
+      <div class="low">
+        <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
+        <div class="stat"><span class="t-cifra" style="font-size:clamp(44px,4.4vw,72px)">4.87 M</span><p class="t-chico">de asistentes al año en nuestros estadios, parques y torneos.</p></div>
+        <a class="boton cta" href="#"><span class="caja">→</span><span>Conoce Deporte</span></a>
+      </div>
+      <div class="es-row">
+        <p class="t-frase">Es devolverle a Puebla el equipo que estaba por quedarse sin temporada.</p>
+        <span class="t-etiqueta who">Pericos de Puebla</span>
+        <span class="t-cifra">2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR -->
+<section class="sec" id="color" style="padding-top:0">
+  <div class="grid">
+    <div class="head"><span class="t-etiqueta"><b>03</b> · Color</span></div>
+    <h2 class="t-2 full">Negro protagonista,<br><span class="g">color de marca.</span></h2>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.1 Base</span><p class="t-chico">Negro neutro, para que los colores de las marcas se vean vivos. Los blancos y grises son los de grupoprodi.com, para que el sitio se sienta de la misma familia.</p></div>
+    <div class="sw">
+      <div class="wide" style="background:#0a0a0a;outline:1px solid var(--linea)"><b>Negro</b><div><code>#0A0A0A</code><span>Fondo principal. Cerca del 60 % del sitio.</span></div></div>
+      <div style="background:#141414"><b>Carbón</b><div><code>#141414</code><span>Tarjetas, cifras y superficies.</span></div></div>
+      <div style="background:var(--blanco);color:var(--negro)"><b>Blanco</b><div><code>#F4F5F5</code><span>Títulos y secciones claras.</span></div></div>
+      <div style="background:var(--gris-claro);color:var(--negro)"><b>Gris claro</b><div><code>#CDD1D3</code><span>Intros sobre negro.</span></div></div>
+      <div style="background:var(--gris);color:var(--negro)"><b>Gris PRODI</b><div><code>#ADB3B5</code><span>Texto corrido y segundo tono de títulos.</span></div></div>
+      <div style="background:var(--gris-etiqueta);color:var(--negro)"><b>Gris etiqueta</b><div><code>#838889</code><span>Etiquetas y metadatos.</span></div></div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.2 Acento del grupo</span><p class="t-chico">El rojo de la plataforma Deporte y Entretenimiento de PRODI se usa como Twice usa su amarillo: poco y en detalles.</p></div>
+    <div class="accent">
+      <div class="chip-r"><b>Rojo PRODI</b><div><code style="font:500 12px/1 ui-monospace,Menlo,monospace">#F0384B</code><p style="margin:8px 0 0;font-size:13px">Caja del botón, estado activo y subrayado.</p></div></div>
+      <div class="uses">
+        <div class="demo-row"><a class="boton" href="#"><span class="caja">→</span><span>Solicita la presentación comercial</span></a><a class="boton" href="#"><span class="caja">↗</span><span>Sitio oficial</span></a></div>
+        <div class="demo-row"><div class="tabs"><span>Deporte</span><span>Entretenimiento</span><span>Alianzas</span><span>Contacto</span></div></div>
+        <p class="t-chico">Nunca como fondo de sección ni en texto largo. Cuando una sección es de una marca, el detalle toma el color de esa marca.</p>
+      </div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.3 Color de marca</span><p class="t-chico">Cada color sale del logo de su marca, ajustado para que se vea vivo sobre negro. Solo aparece en el capítulo o la tarjeta de esa marca.</p></div>
+    <div class="brands">
+      <div class="brand" style="--c:var(--atlas);--on:#fff"><img src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC"><b>Atlas FC</b><code>#E3001B</code><span>Rojo del escudo rojinegro. Texto en blanco.</span></div>
+      <div class="brand dk" style="--c:var(--pericos);--on:#0a0a0a"><img src="../../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla"><b>Pericos de Puebla</b><code>#00A54F</code><span>Verde del logo, más luminoso. Texto en negro.</span></div>
+      <div class="brand" style="--c:var(--gira);--on:#fff"><img src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana"><b>Gira de Golf</b><code>#2563EB</code><span>Azul del logo, más claro para leerse sobre negro. Texto en blanco.</span></div>
+      <div class="brand" style="--c:var(--aztlan);--on:#fff"><img src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano"><b>Aztlán</b><code>#E6007E</code><span>Magenta de la rueda de la fortuna del logo. Texto en blanco.</span></div>
+      <div class="brand dk" style="--c:var(--filiaz);--on:#0a0a0a"><img src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ"><b>FILIAZ</b><code>#00A19A</code><span>Turquesa de la F del logo. Texto en negro.</span></div>
+      <div class="brand dk" style="--c:var(--acs);--on:#0a0a0a"><img src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena"><b>Así Como Suena</b><code>#FF6B5E</code><span>Coral del logo. Texto en negro.</span></div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.4 Proporción</span><p class="t-chico">Como se acordó al inicio: negro protagonista, blanco en partes y color solo de cada marca. En esta etapa el color sale de los capítulos de marca; en la de fotos y video, las imágenes llevarán buena parte de ese 20 %.</p></div>
+    <div class="ratio"><div class="n"><span>Negro y carbón</span><b>60 %</b></div><div class="b"><span>Blanco</span><b>20 %</b></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="ratio-l"><span>Fondos, tarjetas, apertura</span><span>Pausas y pie</span><span>Marcas: capítulos, cifras y fotos</span></div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.5 Contraste</span><p class="t-chico">Las combinaciones que usa el sistema cumplen el nivel AA de lectura. Donde un color de marca no alcanza para texto chico, solo se usa en cifras grandes, barras o fondos.</p></div>
+    <div class="contrast">
+      <div style="background:#0a0a0a;outline:1px solid var(--linea);color:var(--gris)"><b>9.3 : 1</b><span>Gris PRODI sobre negro · texto corrido</span></div>
+      <div style="background:var(--atlas);color:#fff"><b>4.9 : 1</b><span>Blanco sobre rojo Atlas</span></div>
+      <div style="background:var(--pericos);color:#0a0a0a"><b>6.1 : 1</b><span>Negro sobre verde Pericos</span></div>
+      <div style="background:var(--gira);color:#fff"><b>5.2 : 1</b><span>Blanco sobre azul Gira</span></div>
+      <div style="background:var(--aztlan);color:#fff"><b>4.5 : 1</b><span>Blanco sobre magenta Aztlán</span></div>
+      <div style="background:var(--filiaz);color:#0a0a0a"><b>6.2 : 1</b><span>Negro sobre turquesa FILIAZ</span></div>
+      <div style="background:var(--acs);color:#0a0a0a"><b>7.1 : 1</b><span>Negro sobre coral Así Como Suena</span></div>
+      <div style="background:var(--blanco);color:var(--tinta-2)"><b>6.5 : 1</b><span>Gris oscuro sobre blanco · texto en secciones claras</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA APROBAR -->
+<section class="sec claro" id="aprobar">
+  <div class="grid">
+    <div class="head"><span class="t-etiqueta"><b>04</b> · Para aprobar</span></div>
+    <h2 class="t-2 full">Seis decisiones,<br><span class="g">una por una.</span></h2>
+    <ol class="approve" style="margin-top:clamp(40px,4vw,64px)">
+      <li><h4>Retícula</h4><p>12 columnas a ancho completo, margen de 20 a 40 px y separación de 12 a 20 px.</p><span class="st">Propuesta</span></li>
+      <li><h4>Esqueleto y tonos</h4><p>Siete módulos y el tono de cada sección en las tres páginas; todas cierran en blanco.</p><span class="st">Propuesta</span></li>
+      <li><h4>Tipografía de títulos</h4><p>Anton en mayúsculas, tracking 0 e interlineado de 1 a 1.1 (se ve tan cerrado como Twice y respeta los acentos). Alternativas: Bebas Neue, Oswald, Barlow Condensed o Formula Condensed con licencia.</p><span class="st">Elegir</span></li>
+      <li><h4>Tipografía de texto</h4><p>Helvetica Neue con Inter de respaldo, la misma pila de grupoprodi.com, en tres usos: intro ligera, texto corrido y etiquetas.</p><span class="st">Propuesta</span></li>
+      <li><h4>Paleta</h4><p>Negro neutro, blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st">Propuesta</span></li>
+      <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="grid"><p class="t-chico">PRODI Sports &amp; Entertainment Group · v4 · Diseño base, paso 1 · Prototipo local, sin publicar.</p></div>
+</footer>
+
+<script>
+  // Comparador de tipografía de títulos y retícula superpuesta (solo para esta hoja)
+  (() => {
+    const notes = {
+      anton: ['Anton', 'La más cercana a Formula Condensed: alta, condensada y pesada. Da la fuerza de Twice y convive bien con Helvetica.'],
+      bebas: ['Bebas Neue', 'Más ligera y más angosta. Se ve limpia, pero es de las más usadas y pierde fuerza en tamaños medianos.'],
+      oswald: ['Oswald', 'Más suave y redondeada. Se lee amable, pero se aleja del carácter seco de Twice.'],
+      barlow: ['Barlow Condensed', 'Más neutra, cercana a una grotesca. Muy legible, con menos impacto en los títulos grandes.']
+    };
+    const note = document.querySelector('[data-fnote]');
+    const fname = document.querySelector('[data-fname]');
+    document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+      document.body.dataset.fuente = b.dataset.f;
+      document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      fname.textContent = notes[b.dataset.f][0];
+      note.textContent = notes[b.dataset.f][1];
+    }));
+    const rb = document.querySelector('[data-reticula]');
+    rb.addEventListener('click', () => {
+      const on = document.body.classList.toggle('reticula');
+      rb.textContent = on ? 'Ocultar retícula' : 'Ver retícula';
+    });
+    document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+  })();
+</script>
+</body>
+</html>

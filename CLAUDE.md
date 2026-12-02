@@ -28,8 +28,9 @@ Solo imágenes, sin código ni configuración:
 
 ## Proceso actual: v4 por etapas (desde 2 dic 2026)
 El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo visual sin una base narrativa sólida.
-1. **Narrativa y copy** → wireframe en grises con notas (`v4/wireframe/`, estrategia en `docs/v4-narrativa.md`). ← etapa actual (pulida el 2 dic)
-2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia.
+1. **Narrativa y copy** → wireframe en grises con notas (`v4/wireframe/`, estrategia en `docs/v4-narrativa.md`). Pulida el 2 dic.
+2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia. ← etapa actual
+   - Punto 1 (estructura, tipografía y color; referencias Twice, grupoprodi.com y Palomino): hoja en `v4/diseno-base/`, tokens en `v4/diseno-base/base.css`, decisiones en `docs/v4-diseno-base.md`. En revisión.
 3. Fotos y video.
 4. Animaciones: simples y generales, y complejas (partículas del respaldo).
 5. Pulido final.

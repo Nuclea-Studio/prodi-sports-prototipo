@@ -1,0 +1,82 @@
+/* ==========================================================================
+   PRODI Sports & Entertainment Group · v4 · Diseño base
+   Paso 1: estructura general, tipografía y color.
+   Referencias: Twice (títulos bold, poco tracking, limpieza),
+   grupoprodi.com (Helvetica, grises, minimalismo) y Palomino (equilibrio,
+   retícula de 12 con 20 px, collage).
+   ========================================================================== */
+
+:root {
+  /* ---- Color base ---- */
+  --negro: #0a0a0a;        /* fondo principal (60 %) */
+  --carbon: #141414;       /* tarjetas y superficies */
+  --carbon-2: #1c1c1c;
+  --linea: rgba(244, 245, 245, .12);
+  --blanco: #f4f5f5;       /* títulos y secciones claras (20 %); el blanco de grupoprodi.com */
+  --gris: #adb3b5;         /* texto corrido; gris de grupoprodi.com */
+  --gris-claro: #cdd1d3;   /* intros */
+  --gris-etiqueta: #838889;/* etiquetas sobre negro */
+  --tinta-2: #55595c;      /* texto corrido sobre blanco */
+  --tinta-3: #6b7174;      /* etiquetas sobre blanco */
+  --linea-clara: rgba(10, 10, 10, .12);
+
+  /* ---- Acento del grupo (solo detalles, como el amarillo de Twice) ---- */
+  --rojo: #f0384b;
+
+  /* ---- Color de marca (sale de cada logo) ---- */
+  --atlas: #e3001b;
+  --pericos: #00a54f;
+  --gira: #2563eb;
+  --aztlan: #e6007e;
+  --filiaz: #00a19a;
+  --acs: #ff6b5e;
+
+  /* ---- Retícula ---- */
+  --cols: 12;
+  --m: clamp(20px, 2.5vw, 40px);   /* margen lateral */
+  --g: clamp(12px, 1.4vw, 20px);   /* separación entre columnas */
+  --sec: clamp(96px, 11vw, 176px); /* espacio entre secciones */
+
+  /* ---- Tipografía ---- */
+  --f-titulo: 'Anton', 'Helvetica Neue', 'Arial Narrow', sans-serif;
+  --f-texto: 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif;
+}
+
+/* Retícula de 12 columnas a ancho completo */
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); }
+
+/* ---- Voces tipográficas ----
+   Interlineado: las mayúsculas de Anton miden 0.86 em (las de Formula
+   Condensed, cerca de 0.7), así que su 1.06 se ve tan cerrado como el 0.86
+   de Twice y deja espacio a los acentos del español (Á, É, Í, Ñ), que en
+   Anton suben hasta 1.10 em. */
+.t-display, .t-1, .t-2, .t-3 {
+  font-family: var(--f-titulo); font-weight: var(--w-titulo, 400);
+  text-transform: uppercase; letter-spacing: var(--ls-titulo, 0); margin: 0;
+}
+.t-display { font-size: clamp(80px, 14vw, 240px); line-height: var(--lh-d, 1); }
+.t-1 { font-size: clamp(60px, 8.5vw, 150px); line-height: var(--lh-1, 1.06); }
+.t-2 { font-size: clamp(48px, 6vw, 104px); line-height: var(--lh-2, 1.06); }
+.t-3 { font-size: clamp(28px, 2.6vw, 42px); line-height: var(--lh-3, 1.1); }
+.t-display .g, .t-1 .g, .t-2 .g, .t-3 .g { color: var(--gris); }
+
+.t-frase { font-family: var(--f-texto); font-weight: 400; font-size: clamp(28px, 3.4vw, 56px); line-height: 1.04; letter-spacing: -.03em; margin: 0; }
+.t-intro { font-family: var(--f-texto); font-weight: 300; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.25; letter-spacing: -.01em; color: var(--gris-claro); margin: 0; }
+.t-cuerpo { font-family: var(--f-texto); font-weight: 400; font-size: clamp(16px, 1.15vw, 17px); line-height: 1.6; color: var(--gris); margin: 0; }
+.t-chico { font-family: var(--f-texto); font-weight: 400; font-size: 14px; line-height: 1.5; color: var(--gris); margin: 0; }
+.t-etiqueta { font-family: var(--f-texto); font-weight: 500; font-size: 11px; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: var(--gris-etiqueta); }
+.t-cifra { font-family: var(--f-texto); font-weight: 300; font-size: clamp(56px, 6vw, 104px); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.t-pie { font-family: var(--f-texto); font-style: italic; font-size: 13px; line-height: 1.4; color: var(--gris-claro); }
+
+/* En secciones claras */
+.claro { background: var(--blanco); color: var(--negro); }
+.claro .t-intro { color: #1f2224; }
+.claro .t-cuerpo, .claro .t-chico { color: var(--tinta-2); }
+.claro .t-etiqueta { color: var(--tinta-3); }
+.claro .t-display .g, .claro .t-1 .g, .claro .t-2 .g, .claro .t-3 .g { color: #8f969a; }
+
+/* Botón: caja de acento + texto (idea del botón con asterisco de Twice) */
+.boton { display: inline-flex; align-items: center; gap: 14px; font: 500 15px/1 var(--f-texto); color: inherit; text-decoration: none; }
+.boton .caja { width: 44px; height: 44px; display: grid; place-items: center; background: var(--rojo); color: var(--negro); font-size: 18px; }
+.boton.marca .caja { background: var(--c, var(--rojo)); }
+.boton span:last-child { padding-bottom: 3px; border-bottom: 1px solid currentColor; }
