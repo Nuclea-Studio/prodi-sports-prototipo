@@ -52,6 +52,26 @@ El diseño base se define junto con el usuario, punto por punto. Este primer pun
 
 La de Twice es Formula Condensed (Pangram Pangram), de pago. Se puede licenciar para producción sin cambiar el sistema.
 
+### Alternativa B · Títulos en Helvetica, como grupoprodi.com (pedida por el usuario el 2 dic)
+
+Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo. De Twice se toma el peso bold y el tracking cerrado.
+
+| Variante | Peso | Mayúsculas | Tracking | Interlineado | Tamaños |
+|---|---|---|---|---|---|
+| **Helvetica Bold** (recomendada B) | 700 | No, frase normal como grupoprodi.com | −0.045 em (display) a −0.025 em (título 3) | 0.95 / 0.98 / 1 / 1.08 | Display 64–176 px · T1 48–120 · T2 40–88 · T3 24–36 |
+| Helvetica Bold en mayúsculas | 700 | Sí | −0.03 a −0.01 em | 0.98 a 1.08 | Más chicos, porque es más ancha: display 52–140 px |
+| Helvetica Regular, como el grupo | 400 | No | −0.045 a −0.025 em, como grupoprodi.com | 0.92 a 1.08 | Display 64–184 px |
+
+- **Métricas medidas de Helvetica Neue Bold:** mayúsculas de 0.71 em, acentos hasta 0.96 em, descendentes de 0.2 em. En frase normal, con 0.95 las descendentes de una línea no tocan las ascendentes de la siguiente.
+- **En Windows y Android** no existe Helvetica Neue, y "Helvetica" se sustituye por Arial. Por eso la pila de títulos es Helvetica Neue → Inter Tight → Helvetica → Arial, y la de texto, Helvetica Neue → Inter → Helvetica → Arial. Inter es el respaldo que ya usa grupoprodi.com; Inter Tight es su versión para tamaños grandes.
+- **En la hoja:**
+  - La casilla "Ver como en Windows y Android" muestra cómo se ve sin Helvetica Neue.
+  - El enlace se puede compartir con la opción elegida: `?titulos=helvetica` (o `helvetica-mayus`, `helvetica-regular`, `anton`) y `&vista=windows`.
+- **Reglas que cambian con B:**
+  - "Títulos siempre en mayúsculas" pasa a "Títulos en frase normal".
+  - "Una sola condensada" pasa a "Una sola familia": bold solo en títulos y ligera en intros y cifras.
+- **Tokens:** la clase `.titulos-helvetica` en `base.css`.
+
 **Escala de diez estilos:**
 
 | Estilo | Tamaño | Interlineado |
@@ -101,6 +121,6 @@ La de Twice es Formula Condensed (Pangram Pangram), de pago. Se puede licenciar 
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04).
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). La decisión de títulos queda entre A (Anton, condensada como Twice) y B (Helvetica Bold, como grupoprodi.com).
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.

@@ -6,7 +6,7 @@
 <title>Diseño base · Paso 1 · PRODI Sports &amp; Entertainment Group</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Oswald:wght@600;700&family=Barlow+Condensed:wght@700;800&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
   /* ---------- Maquetación de la hoja (no es parte del sistema) ---------- */
@@ -21,6 +21,18 @@
   body[data-fuente="bebas"] { --f-titulo: 'Bebas Neue', 'Arial Narrow', sans-serif; --w-titulo: 400; --ls-titulo: .004em; --lh-d: .86; --lh-1: .9; --lh-2: .92; --lh-3: .96; }
   body[data-fuente="oswald"] { --f-titulo: 'Oswald', 'Arial Narrow', sans-serif; --w-titulo: 700; --ls-titulo: -.01em; --lh-d: 1.02; --lh-1: 1.1; --lh-2: 1.1; --lh-3: 1.14; }
   body[data-fuente="barlow"] { --f-titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif; --w-titulo: 800; --ls-titulo: -.005em; --lh-d: .86; --lh-1: .92; --lh-2: .94; --lh-3: .98; }
+  /* Alternativa B · Helvetica (los valores de "helvetica" viven en base.css, clase .titulos-helvetica) */
+  body[data-fuente="helvetica-mayus"] { --f-titulo: 'Helvetica Neue', 'Inter Tight', Helvetica, Arial, sans-serif; --w-titulo: 700; --tt-titulo: uppercase;
+    --fs-d: clamp(52px, 8.6vw, 140px); --fs-1: clamp(40px, 5.6vw, 96px); --fs-2: clamp(34px, 4.2vw, 72px); --fs-3: clamp(22px, 2vw, 32px);
+    --lh-d: .98; --lh-1: 1; --lh-2: 1.02; --lh-3: 1.08; --ls-d: -.03em; --ls-1: -.025em; --ls-2: -.02em; --ls-3: -.01em; }
+  body[data-fuente="helvetica-regular"] { --f-titulo: 'Helvetica Neue', 'Inter Tight', Helvetica, Arial, sans-serif; --w-titulo: 400; --tt-titulo: none;
+    --fs-d: clamp(64px, 11.4vw, 184px); --fs-1: clamp(48px, 7.2vw, 124px); --fs-2: clamp(40px, 5.4vw, 92px); --fs-3: clamp(24px, 2.4vw, 38px);
+    --lh-d: .92; --lh-1: .96; --lh-2: 1; --lh-3: 1.08; --ls-d: -.045em; --ls-1: -.045em; --ls-2: -.04em; --ls-3: -.025em; }
+  body.titulos-helvetica, body[data-fuente="helvetica-regular"] { --fs-sample: clamp(56px, 10vw, 168px); }
+  body[data-fuente="helvetica-mayus"] { --fs-sample: clamp(44px, 7vw, 116px); }
+  /* Vista "como en Windows y Android": sin Helvetica Neue */
+  body.win { --f-texto: Inter, Arial, sans-serif; }
+  body.win.titulos-helvetica, body.win[data-fuente^="helvetica"] { --f-titulo: 'Inter Tight', Arial, sans-serif; }
 
   /* Barra de la hoja */
   .bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; height: 56px; padding: 0 var(--m); background: rgba(10,10,10,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
@@ -118,8 +130,8 @@
 
   /* 1.4 Esqueleto */
   .skel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); align-items: start; }
-  .skel h4 { margin: 0 0 12px; display: flex; justify-content: space-between; align-items: baseline; font: 500 13px/1 var(--f-texto); }
-  .skel h4 span { font-family: var(--f-titulo); font-weight: var(--w-titulo, 400); font-size: 34px; text-transform: uppercase; }
+  .skel h4 { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: space-between; align-items: baseline; font: 500 13px/1 var(--f-texto); }
+  .skel h4 span { font-family: var(--f-titulo); font-weight: var(--w-titulo, 400); font-size: clamp(26px, 7.4vw, 34px); text-transform: var(--tt-titulo, uppercase); letter-spacing: var(--ls-3, 0); }
   .skel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
   .skel li { display: flex; justify-content: space-between; align-items: center; height: 42px; padding: 0 14px; font-size: 13px; background: var(--negro); color: var(--blanco); }
   .skel li em { font-style: normal; font-size: 11px; letter-spacing: .1em; opacity: .65; }
@@ -139,7 +151,13 @@
   .voice .spec-l { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--linea); font-size: 13px; line-height: 1.55; color: var(--gris); }
   @media (max-width: 960px) { .voices { grid-template-columns: 1fr; } .voice { min-height: 0; } }
 
-  .switch { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; }
+  .switch { grid-column: 1 / -1; display: grid; grid-template-columns: 220px 1fr; gap: 10px 20px; align-items: center; margin-bottom: 26px; }
+  .switch .grp { display: flex; flex-wrap: wrap; gap: 6px; }
+  .switch .lab { font: 500 11px/1.3 var(--f-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--gris-etiqueta); }
+  .switch .lab b { display: block; color: var(--blanco); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+  .switch .win-t { grid-column: 2; display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--gris); cursor: pointer; margin-top: 6px; }
+  .switch .win-t input { width: 16px; height: 16px; accent-color: var(--rojo); margin: 0; }
+  @media (max-width: 760px) { .switch { grid-template-columns: 1fr; } .switch .win-t { grid-column: 1; } }
   .switch button { font: 500 14px/1 var(--f-texto); color: var(--gris-claro); background: transparent; border: 1px solid var(--linea); padding: 12px 16px; cursor: pointer; }
   .switch button[aria-pressed="true"] { background: var(--blanco); color: var(--negro); border-color: var(--blanco); }
   .switch button small { font-size: 11px; opacity: .7; margin-left: 6px; }
@@ -173,7 +191,7 @@
   /* Muestra en contexto */
   .sample { grid-column: 1 / -1; background: #000; border: 1px solid var(--linea); padding: clamp(24px, 3vw, 48px); }
   .sample .top { display: flex; justify-content: space-between; gap: 16px; }
-  .sample .t-display { margin-top: clamp(60px, 7vw, 120px); font-size: clamp(64px, 11.5vw, 200px); }
+  .sample .t-display { margin-top: clamp(60px, 7vw, 120px); font-size: var(--fs-sample, clamp(64px, 11.5vw, 200px)); }
   .sample .low { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 28px; margin-top: 32px; align-items: end; }
   .sample .low .t-intro { grid-column: 1 / span 5; max-width: 30ch; }
   .sample .low .stat { grid-column: 7 / span 3; }
@@ -419,7 +437,7 @@
       <div class="voice">
         <div class="name"><b data-fname>Anton</b><span class="t-etiqueta">Títulos</span></div>
         <p class="t-1">Aquí jugamos<br><span class="g">de local.</span></p>
-        <p class="spec-l">Siempre en mayúsculas · tracking 0 · interlineado 1 a 1.1: como sus mayúsculas son muy altas, se ve tan cerrado como el 0.86 de Twice y deja espacio a los acentos · un título puede llevar dos tonos: blanco y gris PRODI. <br>Viene de Twice.</p>
+        <p class="spec-l" data-fspec>Siempre en mayúsculas · tracking 0 · interlineado 1 a 1.1: como sus mayúsculas son muy altas, se ve tan cerrado como el 0.86 de Twice y deja espacio a los acentos · un título puede llevar dos tonos: blanco y gris PRODI. <br>Viene de Twice.</p>
       </div>
       <div class="voice">
         <div class="name"><b>Helvetica Neue</b><span class="t-etiqueta">Texto</span></div>
@@ -435,12 +453,22 @@
       </div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.2 La tipografía de títulos</span><p class="t-chico">La de Twice es Formula Condensed, de pago (Pangram Pangram). Estas son cuatro alternativas libres; cambia entre ellas y la hoja completa se actualiza.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.2 La tipografía de títulos</span><p class="t-chico">Dos caminos. <b>A:</b> una condensada en mayúsculas, como Twice. <b>B:</b> Helvetica, como grupoprodi.com, con el peso de Twice. Cambia entre ellos y toda la hoja se actualiza.</p></div>
     <div class="switch" role="group" aria-label="Tipografía de títulos">
-      <button type="button" data-f="anton" aria-pressed="true">Anton <small>recomendada</small></button>
-      <button type="button" data-f="bebas" aria-pressed="false">Bebas Neue</button>
-      <button type="button" data-f="oswald" aria-pressed="false">Oswald</button>
-      <button type="button" data-f="barlow" aria-pressed="false">Barlow Condensed</button>
+      <span class="lab"><b>A · Condensada</b>Como Twice</span>
+      <div class="grp">
+        <button type="button" data-f="anton" aria-pressed="true">Anton <small>recomendada A</small></button>
+        <button type="button" data-f="bebas" aria-pressed="false">Bebas Neue</button>
+        <button type="button" data-f="oswald" aria-pressed="false">Oswald</button>
+        <button type="button" data-f="barlow" aria-pressed="false">Barlow Condensed</button>
+      </div>
+      <span class="lab"><b>B · Helvetica</b>Como grupoprodi.com</span>
+      <div class="grp">
+        <button type="button" data-f="helvetica" aria-pressed="false">Helvetica Bold <small>recomendada B</small></button>
+        <button type="button" data-f="helvetica-mayus" aria-pressed="false">Helvetica Bold en mayúsculas</button>
+        <button type="button" data-f="helvetica-regular" aria-pressed="false">Helvetica Regular, como el grupo</button>
+      </div>
+      <label class="win-t"><input type="checkbox" data-win> Ver como en Windows y Android (sin Helvetica Neue)</label>
     </div>
     <div class="specimen">
       <p class="t-display">Aquí jugamos <span class="g">de local.</span></p>
@@ -451,7 +479,7 @@
     </div>
     <div class="fnote">
       <p class="t-intro" data-fnote>La más cercana a Formula Condensed: alta, condensada y pesada. Da la fuerza de Twice y convive bien con Helvetica.</p>
-      <p class="t-chico">Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.</p>
+      <p class="t-chico" data-fnote2>Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.</p>
     </div>
 
     <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.3 Escala</span><p class="t-chico">Diez estilos para todo el sitio. Los tamaños se ajustan solos entre móvil y escritorio.</p></div>
@@ -470,9 +498,9 @@
 
     <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.4 Reglas</span><p class="t-chico">Lo que mantiene la limpieza.</p></div>
     <div class="rules">
-      <div><b>Títulos siempre en mayúsculas</b><p class="t-chico">Con tracking 0 y como máximo dos tonos. Nunca en minúsculas ni en cursiva. Los acentos nunca tocan la línea de arriba.</p></div>
+      <div data-rule1><b>Títulos siempre en mayúsculas</b><p class="t-chico">Con tracking 0 y como máximo dos tonos. Nunca en minúsculas ni en cursiva. Los acentos nunca tocan la línea de arriba.</p></div>
       <div><b>El texto corrido nunca en blanco puro</b><p class="t-chico">Va en gris PRODI. El blanco se reserva para títulos y cifras.</p></div>
-      <div><b>Una sola condensada</b><p class="t-chico">La condensada solo en títulos. Botones, menús y etiquetas van en Helvetica.</p></div>
+      <div data-rule3><b>Una sola condensada</b><p class="t-chico">La condensada solo en títulos. Botones, menús y etiquetas van en Helvetica.</p></div>
       <div><b>Medida corta</b><p class="t-chico">Intros de hasta 34 caracteres por línea y texto corrido de hasta 60.</p></div>
       <div><b>Cifras ligeras, títulos pesados</b><p class="t-chico">El contraste de peso entre las dos familias ordena la página sin usar color.</p></div>
       <div><b>Cursiva solo en pies de foto</b><p class="t-chico">Como los pies de Palomino: chicos, en gris claro, junto a la imagen.</p></div>
@@ -481,7 +509,7 @@
     <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.5 Muestra en contexto</span><p class="t-chico">Las tres voces juntas con el texto real del Inicio, sin fotos. No es el diseño de la página: es para juzgar la tipografía y el color en uso.</p></div>
     <div class="sample">
       <div class="top"><span class="t-etiqueta">Grupo PRODI · Deporte y Entretenimiento</span><span class="t-etiqueta">Guadalajara · Puebla · Ciudad de México</span></div>
-      <p class="t-display">Aquí jugamos <span class="g">de local.</span></p>
+      <p class="t-display">Aquí jugamos<br><span class="g">de local.</span></p>
       <div class="low">
         <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
         <div class="stat"><span class="t-cifra" style="font-size:clamp(44px,4.4vw,72px)">4.87 M</span><p class="t-chico">de asistentes al año en nuestros estadios, parques y torneos.</p></div>
@@ -558,7 +586,7 @@
     <ol class="approve" style="margin-top:clamp(40px,4vw,64px)">
       <li><h4>Retícula</h4><p>12 columnas a ancho completo, margen de 20 a 40 px y separación de 12 a 20 px.</p><span class="st">Propuesta</span></li>
       <li><h4>Esqueleto y tonos</h4><p>Siete módulos y el tono de cada sección en las tres páginas; todas cierran en blanco.</p><span class="st">Propuesta</span></li>
-      <li><h4>Tipografía de títulos</h4><p>Anton en mayúsculas, tracking 0 e interlineado de 1 a 1.1 (se ve tan cerrado como Twice y respeta los acentos). Alternativas: Bebas Neue, Oswald, Barlow Condensed o Formula Condensed con licencia.</p><span class="st">Elegir</span></li>
+      <li><h4>Tipografía de títulos</h4><p><b>A:</b> Anton en mayúsculas, tracking 0 e interlineado de 1 a 1.1. <b>B:</b> Helvetica Neue Bold en frase normal, tracking de −0.025 a −0.045 em, como grupoprodi.com. Dentro de cada camino hay variantes en el comparador.</p><span class="st">Elegir A o B</span></li>
       <li><h4>Tipografía de texto</h4><p>Helvetica Neue con Inter de respaldo, la misma pila de grupoprodi.com, en tres usos: intro ligera, texto corrido y etiquetas.</p><span class="st">Propuesta</span></li>
       <li><h4>Paleta</h4><p>Negro neutro, blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st">Propuesta</span></li>
       <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
@@ -573,20 +601,49 @@
 <script>
   // Comparador de tipografía de títulos y retícula superpuesta (solo para esta hoja)
   (() => {
-    const notes = {
-      anton: ['Anton', 'La más cercana a Formula Condensed: alta, condensada y pesada. Da la fuerza de Twice y convive bien con Helvetica.'],
-      bebas: ['Bebas Neue', 'Más ligera y más angosta. Se ve limpia, pero es de las más usadas y pierde fuerza en tamaños medianos.'],
-      oswald: ['Oswald', 'Más suave y redondeada. Se lee amable, pero se aleja del carácter seco de Twice.'],
-      barlow: ['Barlow Condensed', 'Más neutra, cercana a una grotesca. Muy legible, con menos impacto en los títulos grandes.']
+    const A_SPEC = 'Siempre en mayúsculas · tracking 0 · interlineado 1 a 1.1: como sus mayúsculas son muy altas, se ve tan cerrado como el 0.86 de Twice y deja espacio a los acentos. <br>Viene de Twice.';
+    const B_SPEC = 'Frase normal, como grupoprodi.com · bold, como Twice · tracking de −0.025 a −0.045 em · interlineado de 0.95 a 1.08, medido para que las descendentes y los acentos no choquen.';
+    const TWICE = 'Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.';
+    const WIN = 'En Mac y iPhone se ve en Helvetica Neue. En Windows y Android, en Inter Tight, de la misma familia que el respaldo de grupoprodi.com. Marca «Ver como en Windows» para comparar.';
+    const V = {
+      anton: ['Anton', 'La más cercana a Formula Condensed: alta, condensada y pesada. Da la fuerza de Twice y convive bien con Helvetica.', 'A'],
+      bebas: ['Bebas Neue', 'Más ligera y más angosta. Se ve limpia, pero es de las más usadas y pierde fuerza en tamaños medianos.', 'A'],
+      oswald: ['Oswald', 'Más suave y redondeada. Se lee amable, pero se aleja del carácter seco de Twice.', 'A'],
+      barlow: ['Barlow Condensed', 'Más neutra, cercana a una grotesca. Muy legible, con menos impacto en los títulos grandes.', 'A'],
+      helvetica: ['Helvetica Neue Bold', 'La familia y la forma de escribir de grupoprodi.com, con el peso y el tracking cerrado de Twice. Es la opción más cercana al grupo sin perder fuerza.', 'B'],
+      'helvetica-mayus': ['Helvetica Neue Bold', 'La misma Helvetica Bold, en mayúsculas. Más cerca de la energía de Twice, pero más ancha: los títulos largos ocupan más líneas.', 'B'],
+      'helvetica-regular': ['Helvetica Neue Regular', 'Exactamente como los títulos de grupoprodi.com: peso regular y tracking muy cerrado. Se siente del mismo grupo, con menos fuerza deportiva.', 'B']
     };
-    const note = document.querySelector('[data-fnote]');
-    const fname = document.querySelector('[data-fname]');
-    document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
-      document.body.dataset.fuente = b.dataset.f;
-      document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      fname.textContent = notes[b.dataset.f][0];
-      note.textContent = notes[b.dataset.f][1];
-    }));
+    const $ = s => document.querySelector(s);
+    const setRule = (sel, b, p) => { const el = $(sel); el.querySelector('b').textContent = b; el.querySelector('p').textContent = p; };
+    const apply = (f) => {
+      if (!V[f]) f = 'anton';
+      document.body.dataset.fuente = f;
+      document.body.classList.toggle('titulos-helvetica', f === 'helvetica');
+      document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
+      const [name, note, path] = V[f];
+      $('[data-fname]').textContent = name;
+      $('[data-fnote]').textContent = note;
+      $('[data-fnote2]').textContent = path === 'A' ? TWICE : WIN;
+      $('[data-fspec]').innerHTML = path === 'A' ? A_SPEC : B_SPEC;
+      if (f === 'helvetica-mayus' || path === 'A') setRule('[data-rule1]', 'Títulos siempre en mayúsculas', 'Con tracking de títulos y como máximo dos tonos. Nunca en cursiva. Los acentos nunca tocan la línea de arriba.');
+      else setRule('[data-rule1]', 'Títulos en frase normal', 'Mayúscula solo al inicio y en nombres propios, como grupoprodi.com. Como máximo dos tonos y nunca en cursiva.');
+      if (path === 'A') setRule('[data-rule3]', 'Una sola condensada', 'La condensada solo en títulos. Botones, menús y etiquetas van en Helvetica.');
+      else setRule('[data-rule3]', 'Una sola familia', 'Todo en Helvetica. El orden lo dan el peso y el tamaño: bold solo en títulos, ligera en intros y cifras.');
+      sync();
+    };
+    const sync = () => {
+      const q = new URLSearchParams(location.search);
+      q.set('titulos', document.body.dataset.fuente);
+      if (document.body.classList.contains('win')) q.set('vista', 'windows'); else q.delete('vista');
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+    };
+    document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => apply(b.dataset.f)));
+    const win = $('[data-win]');
+    win.addEventListener('change', () => { document.body.classList.toggle('win', win.checked); sync(); });
+    const q0 = new URLSearchParams(location.search);
+    if (q0.get('vista') === 'windows') { win.checked = true; document.body.classList.add('win'); }
+    apply(q0.get('titulos') || 'anton');
     const rb = document.querySelector('[data-reticula]');
     rb.addEventListener('click', () => {
       const on = document.body.classList.toggle('reticula');
