@@ -95,11 +95,18 @@ Una sola plantilla para las seis: todas se ven como un mismo ecosistema y cada u
 - Cada marca aporta su color en su tarjeta y en su página (verde de Pericos, rojinegro del Atlas, etc.), sin romper la base.
 - Tono: más energía y emoción que el sitio corporativo (fotos de afición y movimiento), con la misma seriedad en los datos.
 
-## 8. Decisiones abiertas para el equipo
+## 8. Decisiones tomadas (1 dic 2026)
 
-1. **Nombre y dominio de la división:** ¿"Deporte y Entretenimiento", "PRODI Sports & Entertainment Group" u otro? ¿Dominio propio?
-2. **Idiomas:** ¿español e inglés desde el prototipo?
-3. **Alcance del prototipo:** recomiendo **Inicio + una página de marca (Atlas) + Alianzas comerciales** para validar el concepto antes de hacer el resto.
-4. **Cifras y textos:** validar con la división (torneos de golf, estados, asistentes por marca).
-5. **Agenda:** ¿se alimenta a mano o de los calendarios de cada marca?
-6. **Formularios de contacto:** ¿a qué correo o servicio llegan? (servicio propio, nunca el de grupoprodi.com).
+1. **Nombre:** PRODI Sports & Entertainment Group.
+2. **Idioma:** solo español por ahora.
+3. **Cifras:** se usan las de la estructura anterior y se validan después.
+4. **Alcance:** completo, con esta propuesta como base.
+5. **Orden de las marcas:** Atlas → Pericos → Gira de Golf → Aztlán → Así Como Suena → FILIAZ.
+6. **Dirección visual:** más dinámica, con más video, foto y animación, sin seguir aún un manual de marca. Ver `docs/benchmark.md`.
+
+## 9. Decisiones abiertas
+
+1. **Dominio** propio para la división.
+2. **Agenda:** ¿se alimenta a mano o de los calendarios de cada marca?
+3. **Formularios de contacto:** ¿a qué correo o servicio llegan? (servicio propio, nunca el de grupoprodi.com).
+4. **Material:** videos, modelos 3D y logos en vector (ver `docs/benchmark.md` §7).
