@@ -30,9 +30,9 @@ Solo imágenes, sin código ni configuración:
 ## Proceso actual: v4 por etapas (desde 2 dic 2026)
 El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo visual sin una base narrativa sólida.
 1. **Narrativa y copy** → wireframe en grises con notas (`v4/wireframe/`, estrategia en `docs/v4-narrativa.md`). Pulida el 2 dic.
-2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia. ← etapa actual
+2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia.
    - **Punto 1 aprobado el 2 dic** (estructura, tipografía y color): hoja en `v4/diseno-base/`, tokens en `v4/diseno-base/base.css`, decisiones en `docs/v4-diseno-base.md` (§ Estado). Títulos en Helvetica Neue Regular 400 y texto como grupoprodi.com; negro neutro, rojo del logo #F2002A para PRODI y Atlas, un color por marca con escalas 100–950; negro 55 %, rojo 15 %, marcas 10 %, claros 20 %, con transiciones discretas por el lado oscuro; esqueleto con capítulos oscuros y un impacto por página.
-   - Siguiente punto: lo define el usuario (opción natural: componentes).
+   - **Estructura base del sitio** (2 dic, pedida por el usuario tras el punto 1): `v4/web/` con las tres páginas, el diseño aprobado aplicado y sin animaciones, para trabajar **pantalla a pantalla** eligiendo fotos, videos y animaciones. Estilos en `v4/web/css/sitio.css` (ya con los valores aprobados por defecto), notas de producción con el botón amarillo, detalle en `docs/v4-estructura-base.md`. ← etapa actual
 3. Fotos y video.
 4. Animaciones: simples y generales, y complejas (partículas del respaldo).
 5. Pulido final.
