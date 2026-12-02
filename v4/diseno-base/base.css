@@ -55,10 +55,20 @@
   --lh-d: .95; --lh-1: .98; --lh-2: 1; --lh-3: 1.08;
   --ls-d: -.045em; --ls-1: -.04em; --ls-2: -.035em; --ls-3: -.025em;
 }
-/* Peso a prueba: Helvetica Neue Medium (500), un paso abajo del bold.
+/* Alternativa de peso: Helvetica Neue Medium (500), un paso abajo del bold.
    Es un corte real en Apple (no se sintetiza); en Windows y Android cae en
    Inter Tight 500. Misma escala, interlineado y tracking que la Bold. */
 .titulos-helvetica.titulos-medium { --w-titulo: 500; }
+
+/* Peso actual: Helvetica Neue Regular (400), como los títulos de grupoprodi.com.
+   Un poco más grande que la Bold y con tracking más cerrado en display, porque
+   el trazo es más fino. En Windows y Android cae en Inter Tight 400. */
+.titulos-helvetica.titulos-regular {
+  --w-titulo: 400;
+  --fs-d: clamp(64px, 11.4vw, 184px); --fs-1: clamp(48px, 7.2vw, 124px); --fs-2: clamp(40px, 5.4vw, 92px); --fs-3: clamp(24px, 2.4vw, 38px);
+  --lh-d: .92; --lh-1: .96; --lh-2: 1; --lh-3: 1.08;
+  --ls-d: -.045em; --ls-1: -.045em; --ls-2: -.04em; --ls-3: -.025em;
+}
 
 /* Retícula de 12 columnas a ancho completo */
 .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); }

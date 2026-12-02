@@ -25,10 +25,7 @@
   body[data-fuente="helvetica-mayus"] { --f-titulo: 'Helvetica Neue', 'Inter Tight', Helvetica, Arial, sans-serif; --w-titulo: 700; --tt-titulo: uppercase;
     --fs-d: clamp(52px, 8.6vw, 140px); --fs-1: clamp(40px, 5.6vw, 96px); --fs-2: clamp(34px, 4.2vw, 72px); --fs-3: clamp(22px, 2vw, 32px);
     --lh-d: .98; --lh-1: 1; --lh-2: 1.02; --lh-3: 1.08; --ls-d: -.03em; --ls-1: -.025em; --ls-2: -.02em; --ls-3: -.01em; }
-  body[data-fuente="helvetica-regular"] { --f-titulo: 'Helvetica Neue', 'Inter Tight', Helvetica, Arial, sans-serif; --w-titulo: 400; --tt-titulo: none;
-    --fs-d: clamp(64px, 11.4vw, 184px); --fs-1: clamp(48px, 7.2vw, 124px); --fs-2: clamp(40px, 5.4vw, 92px); --fs-3: clamp(24px, 2.4vw, 38px);
-    --lh-d: .92; --lh-1: .96; --lh-2: 1; --lh-3: 1.08; --ls-d: -.045em; --ls-1: -.045em; --ls-2: -.04em; --ls-3: -.025em; }
-  body.titulos-helvetica, body[data-fuente="helvetica-regular"] { --fs-sample: clamp(56px, 10vw, 168px); }
+  body.titulos-helvetica { --fs-sample: clamp(56px, 10vw, 168px); }
   body[data-fuente="helvetica-mayus"] { --fs-sample: clamp(44px, 7vw, 116px); }
   /* Escalera de pesos (solo camino B) */
   .pesos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); margin-top: 34px; }
@@ -275,7 +272,7 @@
   .foot .grid > * { grid-column: 1 / -1; }
 </style>
 </head>
-<body data-fuente="helvetica-medium" class="titulos-helvetica titulos-medium">
+<body data-fuente="helvetica-regular" class="titulos-helvetica titulos-regular">
 
 <div class="overlay" aria-hidden="true"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 
@@ -462,7 +459,7 @@
       </div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.2 La tipografía de títulos</span><p class="t-chico">Elegimos el camino <b>B</b>: Helvetica, como grupoprodi.com. Ahora se prueba el peso: Medium, un paso abajo del bold. El camino A queda como referencia. Cambia de opción y toda la hoja se actualiza.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">2.2 La tipografía de títulos</span><p class="t-chico">Elegimos el camino <b>B</b>: Helvetica, como grupoprodi.com, en peso <b>Regular (400)</b>, el mismo de sus títulos. Medium, Bold y el camino A quedan como referencia. Cambia de opción y toda la hoja se actualiza.</p></div>
     <div class="switch" role="group" aria-label="Tipografía de títulos">
       <span class="lab"><b>A · Condensada</b>Referencia · como Twice</span>
       <div class="grp">
@@ -473,10 +470,10 @@
       </div>
       <span class="lab"><b>B · Helvetica</b>Elegida · como grupoprodi.com</span>
       <div class="grp">
-        <button type="button" data-f="helvetica-medium" aria-pressed="true">Helvetica Medium <small>a prueba</small></button>
+        <button type="button" data-f="helvetica-regular" aria-pressed="true">Helvetica Regular <small>actual · como el grupo</small></button>
+        <button type="button" data-f="helvetica-medium" aria-pressed="false">Helvetica Medium</button>
         <button type="button" data-f="helvetica" aria-pressed="false">Helvetica Bold</button>
         <button type="button" data-f="helvetica-mayus" aria-pressed="false">Helvetica Bold en mayúsculas</button>
-        <button type="button" data-f="helvetica-regular" aria-pressed="false">Helvetica Regular, como el grupo</button>
       </div>
       <label class="win-t"><input type="checkbox" data-win> Ver como en Windows y Android (sin Helvetica Neue)</label>
     </div>
@@ -489,7 +486,7 @@
     </div>
     <div class="pesos" aria-label="Pesos de Helvetica Neue lado a lado">
       <div data-w="400"><span class="t-etiqueta">Regular · 400 · como grupoprodi.com</span><p>Aquí jugamos<br>de local.</p></div>
-      <div data-w="500"><span class="t-etiqueta">Medium · 500 · a prueba</span><p>Aquí jugamos<br>de local.</p></div>
+      <div data-w="500"><span class="t-etiqueta">Medium · 500</span><p>Aquí jugamos<br>de local.</p></div>
       <div data-w="700"><span class="t-etiqueta">Bold · 700</span><p>Aquí jugamos<br>de local.</p></div>
     </div>
     <div class="fnote">
@@ -601,7 +598,7 @@
     <ol class="approve" style="margin-top:clamp(40px,4vw,64px)">
       <li><h4>Retícula</h4><p>12 columnas a ancho completo, margen de 20 a 40 px y separación de 12 a 20 px.</p><span class="st">Propuesta</span></li>
       <li><h4>Esqueleto y tonos</h4><p>Siete módulos y el tono de cada sección en las tres páginas; todas cierran en blanco.</p><span class="st">Propuesta</span></li>
-      <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue en frase normal, tracking de −0.025 a −0.045 em, como grupoprodi.com. Falta el peso: Medium (500), a prueba, o Bold (700).</p><span class="st">Elegir peso</span></li>
+      <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue Regular (400) en frase normal, tracking de −0.025 a −0.045 em: los títulos de grupoprodi.com. La jerarquía la dan el tamaño y el tracking cerrado.</p><span class="st">Propuesta</span></li>
       <li><h4>Tipografía de texto</h4><p>Helvetica Neue con Inter de respaldo, la misma pila de grupoprodi.com, en tres usos: intro ligera, texto corrido y etiquetas.</p><span class="st">Propuesta</span></li>
       <li><h4>Paleta</h4><p>Negro neutro, blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st">Propuesta</span></li>
       <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
@@ -617,8 +614,8 @@
   // Comparador de tipografía de títulos y retícula superpuesta (solo para esta hoja)
   (() => {
     const A_SPEC = 'Siempre en mayúsculas · tracking 0 · interlineado 1 a 1.1: como sus mayúsculas son muy altas, se ve tan cerrado como el 0.86 de Twice y deja espacio a los acentos. <br>Viene de Twice.';
-    const B_SPEC = w => `Frase normal, como grupoprodi.com · ${w} · tracking de −0.025 a −0.045 em · interlineado de 0.95 a 1.08, medido para que las descendentes y los acentos no choquen.`;
-    const PESO = { helvetica: 'bold, como Twice', 'helvetica-mayus': 'bold, como Twice', 'helvetica-medium': 'medium, un paso abajo del bold', 'helvetica-regular': 'regular, como grupoprodi.com' };
+    const B_SPEC = (w, lh) => `Frase normal, como grupoprodi.com · ${w} · tracking de −0.025 a −0.045 em · interlineado de ${lh} a 1.08, medido para que las descendentes y los acentos no choquen.`;
+    const PESO = { helvetica: 'bold, como Twice', 'helvetica-mayus': 'bold, como Twice', 'helvetica-medium': 'medium, un paso abajo del bold', 'helvetica-regular': 'regular, el mismo peso de sus títulos' };
     const PESO_CORTO = { helvetica: 'bold', 'helvetica-mayus': 'bold', 'helvetica-medium': 'medium', 'helvetica-regular': 'regular' };
     const TWICE = 'Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.';
     const WIN = 'En Mac y iPhone se ve en Helvetica Neue. En Windows y Android, en Inter Tight, de la misma familia que el respaldo de grupoprodi.com. Marca «Ver como en Windows» para comparar.';
@@ -630,28 +627,31 @@
       'helvetica-medium': ['Helvetica Neue Medium', 'Un paso abajo del bold: conserva la presencia de un título, pero se siente más fino y más cercano a la Regular de grupoprodi.com. En tamaños grandes se lee elegante; en chicos sigue firme.', 'B'],
       helvetica: ['Helvetica Neue Bold', 'La familia y la forma de escribir de grupoprodi.com, con el peso y el tracking cerrado de Twice. Es la opción más cercana al grupo sin perder fuerza.', 'B'],
       'helvetica-mayus': ['Helvetica Neue Bold', 'La misma Helvetica Bold, en mayúsculas. Más cerca de la energía de Twice, pero más ancha: los títulos largos ocupan más líneas.', 'B'],
-      'helvetica-regular': ['Helvetica Neue Regular', 'Exactamente como los títulos de grupoprodi.com: peso regular y tracking muy cerrado. Se siente del mismo grupo, con menos fuerza deportiva.', 'B']
+      'helvetica-regular': ['Helvetica Neue Regular', 'Exactamente como los títulos de grupoprodi.com: peso regular y tracking muy cerrado. Se siente del mismo grupo, sobria y segura. La fuerza deportiva la ponen el tamaño, las fotos y el color de cada marca.', 'B']
     };
     const $ = s => document.querySelector(s);
     const setRule = (sel, b, p) => { const el = $(sel); el.querySelector('b').textContent = b; el.querySelector('p').textContent = p; };
     const apply = (f) => {
-      if (!V[f]) f = 'helvetica-medium';
+      if (!V[f]) f = 'helvetica-regular';
       document.body.dataset.fuente = f;
-      document.body.classList.toggle('titulos-helvetica', f === 'helvetica' || f === 'helvetica-medium');
+      document.body.classList.toggle('titulos-helvetica', f === 'helvetica' || f === 'helvetica-medium' || f === 'helvetica-regular');
       document.body.classList.toggle('titulos-medium', f === 'helvetica-medium');
+      document.body.classList.toggle('titulos-regular', f === 'helvetica-regular');
       document.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
       const [name, note, path] = V[f];
       $('[data-fname]').textContent = name;
       $('[data-fnote]').textContent = note;
       $('[data-fnote2]').textContent = path === 'A' ? TWICE : WIN;
-      $('[data-fspec]').innerHTML = path === 'A' ? A_SPEC : B_SPEC(PESO[f]);
+      $('[data-fspec]').innerHTML = path === 'A' ? A_SPEC : B_SPEC(PESO[f], (getComputedStyle(document.body).getPropertyValue('--lh-d').trim() || '.95').replace(/^\./, '0.'));
       $('[data-h2voces]').innerHTML = path === 'A' ? 'Dos familias,<br><span class="g">tres voces.</span>' : 'Una familia,<br><span class="g">tres voces.</span>';
-      $('[data-voces]').textContent = path === 'A' ? 'Una condensada bold para los títulos, como Twice, y Helvetica Neue para todo lo demás, como grupoprodi.com. Nada más: la limpieza viene de usar poco.' : `Helvetica Neue para todo, como grupoprodi.com: ${PESO_CORTO[f]} en los títulos, ligera en intros y cifras, regular en el texto. La limpieza viene de usar poco.`;
+      $('[data-voces]').textContent = path === 'A' ? 'Una condensada bold para los títulos, como Twice, y Helvetica Neue para todo lo demás, como grupoprodi.com. Nada más: la limpieza viene de usar poco.' : (f === 'helvetica-regular' ? 'Helvetica Neue para todo, como grupoprodi.com: regular en títulos y texto, ligera en intros y cifras. La jerarquía la dan el tamaño y el tracking cerrado; la limpieza, usar poco.' : `Helvetica Neue para todo, como grupoprodi.com: ${PESO_CORTO[f]} en los títulos, ligera en intros y cifras, regular en el texto. La limpieza viene de usar poco.`);
       if (f === 'helvetica-mayus' || path === 'A') setRule('[data-rule1]', 'Títulos siempre en mayúsculas', 'Con tracking de títulos y como máximo dos tonos. Nunca en cursiva. Los acentos nunca tocan la línea de arriba.');
       else setRule('[data-rule1]', 'Títulos en frase normal', 'Mayúscula solo al inicio y en nombres propios, como grupoprodi.com. Como máximo dos tonos y nunca en cursiva.');
       if (path === 'A') setRule('[data-rule3]', 'Una sola condensada', 'La condensada solo en títulos. Botones, menús y etiquetas van en Helvetica.');
+      else if (f === 'helvetica-regular') setRule('[data-rule3]', 'Una sola familia', 'Todo en Helvetica. Títulos y texto en regular: el orden lo dan el tamaño y el tracking cerrado de los títulos. Ligera en intros y cifras.');
       else setRule('[data-rule3]', 'Una sola familia', `Todo en Helvetica. El orden lo dan el peso y el tamaño: ${PESO_CORTO[f]} solo en títulos, ligera en intros y cifras.`);
       if (path === 'A') setRule('[data-rule5]', 'Cifras ligeras, títulos pesados', 'El contraste de peso entre las dos familias ordena la página sin usar color.');
+      else if (f === 'helvetica-regular') setRule('[data-rule5]', 'Cifras ligeras, títulos grandes', 'Sin cambiar de familia ni de color: el tamaño de los títulos y la ligera de cifras e intros ordenan la página.');
       else setRule('[data-rule5]', 'Cifras ligeras, títulos con peso', 'Dentro de la misma familia, el contraste entre la ligera y el peso de los títulos ordena la página sin usar color.');
       scaleV();
       sync();
@@ -681,7 +681,7 @@
     win.addEventListener('change', () => { document.body.classList.toggle('win', win.checked); sync(); });
     const q0 = new URLSearchParams(location.search);
     if (q0.get('vista') === 'windows') { win.checked = true; document.body.classList.add('win'); }
-    apply(q0.get('titulos') || 'helvetica-medium');
+    apply(q0.get('titulos') || 'helvetica-regular');
     const rb = document.querySelector('[data-reticula]');
     rb.addEventListener('click', () => {
       const on = document.body.classList.toggle('reticula');
