@@ -4,6 +4,8 @@ Borrador v1 · 1 de diciembre de 2026 · Referencia: `referencias/estructura-ant
 
 ---
 
+> **Nota (2 dic 2026):** esta propuesta fue la base de la v1 a la v3. La v4 la retoma con tres páginas (Inicio, Deporte, Entretenimiento) y el papel de PRODI como ángulo: ver `docs/v4-narrativa.md`. La v3 visual está respaldada en `respaldo-v3/`.
+
 ## 1. Punto de partida
 
 **Qué tenía la estructura anterior (una sola página):**
@@ -85,7 +87,7 @@ Pie de página con la firma **"Un negocio de Grupo PRODI"** y enlace a grupoprod
 
 ## 6. Página tipo de cada marca (plantilla común)
 
-> **Decisión (1 dic 2026):** solo **Atlas FC** tiene página propia (`estilo/atlas.html`). Las demás marcas se resuelven **dentro del Inicio** con más contenido, y enlazan a su sitio oficial, para no repetir el trabajo de grupoprodi.com ni de los sitios de cada marca. La plantilla de abajo queda como referencia si en el futuro se suma otra página.
+> **Decisión (1 dic 2026):** solo **Atlas FC** tiene página propia (`respaldo-v3/atlas.html`). Las demás marcas se resuelven **dentro del Inicio** con más contenido, y enlazan a su sitio oficial, para no repetir el trabajo de grupoprodi.com ni de los sitios de cada marca. La plantilla de abajo queda como referencia si en el futuro se suma otra página.
 
 Hero con foto y logo → qué es (2 párrafos) → cifras de la marca → historia / línea del tiempo → infraestructura asociada (si aplica) → oportunidades de alianza con esa marca → galería → noticias de la marca → **botón al sitio oficial**.
 

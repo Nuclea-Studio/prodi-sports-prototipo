@@ -12,7 +12,7 @@ Estado: **benchmark completo, aún no se construye**.
 > - Menos efectos, mejor ejecutados.
 > - Dos familias tipográficas: titular condensado + Helvetica Neue.
 >
-> Referencia viva: `estilo/index.html` (dirección en uso) y `estilo/sistema.html` (sistema).
+> Referencia viva: `respaldo-v3/index.html` (dirección en uso) y `respaldo-v3/sistema.html` (sistema).
 
 > **v3 (1 dic 2026):** la propuesta v2 se sentía básica. La v3 agrega:
 > - un **hilo conductor de partículas 3D** (Three.js): balón al cargar → polvo en el hero → ícono de cada marca (estadio del Atlas tipo escaneo, pelota con costuras, bola de golf con tee, rueda de la fortuna, ecualizador, libro);

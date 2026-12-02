@@ -1,6 +1,6 @@
 # Página de marca — Atlas FC
 
-Prototipo: `estilo/atlas.html` · Se abre desde el Inicio (botón "Conoce al Atlas", pie y agenda).
+Prototipo: `respaldo-v3/atlas.html` · Se abre desde el Inicio (botón "Conoce al Atlas", pie y agenda).
 
 ## Recorrido por capítulos
 | # | Capítulo | Escena firma | Referencia |

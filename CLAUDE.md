@@ -26,8 +26,19 @@ Solo imágenes, sin código ni configuración:
 - Héroes con video: capa base inmediata con color + póster JPEG ligero (≤1600px, ~250 KB); `<video muted loop playsInline autoPlay preload="auto" poster>` con `src` directo; aparecer con opacidad solo cuando ya reproduce.
 - Videos H.264 MP4 con faststart, ~1080p, idealmente < 6 MB. Fotos pesadas: JPEG comprimido, nunca PNG original.
 
-## Elementos aprobados que se conservan
-- **Partículas 3D (Three.js)**, aprobadas por el usuario el 1 dic 2026. No quitarlas ni simplificarlas al agregar contenido:
-  - Inicio (`estilo/index.html`): esfera en la carga → polvo en el hero → figura por marca en la escena de marcas (estadio, pelota de béisbol, bola de golf, rueda de la fortuna, ecualizador, libro).
-  - Atlas (`estilo/atlas.html`): escudo armado con partículas en la carga y escaneo en nube de puntos del nuevo estadio.
-- Si un cambio toca la carga, el hero o la escena de marcas, verificar en el navegador que las partículas sigan funcionando.
+## Proceso actual: v4 por etapas (desde 2 dic 2026)
+El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo visual sin una base narrativa sólida.
+1. **Narrativa y copy** → wireframe en grises con notas (`v4/`, estrategia en `docs/v4-narrativa.md`). ← etapa actual
+2. Estructura visual (maqueta de baja fidelidad).
+3. Diseño (negro protagonista, color por marca).
+4. Movimiento (partículas del respaldo, video, transiciones).
+- No adelantar diseño ni animación en una etapa que no lo pide; cada etapa se aprueba antes de pasar a la siguiente.
+- Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento. No hay páginas por marca.
+- Ángulo de todo el texto: **el papel de PRODI** en cada marca (funda, incorpora, construye, opera), no lo que ya cuentan los sitios oficiales. Tono: el de grupoprodi.com con más pulso; "la emoción abre, PRODI explica".
+
+## Respaldo v3 y elementos aprobados
+- La v3 visual vive congelada en `respaldo-v3/` (etiqueta git `respaldo-v3-visual`), con catálogo de piezas en `respaldo-v3/LEEME.md`. No editarla ni borrarla.
+- **Partículas 3D (Three.js)**, aprobadas por el usuario el 1 dic 2026: se llevarán a la v4 en la etapa de movimiento, sin simplificarlas:
+  - `respaldo-v3/index.html`: esfera en la carga → polvo en el hero → figura por marca (estadio, pelota de béisbol, bola de golf, rueda de la fortuna, ecualizador, libro).
+  - `respaldo-v3/atlas.html`: escudo armado con partículas y escaneo en nube de puntos del nuevo estadio.
+- Al integrarlas, verificar en el navegador (pestaña al frente) que sigan funcionando.
