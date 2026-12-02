@@ -8,7 +8,7 @@
 
 :root {
   /* ---- Color base ---- */
-  --negro: #0a0a0a;        /* fondo principal (60 %) */
+  --negro: #0a0a0a;        /* fondo principal; negro neutro aprobado el 2 dic */
   --carbon: #141414;       /* tarjetas y superficies */
   --carbon-2: #1c1c1c;
   --linea: rgba(244, 245, 245, .12);
@@ -20,16 +20,24 @@
   --tinta-3: #6b7174;      /* etiquetas sobre blanco */
   --linea-clara: rgba(10, 10, 10, .12);
 
-  /* ---- Acento del grupo (solo detalles, como el amarillo de Twice) ---- */
-  --rojo: #f0384b;
+  /* ---- Rojo de la división (aprobado el 2 dic) ----
+     Sale del logo de PRODI Sports & Entertainment Group y lo comparten PRODI
+     y Atlas. Es el segundo color del sitio, después del negro: va en detalles
+     y, con sus variantes, también de fondo para alternar secciones.
+     Texto encima: blanco solo en tamaños grandes (4.4:1); en texto chico,
+     negro (4.5:1) o el rojo 700 con blanco (8:1). */
+  --rojo: #f2002a; --rojo-100: #feebe9; --rojo-300: #ff948d; --rojo-700: #a50019; --rojo-900: #4f0007;
+  --logo-gris: #c1c7e1;    /* gris lavanda del subtítulo del logo; solo en el logo */
 
-  /* ---- Color de marca (sale de cada logo) ---- */
-  --atlas: #e3001b;
-  --pericos: #00a54f;
-  --gira: #2563eb;
-  --aztlan: #e6007e;
-  --filiaz: #00a19a;
-  --acs: #ff6b5e;
+  /* ---- Color de marca, con claros y oscuros (100 · 300 · 500 · 700 · 900) ----
+     Escalas calculadas en OKLCH: mismo tono, luminosidad escalonada.
+     Los 300 se leen sobre negro (más de 8:1); los 700 y 900 llevan texto blanco. */
+  --atlas: var(--rojo);
+  --pericos: #00a54f; --pericos-100: #e4f6e7; --pericos-300: #89ce99; --pericos-700: #036a31; --pericos-900: #013013;
+  --gira: #2563eb; --gira-100: #e9f0fe; --gira-300: #81acff; --gira-700: #0738a6; --gira-900: #041f5f;
+  --aztlan: #9333ea; --aztlan-100: #f3edfe; --aztlan-300: #c296fe; --aztlan-700: #6300a6; --aztlan-900: #35025c;
+  --filiaz: #ec4899; --filiaz-100: #feeaf1; --filiaz-300: #fe9bc4; --filiaz-700: #9c105e; --filiaz-900: #4b002a;
+  --acs: #f26a67; --acs-100: #feebe9; --acs-300: #feaba5; --acs-700: #982c2e; --acs-900: #4a0b0e;
 
   /* ---- Retícula ---- */
   --cols: 12;
@@ -114,7 +122,7 @@
 .claro .t-etiqueta { color: var(--tinta-3); }
 .claro .t-display .g, .claro .t-1 .g, .claro .t-2 .g, .claro .t-3 .g { color: #8f969a; }
 
-/* Botón: caja de acento + texto (idea del botón con asterisco de Twice) */
+/* Botón: caja roja + texto (idea del botón con asterisco de Twice) */
 .boton { display: inline-flex; align-items: center; gap: 14px; font: 500 15px/1 var(--f-texto); color: inherit; text-decoration: none; }
 .boton .caja { width: 44px; height: 44px; display: grid; place-items: center; background: var(--rojo); color: var(--negro); font-size: 18px; }
 .boton.marca .caja { background: var(--c, var(--rojo)); }

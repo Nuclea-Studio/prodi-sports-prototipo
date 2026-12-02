@@ -15,10 +15,11 @@ Solo imágenes, sin código ni configuración:
 - `sitio/assets/logos/`: Atlas FC, Pericos de Puebla, Parque Aztlán, Gira de Golf Profesional Mexicana, FILIAZ, Así Como Suena.
 - `sitio/assets/historia/`: hitos 2017 (golf), 2018 (Pericos), 2020 (Aztlán), 2026 (Atlas).
 - `sitio/assets/marca/prodi-logo.svg`: logo del grupo, para firma "un negocio de Grupo PRODI".
+- `sitio/assets/marca/prodi-sports-entertainment.png`: logo de la división (entregado por el usuario el 2 dic, no viene del sitio PRODI). Rojo #F2002A.
 
 ## Identidad visual heredada (referencia)
 - Tipografía: 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif.
-- Color de la plataforma Deporte y Entretenimiento: `#F0384B`. Gris de texto secundario: `#ADB3B5`.
+- Color de la plataforma Deporte y Entretenimiento en grupoprodi.com: `#F0384B` (en este sitio se usa el rojo del logo de la división, `#F2002A`). Gris de texto secundario: `#ADB3B5`.
 - Otras plataformas (solo si se mencionan): Movilidad `#7CC6F2`, Energía `#FFB23F`, Destinos `#E2A673`.
 - Cifra pública: 4.87 millones de asistentes al año en la infraestructura deportiva y de entretenimiento.
 
@@ -30,7 +31,7 @@ Solo imágenes, sin código ni configuración:
 El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo visual sin una base narrativa sólida.
 1. **Narrativa y copy** → wireframe en grises con notas (`v4/wireframe/`, estrategia en `docs/v4-narrativa.md`). Pulida el 2 dic.
 2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia. ← etapa actual
-   - Punto 1 (estructura, tipografía y color; referencias Twice, grupoprodi.com y Palomino): hoja en `v4/diseno-base/`, tokens en `v4/diseno-base/base.css`, decisiones en `docs/v4-diseno-base.md`. En revisión. Tipografía aprobada (2 dic): títulos en Helvetica Neue Regular 400 y texto como grupoprodi.com (`.texto-grupo`); detalles sobre la marcha. En revisión: base de color, negro neutro o azul noche #171726 de grupoprodi.com (`?base=noche`). Faltan proporción, retícula y esqueleto.
+   - Punto 1 (estructura, tipografía y color; referencias Twice, grupoprodi.com y Palomino): hoja en `v4/diseno-base/`, tokens en `v4/diseno-base/base.css`, decisiones en `docs/v4-diseno-base.md`. En revisión. Tipografía aprobada (2 dic): títulos en Helvetica Neue Regular 400 y texto como grupoprodi.com (`.texto-grupo`); detalles sobre la marcha. Paleta aprobada (2 dic): negro neutro; rojo del logo #F2002A para PRODI y Atlas; verde Pericos, azul Gira, morado Aztlán, rosa FILIAZ y coral ACS #F26A67, con escalas 100–900. Faltan proporción, retícula y esqueleto.
 3. Fotos y video.
 4. Animaciones: simples y generales, y complejas (partículas del respaldo).
 5. Pulido final.

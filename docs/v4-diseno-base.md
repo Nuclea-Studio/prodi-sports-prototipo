@@ -123,50 +123,33 @@ Con los títulos en Regular, la propuesta original de texto se comparó con grup
 - Cifras ligeras y títulos grandes.
 - Cursiva solo en pies de foto.
 
-## 3. Color
+## 3. Color — paleta aprobada el 2 dic
 
-### Base — en revisión (2 dic)
+Dirección del usuario (2 dic), a partir del logo de la división: todavía no hay manual, pero la división de deportes es **más agresiva** que el grupo y seguramente tome sus colores para relacionarse con Atlas.
 
-Medido en grupoprodi.com a 1440 px: su fondo no es negro, es un **azul noche #171726** (body y la mayor parte de las secciones), con superficies #1A1B2C, tarjetas #2E3145 y secciones claras #F4F5F5 y #E9ECED. En la hoja, §3.1, un selector cambia toda la hoja entre las dos bases (`?base=noche`).
+- **Base: negro neutro #0A0A0A.** El azul noche #171726 de grupoprodi.com (medido en su sitio) queda como referencia en la hoja (`?base=noche`).
+- **Segundo color: el rojo del logo, #F2002A** (medido en el PNG del logo). Lo comparten PRODI y Atlas. Va en detalles y, con sus variantes, también de fondo para alternar secciones. Sustituye al rojo de plataforma #F0384B y al rojo Atlas #E3001B.
+- **Un color por marca**, cada uno con claros y oscuros:
 
-| | Negro neutro (recomendada) | Azul noche, como grupoprodi.com |
-|---|---|---|
-| Fondo | #0A0A0A | #171726 |
-| Superficie | #141414 | #1A1B2C (tarjetas #2E3145) |
-| Gris PRODI sobre el fondo | 9.3 : 1 | 8.3 : 1 |
-| Rojo PRODI sobre el fondo | 5.1 : 1 | 4.5 : 1 |
-| Azul Gira sobre el fondo | 3.8 : 1 | 3.4 : 1 |
+  | Color | Marca | 100 | 300 | 500 (base) | 700 | 900 | Texto sobre el 500 |
+  |---|---|---|---|---|---|---|---|
+  | Rojo | PRODI y Atlas | #FEEBE9 | #FF948D | **#F2002A** | #A50019 | #4F0007 | blanco solo grande (4.4:1); negro en chico (4.5:1) |
+  | Verde | Pericos | #E4F6E7 | #89CE99 | **#00A54F** | #036A31 | #013013 | negro (6.1:1) |
+  | Azul | Gira de Golf | #E9F0FE | #81ACFF | **#2563EB** | #0738A6 | #041F5F | blanco (5.2:1) |
+  | Morado | Aztlán | #F3EDFE | #C296FE | **#9333EA** | #6300A6 | #35025C | blanco (5.4:1) |
+  | Rosa | FILIAZ | #FEEAF1 | #FE9BC4 | **#EC4899** | #9C105E | #4B002A | negro (5.6:1) |
+  | Coral | Así Como Suena | #FEEBE9 | #FEABA5 | **#F26A67** | #982C2E | #4A0B0E | negro (6.6:1) |
 
-- **Por qué negro:** la tipografía, los grises y las etiquetas ya son los del grupo; el negro le da a la división su propio tono (el de Twice y Palomino) y hace que los colores de marca se vean más vivos. Fue también la dirección inicial: "negro protagonista".
-- **Por qué azul noche:** es el mismo criterio que llevó a Helvetica, lo más cercano a lo que el cliente ya tiene. El costo: los colores de marca pierden algo de fuerza, sobre todo el azul de la Gira.
-- En ambas bases, los blancos, grises, el rojo PRODI y los colores de marca no cambian.
-
-### Propuesta de paleta
-
-- **Base:**
-  - Negro #0A0A0A (60 %).
-  - Carbón #141414 para tarjetas.
-  - Blanco #F4F5F5 (20 %).
-  - Gris claro #CDD1D3 para intros.
-  - Gris PRODI #ADB3B5 para texto.
-  - Gris etiqueta #838889.
-- **Acento del grupo:** rojo PRODI #F0384B. Va solo en detalles (caja del botón, estado activo, subrayado), como el amarillo de Twice. Nunca de fondo.
-- **Marcas** (color tomado de cada logo):
-
-  | Marca | Color | Origen | Texto encima |
-  |---|---|---|---|
-  | Atlas | #E3001B | rojo del escudo | blanco |
-  | Pericos | #00A54F | verde del logo | negro |
-  | Gira | #2563EB | azul del logo, aclarado | blanco |
-  | Aztlán | #E6007E | magenta de la rueda | blanco |
-  | FILIAZ | #00A19A | turquesa de la F | negro |
-  | Así Como Suena | #FF6B5E | coral | negro |
-
-- **Proporción:** 60 % negro · 20 % blanco · 20 % color de marca. En la etapa de fotos y video, las imágenes llevarán buena parte de ese 20 %.
-- **Contraste:** todas las combinaciones de texto cumplen AA. Por ejemplo, gris PRODI sobre negro da 9.3:1 y blanco sobre rojo Atlas, 4.9:1. Los colores de marca que no alcanzan para texto chico sobre blanco (verde, turquesa, coral) solo se usan ahí en cifras grandes, barras o fondos.
+- **Cómo se calcularon:** en OKLCH, con el mismo matiz de la base y la luminosidad escalonada (100 ≈ 0.95, 300 a medio camino, 700 ≈ 0.45, 900 ≈ 0.27), recortando el croma hasta caber en sRGB. Los 300 se leen sobre negro (más de 8:1); los 700 y 900 llevan texto blanco (más de 6.8:1).
+- **Elegidos por nosotros:** el coral es el que indicó el usuario (#F26A67). El morado y el rosa son propuesta y se pueden ajustar: se eligieron para separarse del azul, del rojo y del coral.
+- **Cuidado:** el rojo claro (100 y 300) y el coral comparten matiz. Los claros del rojo, solo en PRODI y Atlas.
+- **Neutros:** blanco #F4F5F5, gris claro #CDD1D3, gris PRODI #ADB3B5 y gris etiqueta #838889, los de grupoprodi.com. El subtítulo del logo usa un gris lavanda, #C1C7E1, que se reserva para el logo.
+- **Logo:** `sitio/assets/marca/prodi-sports-entertainment.png` (726 × 189, fondo transparente), entregado por el usuario el 2 dic.
+- **Tokens:** `--rojo`, `--pericos`, `--gira`, `--aztlan`, `--filiaz`, `--acs`, cada uno con `-100`, `-300`, `-700` y `-900`, en `base.css`. `--atlas` apunta a `--rojo`.
+- **Proporción:** sigue en revisión, es la siguiente decisión. Con el rojo como segundo color, el reparto de 60 % negro, 20 % blanco y 20 % de marca se replantea.
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. En revisión: la base de color (negro neutro o azul noche de grupoprodi.com). Después: proporción, retícula y esqueleto.
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. Paleta **aprobada el 2 dic**: negro, rojo del logo para PRODI y Atlas, y un color por marca con claros y oscuros. Siguiente: proporción; después, retícula y esqueleto.
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.

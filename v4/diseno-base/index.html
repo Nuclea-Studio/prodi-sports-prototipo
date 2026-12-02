@@ -246,6 +246,23 @@
   .accent .tabs span:first-child { color: var(--blanco); box-shadow: 0 2px 0 var(--rojo); padding-bottom: 6px; }
   @media (max-width: 860px) { .accent .chip-r { grid-column: 1 / span 6; } .accent .uses { grid-column: 1 / -1; } }
 
+  .logo-r { grid-column: 1 / span 5; display: grid; gap: 18px; align-content: start; }
+  .logo-r .lg { background: #000; outline: 1px solid var(--linea); padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px); }
+  .logo-r img { display: block; width: 100%; height: auto; }
+  .accent .uses.u2 { grid-column: 7 / -1; }
+  .alt { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4px; padding: 0 !important; border-top: 0 !important; }
+  .alt div { min-height: 150px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; font-size: 12px; }
+  .alt div b { font-family: var(--f-titulo); font-weight: var(--w-titulo, 400); font-size: clamp(28px, 2.6vw, 40px); letter-spacing: var(--ls-2, -.035em); line-height: 1; }
+  @media (max-width: 860px) { .logo-r, .accent .uses.u2 { grid-column: 1 / -1; } .alt { grid-template-columns: 1fr 1fr; } .alt div:first-child { grid-column: 1 / -1; } }
+  .ramps { grid-column: 1 / -1; display: grid; gap: 4px; }
+  .ramps .rr { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; }
+  .ramps .rn { display: flex; flex-direction: column; justify-content: center; font-size: 13px; color: var(--gris); }
+  .ramps .rn b { color: var(--blanco); font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+  .ramps .rc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .ramps .rc i { font-style: normal; min-height: 84px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; font: 500 11px/1.2 ui-monospace, Menlo, monospace; }
+  .ramps .rc i b { font: 500 13px/1 var(--f-texto); }
+  .ramps .rc i.base { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+  @media (max-width: 760px) { .ramps .rr { grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; } .ramps .rc i { min-height: 64px; padding: 8px; font-size: 9px; } .ramps .rc i b { font-size: 11px; } }
   .brands { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
   .brand { background: var(--c); color: var(--on); min-height: 330px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
   .brand img { height: 64px; width: auto; max-width: 100%; object-fit: contain; object-position: left; filter: brightness(0) invert(1); margin-bottom: auto; }
@@ -575,14 +592,14 @@
 <section class="sec" id="color" style="padding-top:0">
   <div class="grid">
     <div class="head"><span class="t-etiqueta"><b>03</b> · Color</span></div>
-    <h2 class="t-2 full" data-bn="Azul noche, como el grupo,<br><span class=&quot;g&quot;>color de marca.</span>">Negro protagonista,<br><span class="g">color de marca.</span></h2>
+    <h2 class="t-2 full">Negro y rojo,<br><span class="g">y un color por marca.</span></h2>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.1 Base</span><p class="t-chico">En revisión. grupoprodi.com no usa negro: su fondo es un azul noche, #171726, medido en su sitio. Compara las dos bases; toda la hoja cambia. Los blancos y grises son los del grupo en ambas.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.1 Base</span><p class="t-chico">Aprobada: negro neutro. La división es más agresiva que el grupo y se relaciona con Atlas, rojinegro. Los blancos y grises son los de grupoprodi.com; su azul noche, #171726, queda como referencia.</p></div>
     <div class="switch" role="group" aria-label="Color de base">
       <span class="lab"><b>Base</b>Fondo principal</span>
       <div class="grp">
-        <button type="button" data-base="negro" aria-pressed="true">Negro neutro <small>recomendada</small></button>
-        <button type="button" data-base="noche" aria-pressed="false">Azul noche, como grupoprodi.com</button>
+        <button type="button" data-base="negro" aria-pressed="true">Negro neutro <small>aprobada</small></button>
+        <button type="button" data-base="noche" aria-pressed="false">Azul noche de grupoprodi.com <small>referencia</small></button>
       </div>
     </div>
     <div class="sw">
@@ -594,39 +611,60 @@
       <div style="background:var(--gris-etiqueta);color:var(--negro)"><b>Gris etiqueta</b><div><code>#838889</code><span>Etiquetas y metadatos.</span></div></div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.2 Acento del grupo</span><p class="t-chico">El rojo de la plataforma Deporte y Entretenimiento de PRODI se usa como Twice usa su amarillo: poco y en detalles.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.2 El rojo de la división</span><p class="t-chico">Sale del logo de PRODI Sports &amp; Entertainment Group y lo comparten PRODI y Atlas. Es el segundo color del sitio, después del negro: va en detalles y, con sus variantes, también de fondo para alternar secciones.</p></div>
     <div class="accent">
-      <div class="chip-r"><b>Rojo PRODI</b><div><code style="font:500 12px/1 ui-monospace,Menlo,monospace">#F0384B</code><p style="margin:8px 0 0;font-size:13px">Caja del botón, estado activo y subrayado.</p></div></div>
-      <div class="uses">
+      <div class="logo-r">
+        <div class="lg"><img src="../../sitio/assets/marca/prodi-sports-entertainment.png" alt="PRODI Sports &amp; Entertainment Group"></div>
+        <span class="t-etiqueta">Logo de la división · rojo #F2002A · subtítulo en gris lavanda #C1C7E1</span>
+      </div>
+      <div class="uses u2">
         <div class="demo-row"><a class="boton" href="#"><span class="caja">→</span><span>Solicita la presentación comercial</span></a><a class="boton" href="#"><span class="caja">↗</span><span>Sitio oficial</span></a></div>
         <div class="demo-row"><div class="tabs"><span>Deporte</span><span>Entretenimiento</span><span>Alianzas</span><span>Contacto</span></div></div>
-        <p class="t-chico">Nunca como fondo de sección ni en texto largo. Cuando una sección es de una marca, el detalle toma el color de esa marca.</p>
+        <div class="demo-row alt">
+          <div style="background:var(--rojo)"><span class="t-etiqueta" style="color:#fff">500 · apertura</span><b>Ciento diez años.</b></div>
+          <div style="background:var(--rojo-700)"><span class="t-etiqueta" style="color:#fff">700</span><b>2030</b></div>
+          <div style="background:var(--rojo-900)"><span class="t-etiqueta" style="color:var(--rojo-300)">900</span><b>40,000</b></div>
+        </div>
+        <p class="t-chico">Detalles: caja del botón, estado activo y subrayado. Fondos: el 500 en aperturas y momentos de impacto; el 700 y el 900 para alternar sin cansar. Texto chico sobre el 500, en negro; en blanco, solo sobre el 700 o el 900.</p>
       </div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.3 Color de marca</span><p class="t-chico">Cada color sale del logo de su marca, ajustado para que se vea vivo sobre el fondo oscuro. Solo aparece en el capítulo o la tarjeta de esa marca.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.3 Color de marca</span><p class="t-chico">Un color por marca, cada uno con sus claros y oscuros. Atlas comparte el rojo de la división. Solo aparecen en el capítulo o la tarjeta de su marca.</p></div>
     <div class="brands">
-      <div class="brand" style="--c:var(--atlas);--on:#fff"><img src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC"><b>Atlas FC</b><code>#E3001B</code><span>Rojo del escudo rojinegro. Texto en blanco.</span></div>
+      <div class="brand" style="--c:var(--atlas);--on:#fff"><img src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC"><b>Atlas FC</b><code>#F2002A</code><span>Comparte el rojo de la división: Atlas y PRODI, rojinegros. Texto en blanco.</span></div>
       <div class="brand dk" style="--c:var(--pericos);--on:#0a0a0a"><img src="../../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla"><b>Pericos de Puebla</b><code>#00A54F</code><span>Verde del logo, más luminoso. Texto en negro.</span></div>
       <div class="brand" style="--c:var(--gira);--on:#fff"><img src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana"><b>Gira de Golf</b><code>#2563EB</code><span>Azul del logo, más claro para leerse sobre el fondo oscuro. Texto en blanco.</span></div>
-      <div class="brand" style="--c:var(--aztlan);--on:#fff"><img src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano"><b>Aztlán</b><code>#E6007E</code><span>Magenta de la rueda de la fortuna del logo. Texto en blanco.</span></div>
-      <div class="brand dk" style="--c:var(--filiaz);--on:#0a0a0a"><img src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ"><b>FILIAZ</b><code>#00A19A</code><span>Turquesa de la F del logo. Texto en negro.</span></div>
-      <div class="brand dk" style="--c:var(--acs);--on:#0a0a0a"><img src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena"><b>Así Como Suena</b><code>#FF6B5E</code><span>Coral del logo. Texto en negro.</span></div>
+      <div class="brand" style="--c:var(--aztlan);--on:#fff"><img src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano"><b>Aztlán</b><code>#9333EA</code><span>Morado. Texto en blanco.</span></div>
+      <div class="brand dk" style="--c:var(--filiaz);--on:#0a0a0a"><img src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ"><b>FILIAZ</b><code>#EC4899</code><span>Rosa. Texto en negro.</span></div>
+      <div class="brand dk" style="--c:var(--acs);--on:#0a0a0a"><img src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena"><b>Así Como Suena</b><code>#F26A67</code><span>Coral original del podcast. Texto en negro.</span></div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.4 Proporción</span><p class="t-chico">Como se acordó al inicio: negro protagonista, blanco en partes y color solo de cada marca. En esta etapa el color sale de los capítulos de marca; en la de fotos y video, las imágenes llevarán buena parte de ese 20 %.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.4 Claros y oscuros</span><p class="t-chico">Cinco tonos por color, calculados con el mismo matiz y la luminosidad escalonada. Los 300 se leen sobre negro; los 700 y 900 son fondos con texto blanco. El rojo claro y el coral son vecinos: los claros del rojo, solo en PRODI y Atlas.</p></div>
+    <div class="ramps">
+      <div class="rr"><span class="rn"><b>Rojo</b>PRODI y Atlas</span><div class="rc"><i style="background:#FEEBE9;color:#0a0a0a"><b>100</b>#FEEBE9</i><i style="background:#FF948D;color:#0a0a0a"><b>300</b>#FF948D</i><i class="base" style="background:#F2002A;color:#fff"><b>500 · base</b>#F2002A</i><i style="background:#A50019;color:#fff"><b>700</b>#A50019</i><i style="background:#4F0007;color:#fff"><b>900</b>#4F0007</i></div></div>
+      <div class="rr"><span class="rn"><b>Verde</b>Pericos de Puebla</span><div class="rc"><i style="background:#E4F6E7;color:#0a0a0a"><b>100</b>#E4F6E7</i><i style="background:#89CE99;color:#0a0a0a"><b>300</b>#89CE99</i><i class="base" style="background:#00A54F;color:#0a0a0a"><b>500 · base</b>#00A54F</i><i style="background:#036A31;color:#fff"><b>700</b>#036A31</i><i style="background:#013013;color:#fff"><b>900</b>#013013</i></div></div>
+      <div class="rr"><span class="rn"><b>Azul</b>Gira de Golf</span><div class="rc"><i style="background:#E9F0FE;color:#0a0a0a"><b>100</b>#E9F0FE</i><i style="background:#81ACFF;color:#0a0a0a"><b>300</b>#81ACFF</i><i class="base" style="background:#2563EB;color:#fff"><b>500 · base</b>#2563EB</i><i style="background:#0738A6;color:#fff"><b>700</b>#0738A6</i><i style="background:#041F5F;color:#fff"><b>900</b>#041F5F</i></div></div>
+      <div class="rr"><span class="rn"><b>Morado</b>Aztlán</span><div class="rc"><i style="background:#F3EDFE;color:#0a0a0a"><b>100</b>#F3EDFE</i><i style="background:#C296FE;color:#0a0a0a"><b>300</b>#C296FE</i><i class="base" style="background:#9333EA;color:#fff"><b>500 · base</b>#9333EA</i><i style="background:#6300A6;color:#fff"><b>700</b>#6300A6</i><i style="background:#35025C;color:#fff"><b>900</b>#35025C</i></div></div>
+      <div class="rr"><span class="rn"><b>Rosa</b>FILIAZ</span><div class="rc"><i style="background:#FEEAF1;color:#0a0a0a"><b>100</b>#FEEAF1</i><i style="background:#FE9BC4;color:#0a0a0a"><b>300</b>#FE9BC4</i><i class="base" style="background:#EC4899;color:#0a0a0a"><b>500 · base</b>#EC4899</i><i style="background:#9C105E;color:#fff"><b>700</b>#9C105E</i><i style="background:#4B002A;color:#fff"><b>900</b>#4B002A</i></div></div>
+      <div class="rr"><span class="rn"><b>Coral</b>Así Como Suena</span><div class="rc"><i style="background:#FEEBE9;color:#0a0a0a"><b>100</b>#FEEBE9</i><i style="background:#FEABA5;color:#0a0a0a"><b>300</b>#FEABA5</i><i class="base" style="background:#F26A67;color:#0a0a0a"><b>500 · base</b>#F26A67</i><i style="background:#982C2E;color:#fff"><b>700</b>#982C2E</i><i style="background:#4A0B0E;color:#fff"><b>900</b>#4A0B0E</i></div></div>
+    </div>
+
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.5 Proporción</span><p class="t-chico">Como se acordó al inicio: negro protagonista, blanco en partes y color solo de cada marca. En esta etapa el color sale de los capítulos de marca; en la de fotos y video, las imágenes llevarán buena parte de ese 20 %.</p></div>
     <div class="ratio"><div class="n"><span data-bn="Azul noche y superficies">Negro y carbón</span><b>60 %</b></div><div class="b"><span>Blanco</span><b>20 %</b></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="ratio-l"><span>Fondos, tarjetas, apertura</span><span>Pausas y pie</span><span>Marcas: capítulos, cifras y fotos</span></div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.5 Contraste</span><p class="t-chico">Las combinaciones que usa el sistema cumplen el nivel AA de lectura. Donde un color de marca no alcanza para texto chico, solo se usa en cifras grandes, barras o fondos.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.6 Contraste</span><p class="t-chico">Las combinaciones que usa el sistema cumplen el nivel AA de lectura. El rojo 500 con texto blanco queda justo debajo (4.4 : 1): blanco solo en títulos y cifras grandes; en texto chico, negro o el rojo 700.</p></div>
     <div class="contrast">
       <div style="background:var(--negro);outline:1px solid var(--linea);color:var(--gris)"><b data-bn="8.3 : 1">9.3 : 1</b><span data-bn="Gris PRODI sobre azul noche · texto corrido">Gris PRODI sobre negro · texto corrido</span></div>
-      <div style="background:var(--atlas);color:#fff"><b>4.9 : 1</b><span>Blanco sobre rojo Atlas</span></div>
+      <div style="background:var(--rojo);color:#fff"><b>4.4 : 1</b><span>Blanco sobre rojo · solo texto grande</span></div>
+      <div style="background:var(--rojo);color:#0a0a0a"><b>4.5 : 1</b><span>Negro sobre rojo · texto chico</span></div>
+      <div style="background:var(--rojo-700);color:#fff"><b>8.0 : 1</b><span>Blanco sobre rojo 700</span></div>
       <div style="background:var(--pericos);color:#0a0a0a"><b>6.1 : 1</b><span>Negro sobre verde Pericos</span></div>
       <div style="background:var(--gira);color:#fff"><b>5.2 : 1</b><span>Blanco sobre azul Gira</span></div>
-      <div style="background:var(--aztlan);color:#fff"><b>4.5 : 1</b><span>Blanco sobre magenta Aztlán</span></div>
-      <div style="background:var(--filiaz);color:#0a0a0a"><b>6.2 : 1</b><span>Negro sobre turquesa FILIAZ</span></div>
-      <div style="background:var(--acs);color:#0a0a0a"><b>7.1 : 1</b><span>Negro sobre coral Así Como Suena</span></div>
+      <div style="background:var(--aztlan);color:#fff"><b>5.4 : 1</b><span>Blanco sobre morado Aztlán</span></div>
+      <div style="background:var(--filiaz);color:#0a0a0a"><b>5.6 : 1</b><span>Negro sobre rosa FILIAZ</span></div>
+      <div style="background:var(--acs);color:#0a0a0a"><b>6.6 : 1</b><span>Negro sobre coral Así Como Suena</span></div>
+      <div style="background:#0a0a0a;outline:1px solid var(--linea);color:var(--rojo-300)"><b>9.3 : 1</b><span>Rojo 300 sobre negro · texto de acento</span></div>
       <div style="background:var(--blanco);color:var(--tinta-2)"><b>6.5 : 1</b><span>Gris oscuro sobre blanco · texto en secciones claras</span></div>
     </div>
   </div>
@@ -642,7 +680,7 @@
       <li><h4>Esqueleto y tonos</h4><p>Siete módulos y el tono de cada sección en las tres páginas; todas cierran en blanco.</p><span class="st">Propuesta</span></li>
       <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue Regular (400) en frase normal, tracking de −0.025 a −0.045 em: los títulos de grupoprodi.com. La jerarquía la dan el tamaño y el tracking cerrado.</p><span class="st ok">Aprobada · 2 dic</span></li>
       <li><h4>Tipografía de texto</h4><p>Como grupoprodi.com: Helvetica Neue en regular y medium, sin ligera, cuerpo de hasta 18 px y etiquetas en Inter. Los detalles se pulen sobre la marcha.</p><span class="st ok">Aprobada · 2 dic</span></li>
-      <li><h4>Paleta</h4><p>Base: negro neutro #0A0A0A (recomendada) o el azul noche #171726 de grupoprodi.com. En ambas: blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st rev">En revisión</span></li>
+      <li><h4>Paleta</h4><p>Negro neutro de base. Segundo color: el rojo del logo, #F2002A, compartido por PRODI y Atlas. Por marca: verde Pericos, azul Gira, morado Aztlán, rosa FILIAZ y coral Así Como Suena, cada uno con claros y oscuros.</p><span class="st ok">Aprobada · 2 dic</span></li>
       <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
     </ol>
   </div>
