@@ -5,6 +5,15 @@ Estado: **benchmark completo, aún no se construye**.
 
 > Son referencias de **lenguaje y técnica**, no de contenido: no se copian textos, imágenes, modelos 3D ni código de esos sitios. Todo se produce con material propio de las marcas.
 
+> **Actualización v2 (1 dic 2026) — manda sobre la §5:** las referencias son inspiración, no reglas. Tras revisar la hoja de estilo v1, la dirección quedó así:
+> - **Negro protagonista** (`#050505`, ~70 %).
+> - **Blanco cálido como pausa** (`#F3F2EE`, ~20 %): datos, negocio y prensa.
+> - **Color solo de cada marca** (~10 %): la división no tiene color propio.
+> - Menos efectos, mejor ejecutados.
+> - Dos familias tipográficas: titular condensado + Helvetica Neue.
+>
+> Referencia viva: `estilo/index.html` (dirección en uso) y `estilo/sistema.html` (sistema).
+
 ---
 
 ## 1. Dirección general (lo que pide el benchmark)
