@@ -96,9 +96,9 @@ Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo
 | Etiqueta | 11 px | — | +0.14 em |
 | Cifra | 56–104 px | 0.9 | −0.04 em |
 
-### Tipografía de texto — en revisión (2 dic)
+### Tipografía de texto — aprobada el 2 dic (ajuste como grupoprodi.com)
 
-Con los títulos en Regular, la propuesta original de texto se comparó con grupoprodi.com, medido en su sitio a 1440 px. En la hoja, §2.3, hay un selector entre las dos opciones (`?texto=grupo` muestra el ajuste).
+Con los títulos en Regular, la propuesta original de texto se comparó con grupoprodi.com, medido en su sitio a 1440 px. El usuario aprobó la tipografía ("ya están bien") y pidió pulir los detalles sobre la marcha. Se tomó el ajuste como grupoprodi.com, que era la opción recomendada y la que estaba en pantalla. En la hoja, §2.3, el ajuste es el valor por defecto; `?texto=original` muestra la propuesta original.
 
 | Estilo | Propuesta original | grupoprodi.com, medido | Ajuste propuesto |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Con los títulos en Regular, la propuesta original de texto se comparó con grup
 
 - **Recomendación:** el ajuste. Con títulos en Regular, la ligera agregaba un tercer peso que grupoprodi.com no usa, y la Frase se confundía con el Título 3. El ajuste deja dos pesos y separa la Frase por interlineado: se lee como párrafo grande, no como título.
 - **Lo que se pierde:** el contraste de la ligera en intros y cifras, que venía de Palomino.
-- **Tokens:** clase `.texto-grupo` en `base.css`. Si se aprueba, pasa a ser el valor por defecto.
+- **Tokens:** clase `.texto-grupo` en `base.css`. Al aplicar el diseño a las páginas, los valores aprobados de títulos y texto pasan a ser los de por defecto en `base.css`.
 
 **Reglas** (camino B):
 - Títulos en frase normal, con dos tonos como máximo.
@@ -124,6 +124,24 @@ Con los títulos en Regular, la propuesta original de texto se comparó con grup
 - Cursiva solo en pies de foto.
 
 ## 3. Color
+
+### Base — en revisión (2 dic)
+
+Medido en grupoprodi.com a 1440 px: su fondo no es negro, es un **azul noche #171726** (body y la mayor parte de las secciones), con superficies #1A1B2C, tarjetas #2E3145 y secciones claras #F4F5F5 y #E9ECED. En la hoja, §3.1, un selector cambia toda la hoja entre las dos bases (`?base=noche`).
+
+| | Negro neutro (recomendada) | Azul noche, como grupoprodi.com |
+|---|---|---|
+| Fondo | #0A0A0A | #171726 |
+| Superficie | #141414 | #1A1B2C (tarjetas #2E3145) |
+| Gris PRODI sobre el fondo | 9.3 : 1 | 8.3 : 1 |
+| Rojo PRODI sobre el fondo | 5.1 : 1 | 4.5 : 1 |
+| Azul Gira sobre el fondo | 3.8 : 1 | 3.4 : 1 |
+
+- **Por qué negro:** la tipografía, los grises y las etiquetas ya son los del grupo; el negro le da a la división su propio tono (el de Twice y Palomino) y hace que los colores de marca se vean más vivos. Fue también la dirección inicial: "negro protagonista".
+- **Por qué azul noche:** es el mismo criterio que llevó a Helvetica, lo más cercano a lo que el cliente ya tiene. El costo: los colores de marca pierden algo de fuerza, sobre todo el azul de la Gira.
+- En ambas bases, los blancos, grises, el rojo PRODI y los colores de marca no cambian.
+
+### Propuesta de paleta
 
 - **Base:**
   - Negro #0A0A0A (60 %).
@@ -149,6 +167,6 @@ Con los títulos en Regular, la propuesta original de texto se comparó con grup
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Títulos: **aprobados el 2 dic**, Helvetica Neue Regular (400) en frase normal, como grupoprodi.com. Siguiente decisión, en revisión: la tipografía de texto (propuesta original o ajuste como grupoprodi.com).
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. En revisión: la base de color (negro neutro o azul noche de grupoprodi.com). Después: proporción, retícula y esqueleto.
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.

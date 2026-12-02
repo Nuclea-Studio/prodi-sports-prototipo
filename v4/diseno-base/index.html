@@ -27,6 +27,9 @@
     --lh-d: .98; --lh-1: 1; --lh-2: 1.02; --lh-3: 1.08; --ls-d: -.03em; --ls-1: -.025em; --ls-2: -.02em; --ls-3: -.01em; }
   body.titulos-helvetica { --fs-sample: clamp(56px, 10vw, 168px); }
   body[data-fuente="helvetica-mayus"] { --fs-sample: clamp(44px, 7vw, 116px); }
+  /* Base de color: azul noche de grupoprodi.com (comparador). Medido en su sitio:
+     fondo #171726, superficies #1A1B2C y tarjetas #2E3145 */
+  body.base-noche { --negro: #171726; --carbon: #1a1b2c; --carbon-2: #2e3145; --hondo: #10101c; --barra: rgba(23, 23, 38, .86); }
   /* Comparación de la tipografía de texto */
   .cmp { grid-column: 1 / -1; border-top: 1px solid var(--linea); margin-top: 6px; }
   .cmp > div { display: grid; grid-template-columns: 160px repeat(2, minmax(0, 1fr)); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--linea); font-size: 13px; line-height: 1.5; color: var(--gris); }
@@ -51,7 +54,7 @@
   body.win.titulos-helvetica, body.win[data-fuente^="helvetica"] { --f-titulo: 'Inter Tight', Arial, sans-serif; }
 
   /* Barra de la hoja */
-  .bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; height: 56px; padding: 0 var(--m); background: rgba(10,10,10,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+  .bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 22px; height: 56px; padding: 0 var(--m); background: var(--barra, rgba(10,10,10,.86)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
   .bar b { font: 500 13px/1 var(--f-texto); }
   .bar nav { display: flex; gap: 18px; margin-left: auto; }
   .bar nav a { text-decoration: none; font-size: 13px; color: var(--gris); }
@@ -205,7 +208,7 @@
   @media (max-width: 860px) { .rules { grid-template-columns: 1fr; } }
 
   /* Muestra en contexto */
-  .sample { grid-column: 1 / -1; background: #000; border: 1px solid var(--linea); padding: clamp(24px, 3vw, 48px); }
+  .sample { grid-column: 1 / -1; background: var(--hondo, #000); border: 1px solid var(--linea); padding: clamp(24px, 3vw, 48px); }
   .sample .top { display: flex; justify-content: space-between; gap: 16px; }
   .sample .t-display { margin-top: clamp(60px, 7vw, 120px); font-size: var(--fs-sample, clamp(64px, 11.5vw, 200px)); }
   .sample .low { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 28px; margin-top: 32px; align-items: end; }
@@ -256,7 +259,7 @@
   .ratio { grid-column: 1 / -1; display: flex; height: 120px; }
   .ratio div { display: flex; flex-direction: column; justify-content: space-between; padding: 14px; font-size: 13px; }
   .ratio b { font: 300 clamp(28px, 3vw, 44px)/1 var(--f-texto); letter-spacing: -.03em; }
-  .ratio .n { flex: 60; background: #000; outline: 1px solid var(--linea); }
+  .ratio .n { flex: 60; background: var(--hondo, #000); outline: 1px solid var(--linea); }
   .ratio .b { flex: 20; background: var(--blanco); color: var(--negro); }
   .ratio .c { flex: 20; display: grid; grid-template-columns: repeat(6, 1fr); padding: 0; }
   .ratio .c i:nth-child(1) { background: var(--atlas); } .ratio .c i:nth-child(2) { background: var(--pericos); } .ratio .c i:nth-child(3) { background: var(--gira); }
@@ -284,7 +287,7 @@
   .foot .grid > * { grid-column: 1 / -1; }
 </style>
 </head>
-<body data-fuente="helvetica-regular" class="titulos-helvetica titulos-regular">
+<body data-fuente="helvetica-regular" class="titulos-helvetica titulos-regular texto-grupo">
 
 <div class="overlay" aria-hidden="true"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 
@@ -383,7 +386,7 @@
         <h4><span>E</span>Lista</h4><p>Filas con índice, título, texto y marcas. Para la tesis "Es…", el ciclo y las alianzas.</p><span class="from">Twice</span>
       </div>
       <div class="mod">
-        <div class="pic" style="grid-template-columns:5fr 7fr;background:#0a0a0a"><i class="br" style="opacity:.85"></i><div style="display:flex;flex-direction:column;gap:6px;padding-top:4px"><i style="height:6px;width:40%;background:var(--atlas)"></i><i class="tt" style="height:26px"></i><i style="height:6px;width:85%"></i><i style="height:6px;width:70%"></i><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px"><i style="height:16px"></i><i style="height:16px"></i></div></div></div>
+        <div class="pic" style="grid-template-columns:5fr 7fr;background:var(--negro)"><i class="br" style="opacity:.85"></i><div style="display:flex;flex-direction:column;gap:6px;padding-top:4px"><i style="height:6px;width:40%;background:var(--atlas)"></i><i class="tt" style="height:26px"></i><i style="height:6px;width:85%"></i><i style="height:6px;width:70%"></i><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px"><i style="height:16px"></i><i style="height:16px"></i></div></div></div>
         <h4><span>F</span>Capítulo de marca</h4><p>Imagen a 5 columnas y contenido a 7, con el color de la marca. Puede ir a color completo.</p><span class="from">Propio · Palomino</span>
       </div>
       <div class="mod">
@@ -440,7 +443,7 @@
         </ol>
       </div>
     </div>
-    <div class="legend"><span><i style="background:#0a0a0a"></i>Negro</span><span><i style="background:#fff"></i>Blanco</span><span><i style="background:var(--atlas)"></i>Color de marca completo</span><span><i style="background:#0a0a0a;box-shadow:inset 3px 0 0 var(--pericos)"></i>Negro o blanco con acento de marca</span></div>
+    <div class="legend"><span><i style="background:var(--negro)"></i><span data-bn="Azul noche">Negro</span></span><span><i style="background:#fff"></i>Blanco</span><span><i style="background:var(--atlas)"></i>Color de marca completo</span><span><i style="background:#0a0a0a;box-shadow:inset 3px 0 0 var(--pericos)"></i>Negro o blanco con acento de marca</span></div>
   </div>
 </section>
 
@@ -506,12 +509,12 @@
       <p class="t-chico" data-fnote2>Si se quiere exactamente la de Twice, Formula Condensed se puede licenciar para producción; el sistema funciona igual.</p>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)" id="texto"><span class="t-3">2.3 La tipografía de texto</span><p class="t-chico">En revisión. Con los títulos en Regular, comparamos la propuesta original con lo que usa grupoprodi.com, medido en su sitio a 1440 px. Cambia de opción y toda la hoja se actualiza.</p></div>
+    <div class="sub" style="border-color:var(--linea)" id="texto"><span class="t-3">2.3 La tipografía de texto</span><p class="t-chico">Aprobada: el ajuste como grupoprodi.com, medido en su sitio a 1440 px. Los detalles se pulen sobre la marcha. La propuesta original queda como referencia.</p></div>
     <div class="switch" role="group" aria-label="Tipografía de texto">
       <span class="lab"><b>Texto</b>Helvetica Neue</span>
       <div class="grp">
-        <button type="button" data-texto="original" aria-pressed="true">Propuesta original</button>
-        <button type="button" data-texto="grupo" aria-pressed="false">Como grupoprodi.com <small>recomendada</small></button>
+        <button type="button" data-texto="grupo" aria-pressed="true">Como grupoprodi.com <small>aprobada</small></button>
+        <button type="button" data-texto="original" aria-pressed="false">Propuesta original</button>
       </div>
     </div>
     <div class="cmp">
@@ -572,14 +575,21 @@
 <section class="sec" id="color" style="padding-top:0">
   <div class="grid">
     <div class="head"><span class="t-etiqueta"><b>03</b> · Color</span></div>
-    <h2 class="t-2 full">Negro protagonista,<br><span class="g">color de marca.</span></h2>
+    <h2 class="t-2 full" data-bn="Azul noche, como el grupo,<br><span class=&quot;g&quot;>color de marca.</span>">Negro protagonista,<br><span class="g">color de marca.</span></h2>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.1 Base</span><p class="t-chico">Negro neutro, para que los colores de las marcas se vean vivos. Los blancos y grises son los de grupoprodi.com, para que el sitio se sienta de la misma familia.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.1 Base</span><p class="t-chico">En revisión. grupoprodi.com no usa negro: su fondo es un azul noche, #171726, medido en su sitio. Compara las dos bases; toda la hoja cambia. Los blancos y grises son los del grupo en ambas.</p></div>
+    <div class="switch" role="group" aria-label="Color de base">
+      <span class="lab"><b>Base</b>Fondo principal</span>
+      <div class="grp">
+        <button type="button" data-base="negro" aria-pressed="true">Negro neutro <small>recomendada</small></button>
+        <button type="button" data-base="noche" aria-pressed="false">Azul noche, como grupoprodi.com</button>
+      </div>
+    </div>
     <div class="sw">
-      <div class="wide" style="background:#0a0a0a;outline:1px solid var(--linea)"><b>Negro</b><div><code>#0A0A0A</code><span>Fondo principal. Cerca del 60 % del sitio.</span></div></div>
-      <div style="background:#141414"><b>Carbón</b><div><code>#141414</code><span>Tarjetas, cifras y superficies.</span></div></div>
+      <div class="wide" style="background:var(--negro);outline:1px solid var(--linea)"><b data-bn="Azul noche">Negro</b><div><code data-bn="#171726">#0A0A0A</code><span data-bn="Fondo principal de grupoprodi.com. Cerca del 60 % del sitio.">Fondo principal. Cerca del 60 % del sitio.</span></div></div>
+      <div style="background:var(--carbon)"><b data-bn="Superficie">Carbón</b><div><code data-bn="#1A1B2C">#141414</code><span>Tarjetas, cifras y superficies.</span></div></div>
       <div style="background:var(--blanco);color:var(--negro)"><b>Blanco</b><div><code>#F4F5F5</code><span>Títulos y secciones claras.</span></div></div>
-      <div style="background:var(--gris-claro);color:var(--negro)"><b>Gris claro</b><div><code>#CDD1D3</code><span>Intros sobre negro.</span></div></div>
+      <div style="background:var(--gris-claro);color:var(--negro)"><b>Gris claro</b><div><code>#CDD1D3</code><span>Intros sobre el fondo.</span></div></div>
       <div style="background:var(--gris);color:var(--negro)"><b>Gris PRODI</b><div><code>#ADB3B5</code><span>Texto corrido y segundo tono de títulos.</span></div></div>
       <div style="background:var(--gris-etiqueta);color:var(--negro)"><b>Gris etiqueta</b><div><code>#838889</code><span>Etiquetas y metadatos.</span></div></div>
     </div>
@@ -594,23 +604,23 @@
       </div>
     </div>
 
-    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.3 Color de marca</span><p class="t-chico">Cada color sale del logo de su marca, ajustado para que se vea vivo sobre negro. Solo aparece en el capítulo o la tarjeta de esa marca.</p></div>
+    <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.3 Color de marca</span><p class="t-chico">Cada color sale del logo de su marca, ajustado para que se vea vivo sobre el fondo oscuro. Solo aparece en el capítulo o la tarjeta de esa marca.</p></div>
     <div class="brands">
       <div class="brand" style="--c:var(--atlas);--on:#fff"><img src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC"><b>Atlas FC</b><code>#E3001B</code><span>Rojo del escudo rojinegro. Texto en blanco.</span></div>
       <div class="brand dk" style="--c:var(--pericos);--on:#0a0a0a"><img src="../../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla"><b>Pericos de Puebla</b><code>#00A54F</code><span>Verde del logo, más luminoso. Texto en negro.</span></div>
-      <div class="brand" style="--c:var(--gira);--on:#fff"><img src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana"><b>Gira de Golf</b><code>#2563EB</code><span>Azul del logo, más claro para leerse sobre negro. Texto en blanco.</span></div>
+      <div class="brand" style="--c:var(--gira);--on:#fff"><img src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana"><b>Gira de Golf</b><code>#2563EB</code><span>Azul del logo, más claro para leerse sobre el fondo oscuro. Texto en blanco.</span></div>
       <div class="brand" style="--c:var(--aztlan);--on:#fff"><img src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano"><b>Aztlán</b><code>#E6007E</code><span>Magenta de la rueda de la fortuna del logo. Texto en blanco.</span></div>
       <div class="brand dk" style="--c:var(--filiaz);--on:#0a0a0a"><img src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ"><b>FILIAZ</b><code>#00A19A</code><span>Turquesa de la F del logo. Texto en negro.</span></div>
       <div class="brand dk" style="--c:var(--acs);--on:#0a0a0a"><img src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena"><b>Así Como Suena</b><code>#FF6B5E</code><span>Coral del logo. Texto en negro.</span></div>
     </div>
 
     <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.4 Proporción</span><p class="t-chico">Como se acordó al inicio: negro protagonista, blanco en partes y color solo de cada marca. En esta etapa el color sale de los capítulos de marca; en la de fotos y video, las imágenes llevarán buena parte de ese 20 %.</p></div>
-    <div class="ratio"><div class="n"><span>Negro y carbón</span><b>60 %</b></div><div class="b"><span>Blanco</span><b>20 %</b></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="ratio"><div class="n"><span data-bn="Azul noche y superficies">Negro y carbón</span><b>60 %</b></div><div class="b"><span>Blanco</span><b>20 %</b></div><div class="c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="ratio-l"><span>Fondos, tarjetas, apertura</span><span>Pausas y pie</span><span>Marcas: capítulos, cifras y fotos</span></div>
 
     <div class="sub" style="border-color:var(--linea)"><span class="t-3">3.5 Contraste</span><p class="t-chico">Las combinaciones que usa el sistema cumplen el nivel AA de lectura. Donde un color de marca no alcanza para texto chico, solo se usa en cifras grandes, barras o fondos.</p></div>
     <div class="contrast">
-      <div style="background:#0a0a0a;outline:1px solid var(--linea);color:var(--gris)"><b>9.3 : 1</b><span>Gris PRODI sobre negro · texto corrido</span></div>
+      <div style="background:var(--negro);outline:1px solid var(--linea);color:var(--gris)"><b data-bn="8.3 : 1">9.3 : 1</b><span data-bn="Gris PRODI sobre azul noche · texto corrido">Gris PRODI sobre negro · texto corrido</span></div>
       <div style="background:var(--atlas);color:#fff"><b>4.9 : 1</b><span>Blanco sobre rojo Atlas</span></div>
       <div style="background:var(--pericos);color:#0a0a0a"><b>6.1 : 1</b><span>Negro sobre verde Pericos</span></div>
       <div style="background:var(--gira);color:#fff"><b>5.2 : 1</b><span>Blanco sobre azul Gira</span></div>
@@ -631,8 +641,8 @@
       <li><h4>Retícula</h4><p>12 columnas a ancho completo, margen de 20 a 40 px y separación de 12 a 20 px.</p><span class="st">Propuesta</span></li>
       <li><h4>Esqueleto y tonos</h4><p>Siete módulos y el tono de cada sección en las tres páginas; todas cierran en blanco.</p><span class="st">Propuesta</span></li>
       <li><h4>Tipografía de títulos</h4><p><b>Elegida B:</b> Helvetica Neue Regular (400) en frase normal, tracking de −0.025 a −0.045 em: los títulos de grupoprodi.com. La jerarquía la dan el tamaño y el tracking cerrado.</p><span class="st ok">Aprobada · 2 dic</span></li>
-      <li><h4>Tipografía de texto</h4><p>Helvetica Neue con Inter de respaldo, la misma pila de grupoprodi.com. A decidir: la propuesta original (intro y cifras en ligera) o el ajuste como grupoprodi.com (solo regular y medium, cuerpo de hasta 18 px y etiquetas en Inter).</p><span class="st rev">En revisión</span></li>
-      <li><h4>Paleta</h4><p>Negro neutro, blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st">Propuesta</span></li>
+      <li><h4>Tipografía de texto</h4><p>Como grupoprodi.com: Helvetica Neue en regular y medium, sin ligera, cuerpo de hasta 18 px y etiquetas en Inter. Los detalles se pulen sobre la marcha.</p><span class="st ok">Aprobada · 2 dic</span></li>
+      <li><h4>Paleta</h4><p>Base: negro neutro #0A0A0A (recomendada) o el azul noche #171726 de grupoprodi.com. En ambas: blancos y grises de PRODI, rojo PRODI como acento y seis colores de marca tomados de sus logos.</p><span class="st rev">En revisión</span></li>
       <li><h4>Proporción</h4><p>60 % negro, 20 % blanco y 20 % color de marca.</p><span class="st">Propuesta</span></li>
     </ol>
   </div>
@@ -708,7 +718,8 @@
     const sync = () => {
       const q = new URLSearchParams(location.search);
       q.set('titulos', document.body.dataset.fuente);
-      if (G()) q.set('texto', 'grupo'); else q.delete('texto');
+      if (G()) q.delete('texto'); else q.set('texto', 'original');
+      if (document.body.classList.contains('base-noche')) q.set('base', 'noche'); else q.delete('base');
       if (document.body.classList.contains('win')) q.set('vista', 'windows'); else q.delete('vista');
       history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
     };
@@ -726,7 +737,19 @@
       });
     };
     document.querySelectorAll('[data-texto]').forEach(b => b.addEventListener('click', () => { setTexto(b.dataset.texto); apply(document.body.dataset.fuente); }));
-    setTexto(q0.get('texto'));
+    setTexto(q0.get('texto') === 'original' ? 'original' : 'grupo');
+    const setBase = (b) => {
+      const on = b === 'noche';
+      document.body.classList.toggle('base-noche', on);
+      document.querySelectorAll('[data-base]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.base === (on ? 'noche' : 'negro'))));
+      document.querySelectorAll('[data-bn]').forEach(el => {
+        if (el.dataset.bnOrig === undefined) el.dataset.bnOrig = el.innerHTML;
+        el.innerHTML = on ? el.dataset.bn : el.dataset.bnOrig;
+      });
+      const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = on ? '#171726' : '#0a0a0a';
+    };
+    document.querySelectorAll('[data-base]').forEach(b => b.addEventListener('click', () => { setBase(b.dataset.base); sync(); }));
+    setBase(q0.get('base'));
     apply(q0.get('titulos') || 'helvetica-regular');
     const rb = document.querySelector('[data-reticula]');
     rb.addEventListener('click', () => {

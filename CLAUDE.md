@@ -30,7 +30,7 @@ Solo imágenes, sin código ni configuración:
 El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo visual sin una base narrativa sólida.
 1. **Narrativa y copy** → wireframe en grises con notas (`v4/wireframe/`, estrategia en `docs/v4-narrativa.md`). Pulida el 2 dic.
 2. **Diseño base** → se define **junto con el usuario, punto por punto**. No proponer un sistema visual completo por cuenta propia. ← etapa actual
-   - Punto 1 (estructura, tipografía y color; referencias Twice, grupoprodi.com y Palomino): hoja en `v4/diseno-base/`, tokens en `v4/diseno-base/base.css`, decisiones en `docs/v4-diseno-base.md`. En revisión. Títulos aprobados (2 dic): Helvetica Neue Regular 400, como grupoprodi.com. En revisión: tipografía de texto (original o ajuste como grupoprodi.com, `.texto-grupo`).
+   - Punto 1 (estructura, tipografía y color; referencias Twice, grupoprodi.com y Palomino): hoja en `v4/diseno-base/`, tokens en `v4/diseno-base/base.css`, decisiones en `docs/v4-diseno-base.md`. En revisión. Tipografía aprobada (2 dic): títulos en Helvetica Neue Regular 400 y texto como grupoprodi.com (`.texto-grupo`); detalles sobre la marcha. En revisión: base de color, negro neutro o azul noche #171726 de grupoprodi.com (`?base=noche`). Faltan proporción, retícula y esqueleto.
 3. Fotos y video.
 4. Animaciones: simples y generales, y complejas (partículas del respaldo).
 5. Pulido final.
