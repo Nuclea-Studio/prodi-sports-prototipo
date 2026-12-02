@@ -117,6 +117,7 @@ body.intro main,body.intro footer,body.intro .nav{opacity:0}
 .cursor span{font:600 10.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--black);opacity:0;transition:opacity .25s;white-space:nowrap}
 .cursor.big{width:92px;height:92px;mix-blend-mode:normal}
 .cursor.big span{opacity:1}
+.cursor{opacity:0}.cursor.ready{opacity:1}
 @media (hover:none),(pointer:coarse){.cursor{display:none}}
 
 /* ---------- botones ---------- */
@@ -482,7 +483,7 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
 
 <footer data-ch="08" data-chname="Contacto">
   <div class="fcols">
-    <div><span class="label">Marcas</span><a href="#marcas">Atlas FC</a><a href="#marcas">Pericos de Puebla</a><a href="#marcas">Gira de Golf</a><a href="#marcas">Aztlán</a><a href="#marcas">Así Como Suena</a><a href="#marcas">FILIAZ</a></div>
+    <div><span class="label">Marcas</span><a href="atlas.html">Atlas FC</a><a href="#marcas">Pericos de Puebla</a><a href="#marcas">Gira de Golf</a><a href="#marcas">Aztlán</a><a href="#marcas">Así Como Suena</a><a href="#marcas">FILIAZ</a></div>
     <div><span class="label">División</span><a href="#estadio">Infraestructura</a><a href="#alianzas">Alianzas</a><a href="#">Impacto</a><a href="#agenda">Agenda</a><a href="#">Noticias</a></div>
     <div><span class="label">Contacto</span><a href="#">Patrocinios</a><a href="#">Eventos</a><a href="#">Prensa</a><a href="#">Talento</a></div>
     <div><span class="label">Dirección visual</span><a href="sistema.html">Sistema visual →</a></div>
@@ -507,7 +508,7 @@ const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const mobile = () => innerWidth < 980;
 
 const BRANDS = [
-  { s: 'Atlas FC', n1: 'Atlas', n2: 'FC', color: '#E3001B', meta: 'Fútbol · Guadalajara · Liga MX', desc: 'Uno de los clubes con más historia de México: 110 años de afición rojinegra y un nuevo estadio en Ciudad UdeG, previsto para 2030.', facts: [['1916', 'Fundación'], ['2030', 'Nuevo estadio']], img: IMG + 'fotos/atlas-fc-celebracion-gol.jpg', shape: 'stadium', cta: 'Conoce al Atlas' },
+  { s: 'Atlas FC', n1: 'Atlas', n2: 'FC', color: '#E3001B', meta: 'Fútbol · Guadalajara · Liga MX', desc: 'Uno de los clubes con más historia de México: 110 años de afición rojinegra y un nuevo estadio en Ciudad UdeG, previsto para 2030.', facts: [['1916', 'Fundación'], ['2030', 'Nuevo estadio']], img: IMG + 'fotos/atlas-fc-celebracion-gol.jpg', shape: 'stadium', cta: 'Conoce al Atlas', href: 'atlas.html' },
   { s: 'Pericos de Puebla', n1: 'Pericos', n2: 'de Puebla', color: '#00A54F', meta: 'Béisbol · Puebla · LMB', desc: 'Una de las franquicias más históricas de la Liga Mexicana de Béisbol y una de las aficiones más apasionadas del país.', facts: [['LMB', 'Liga Mexicana de Béisbol'], ['2018', 'Se suma al grupo']], img: IMG + 'fotos/pericos-de-puebla-bateador.jpg', shape: 'baseball', cta: 'Conoce a Pericos' },
   { s: 'Gira de Golf', n1: 'Gira', n2: 'de Golf', color: '#2563EB', meta: 'Golf profesional · Nacional', desc: 'El circuito profesional de golf de México: torneos en todo el país y el camino de las nuevas generaciones.', facts: [['50+', 'Torneos'], ['16', 'Estados']], img: IMG + 'historia/historia-2017-gira-de-golf.jpg', shape: 'golf', cta: 'Conoce la Gira' },
   { s: 'Aztlán', n1: 'Aztlán', n2: 'Parque Urbano', color: '#FF7A00', meta: 'Entretenimiento · Chapultepec, CDMX', desc: 'Un parque de nueva generación en la Segunda Sección del Bosque de Chapultepec: atracciones, gastronomía y convivencia.', facts: [['58K', 'm² de parque'], ['2024', 'Reapertura']], img: IMG + 'historia/historia-2020-aztlan-noche.jpg', shape: 'wheel', cta: 'Conoce Aztlán' },
@@ -548,7 +549,7 @@ BRANDS.forEach((b, i) => {
       <p class="pdesc a">${b.desc}</p>
       <div class="pfoot a">
         <div class="pfacts">${b.facts.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
-        <div class="pcta"><a class="btn c magnet" href="#" data-cursor="Ver">${b.cta} <i>→</i></a><a class="tlink" href="#">Sitio oficial ↗</a></div>
+        <div class="pcta"><a class="btn c magnet" href="${b.href || '#'}" data-cursor="Ver">${b.cta} <i>→</i></a><a class="tlink" href="#">Sitio oficial ↗</a></div>
       </div>
     </article>`);
   pcards.insertAdjacentHTML('beforeend', b.logo
@@ -560,7 +561,7 @@ const track = $('#track');
 EVENTS.forEach(e => {
   const b = BRANDS[e.b];
   track.insertAdjacentHTML('beforeend', `
-    <a class="ev${e.light ? ' light' : ''}" href="#" style="--c:${b.color}">
+    <a class="ev${e.light ? ' light' : ''}" href="${b.href || '#'}" style="--c:${b.color}">
       <div class="top"><div class="date"><b>${e.d}</b><span class="label">${e.m}</span></div><img src="${IMG}logos/${e.logo}" alt=""></div>
       <div class="bot"><span class="label">${e.k}</span><h4>${e.t}</h4><p>${e.p}</p><span class="go"><span>Ver detalles</span><span>→</span></span></div>
     </a>`);
@@ -997,7 +998,7 @@ if (fine) {
   const cursor = $('.cursor'), clb = $('span', cursor);
   gsap.set(cursor, { xPercent: -50, yPercent: -50 });
   const qx = gsap.quickTo(cursor, 'x', { duration: .3, ease: 'power3' }), qy = gsap.quickTo(cursor, 'y', { duration: .3, ease: 'power3' });
-  addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); });
+  addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); cursor.classList.add('ready'); });
   document.addEventListener('mouseover', e => { const t = e.target.closest('[data-cursor]'); if (t) { clb.textContent = t.dataset.cursor; cursor.classList.add('big'); } });
   document.addEventListener('mouseout', e => { const t = e.target.closest('[data-cursor]'); if (t && !t.contains(e.relatedTarget)) cursor.classList.remove('big'); });
   $$('.magnet').forEach(el => {
