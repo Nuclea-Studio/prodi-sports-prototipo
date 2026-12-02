@@ -1,4 +1,4 @@
-# v4 · Diseño base — Paso 1: estructura, tipografía y color
+# v4 · Diseño base — Paso 1: estructura, tipografía y color (aprobado el 2 dic 2026)
 
 2 de diciembre de 2026 · Hoja navegable en `v4/diseno-base/` · Tokens en `v4/diseno-base/base.css`
 
@@ -27,7 +27,7 @@ El diseño base se define junto con el usuario, punto por punto. Este primer pun
   - E · Lista
   - F · Capítulo de marca, con la variante "puertas"
   - G · Cierre y pie
-- **Esqueleto (actualizado el 2 dic con la paleta aprobada; en revisión):** cada sección del wireframe con su módulo y su tono.
+- **Esqueleto (actualizado y aprobado el 2 dic, con la paleta aprobada):** cada sección del wireframe con su módulo y su tono.
   - Tonos: negro, negro 2, capítulo de color (entra desde el negro hacia el 950 y el 900 de su marca, con el 500 en detalles), impacto 500 (uno por página), claro, y apertura con foco rojo.
   - **Inicio:** apertura con foco rojo · tesis en negro · nuestro papel en claro · plataformas y ecosistema en negro 2 · Nuevo Estadio Atlas como capítulo rojo con el impacto (40,000 lugares) · dónde estamos en negro · impacto en claro · aliados en negro · contacto tiñéndose a rojo 950 · cierre y pie en claro.
   - **Deporte:** apertura con foco rojo · Atlas, el club y la casa, como capítulo rojo con el impacto (2030) · Pericos en verde oscuro · Gira en azul oscuro · cómo trabajamos en claro · alianzas en negro · pie en claro.
@@ -176,6 +176,17 @@ Dirección del usuario: el negro es la base; sobre la marcha, más rojo en eleme
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Tipografía **aprobada el 2 dic**: títulos en Helvetica Neue Regular (400) y texto como grupoprodi.com; los detalles se pulen sobre la marcha. Paleta **aprobada el 2 dic**: negro, rojo del logo para PRODI y Atlas, y un color por marca con claros y oscuros. Proporción y transiciones **aprobadas el 2 dic**. En revisión, últimas del paso 1: retícula (sin cambios) y esqueleto (actualizado con la paleta).
+**Paso 1 aprobado el 2 de diciembre de 2026.** Las seis decisiones:
 
-Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.
+| Decisión | Resultado |
+|---|---|
+| Retícula | 12 columnas a ancho completo, margen de 20 a 40 px, separación de 12 a 20 px; medida de 34 y 60 caracteres |
+| Esqueleto y tonos | Siete módulos; capítulos de marca por el lado oscuro, un impacto por página, aperturas con foco rojo, claros como pausa y pie en claro |
+| Tipografía de títulos | Helvetica Neue Regular (400), frase normal, tracking de −0.025 a −0.045 em, como grupoprodi.com |
+| Tipografía de texto | Como grupoprodi.com: regular y medium, sin ligera; cuerpo de hasta 18 px; etiquetas en Inter. Detalles sobre la marcha |
+| Paleta | Negro neutro; rojo del logo #F2002A para PRODI y Atlas; verde Pericos, azul Gira, morado Aztlán, rosa FILIAZ y coral ACS, con escalas 100 a 950 |
+| Proporción y transiciones | Negro 55 %, rojo 15 %, marcas 10 %, claros 20 %; negros de color y transiciones discretas por el lado oscuro; el rojo pesa más con detalles |
+
+**Pendiente técnico:** al aplicar el diseño a las páginas, los valores aprobados pasan a ser los de por defecto en `base.css` (hoy títulos y texto viven en las clases `.titulos-helvetica`, `.titulos-regular` y `.texto-grupo`), y las alternativas descartadas quedan solo en la hoja.
+
+**Lo que sigue:** el siguiente punto del diseño base lo define el usuario. La opción natural son los componentes (navegación, botones, tarjetas y pie). Después, la etapa 3: fotos y video.
