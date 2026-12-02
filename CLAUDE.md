@@ -1,0 +1,27 @@
+# Prototipo — División Deporte y Entretenimiento (Grupo PRODI)
+
+Proyecto **independiente** del sitio corporativo grupoprodi.com. Mismo grupo, proyectos separados por seguridad.
+
+## Reglas de independencia (obligatorias)
+- **Nunca** leer, editar, mover ni borrar nada en `~/Downloads/grupo-prodi-v1-2026-11-06` (sitio de Grupo PRODI). Si algo de ahí hace falta, pedirlo al usuario y **copiarlo** aquí; nunca enlaces simbólicos, rutas relativas hacia esa carpeta ni scripts que la lean.
+- **Nunca** usar el repositorio `Nuclea-Studio/Grupo-PRODI` como remoto ni empujar a él. Este proyecto tendrá su propio repositorio (por definir con el usuario).
+- **Nunca** usar el equipo/proyecto de Vercel de grupoprodi.com, su `vercel.json`, sus dominios ni su DNS. Si el prototipo se publica, será en un proyecto de Vercel nuevo, con confirmación explícita.
+- **Nunca** reutilizar llaves, tokens ni listas de servicios del sitio PRODI (p. ej. Brevo de la sala de prensa). Cualquier integración aquí usa credenciales propias, y nunca se guardan en el repositorio.
+- Publicar, hacer push, crear proyectos en servicios externos o tocar DNS: siempre preguntar antes y esperar un sí explícito.
+
+## Lo que se copió del sitio PRODI (diciembre 2026)
+Solo imágenes, sin código ni configuración:
+- `sitio/assets/fotos/` (y `fotos/m/` para móvil): Atlas FC, nuevo estadio Atlas, Pericos de Puebla, Aztlán.
+- `sitio/assets/logos/`: Atlas FC, Pericos de Puebla, Parque Aztlán, Gira de Golf Profesional Mexicana, FILIAZ, Así Como Suena.
+- `sitio/assets/historia/`: hitos 2017 (golf), 2018 (Pericos), 2020 (Aztlán), 2026 (Atlas).
+- `sitio/assets/marca/prodi-logo.svg`: logo del grupo, para firma "un negocio de Grupo PRODI".
+
+## Identidad visual heredada (referencia)
+- Tipografía: 'Helvetica Neue', Helvetica, Inter, Arial, sans-serif.
+- Color de la plataforma Deporte y Entretenimiento: `#F0384B`. Gris de texto secundario: `#ADB3B5`.
+- Otras plataformas (solo si se mencionan): Movilidad `#7CC6F2`, Energía `#FFB23F`, Destinos `#E2A673`.
+- Cifra pública: 4.87 millones de asistentes al año en la infraestructura deportiva y de entretenimiento.
+
+## Reglas técnicas heredadas
+- Héroes con video: capa base inmediata con color + póster JPEG ligero (≤1600px, ~250 KB); `<video muted loop playsInline autoPlay preload="auto" poster>` con `src` directo; aparecer con opacidad solo cuando ya reproduce.
+- Videos H.264 MP4 con faststart, ~1080p, idealmente < 6 MB. Fotos pesadas: JPEG comprimido, nunca PNG original.
