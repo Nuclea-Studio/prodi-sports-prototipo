@@ -85,6 +85,8 @@ Pie de página con la firma **"Un negocio de Grupo PRODI"** y enlace a grupoprod
 
 ## 6. Página tipo de cada marca (plantilla común)
 
+> **Decisión (1 dic 2026):** solo **Atlas FC** tiene página propia (`estilo/atlas.html`). Las demás marcas se resuelven **dentro del Inicio** con más contenido, y enlazan a su sitio oficial, para no repetir el trabajo de grupoprodi.com ni de los sitios de cada marca. La plantilla de abajo queda como referencia si en el futuro se suma otra página.
+
 Hero con foto y logo → qué es (2 párrafos) → cifras de la marca → historia / línea del tiempo → infraestructura asociada (si aplica) → oportunidades de alianza con esa marca → galería → noticias de la marca → **botón al sitio oficial**.
 
 Una sola plantilla para las seis: todas se ven como un mismo ecosistema y cada una conserva su color y su logo.

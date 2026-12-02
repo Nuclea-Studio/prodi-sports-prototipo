@@ -511,7 +511,7 @@ const BRANDS = [
   { s: 'Atlas FC', n1: 'Atlas', n2: 'FC', color: '#E3001B', meta: 'Fútbol · Guadalajara · Liga MX', desc: 'Uno de los clubes con más historia de México: 110 años de afición rojinegra y un nuevo estadio en Ciudad UdeG, previsto para 2030.', facts: [['1916', 'Fundación'], ['2030', 'Nuevo estadio']], img: IMG + 'fotos/atlas-fc-celebracion-gol.jpg', shape: 'stadium', cta: 'Conoce al Atlas', href: 'atlas.html' },
   { s: 'Pericos de Puebla', n1: 'Pericos', n2: 'de Puebla', color: '#00A54F', meta: 'Béisbol · Puebla · LMB', desc: 'Una de las franquicias más históricas de la Liga Mexicana de Béisbol y una de las aficiones más apasionadas del país.', facts: [['LMB', 'Liga Mexicana de Béisbol'], ['2018', 'Se suma al grupo']], img: IMG + 'fotos/pericos-de-puebla-bateador.jpg', shape: 'baseball', cta: 'Conoce a Pericos' },
   { s: 'Gira de Golf', n1: 'Gira', n2: 'de Golf', color: '#2563EB', meta: 'Golf profesional · Nacional', desc: 'El circuito profesional de golf de México: torneos en todo el país y el camino de las nuevas generaciones.', facts: [['50+', 'Torneos'], ['16', 'Estados']], img: IMG + 'historia/historia-2017-gira-de-golf.jpg', shape: 'golf', cta: 'Conoce la Gira' },
-  { s: 'Aztlán', n1: 'Aztlán', n2: 'Parque Urbano', color: '#FF7A00', meta: 'Entretenimiento · Chapultepec, CDMX', desc: 'Un parque de nueva generación en la Segunda Sección del Bosque de Chapultepec: atracciones, gastronomía y convivencia.', facts: [['58K', 'm² de parque'], ['2024', 'Reapertura']], img: IMG + 'historia/historia-2020-aztlan-noche.jpg', shape: 'wheel', cta: 'Conoce Aztlán' },
+  { s: 'Aztlán', n1: 'Aztlán', n2: 'Parque Urbano', color: '#FF7A00', meta: 'Entretenimiento · Chapultepec, CDMX', desc: 'Un parque de nueva generación en la Segunda Sección del Bosque de Chapultepec: atracciones, gastronomía y convivencia.', facts: [['58K', 'm² de parque'], ['2024', 'Reapertura']], img: IMG + 'historia/historia-2020-aztlan-noche.jpg', shape: 'wheel', cta: 'Conoce Aztlán', site: 'https://aztlanferiadechapultepec.com.mx' },
   { s: 'Así Como Suena', n1: 'Así Como', n2: 'Suena', color: '#FFC629', meta: 'Contenido · Podcast', desc: 'Podcasts y producción sonora que cuentan el país, sus personajes y su realidad desde perspectivas profundas y diversas.', facts: [['Audio', 'Producción original'], ['MX', 'Historias del país']], logo: IMG + 'logos/asi-como-suena-dark.png', shape: 'wave', cta: 'Escucha' },
   { s: 'FILIAZ', n1: 'FILIAZ', n2: '', color: '#8B5CF6', meta: 'Cultura · Aztlán, CDMX', desc: 'Feria internacional que acerca los libros a niñas, niños y jóvenes, con autores, talleres y narraciones en Aztlán.', facts: [['Infantil', 'y juvenil'], ['2025', 'En Aztlán']], logo: IMG + 'logos/filiaz.png', shape: 'book', cta: 'Conoce FILIAZ' }
 ];
@@ -549,7 +549,9 @@ BRANDS.forEach((b, i) => {
       <p class="pdesc a">${b.desc}</p>
       <div class="pfoot a">
         <div class="pfacts">${b.facts.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div>
-        <div class="pcta"><a class="btn c magnet" href="${b.href || '#'}" data-cursor="Ver">${b.cta} <i>→</i></a><a class="tlink" href="#">Sitio oficial ↗</a></div>
+        <div class="pcta">${b.href
+          ? `<a class="btn c magnet" href="${b.href}" data-cursor="Ver">${b.cta} <i>→</i></a><a class="tlink" href="${b.site || '#'}" target="_blank" rel="noopener">Sitio oficial ↗</a>`
+          : `<a class="btn c magnet" href="${b.site || '#'}" target="_blank" rel="noopener" data-cursor="Visitar">Sitio oficial <i>↗</i></a>`}</div>
       </div>
     </article>`);
   pcards.insertAdjacentHTML('beforeend', b.logo

@@ -266,12 +266,15 @@ body.intro main,body.intro footer,body.intro .nav{opacity:0}
 
 /* ================= SIGUIENTE MARCA + PIE ================= */
 .next{position:relative;display:block;background:var(--black);border-top:1px solid var(--g-14);overflow:hidden;isolation:isolate}
-.next::before{content:"";position:absolute;inset:0;background:var(--pericos);transform:scaleY(0);transform-origin:bottom;transition:transform .8s var(--ease);z-index:-1}
+.next::before{content:"";position:absolute;inset:0;background:var(--white);transform:scaleY(0);transform-origin:bottom;transition:transform .8s var(--ease);z-index:-1}
 .next:hover::before{transform:scaleY(1)}
+.next{transition:color .6s var(--ease)}
+.next:hover{color:var(--black)}
+.next:hover .label{color:rgba(5,5,5,.5)}
 .next .in{padding:clamp(60px,10vh,110px) var(--gx);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .next .x{font-size:clamp(60px,11vw,200px)}
 .next .ar{width:clamp(64px,7vw,110px);height:clamp(64px,7vw,110px);border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:clamp(22px,2.4vw,36px);transition:transform .8s var(--ease),background .5s,color .5s}
-.next:hover .ar{transform:rotate(-45deg);background:#fff;color:var(--black)}
+.next:hover .ar{transform:rotate(-45deg);background:var(--red);border-color:var(--red);color:#fff}
 footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-14)}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px;padding:56px 0 50px}
 .fcols div{display:flex;flex-direction:column;gap:9px;font-size:14px}
@@ -431,8 +434,8 @@ footer{background:var(--black);padding:0 var(--gx);border-top:1px solid var(--g-
   </div>
 </section>
 
-<a class="next" href="index.html#marcas" data-cursor="Siguiente">
-  <div class="in"><div><span class="label muted">Siguiente marca · 02 / 06</span><div class="x" style="margin-top:18px">Pericos</div></div><span class="ar">→</span></div>
+<a class="next" href="index.html#marcas" data-cursor="Volver">
+  <div class="in"><div><span class="label muted">PRODI Sports &amp; Entertainment Group · 06 marcas</span><div class="x" style="margin-top:18px">Todas las marcas</div></div><span class="ar">←</span></div>
 </a>
 </main>
 
