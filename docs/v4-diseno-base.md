@@ -31,7 +31,9 @@ El diseño base se define junto con el usuario, punto por punto. Este primer pun
 
 ## 2. Tipografía
 
-**Dos familias, tres voces:**
+> **Actualización (2 dic):** los títulos van en Helvetica Neue (camino B, ver abajo), así que todo el sitio queda en una sola familia. Lo que sigue sobre Anton es la propuesta original y queda como camino A de referencia.
+
+**Propuesta original · Dos familias, tres voces:**
 - **Títulos:** Anton, en mayúsculas, con tracking 0.
   - Interlineado: 1 en display, 1.06 en títulos 1 y 2, y 1.1 en título 3.
   - Se mide así porque las mayúsculas de Anton miden 0.86 em y sus acentos suben hasta 1.10 em. Con 1.06 se ve tan cerrado como el 0.86 de Twice y los acentos del español no chocan; con 0.9 sí chocaban (comprobado en el navegador).
@@ -52,47 +54,54 @@ El diseño base se define junto con el usuario, punto por punto. Este primer pun
 
 La de Twice es Formula Condensed (Pangram Pangram), de pago. Se puede licenciar para producción sin cambiar el sistema.
 
-### Alternativa B · Títulos en Helvetica, como grupoprodi.com (pedida por el usuario el 2 dic)
+### Alternativa B · Títulos en Helvetica, como grupoprodi.com (pedida por el usuario el 2 dic) — **elegida**
 
-Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo. De Twice se toma el peso bold y el tracking cerrado.
+Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo. De Twice se toma el peso y el tracking cerrado.
+
+**Decisión (2 dic):** el usuario elige el camino B, porque es lo más probable que el cliente decida. Pidió probar un peso inferior al bold: se agregó **Helvetica Medium (500)**, que queda a prueba frente a la Bold (700). La hoja abre ahora en Medium; el camino A queda en el comparador solo como referencia.
 
 | Variante | Peso | Mayúsculas | Tracking | Interlineado | Tamaños |
 |---|---|---|---|---|---|
-| **Helvetica Bold** (recomendada B) | 700 | No, frase normal como grupoprodi.com | −0.045 em (display) a −0.025 em (título 3) | 0.95 / 0.98 / 1 / 1.08 | Display 64–176 px · T1 48–120 · T2 40–88 · T3 24–36 |
+| **Helvetica Medium** (a prueba) | 500 | No, frase normal | Igual que la Bold | Igual que la Bold | Igual que la Bold |
+| **Helvetica Bold** | 700 | No, frase normal como grupoprodi.com | −0.045 em (display) a −0.025 em (título 3) | 0.95 / 0.98 / 1 / 1.08 | Display 64–176 px · T1 48–120 · T2 40–88 · T3 24–36 |
 | Helvetica Bold en mayúsculas | 700 | Sí | −0.03 a −0.01 em | 0.98 a 1.08 | Más chicos, porque es más ancha: display 52–140 px |
 | Helvetica Regular, como el grupo | 400 | No | −0.045 a −0.025 em, como grupoprodi.com | 0.92 a 1.08 | Display 64–184 px |
 
+- **Pesos disponibles de Helvetica Neue en Apple** (medidos en el navegador): Light 300, Regular 400, Medium 500 y Bold 700. No hay 600: el navegador lo resuelve como Bold. Por eso el peso inferior al bold es Medium, un corte real, sin engrosado sintético. En Windows y Android cae en Inter Tight 500.
 - **Métricas medidas de Helvetica Neue Bold:** mayúsculas de 0.71 em, acentos hasta 0.96 em, descendentes de 0.2 em. En frase normal, con 0.95 las descendentes de una línea no tocan las ascendentes de la siguiente.
 - **En Windows y Android** no existe Helvetica Neue, y "Helvetica" se sustituye por Arial. Por eso la pila de títulos es Helvetica Neue → Inter Tight → Helvetica → Arial, y la de texto, Helvetica Neue → Inter → Helvetica → Arial. Inter es el respaldo que ya usa grupoprodi.com; Inter Tight es su versión para tamaños grandes.
 - **En la hoja:**
+  - Debajo del espécimen hay una comparación de pesos lado a lado (Regular, Medium y Bold) con la misma frase; la línea roja marca el peso activo.
+  - La escala (§2.3) muestra los valores de la opción activa.
   - La casilla "Ver como en Windows y Android" muestra cómo se ve sin Helvetica Neue.
-  - El enlace se puede compartir con la opción elegida: `?titulos=helvetica` (o `helvetica-mayus`, `helvetica-regular`, `anton`) y `&vista=windows`.
+  - El enlace se puede compartir con la opción elegida: `?titulos=helvetica-medium` (o `helvetica`, `helvetica-mayus`, `helvetica-regular`, `anton`) y `&vista=windows`.
 - **Reglas que cambian con B:**
   - "Títulos siempre en mayúsculas" pasa a "Títulos en frase normal".
   - "Una sola condensada" pasa a "Una sola familia": bold solo en títulos y ligera en intros y cifras.
-- **Tokens:** la clase `.titulos-helvetica` en `base.css`.
+- **Reglas que cambian con B:** el título de la sección pasa a "Una familia, tres voces" y "Cifras ligeras, títulos pesados" pasa a "Cifras ligeras, títulos con peso".
+- **Tokens:** la clase `.titulos-helvetica` en `base.css`; con Medium se suma `.titulos-medium` (solo cambia el peso a 500).
 
-**Escala de diez estilos:**
+**Escala de diez estilos** (títulos con los valores del camino B; los de Anton, entre paréntesis):
 
-| Estilo | Tamaño | Interlineado |
-|---|---|---|
-| Display | 80–240 px | 1 |
-| Título 1 | 60–150 px | 1.06 |
-| Título 2 | 48–104 px | 1.06 |
-| Título 3 | 28–42 px | 1.1 |
-| Frase | 28–56 px | 1.04 |
-| Intro | 20–30 px | 1.25 |
-| Cuerpo | 16–17 px | 1.6 |
-| Chico | 14 px | 1.5 |
-| Etiqueta | 11 px | — |
-| Cifra | 56–104 px | 0.9 |
+| Estilo | Tamaño | Interlineado | Tracking |
+|---|---|---|---|
+| Display | 64–176 px (Anton 80–240) | 0.95 (1) | −0.045 em (0) |
+| Título 1 | 48–120 px (60–150) | 0.98 (1.06) | −0.04 em (0) |
+| Título 2 | 40–88 px (48–104) | 1 (1.06) | −0.035 em (0) |
+| Título 3 | 24–36 px (28–42) | 1.08 (1.1) | −0.025 em (0) |
+| Frase | 28–56 px | 1.04 | −0.03 em |
+| Intro | 20–30 px | 1.25 | −0.01 em |
+| Cuerpo | 16–17 px | 1.6 | — |
+| Chico | 14 px | 1.5 | — |
+| Etiqueta | 11 px | — | +0.14 em |
+| Cifra | 56–104 px | 0.9 | −0.04 em |
 
-**Reglas:**
-- Títulos siempre en mayúsculas, con dos tonos como máximo.
+**Reglas** (camino B):
+- Títulos en frase normal, con dos tonos como máximo.
 - El texto corrido nunca va en blanco puro.
-- Una sola condensada, y solo en títulos.
+- Una sola familia: el peso de títulos solo en títulos, ligera en intros y cifras.
 - Medida corta.
-- Cifras ligeras y títulos pesados.
+- Cifras ligeras y títulos con peso.
 - Cursiva solo en pies de foto.
 
 ## 3. Color
@@ -121,6 +130,6 @@ Toda la tipografía en una sola familia, Helvetica Neue, como el sitio del grupo
 
 ## Estado
 
-Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). La decisión de títulos queda entre A (Anton, condensada como Twice) y B (Helvetica Bold, como grupoprodi.com).
+Propuesta en revisión con el usuario: seis decisiones para aprobar una por una (hoja, §04). Títulos: **camino B elegido** (Helvetica Neue en frase normal). Falta el peso: Medium (500), a prueba, o Bold (700).
 
 Lo que sigue en diseño base después de aprobar este punto lo define el usuario. Opciones naturales: componentes (navegación, botones, tarjetas, pie) y la aplicación a las tres páginas.

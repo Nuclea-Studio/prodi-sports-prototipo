@@ -55,6 +55,10 @@
   --lh-d: .95; --lh-1: .98; --lh-2: 1; --lh-3: 1.08;
   --ls-d: -.045em; --ls-1: -.04em; --ls-2: -.035em; --ls-3: -.025em;
 }
+/* Peso a prueba: Helvetica Neue Medium (500), un paso abajo del bold.
+   Es un corte real en Apple (no se sintetiza); en Windows y Android cae en
+   Inter Tight 500. Misma escala, interlineado y tracking que la Bold. */
+.titulos-helvetica.titulos-medium { --w-titulo: 500; }
 
 /* Retícula de 12 columnas a ancho completo */
 .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); }
