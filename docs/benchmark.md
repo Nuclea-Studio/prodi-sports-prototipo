@@ -1,7 +1,7 @@
 # Benchmark de diseño — PRODI Sports & Entertainment Group
 
 Análisis v1 · 1 de diciembre de 2026 · Capturas en `referencias/benchmark/`
-Estado: **en análisis, aún no se construye** (faltan referencias por recibir).
+Estado: **benchmark completo, aún no se construye**.
 
 > Son referencias de **lenguaje y técnica**, no de contenido: no se copian textos, imágenes, modelos 3D ni código de esos sitios. Todo se produce con material propio de las marcas.
 
@@ -72,6 +72,70 @@ La estructura anterior era estática y de catálogo. La nueva tiene que sentirse
 | Contador de secciones tipo marcador ("22 · THE TECH 03/07") | Indicador de avance tipo **marcador deportivo** | Todo el sitio (firma del grupo) |
 | Tipografía mono para etiquetas | Etiquetas y datos en mono | Todo el sitio |
 
+### 2.7 Gallery Play — gallery-play.be (capturas 18–19)
+| Qué tiene | Qué tomamos | Dónde |
+|---|---|---|
+| Titular en mayúscula sobre video de partido, abajo a la izquierda; texto corto + botón a la derecha | Composición base de los héroes en video | Inicio y marcas |
+| Tarjetas por público con foto **desenfocada** y título encima ("For brands / athletes / clubs") | Tarjetas por público con desenfoque **ligero**: *Para marcas · Para gobiernos e inversionistas · Para aficionados* | Inicio (sección "¿Para quién?") y Alianzas |
+
+### 2.8 NYNJ FIFA World Cup 26 — nynjfwc26.com (capturas 20–23)
+| Qué tiene | Qué tomamos | Dónde |
+|---|---|---|
+| Video **dentro de una máscara** con forma de logo y letras | Video recortado dentro de letras o escudos: "ATLAS", "PERICOS", el número 110 | Héroes de marca e Inicio |
+| Cambio de color de fondo **muy suave** al pasar de sección, y el texto *sticky* que cambia de color | Fondo que cambia con transición lenta al entrar a cada marca: rojinegro → verde Pericos → verde golf… | Inicio (recorrido por las marcas) |
+| Imagen que sube y atraviesa el titular | Foto que entra por debajo del titular y lo cruza | Todo el sitio |
+| Formulario limpio sobre foto, con categoría de consulta | Contacto con selector de motivo: patrocinios · eventos · prensa · talento | Contacto |
+| Mapa oscuro con sedes marcadas | Mapa de presencia: Guadalajara, Puebla, CDMX y sedes del golf | Inicio / Infraestructura |
+
+### 2.9 Charles Leclerc — charlesleclerc.com (capturas 24–27) · revisado en vivo
+**Técnica verificada en el sitio:**
+- Animación con GSAP (ScrollTrigger, SplitText, Flip) y desplazamiento suave con Lenis.
+- **No usa WebGL**: las tarjetas que vienen hacia ti son perspectiva CSS animada. Es un efecto ligero, bueno para celular.
+
+**Identidad verificada:**
+- Titulares en *Coign* (alta y condensada, bold); textos en *Manrope*.
+- Fondo azul tinta `#000016` y texto `#F1F1F1`, con gris `#9797A5` y rojo Ferrari `#E4032E` como acento.
+- Botón "+" azul claro, fijo en la esquina.
+
+| Qué tiene | Qué tomamos | Dónde |
+|---|---|---|
+| Titulares gigantes que **se desplazan de lado** sobre video al hacer scroll ("IT'S THE MIND THAT…") | Frases manifiesto que cruzan la pantalla sobre video | Inicio y marcas |
+| Tipografía alta en **dos tonos** (blanco + gris) en el menú | Titulares y menú en dos tonos | Todo el sitio |
+| Tarjetas por capítulo (Training · Preparation · Racing · Off-season) | Tarjetas de las marcas o de las épocas del Atlas | Inicio / Atlas |
+| Fotos que **vienen hacia ti** en profundidad sobre un fondo de velocidad | Galería en profundidad: momentos de las 6 marcas | Inicio (sección marcas) |
+| Menú a pantalla completa con tarjeta del próximo evento, última noticia y redes | Menú con tarjeta de **próximo partido/evento** y última noticia | Menú global |
+| Navegación por "Chapters" | Capítulos en las páginas largas (Atlas) | Atlas |
+
+### 2.10 Twice — twicemediahouse.com (capturas 28–32) · revisado en vivo · **referencia de tipografía y equilibrio**
+**Técnica verificada en el sitio:**
+- GSAP 3.12 (ScrollTrigger, SplitText, CustomEase, Draggable), Lenis y Barba para transiciones entre páginas.
+- Flickity para carruseles y videos en Vimeo.
+
+**Identidad verificada:**
+- Titulares en ***Formula Condensed*** (pesos 600–700).
+- Textos en ***Neue Haas Grotesk***, la grotesca de la que nació Helvetica: lazo directo con PRODI.
+- Tamaño de titular: `clamp(5em, 7.5vw, 7.5em)`.
+
+**Colores verificados:**
+| Uso | Valor |
+|---|---|
+| Fondo verde-azul muy oscuro | `#001514` |
+| Texto gris menta | `#C0CAC9` (al 80 % para texto corrido) |
+| Gris oscuro | `#182B2A` |
+| Claro | `#F1F1F1` |
+| Acento amarillo, solo en el asterisco del botón y en las comillas de contorno | `#FFFF00` |
+
+| Qué tiene | Qué tomamos | Dónde |
+|---|---|---|
+| Tono a tono (claro turquesa sobre turquesa oscuro): atractivo pero **neutro** | **Base neutra del sitio** para equilibrar los momentos muy visuales y que no quede "demasiado" | Todo el sitio |
+| Titular alto y condensado, deportivo sin exagerar | **Tipografía de titulares preferida** por el usuario | Todo el sitio |
+| Lista de servicios con etiquetas pequeñas al lado ("AGENCY", "SERVICES", "LOCATION") | Presentación de la división: *Plataforma · Marcas · Ciudades* | Inicio |
+| Proyecto con foto que sube sobre el titular + etiqueta de cliente en marquesina | Cada marca: titular + foto/video + etiqueta con logo en marquesina | Inicio / Marcas |
+| Contador "1/4" de trabajo seleccionado | Contador de marcas "01/06" | Inicio |
+| Botón con asterisco en caja de color + etiqueta | Estilo de botón (con nuestro acento en lugar del amarillo) | Todo el sitio |
+| Logos de clientes en gris, en marquesina | Cintilla de marcas en gris neutro | Inicio y pie |
+| Comillas en contorno de color dentro del titular | Detalle para citas y testimonios | Alianzas |
+
 ## 3. Orden de prioridad de las marcas (decisión del usuario)
 
 1. **Deporte:** Atlas FC → Pericos de Puebla → Gira de Golf Profesional Mexicana
@@ -89,22 +153,38 @@ Este orden se aplica en el menú, en el Inicio, en la cintilla de marcas y en el
 | **Aztlán** | Video de héroe + galería en movimiento (rueda de la fortuna, noche) | Palomino |
 | **Así Como Suena** | Onda de audio animada, reproductor de episodios | Por definir |
 | **FILIAZ** | Más luminosa, ilustrada, para público infantil | Por definir |
-| **Inicio** | Hero escalonado en video · cintilla de marcas · marcador de secciones · pie con marca recortada | Palomino, Infinity |
+| **Inicio** | Hero escalonado en video · manifiesto que cruza la pantalla · recorrido por las marcas con cambio suave de color · galería en profundidad · tarjetas por público · mapa · pie con marca recortada | Palomino, Leclerc, NYNJ, Gallery Play, Twice |
+| **Menú global** | Pantalla completa, tipografía en dos tonos, tarjeta de próximo evento | Leclerc |
+| **Contacto** | Formulario sobre foto con motivo de consulta | NYNJ |
 
 ## 5. Sistema visual preliminar (sin manual de marca)
 
-**Tipografía (3 niveles), todas con licencia libre para el prototipo:**
-- **Display (impacto):** muy pesada y condensada para titulares, como LoFli e Infinity. Opciones: *Anton* o *Bebas Neue*. Para las páginas de marca, una extendida extra-bold como Ousmane: *Archivo* en su ancho expandido y peso Black.
-- **Secundaria (el lazo con PRODI):** grotesca tipo Helvetica, como Williams. Se usa 'Helvetica Neue' del sistema, con *Inter* de respaldo: la misma familia de grupoprodi.com.
+**Principio rector, por el equilibrio que pidió el usuario:** una **base neutra y sobria**, tono a tono como Twice, sobre la que **explotan** los momentos de cada marca: video, 3D, color y partículas. Lo neutro da descanso; lo visual da impacto. Así el sitio no termina siendo "demasiado".
+
+**Tipografía (3 niveles):**
+- **Titulares:** alta y condensada, deportiva sin exagerar. La preferida es *Formula Condensed* (la de Twice), de pago, de la fundidora Pangram Pangram.
+  - Para el prototipo, una alternativa libre parecida: *Antonio* Bold u *Oswald* SemiBold/Bold.
+  - Hay que decidir si se licencia la original para producción.
+  - Se usa en **dos tonos** (claro + gris), como Leclerc.
+  - En las páginas de marca se permite un titular de impacto más pesado (el estilo Ousmane) para Atlas.
+- **Secundaria (el lazo con PRODI):** grotesca tipo Helvetica, como Williams y Twice. Se usa 'Helvetica Neue' del sistema, con *Inter* de respaldo: la misma familia de grupoprodi.com.
 - **Datos y etiquetas:** mono, como Infinity. Opción: *JetBrains Mono* o *IBM Plex Mono*.
 
-**Color:** fondo casi negro cálido, con el rojo `#F0384B` como acento del grupo. Cada marca trae su color en su página: rojinegro Atlas, verde Pericos, verde golf, colores de Aztlán, etc.
+**Color:**
+| Rol | Propuesta | Nota |
+|---|---|---|
+| Fondo base | verde-azul tinta muy oscuro (familia de `#001514` / `#0B1A1C`) | Neutro, tono a tono |
+| Texto base | gris menta claro (familia de `#C0CAC9`) y blanco roto `#F1F1F1` | Dos tonos para titulares |
+| Superficies | `#182B2A` aprox. | Tarjetas, menú |
+| Acento del grupo | rojo `#F0384B` | Solo en botones y detalles, como el amarillo de Twice |
+| Color por marca | rojinegro Atlas, verde Pericos, verde golf, colores de Aztlán, etc. | Solo dentro de su página o su tarjeta; el fondo hace la transición suave (NYNJ) |
 
-**Textura y luz:** grano global, degradados a negro en todas las fotos, partículas.
+**Textura y luz:** grano global, degradados a negro en todas las fotos, partículas sutiles y desenfoque ligero sobre fotos detrás de texto (Gallery Play).
 
 ## 6. Implicaciones técnicas (para decidir antes de construir)
 
-- **Animación con scroll:** GSAP + ScrollTrigger (hoy de uso libre) y desplazamiento suave con Lenis.
+- **Animación con scroll:** GSAP (ScrollTrigger, SplitText, Flip), hoy de uso libre, y desplazamiento suave con Lenis. Es exactamente la base que usan Leclerc y Twice. Para transiciones entre páginas, Barba (como Twice).
+- **Profundidad sin WebGL:** las tarjetas que vienen hacia ti se hacen con perspectiva CSS, como Leclerc. Three.js queda solo para la pelota, el jersey y la nube de puntos.
 - **3D (pelota, jersey, nube de puntos):** Three.js. La pelota y la bola de golf son sencillas de modelar. El jersey y la nube de puntos necesitan **modelo 3D o escaneo**. Alternativa más barata: **secuencias de imágenes o video** renderizado, que se ven igual y pesan menos.
 - **Sonido:** siempre apagado al entrar, con un botón visible para activarlo. Así lo exigen los navegadores y evita molestar.
 - **Rendimiento y accesibilidad:**
@@ -124,5 +204,6 @@ Hoy el proyecto **no tiene ningún video**, solo fotos. Para el prototipo se usa
 
 ## 8. Pendiente
 
-- Recibir el resto de referencias del usuario y completar este análisis.
-- Después: moodboard / sistema visual y arranque del prototipo (alcance completo).
+- Benchmark completo (10 referencias, 32 capturas).
+- Siguiente paso: hoja de estilo visual navegable (tipografía, color, botones, grano, 2–3 efectos de muestra) para aprobar la dirección, y luego el prototipo completo.
+- Decidir la licencia de *Formula Condensed* para producción.
