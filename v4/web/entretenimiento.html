@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=149">
+<link rel="stylesheet" href="css/sitio.css?v=150">
 <link rel="stylesheet" href="secciones/aztlan-puntos/aztlan-puntos.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -105,34 +105,6 @@
     </div>
   </section>
 
-  <div class="tono-aztlan">
-    <section class="impacto" aria-label="Aztlán en cifras">
-      <div class="grid imp">
-        <div class="izq"><p class="t-display" data-cuenta>33</p><p class="t-intro">atracciones en el corazón del Bosque de Chapultepec.</p></div>
-        <ul class="der"><li><b data-cuenta>+6,000</b><span>empleos durante la construcción</span></li><li><b data-cuenta>4,000 mdp</b><span>de inversión</span></li><li><b data-cuenta>100 %</b><span>energía renovable de Necaxa</span></li></ul>
-      </div>
-    </section>
-  </div>
-  <section class="sec ciudad" aria-label="De La Feria a Aztlán">
-    <div class="grid tt">
-      <h2 class="t-2 titulo">De La Feria a Aztlán.</h2>
-      <div class="texto"><p class="t-intro">Seis décadas de historia en el mismo lugar del bosque.</p></div>
-    </div>
-    <div class="grid bloque ciu-fotos">
-      <figure class="ciu-f1"><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="Aztlán de noche, con la rueda de la fortuna iluminada" width="1600" height="893" loading="lazy"><figcaption>Aztlán de noche, en la Segunda Sección del Bosque.</figcaption></figure>
-      <figure class="ciu-f2"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt="Construcción de la rueda de la fortuna de Aztlán" width="1600" height="893" loading="lazy"><figcaption>La rueda de 85 metros, en obra.</figcaption></figure>
-    </div>
-    <div class="grid bloque">
-      <ol class="ciu-tl cinco">
-        <li><b>1964</b><span>Abre La Feria de Chapultepec.</span></li>
-        <li><b>1993</b><span>Grupo PRODI obtiene la concesión y la remodela en 100 días.</span></li>
-        <li><b>2020</b><span>Gana el concurso de la Ciudad de México para transformarla.</span></li>
-        <li><b>2021</b><span>Inicia la construcción.</span></li>
-        <li><b>2024</b><span>Reabre al público como Aztlán.</span></li>
-      </ol>
-    </div>
-  </section>
-
   <!-- 02b · Aztlán en puntos: el parque en una nube de puntos, con atracciones y recorrido en dron (secciones/aztlan-puntos) -->
   <section class="az tono-aztlan" id="aztlan-puntos" data-az aria-labelledby="az-titulo">
     <canvas class="az-lienzo" aria-hidden="true"></canvas>
@@ -187,6 +159,34 @@
       setTimeout(() => { const s = document.querySelector('[data-az]'); if (s && !s.classList.contains('arranco')) s.classList.add('sin-gl', 'entra', 'listo'); }, 4000);
     </script>
     <noscript><p class="az-sinjs t-intro">Esta sección necesita JavaScript para dibujar el parque.</p></noscript>
+  </section>
+
+  <div class="tono-aztlan">
+    <section class="impacto" aria-label="Aztlán en cifras">
+      <div class="grid imp">
+        <div class="izq"><p class="t-display" data-cuenta>33</p><p class="t-intro">atracciones en el corazón del Bosque de Chapultepec.</p></div>
+        <ul class="der"><li><b data-cuenta>+6,000</b><span>empleos durante la construcción</span></li><li><b data-cuenta>4,000 mdp</b><span>de inversión</span></li><li><b data-cuenta>100 %</b><span>energía renovable de Necaxa</span></li></ul>
+      </div>
+    </section>
+  </div>
+  <section class="sec ciudad" aria-label="De La Feria a Aztlán">
+    <div class="grid tt">
+      <h2 class="t-2 titulo">De La Feria a Aztlán.</h2>
+      <div class="texto"><p class="t-intro">Seis décadas de historia en el mismo lugar del bosque.</p></div>
+    </div>
+    <div class="grid bloque ciu-fotos">
+      <figure class="ciu-f1"><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="Aztlán de noche, con la rueda de la fortuna iluminada" width="1600" height="893" loading="lazy"><figcaption>Aztlán de noche, en la Segunda Sección del Bosque.</figcaption></figure>
+      <figure class="ciu-f2"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt="Construcción de la rueda de la fortuna de Aztlán" width="1600" height="893" loading="lazy"><figcaption>La rueda de 85 metros, en obra.</figcaption></figure>
+    </div>
+    <div class="grid bloque">
+      <ol class="ciu-tl cinco">
+        <li><b>1964</b><span>Abre La Feria de Chapultepec.</span></li>
+        <li><b>1993</b><span>Grupo PRODI obtiene la concesión y la remodela en 100 días.</span></li>
+        <li><b>2020</b><span>Gana el concurso de la Ciudad de México para transformarla.</span></li>
+        <li><b>2021</b><span>Inicia la construcción.</span></li>
+        <li><b>2024</b><span>Reabre al público como Aztlán.</span></li>
+      </ol>
+    </div>
   </section>
 
   <!-- 03 · FILIAZ -->

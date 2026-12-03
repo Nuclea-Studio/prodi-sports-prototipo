@@ -635,3 +635,9 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - Mota-Engil publica el suyo en su kit de prensa oficial.
   - Los demás solo aparecen en sitios de terceros con licencias poco claras, de los que no se descarga nada.
   - Se espera que lleguen los archivos oficiales (SVG, o PNG con fondo transparente) para cambiar los nombres por logotipos en blanco.
+
+## Aztlán en puntos sube (3 dic 2026)
+
+- En Entretenimiento, la sección de Aztlán en puntos ahora va justo después del texto del papel de PRODI en Aztlán y antes de la cintilla morada de cifras (33 atracciones).
+- Orden del bloque de Aztlán: capítulo con video → papel de PRODI → Aztlán en puntos → cifras moradas → "De La Feria a Aztlán".
+- Entre el enlace del sitio oficial de Aztlán y la nube quedan unos 45 px, sin espacio muerto.
