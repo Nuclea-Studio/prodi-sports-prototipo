@@ -32,7 +32,21 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 
 ## Fotos y video: por decidir pantalla a pantalla
 
-- **Videos de apertura:** no hay ninguno en el proyecto. Las tres aperturas usan foto mientras tanto.
+- **Video de apertura del Inicio (2 dic):**
+  - Origen: "PRODI Sports Video hero banner" (HEVC 1918×1080, 28 s, 33 MB), entregado por el usuario. Se copió y convirtió; el original no se guarda en el repositorio.
+  - Archivos en `sitio/assets/video/`:
+    - `prodi-sports-hero-1080.mp4`: H.264 High, 1920×1080, 5.5 MB, dos pasadas a 1.65 Mbps, con un denoise leve. A la vista es igual a CRF 25, que pesaba 13.8 MB.
+    - `prodi-sports-hero-720.mp4`: 3.2 MB, para móvil (`<source media="(max-width: 860px)">`).
+    - `prodi-sports-hero-poster.jpg`: su primer cuadro, 1600 px, 60 KB.
+  - Los MP4 van sin audio y con faststart.
+  - Montaje según las reglas del proyecto:
+    - Capa base de color y póster inmediatos.
+    - `<video muted loop playsinline autoplay preload="auto" poster>`.
+    - El video aparece con opacidad solo cuando ya reproduce.
+    - Botón de pausa (accesibilidad: movimiento de más de 5 s).
+    - Con "reducir movimiento" activado, no arranca solo.
+  - Contenido: Atlas, Pericos, Gira y afición. No trae tomas de Aztlán, FILIAZ ni Así Como Suena.
+- **Aperturas de Deporte y Entretenimiento:** siguen con foto.
 - **Fotos que faltan** (marcadas en la página como "Foto por elegir"):
   - FILIAZ.
   - Así Como Suena.

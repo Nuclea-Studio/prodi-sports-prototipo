@@ -37,9 +37,15 @@
 <main id="contenido">
 
   <!-- 01 · Apertura (A) · negro con foco rojo -->
-  <section class="apertura" id="inicio" data-prod="Video de 15 s sin sonido por definir: un momento por marca (gol, batazo, salida de golf, la rueda de Aztlán, una niña leyendo, un micrófono) que cierra en la tribuna. Mientras, foto del Atlas.">
-    <div class="fondo"><img src="../../sitio/assets/fotos/m/atlas-fc-cancha-humo-luces.jpg" alt="" width="1600" height="1066" fetchpriority="high"></div>
-    <div class="arriba"><div class="grid"><p class="t-etiqueta lbl">Grupo PRODI · Deporte y Entretenimiento</p><p class="t-etiqueta">Guadalajara · Puebla · Ciudad de México</p></div></div>
+  <section class="apertura" id="inicio" data-prod="Video: PRODI Sports Video hero banner (28 s, sin sonido, en bucle). 1080p en escritorio (5.5 MB) y 720p en móvil (3.2 MB). Póster: su primer cuadro. Pendiente: sumar tomas de Aztlán, FILIAZ y Así Como Suena.">
+    <div class="fondo" style="background-image:url(../../sitio/assets/video/prodi-sports-hero-poster.jpg)">
+      <img src="../../sitio/assets/video/prodi-sports-hero-poster.jpg" alt="" width="1600" height="900" fetchpriority="high">
+      <video data-hero muted loop playsinline autoplay preload="auto" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg" aria-hidden="true">
+        <source src="../../sitio/assets/video/prodi-sports-hero-720.mp4" type="video/mp4" media="(max-width: 860px)">
+        <source src="../../sitio/assets/video/prodi-sports-hero-1080.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="arriba"><div class="grid"><p class="t-etiqueta lbl">Grupo PRODI · Deporte y Entretenimiento</p><div class="arr-der"><p class="t-etiqueta">Guadalajara · Puebla · Ciudad de México</p><button class="video-btn" type="button" data-video-btn aria-label="Pausar el video" hidden><i aria-hidden="true"></i></button></div></div></div>
     <div class="grid">
       <h1 class="t-display">Aquí jugamos<br><span class="g">de local.</span></h1>
       <div class="abajo">

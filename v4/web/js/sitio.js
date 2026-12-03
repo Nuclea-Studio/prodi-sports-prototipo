@@ -35,6 +35,23 @@
   btn.addEventListener('click', () => { const on = !document.body.classList.contains('ver-prod'); pinta(on); try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch (e) {} });
   document.body.appendChild(btn);
 
+  // Video de apertura: aparece con opacidad solo cuando ya reproduce; botón de pausa
+  const video = document.querySelector('video[data-hero]');
+  if (video) {
+    const vbtn = document.querySelector('[data-video-btn]');
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const marca = () => video.classList.add('lista');
+    video.addEventListener('playing', marca);
+    if (!video.paused && video.readyState >= 3) marca();
+    const pintaBtn = () => { if (!vbtn) return; const p = video.paused; vbtn.setAttribute('aria-label', p ? 'Reproducir el video' : 'Pausar el video'); vbtn.classList.toggle('pausado', p); };
+    if (quieto) { video.removeAttribute('autoplay'); video.pause(); }
+    if (vbtn) {
+      vbtn.hidden = false;
+      vbtn.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+      video.addEventListener('play', pintaBtn); video.addEventListener('pause', pintaBtn); pintaBtn();
+    }
+  }
+
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
   const form = document.querySelector('[data-contacto]');
   if (form) {
