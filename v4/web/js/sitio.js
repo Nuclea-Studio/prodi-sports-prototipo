@@ -485,12 +485,42 @@
     } else carga();
   }
 
+  // Deporte · portada: fútbol, béisbol y golf se relevan de fondo cada pocos segundos;
+  // el siguiente video se carga justo antes de entrar. El titular entra en escalón.
+  const dh = document.querySelector('[data-dep-hero]');
+  if (dh) {
+    const vids = [...dh.querySelectorAll('.dh-fondo video')], marcas = [...dh.querySelectorAll('.dh-dep li')];
+    let k = 0, tRel = 0;
+    const prepara = v => { if (v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); if (v.preload === 'none') { v.preload = 'auto'; v.load(); } };
+    const pon = j => {
+      const v = vids[j]; prepara(v);
+      v.currentTime = 0; v.play().catch(() => {});
+      vids.forEach((x, i) => x.classList.toggle('on', i === j));
+      marcas.forEach((m, i) => m.classList.toggle('on', i === j));
+      vids.forEach((x, i) => { if (i !== j) setTimeout(() => { if (!x.classList.contains('on')) x.pause(); }, 1800); });
+      prepara(vids[(j + 1) % vids.length]);
+    };
+    const sigue = () => { clearTimeout(tRel); if (sinMov) return; tRel = setTimeout(() => { k = (k + 1) % vids.length; pon(k); sigue(); }, 6500); };
+    if (!sinMov) { vids[0].play().catch(() => {}); sigue(); }
+    requestAnimationFrame(() => setTimeout(() => dh.classList.add('entra'), 150));
+    // pasar el cursor por un deporte lo muestra de inmediato
+    marcas.forEach((m, i) => m.addEventListener('mouseenter', () => { if (sinMov || i === k) return; k = i; pon(i); sigue(); }));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { vids[k].play().catch(() => {}); sigue(); } else { clearTimeout(tRel); vids.forEach(v => v.pause()); } }), { threshold: .1 }).observe(dh);
+  }
+  // Deporte · capítulos de marca: su video se prepara al acercarse y corre solo mientras se ve
+  document.querySelectorAll('[data-cap]').forEach(cap => {
+    const v = cap.querySelector('video'); if (!v || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); }), { rootMargin: '150% 0px' }).observe(cap);
+    new IntersectionObserver(es => es.forEach(e => { if (sinMov) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 }).observe(cap);
+  });
+
   // Entradas generales: los elementos suben y aparecen al llegar, en orden dentro de su grupo
   const grupos = [
     '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
     '#presencia .tit', '.lugares li', '.marcador .m-tit', '.m-cifras li',
     '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
     '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .pie-marca', '.pie .col',
+    '.cv-in > *', '.cv-num', '.det-papel > *', '.det-extra > *', '.det-fuera', '.ciu-cuatro li', '.ciu-fotos figure', '.ciu-tl li',
     '.sec .tt > *', '.marca-cap .info > *', '.marca-cap .media > *', '.datos li'
   ];
   const vistos = new Set();

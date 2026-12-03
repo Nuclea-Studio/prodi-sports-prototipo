@@ -395,3 +395,21 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - cuatro columnas con etiqueta gris: Deporte, Entretenimiento, La división y Grupo PRODI (sitio, sala de prensa, aviso de privacidad);
   - una línea legal con "Un negocio de Grupo PRODI".
 - Se quitó el logo gigante y su código.
+
+## Página de Deporte completa (3 dic 2026)
+
+Rehecha con lo definido en el home (pantallas completas, video, tinto por marca, cifras que cuentan, entradas al llegar, títulos en blanco sin abusar del rojo con rosa):
+
+1. **Portada:**
+   - A pantalla completa; los videos de Atlas, Pericos y Gira se relevan cada 6.5 s con un fundido, y cada siguiente video se carga justo antes de entrar.
+   - Titular en escalón: "El juego se gana en la cancha." en bold, y "Lo que permanece se construye fuera." en ligero gris.
+   - Abajo, la intro y "01 Fútbol · 02 Béisbol · 03 Golf", que marca qué video se ve, lleva a cada marca y cambia el video al pasar el cursor.
+2. **Atlas FC, Pericos de Puebla y Gira de Golf:**
+   - Cada uno abre con un capítulo a pantalla completa: su video de fondo (corre solo mientras se ve), velo negro con un toque de su color, logo, tag de color, título grande y la cifra en contorno arriba a la derecha.
+   - Sigue un bloque de detalle sobre el tinto de su color: "El papel de PRODI" grande; a la derecha la cita (Atlas) y una lista (lo que la afición puede esperar / lo que construimos / lo que abre); tres cifras grandes al estilo del marcador y el enlace al sitio oficial.
+3. **Nuevo Estadio Atlas:** el mismo módulo de video de YouTube del home (clic en el fondo para verlo con sonido), con su texto propio y el botón de naming y patrocinio. Luego el impacto en rojo (40,000, 16 ha, 5,000 mdp y 2030, que cuentan).
+4. **Lo que cambia para Guadalajara:** cuatro columnas, dos renders con pie y la línea de tiempo en cuatro columnas (2030 marcado en rojo).
+5. **Cuatro compromisos con cada institución:** sobre blanco, cuatro columnas de texto como "Del plano a la tribuna".
+6. **Cierre:** "Fútbol, béisbol y golf en una sola conversación." con los botones de patrocinio y "Siguiente: Entretenimiento".
+
+Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior de capítulos.
