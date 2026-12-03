@@ -18,7 +18,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
       - grano de película en movimiento;
       - dos luces difusas que orbitan despacio y siguen un poco al puntero. En reposo son tenues y se encienden al señalar un título, sección o logo; el rojo (Inicio, Deporte, Atlas) sube más, porque sobre negro se leía apagado;
       - La luz toma el color de la marca que se señala: rojo para Atlas e Inicio, verde para Pericos, azul para Gira, morado para Aztlán y Entretenimiento, rosa para FILIAZ y coral para Así Como Suena.
-    - **Títulos:** Inicio, Deporte y Entretenimiento en Inter Tight 800, muy grandes (hasta 190 px), con índice 01–03.
+    - **Títulos:** Inicio, Deporte y Entretenimiento en Inter Tight 800, muy grandes (hasta 190 px), con índice 01–03 e interlineado de 1.04 (3 dic).
       - La página actual y la opción señalada llevan el degradado de su color con grano: Inicio en blanco, Deporte en rojo y Entretenimiento en morado. Las demás se apagan y la opción se recorre un poco a la derecha.
       - Sus secciones aparecen a un lado, en mayúsculas, subiendo una por una. Las de Entretenimiento salen a su izquierda, alineadas a la derecha junto al índice. En pantallas bajas (menos de 820 px de alto), donde chocarían con las tarjetas, vuelven arriba a la derecha.
     - **Debajo de los títulos:** Alianzas, Contacto y Grupo PRODI, en blanco.
