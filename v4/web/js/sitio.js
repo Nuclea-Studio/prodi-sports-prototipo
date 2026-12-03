@@ -25,9 +25,18 @@
   if (titular) {
     let listo = false;
     const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); } };
-    if (document.fonts && document.fonts.load) document.fonts.load('800 100px "Inter Tight"').then(anima, anima);
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('900 100px "Inter Tight"'), document.fonts.load('300 100px "Inter Tight"')]).then(anima, anima);
     setTimeout(anima, 1400);
+    // Al terminar la entrada, el titular queda "vivo": respira y el degradado fluye
+    const ultima = titular.querySelector('.l4 > span');
+    let vivo = false;
+    const despierta = () => { if (!vivo) { vivo = true; titular.classList.add('vivo'); } };
+    if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'tit-entra') despierta(); });
+    setTimeout(despierta, 4200);
   }
+  const lineas = [...document.querySelectorAll('.titular .l')];
+  const deriva = [-.035, .05, -.045, .07];
+  const sinMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const portada = document.querySelector('[data-portada]');
   const marq = document.querySelector('[data-marquesina]');
   if (portada || marq) {
@@ -36,6 +45,7 @@
       pendiente = false;
       const y = window.scrollY;
       if (portada) portada.classList.toggle('bajo', y > window.innerHeight * .12);
+      if (!sinMov && y < window.innerHeight * 1.8) lineas.forEach((l, i) => { l.style.transform = `translate3d(${(y * deriva[i]).toFixed(1)}px, 0, 0)`; });
       if (marq) {
         const g = marq.querySelector('.grupo');
         const w = g ? g.getBoundingClientRect().width : 0;

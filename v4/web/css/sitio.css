@@ -473,22 +473,31 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
   linear-gradient(180deg, rgba(10, 10, 10, .3) 0%, rgba(10, 10, 10, .12) 40%, rgba(10, 10, 10, .45) 100%); }
 .portada-in { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 clamp(28px, 4vw, 56px); }
 /* Titular escalonado, en Inter Tight variable para animar el peso */
-.titular { margin: 0; padding: 0 var(--m); font-family: 'Inter Tight', var(--f-titulo); font-weight: 800; font-size: clamp(56px, min(13vw, 19svh), 240px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
-.titular .l { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
-.titular .l > span { display: inline-block; filter: drop-shadow(0 2px 28px rgba(0, 0, 0, .35)); }
+.titular { margin: 0; padding: 0 var(--m); --w-fin: 300; --w-res: 390; font-family: 'Inter Tight', var(--f-titulo); font-weight: var(--w-fin); font-size: clamp(56px, min(13vw, 19svh), 240px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
+.titular .l { display: block; overflow: hidden; padding: .1em 0 .24em; margin: -.1em 0 -.24em; will-change: transform; }
+.titular .l > span { display: inline-block; padding: .1em .08em .24em 0; margin: -.1em -.08em -.24em 0; filter: drop-shadow(0 2px 28px rgba(0, 0, 0, .35)); }
 .titular .l2 { margin-left: 16%; }
 .titular .l3 { margin-left: 32%; }
 .titular .l4 { margin-left: 40%; }
 .titular .brillo > span { color: var(--rojo); background-image: linear-gradient(100deg, #b8001f 0%, var(--rojo) 30%, #ff6f61 50%, var(--rojo) 70%, #ff2a48 100%); background-size: 240% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 /* Entrada: cada línea sube desde su máscara en peso ligero y llega al bold al terminar */
-.js .titular .l > span { transform: translateY(110%); font-weight: 200; }
+.js .titular .l > span { transform: translateY(110%); font-weight: 900; }
 .js .titular.anima .l > span { animation: tit-entra 1.7s cubic-bezier(.2, .7, .1, 1) forwards; }
 .js .titular.anima .l2 > span { animation-delay: .12s; }
 .js .titular.anima .l3 > span { animation-delay: .24s; }
 .js .titular.anima .l4 > span { animation-delay: .36s; }
 .js .titular.anima .brillo > span { animation-name: tit-entra, tit-brillo; animation-duration: 1.7s, 2.6s; animation-delay: .24s, 1.5s; animation-timing-function: cubic-bezier(.2, .7, .1, 1), ease-in-out; animation-fill-mode: forwards, forwards; }
 .js .titular.anima .l4.brillo > span { animation-delay: .36s, 1.62s; }
-@keyframes tit-entra { 0% { transform: translateY(110%); font-weight: 200; } 55% { transform: none; } 100% { transform: none; font-weight: 800; } }
+@keyframes tit-entra { 0% { transform: translateY(110%); font-weight: 900; } 45% { transform: none; font-weight: 900; } 100% { transform: none; font-weight: var(--w-fin); } }
+/* Después de entrar: el titular respira muy poco (peso) y el degradado fluye despacio */
+.js .titular.vivo .l > span { transform: none; font-weight: var(--w-fin); animation: tit-respira 6.5s ease-in-out infinite alternate; }
+.js .titular.vivo .l2 > span { animation-delay: -1.6s; }
+.js .titular.vivo .l3 > span { animation-delay: -3.2s; }
+.js .titular.vivo .l4 > span { animation-delay: -4.8s; }
+.js .titular.vivo .brillo > span { background-position: 0% 0; animation: tit-respira 6.5s ease-in-out infinite alternate, tit-fluye 11s ease-in-out infinite alternate; }
+.js .titular.vivo .l4.brillo > span { animation-delay: -4.8s, -5.5s; }
+@keyframes tit-respira { from { font-weight: var(--w-fin); } to { font-weight: var(--w-res); } }
+@keyframes tit-fluye { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 @keyframes tit-brillo { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* Texto y botones: aparecen al bajar */
 .portada-txt { position: absolute; left: 0; right: 0; bottom: clamp(28px, 4vw, 56px); row-gap: 24px; align-items: end; opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
@@ -502,19 +511,20 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .marquesina { display: flex; will-change: transform; }
 .pista { display: flex; flex: none; animation: marquesina 46s linear infinite; }
 .grupo { display: flex; flex: none; align-items: center; }
-.banda-marcas .logo { flex: none; width: clamp(150px, 15vw, 240px); height: clamp(64px, 6vw, 96px); display: grid; place-items: center; }
-.banda-marcas .logo img { max-width: 78%; max-height: 66%; width: auto; height: auto; object-fit: contain; opacity: .82; transition: opacity .3s ease; }
+.banda-marcas .logo { flex: none; width: clamp(128px, 12.5vw, 200px); height: clamp(48px, 4.6vw, 74px); display: grid; place-items: center; }
+.banda-marcas .logo img { max-width: 72%; max-height: 62%; width: auto; height: auto; object-fit: contain; opacity: .82; transition: opacity .3s ease; }
 .banda-marcas .logo:hover img { opacity: 1; }
 @keyframes marquesina { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
 @media (max-width: 860px) {
-  .titular { font-size: 17vw; line-height: .95; }
+  .titular { --w-fin: 420; --w-res: 500; font-size: 17vw; line-height: .95; }
   .titular .l2 { margin-left: 8%; } .titular .l3 { margin-left: 16%; } .titular .l4 { margin-left: 20%; }
   .portada-txt .t-intro, .portada-txt .botones { grid-column: 1 / -1; justify-content: flex-start; }
   .portada.bajo .titular { transform: translateY(-16vh); }
   .portada-aire { height: 45vh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js .titular .l > span { transform: none; font-weight: 800; animation: none !important; }
+  .js .titular .l > span { transform: none; font-weight: var(--w-fin); animation: none !important; }
+  .titular .l { transform: none !important; }
   .pista { animation: none; }
   .portada-txt, .titular { transition: none; }
 }

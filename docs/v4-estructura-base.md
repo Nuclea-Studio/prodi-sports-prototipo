@@ -42,12 +42,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Titular:**
     - Escalonado en cuatro líneas en diagonal, como palominoprod.com: "Construir / afición. / Impulsar / el juego.".
     - En bold, en Inter Tight variable: Helvetica Neue no tiene pesos intermedios para animar.
-    - Entrada: cada línea sube desde su máscara en peso ligero (200) y llega al bold (800) al terminar.
-    - "Impulsar el juego." va en un degradado rojo con un brillo que lo recorre una vez.
+    - Entrada (ajustada el 2 dic): cada línea sube desde su máscara en bold (900) y se aligera hasta su peso final. Ese peso es light (300) en escritorio y 420 en móvil, para que el rojo se lea sobre el video.
+    - Después de entrar no queda estático: el peso respira muy poco (300 a 390, desfasado por línea), el degradado de "Impulsar el juego." fluye despacio y, al bajar, cada línea se desliza unos píxeles en sentido contrario a la de al lado.
+    - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
   - **Al bajar:** aparecen el texto de complemento y los botones, y el titular sube un poco.
   - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
-    - Los logos corren en una fila infinita lenta.
+    - Los logos corren en una fila infinita lenta (un poco más chicos desde el 2 dic).
     - Además se desplazan con el scroll, igual que en Palomino.
     - Sin etiqueta "nuestras marcas".
   - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.
