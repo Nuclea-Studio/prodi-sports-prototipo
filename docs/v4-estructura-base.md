@@ -63,8 +63,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     3. Bola de golf con tee en azul (Gira).
     4. Rueda de la fortuna en morado (Aztlán).
   - Al final la figura explota hacia la cámara mientras el fondo se desvanece y deja ver la portada, como ousmaneballondor.fr. El titular entra justo después.
-  - Logo de la división muy grande y muy tenue al fondo (5.5 %).
-  - Dura unos 10 s. Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
+  - **Logo al fondo, vectorizado (ajuste del 2 dic):**
+    - El PNG del logo se trazó a vectores (marching squares sobre el canal alfa a 4×, más simplificación). Queda en `sitio/assets/marca/prodi-sports-contorno.svg` y va en línea en la carga.
+    - "PRODI" aparece solo en contorno muy grande. Primero se dibuja; después una luz recorre cada letra, desfasada.
+    - El contorno y un brillo muy tenue detrás de la figura toman el color de cada marca.
+    - El subtítulo, también en contorno, aparece más tenue.
+  - **Ritmo:** unos 7 s en lugar de 10. La nube se acerca poco a poco y la cámara empuja hacia adelante en la explosión.
+  - Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
   - `?carga=0` la desactiva. Con "reducir movimiento" no se muestra.
   - La alternativa B queda pendiente: el usuario la va a describir.
 - **Navbar:** blur minimalista (negro al 28 % con desenfoque), sin línea abajo.

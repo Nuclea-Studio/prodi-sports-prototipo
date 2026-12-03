@@ -189,6 +189,7 @@ async function arranca() {
   const pts = new THREE.Points(geo, mat); pts.frustumCulled = false;
   const group = new THREE.Group(); group.add(pts); scene.add(group);
   const escala = movil ? .62 : 1; group.scale.setScalar(escala);
+  const acerca = { s: escala };
 
   /* interpolaciones propias (sin GSAP) */
   const tweens = [];
@@ -210,6 +211,7 @@ async function arranca() {
     }
     U.uTime.value = now / 1000;
     spin += dt * .001; mx += (tmx - mx) * .05; my += (tmy - my) * .05;
+    acerca.s += (escala * 1.1 - acerca.s) * .004; group.scale.setScalar(acerca.s);
     group.rotation.y = Math.sin(spin * .55) * .62 + mx * .5; group.rotation.x = Math.sin(spin * .37) * .12 + my * .3;
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
@@ -232,6 +234,7 @@ async function arranca() {
   };
   const hex = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
   const color = (h, dur) => {
+    capa.style.setProperty('--c', h);
     const c = hex(h), b = c.map(v => v + (1 - v) * .42);   // base: el mismo color, más claro
     ['x', 'y', 'z'].forEach((k, i) => { tween(U.uColor.value, k, c[i], dur); tween(U.uBase.value, k, b[i], dur); });
   };
@@ -241,7 +244,8 @@ async function arranca() {
   const sal = async () => {
     if (saliendo) return; saliendo = true;
     capa.classList.add('saliendo');
-    await tween(U.uExplode, 'value', 1, 1.25, easeIn);
+    tween(camera.position, 'z', 6.2, 1.05, easeIn);
+    await tween(U.uExplode, 'value', 1, 1.05, easeIn);
     vivo = false; removeEventListener('pointermove', mueve);
     renderer.dispose(); geo.dispose(); mat.dispose();
     fin();
@@ -253,12 +257,12 @@ async function arranca() {
 
   /* secuencia: balón → béisbol → golf → rueda → explosión */
   const PASOS = [['balon', '#F2002A', .16], ['beisbol', '#00A54F', .42], ['golf', '#2563EB', .8], ['rueda', '#9333EA', .6]];
-  tween(U.uAlpha, 'value', 1, .9);
+  tween(U.uAlpha, 'value', 1, .6);
   for (let k = 0; k < PASOS.length && !saliendo; k++) {
     const [fig, col, bajo] = PASOS[k];
-    color(col, 1.3); tween(U.uLow, 'value', bajo, 1.3);
-    await morph(fig, k === 0 ? 1.6 : 1.35);
-    if (!saliendo) await espera(k === PASOS.length - 1 ? .9 : .7);
+    color(col, .9); tween(U.uLow, 'value', bajo, .9);
+    await morph(fig, k === 0 ? 1.0 : .85);
+    if (!saliendo) await espera(k === PASOS.length - 1 ? .6 : .55);
   }
   sal();
 }
