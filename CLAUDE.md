@@ -9,6 +9,10 @@ Proyecto **independiente** del sitio corporativo grupoprodi.com. Mismo grupo, pr
 - **Nunca** reutilizar llaves, tokens ni listas de servicios del sitio PRODI (p. ej. Brevo de la sala de prensa). Cualquier integración aquí usa credenciales propias, y nunca se guardan en el repositorio.
 - Publicar, hacer push, crear proyectos en servicios externos o tocar DNS: siempre preguntar antes y esperar un sí explícito.
 
+## Vercel: salvaguardas
+- Los identificadores de la cuenta, el equipo y el proyecto de producción de grupoprodi.com que no se tocan viven en `CLAUDE.local.md`, fuera del repositorio (que es público). Leerlo antes de cualquier acción con Vercel.
+- Con el conector de Vercel solo se hacen lecturas mientras el usuario no defina dónde va el prototipo, y se pide un sí explícito antes de crear, publicar o subir cualquier cosa.
+
 ## Lo que se copió del sitio PRODI (diciembre 2026)
 Solo imágenes, sin código ni configuración:
 - `sitio/assets/fotos/` (y `fotos/m/` para móvil): Atlas FC, nuevo estadio Atlas, Pericos de Puebla, Aztlán.
