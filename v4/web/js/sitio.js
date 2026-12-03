@@ -118,13 +118,21 @@
       const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { abre.classList.add('entra'); io.disconnect(); } }, { threshold: .5, rootMargin: '0px 0px -22% 0px' });
       io.observe(abre.querySelector('h2'));
     } else if (abre) abre.classList.add('entra');
+    // la salida del titular sigue al scroll con inercia, para que se sienta suave
+    let saleVal = 0, saleMeta = 0, saleGira = false;
+    const saleAnima = () => {
+      saleVal += (saleMeta - saleVal) * .1;
+      if (Math.abs(saleMeta - saleVal) < .001) saleVal = saleMeta;
+      abre.style.setProperty('--sale', saleVal.toFixed(4));
+      if (saleVal !== saleMeta) requestAnimationFrame(saleAnima); else saleGira = false;
+    };
     const pinta = () => {
       pend = false;
       if (abre) {
         // 0 mientras se lee; llega a 1 antes de que el siguiente título entre a la pantalla
         const a = abre.getBoundingClientRect(), viaje = a.height - innerHeight;
-        const sale = sinMov ? 0 : suave(.35, 1, -a.top / Math.max(1, viaje));
-        abre.style.setProperty('--sale', sale.toFixed(3));
+        saleMeta = sinMov ? 0 : suave(.25, 1, -a.top / Math.max(1, viaje));
+        if (!saleGira) { saleGira = true; requestAnimationFrame(saleAnima); }
       }
       const r = rec.getBoundingClientRect();
       enVista = r.top < innerHeight && r.bottom > 0;

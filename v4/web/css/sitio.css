@@ -650,7 +650,11 @@ html.cargando, .cargando body { overflow: hidden; }
 .recorrido { position: relative; background: var(--negro); overflow-x: clip; }
 .rec-abre { height: 175svh; padding: 0; }
 /* el titular tiene su propia pantalla y se va al bajar, antes de que llegue "Lo que se juega." */
-.rec-abre > .grid { position: sticky; top: 0; height: 100svh; align-content: center; opacity: calc(1 - var(--sale, 0)); transform: translateY(calc(var(--sale, 0) * -8vh)) scale(calc(1 - var(--sale, 0) * .04)); filter: blur(calc(var(--sale, 0) * 8px)); will-change: opacity, transform; }
+.rec-abre > .grid { position: sticky; top: 0; height: 100svh; align-content: center; opacity: calc(1 - var(--sale, 0) * var(--sale, 0)); filter: blur(calc(var(--sale, 0) * 5px)); will-change: opacity, filter; }
+/* salida: el inverso de la entrada, cada renglón se abre hacia su lado y el texto sube */
+.rec-abre .ra-l { translate: calc(var(--sale, 0) * -9vw) 0; }
+.rec-abre .ra-2 { translate: calc(var(--sale, 0) * 9vw) 0; }
+.rec-abre .texto { translate: 0 calc(var(--sale, 0) * -6vh); }
 .rec-abre .ra-l { display: block; }
 .rec-abre .ra-2 { margin-left: 1.4em; }
 /* entrada: cada línea llega en horizontal desde su lado; después el rojo barre "construye." despacio, de izquierda a derecha */
@@ -658,12 +662,13 @@ html.cargando, .cargando body { overflow: hidden; }
 .js .rec-abre .ra-2 { transform: translateX(7vw); }
 .js .rec-abre.entra .ra-l { opacity: 1; transform: none; }
 .js .rec-abre.entra .ra-2 { transition-delay: .12s; }
-.js .rec-abre .ra-2 .g { background-image: linear-gradient(90deg, var(--blanco), var(--blanco)), linear-gradient(100deg, var(--t500, var(--rojo)) 10%, var(--t300, var(--rojo-300)) 95%); background-repeat: no-repeat; background-position: 100% 0, 0 0; background-size: 100% 100%, 100% 100%; }
-.js .rec-abre.entra .ra-2 .g { background-size: 0% 100%, 100% 100%; transition: background-size 2.6s cubic-bezier(.45, 0, .25, 1) 1.5s; }
+/* "construye." ya en rojo; lo que se mueve es el degradado, que fluye despacio de rojo a rosa */
+.rec-abre .ra-2 .g { background-image: linear-gradient(100deg, var(--rojo) 0%, var(--rojo) 25%, var(--rojo-300) 45%, #ff8a7a 50%, var(--rojo-300) 55%, var(--rojo) 75%, var(--rojo) 100%); background-size: 260% 100%; background-position: 100% 0; animation: rec-fluye 9s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+@keyframes rec-fluye { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 .js .rec-abre .texto { opacity: 0; transform: translateY(18px); transition: opacity 1s ease .55s, transform 1.2s cubic-bezier(.16, 1, .3, 1) .55s; }
 .js .rec-abre.entra .texto { opacity: 1; transform: none; }
 @media (max-width: 860px) { .rec-abre .ra-2 { margin-left: .8em; } }
-@media (prefers-reduced-motion: reduce) { .js .rec-abre .ra-l, .js .rec-abre .texto { opacity: 1; transform: none; transition: none; } .js .rec-abre .ra-2 .g { background-size: 0% 100%, 100% 100%; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .js .rec-abre .ra-l, .js .rec-abre .texto { opacity: 1; transform: none; transition: none; } .rec-abre .ra-2 .g { animation: none; background-position: 70% 0; } }
 .rec { --tinte: #f2002a; position: relative; }
 .rec-escena { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; z-index: 0; background: var(--negro); }
 .rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
