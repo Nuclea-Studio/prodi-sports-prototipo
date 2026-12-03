@@ -144,9 +144,69 @@
     } else abre.classList.add('entra');
   }
 
-  // Ecosistema: las tarjetas entran una por una al llegar
-  const eco = document.querySelector('[data-eco]');
-  if (eco) { if ('IntersectionObserver' in window) { const ie = new IntersectionObserver(es => { if (es[0].isIntersecting) { eco.classList.add('entra'); ie.disconnect(); } }, { threshold: .2, rootMargin: '0px 0px -12% 0px' }); ie.observe(eco); } else eco.classList.add('entra'); }
+  // Ecosistema en diagonal, con la misma lógica que la bandera de Deporte (js/sports-bandera.js):
+  // - la cápsula arranca encogida (82 %, esquinas redondeadas sobre el claro) y llega a pantalla
+  //   completa en el primer 65 % del recorrido fijo;
+  // - las tarjetas son cortes a 12° (el ángulo del logo PRODI) que se tocan; al entrar se
+  //   desenvuelven de izquierda a derecha y los textos llegan escalonados;
+  // - con el cursor, la señalada gana ancho. En móvil son bandas diagonales apiladas (CSS).
+  const dg = document.querySelector('[data-diag]');
+  if (dg) {
+    const caja = dg.querySelector('.dg-sticky'), capsula = dg.querySelector('.dg-capsula');
+    const partes = [...dg.querySelectorAll('.dg-parte')], txts = partes.map(p => p.querySelector('.dg-txt')), imgs = partes.map(p => p.querySelector('.dg-img'));
+    const n = partes.length, tan = Math.tan(12 * Math.PI / 180), cl = (v, a, b) => Math.min(b, Math.max(a, v));
+    const expo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t), suave = t => t * t * (3 - 2 * t);
+    const peso = partes.map(() => 1), arriba = 1.24, abajo = (n - arriba) / (n - 1);
+    let hover = -1, entrada = sinMov ? 1 : 0, t0 = null, cerca = false, vivo = false, eraMovil = null;
+    partes.forEach((p, i) => {
+      p.addEventListener('mouseenter', () => { hover = i; }); p.addEventListener('mouseleave', () => { if (hover === i) hover = -1; });
+      p.addEventListener('focus', () => { hover = i; }); p.addEventListener('blur', () => { if (hover === i) hover = -1; });
+    });
+    const limpia = () => { capsula.style.transform = capsula.style.clipPath = ''; partes.forEach((p, i) => { p.style.clipPath = ''; imgs[i].style.cssText = ''; txts[i].style.cssText = ''; }); };
+    const cuadro = now => {
+      if (!cerca) { vivo = false; return; }
+      const movil = innerWidth <= 860;
+      if (movil !== eraMovil) { eraMovil = movil; if (movil) limpia(); }
+      if (t0 !== null && entrada < 1) entrada = cl((now - t0) / 2200, 0, 1);
+      if (!movil) {
+        const W = caja.clientWidth, H = caja.clientHeight, s = H * tan;
+        const rp = dg.getBoundingClientRect();
+        const ec = sinMov ? 1 : suave(cl(cl(-rp.top / Math.max(rp.height - H, 1), 0, 1) / .65, 0, 1));
+        const k = .82 + .18 * ec, radio = (1 - ec) * 16 / k;
+        capsula.style.transform = `scale(${k.toFixed(4)})`;
+        capsula.style.clipPath = ec >= .999 ? 'none' : `inset(0 round ${radio.toFixed(1)}px)`;
+        partes.forEach((_, i) => { const obj = hover === -1 ? 1 : (i === hover ? arriba : abajo); peso[i] += (obj - peso[i]) * .08; });
+        // los cortes se reparten por abajo, donde va el texto: las cuatro miden lo mismo en la base;
+        // la primera tiene la orilla izquierda recta y la última sigue más allá del borde derecho
+        const suma = peso.reduce((x, y) => x + y, 0), b = [0];
+        peso.forEach(w => b.push(b[b.length - 1] + W * w / suma));
+        const E = expo(entrada), des = x => -s + (x + s) * E;
+        partes.forEach((p, i) => {
+          const A = des(b[i]) - (i ? 1 : 0), Z = des(b[i + 1]) + (i < n - 1 ? 1 : s + 60);
+          const izqA = i ? A + s : -60, izqB = i ? A : -60;
+          p.style.clipPath = `polygon(${izqA.toFixed(1)}px 0, ${(Z + s).toFixed(1)}px 0, ${Z.toFixed(1)}px ${H}px, ${izqB.toFixed(1)}px ${H}px)`;
+          imgs[i].style.left = izqB + 'px';
+          imgs[i].style.width = (Z + s - izqB) + 'px';
+          imgs[i].style.transform = `scale(${(1.04 - .03 * (peso[i] - 1)).toFixed(4)})`;
+          // texto abajo a la izquierda, dentro de su corte: de la diagonal por arriba del texto a la diagonal por abajo
+          const t = txts[i], alto = t.offsetHeight, bajo = parseFloat(getComputedStyle(t).bottom), yArr = H - bajo - alto, yAbj = H - bajo;
+          const izq = i ? A + s * (1 - yArr / H) + 28 : 32;
+          const der = Math.min((i < n - 1 ? des(b[i + 1]) : W + s) + s * (1 - yAbj / H) - 28, W - 40);
+          t.style.left = izq.toFixed(1) + 'px';
+          t.style.maxWidth = Math.max(der - izq, 150).toFixed(1) + 'px';
+          const e = cl(E * 1.5 - i * .14, 0, 1);
+          t.style.opacity = cl(e * 1.4 - .4, 0, 1).toFixed(3);
+          t.style.transform = `translate3d(${((1 - e) * 30).toFixed(1)}px, 0, 0)`;
+        });
+      }
+      requestAnimationFrame(cuadro);
+    };
+    const enciende = () => { if (!vivo && cerca) { vivo = true; requestAnimationFrame(cuadro); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && t0 === null) t0 = performance.now(); }), { threshold: .15 }).observe(dg);
+      new IntersectionObserver(es => es.forEach(e => { cerca = e.isIntersecting; enciende(); }), { rootMargin: '30% 0px' }).observe(dg);
+    } else { entrada = 1; cerca = true; enciende(); }
+  }
 
   // Dos puertas (Deporte y Entretenimiento): sus videos se preparan al acercarse y corren
   // mientras se ven; la que tiene el cursor encima se abre más

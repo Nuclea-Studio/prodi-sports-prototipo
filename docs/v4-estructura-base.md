@@ -641,3 +641,16 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - En Entretenimiento, la sección de Aztlán en puntos ahora va justo después del texto del papel de PRODI en Aztlán y antes de la cintilla morada de cifras (33 atracciones).
 - Orden del bloque de Aztlán: capítulo con video → papel de PRODI → Aztlán en puntos → cifras moradas → "De La Feria a Aztlán".
 - Entre el enlace del sitio oficial de Aztlán y la nube quedan unos 45 px, sin espacio muerto.
+
+## Ecosistema en diagonal, como la bandera de Deporte (3 dic 2026)
+
+- **"La ventaja de jugar en equipo"** (Inicio) pasa a la lógica de la bandera de Deporte (`js/sports-bandera.js`):
+  - Las cuatro tarjetas son cortes a 12° (el ángulo del logo PRODI) que se tocan, dentro de una cápsula fija en un recorrido de 200svh.
+  - La cápsula arranca con margen y esquinas redondeadas (82 %) sobre el claro de la sección y llega a pantalla completa en el primer 65 % del recorrido.
+  - **Entrada:** como en la bandera, los cortes se desenvuelven de izquierda a derecha en 2.2 s y los textos llegan escalonados.
+  - **Con el cursor:** la tarjeta señalada gana ancho (de 362 a 448 px a 1440) y aparece "Conocer ▸".
+- **Ajuste propio:** los cortes se reparten por abajo, donde va el texto. Las cuatro miden lo mismo en la base; la primera tiene la orilla izquierda recta y la última sigue más allá del borde derecho. Cada texto mide su espacio real entre las dos diagonales.
+- Cada tarjeta conserva su foto, título, texto y enlace. El número lleva un triángulo del color de su marca: rojo Atlas, morado Aztlán, el de la Gira y el de FILIAZ.
+- En móvil son bandas diagonales apiladas, como la bandera. Con "reducir movimiento" se ven completas, sin entrada.
+- La geometría la pone `sitio.js` y solo corre cerca de la pantalla. En escritorio, los cortes quedan ocultos hasta el primer cuadro, para que no asomen apilados.
+- Salen las reglas viejas de las tarjetas (`.eco`, `.vinculo`, `.v-foto`, `.v-tit`, `.v-fl`) y el script de su entrada.

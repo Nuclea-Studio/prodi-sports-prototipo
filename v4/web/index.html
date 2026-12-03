@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="css/sitio.css?v=150">
+<link rel="stylesheet" href="css/sitio.css?v=152">
 <!-- pantalla de carga: se ve al entrar directo, desde otro sitio o al recargar; se salta al navegar dentro del sitio (otra página o atrás/adelante), con #ancla, ?carga=0 o "reducir movimiento"; ?carga=1 la fuerza -->
 <script>(function(d){d.classList.add('js');var q=location.search,ver=true;try{var n=performance.getEntriesByType('navigation')[0],tipo=n?n.type:'navigate',interna=!!document.referrer&&new URL(document.referrer).origin===location.origin;if(tipo==='back_forward'||(tipo==='navigate'&&interna))ver=false;}catch(e){}if(/[?&]carga=1/.test(q))ver=true;if(location.hash||/[?&]carga=0/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches)ver=false;if(ver)d.classList.add('cargando');})(document.documentElement)</script>
 </head>
@@ -176,27 +176,53 @@
       <h2 class="t-2 titulo">La ventaja de jugar en equipo.</h2>
       <div class="texto"><p class="t-intro">Ningún club construye una línea de tren y ningún parque opera una hidroeléctrica. Grupo PRODI hace las dos cosas, y eso le da a cada marca lo que no lograría por su cuenta: conexiones, energía, capital y socios.</p></div>
     </div>
-    <div class="eco" data-eco>
-      <a class="vinculo" href="deporte.html#estadio" style="--i:0">
-        <figure class="v-foto"><img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-plaza-aficionados.jpg" alt="Plaza de aficionados del Nuevo Estadio Atlas" width="1600" height="893" loading="lazy"></figure>
-        <div class="v-tit"><h3 class="t-3">Un estadio con tren a la puerta</h3><i class="v-fl" aria-hidden="true">→</i></div>
-        <p class="t-chico">El Nuevo Estadio Atlas estará junto a la Línea 3 de Mi Tren, una obra en la que participó el grupo.</p>
-      </a>
-      <a class="vinculo" href="entretenimiento.html#aztlan" style="--i:1">
-        <figure class="v-foto"><img src="../../sitio/assets/fotos/m/aztlan-atardecer-aereo.jpg" alt="Vista aérea de Aztlán al atardecer" width="1600" height="893" loading="lazy"></figure>
-        <div class="v-tit"><h3 class="t-3">Un parque con energía limpia</h3><i class="v-fl" aria-hidden="true">→</i></div>
-        <p class="t-chico">Aztlán funciona con energía renovable de la hidroeléctrica de Necaxa, parte de nuestra plataforma de energía.</p>
-      </a>
-      <a class="vinculo" href="deporte.html#gira" style="--i:2">
-        <figure class="v-foto"><img src="../../sitio/assets/historia/m/historia-2017-gira-de-golf.jpg" alt="Torneo de la Gira de Golf Profesional Mexicana" width="1600" height="893" loading="lazy"></figure>
-        <div class="v-tit"><h3 class="t-3">El golf celebra al Atlas</h3><i class="v-fl" aria-hidden="true">→</i></div>
-        <p class="t-chico">El Atlas Open llevó la Gira de Golf a Guadalajara para celebrar el aniversario del club.</p>
-      </a>
-      <a class="vinculo" href="entretenimiento.html#filiaz" style="--i:3">
-        <figure class="v-foto"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="Familias en los juegos de Aztlán Parque Urbano" width="1600" height="893" loading="lazy"></figure>
-        <div class="v-tit"><h3 class="t-3">Una feria del libro dentro del parque</h3><i class="v-fl" aria-hidden="true">→</i></div>
-        <p class="t-chico">FILIAZ abre Aztlán a las escuelas: entre semana, las visitas escolares son gratuitas.</p>
-      </a>
+    <!-- cuatro tarjetas en diagonal (12°, como la bandera de Deporte): la cápsula arranca con margen y redondeada
+         y llega a pantalla completa con el scroll; al entrar se desenvuelve de izquierda a derecha -->
+    <div class="dg-pista" data-diag>
+      <div class="dg-sticky">
+        <div class="dg-capsula">
+          <a class="dg-parte tono-rojo" href="deporte.html#estadio">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-plaza-aficionados.jpg" alt="Plaza de aficionados del Nuevo Estadio Atlas" width="1600" height="893" loading="lazy"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <p class="dg-n">01</p>
+              <h3 class="t-3">Un estadio con tren a la puerta</h3>
+              <p class="t-chico">El Nuevo Estadio Atlas estará junto a la Línea 3 de Mi Tren, una obra en la que participó el grupo.</p>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+          <a class="dg-parte tono-aztlan" href="entretenimiento.html#aztlan">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/aztlan-atardecer-aereo.jpg" alt="Vista aérea de Aztlán al atardecer" width="1600" height="893" loading="lazy"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <p class="dg-n">02</p>
+              <h3 class="t-3">Un parque con energía limpia</h3>
+              <p class="t-chico">Aztlán funciona con energía renovable de la hidroeléctrica de Necaxa, parte de nuestra plataforma de energía.</p>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+          <a class="dg-parte tono-gira" href="deporte.html#gira">
+            <div class="dg-img"><img src="../../sitio/assets/historia/m/historia-2017-gira-de-golf.jpg" alt="Torneo de la Gira de Golf Profesional Mexicana" width="1600" height="893" loading="lazy"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <p class="dg-n">03</p>
+              <h3 class="t-3">El golf celebra al Atlas</h3>
+              <p class="t-chico">El Atlas Open llevó la Gira de Golf a Guadalajara para celebrar el aniversario del club.</p>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+          <a class="dg-parte tono-filiaz" href="entretenimiento.html#filiaz">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="Familias en los juegos de Aztlán Parque Urbano" width="1600" height="893" loading="lazy"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <p class="dg-n">04</p>
+              <h3 class="t-3">Una feria del libro dentro del parque</h3>
+              <p class="t-chico">FILIAZ abre Aztlán a las escuelas: entre semana, las visitas escolares son gratuitas.</p>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -296,7 +322,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=84"></script>
+<script src="js/sitio.js?v=86"></script>
 <script type="module" src="js/carga.js?v=20"></script>
 </body>
 </html>

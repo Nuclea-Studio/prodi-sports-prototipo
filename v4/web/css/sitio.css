@@ -300,25 +300,8 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 /* Puertas (Deporte y Entretenimiento) */
 
 /* Ecosistema */
-/* Ecosistema: tarjetas con foto, escalonadas; entran una por una y en hover sube la tarjeta y se aviva la foto */
-.eco { --esc: clamp(14px, 1.7vw, 28px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); align-items: start; padding-bottom: calc(3 * var(--esc)); }
-.vinculo { --y: calc(var(--i, 0) * var(--esc)); position: relative; display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 12px 12px 24px; border-radius: 6px; background: var(--carbon); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); color: inherit; text-decoration: none; transform: translate3d(0, var(--y), 0); transition: transform .7s var(--ex), box-shadow .5s ease, background-color .5s ease; }
-.v-foto { margin: 0 0 8px; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; background: var(--carbon-2); }
-.v-foto img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.86); transform: scale(1.04); transition: transform 1.2s var(--ex), filter .6s ease; }
 
-.v-tit { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 0 6px; }
-.vinculo .t-3 { margin: 0; font-size: clamp(22px, 1.9vw, 30px); }
-.v-fl { flex: none; margin-top: .25em; font-style: normal; font-size: 19px; line-height: 1; color: var(--gris-claro); transition: transform .45s var(--ex), color .3s ease; }
-.vinculo .t-chico { flex: 1; margin: 0; padding: 0 6px; }
 
-.vinculo:hover, .vinculo:focus-visible { transform: translate3d(0, calc(var(--y) - 8px), 0); background: var(--carbon-2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
-.vinculo:hover .v-foto img, .vinculo:focus-visible .v-foto img { transform: scale(1.1); filter: none; }
-.vinculo:hover .v-fl, .vinculo:focus-visible .v-fl { transform: translateX(5px); color: var(--blanco); }
-.js .eco .vinculo { opacity: 0; translate: 0 70px; }
-.js .eco.entra .vinculo { opacity: 1; translate: 0 0; transition: opacity .9s ease calc(var(--i) * .14s), translate 1.3s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * .14s), transform .7s var(--ex), box-shadow .5s ease, background-color .5s ease; }
-@media (max-width: 1100px) { .eco { padding-bottom: var(--esc); } .vinculo { --y: 0px; } .vinculo:nth-child(even) { --y: var(--esc); } }
-@media (max-width: 560px) { .eco { padding-bottom: 0; } .vinculo, .vinculo:nth-child(even) { --y: 0px; } .js .eco.entra .vinculo { transition-delay: 0s; } }
-@media (prefers-reduced-motion: reduce) { .js .eco .vinculo { opacity: 1; translate: 0 0; } }
 
 /* F · Capítulo de marca */
 .marca-cap { row-gap: 40px; }
@@ -375,7 +358,6 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .eco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #papel { height: auto; }
   
   
@@ -420,7 +402,6 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
   
 }
 @media (max-width: 560px) {
-  .eco { grid-template-columns: 1fr; }
   .apertura .t-display { font-size: 12.5vw; }
   
   
@@ -757,19 +738,7 @@ html.cargando, .cargando body { overflow: hidden; }
 /* ---------- Lo que una marca sola no puede hacer: sobre blanco, tarjetas oscuras más limpias ---------- */
 #ecosistema { padding-top: clamp(40px, 5vw, 80px); }
 #ecosistema .titulo .g { --g1: #0a0a0a; --g2: #8a9094; }
-.eco { align-items: stretch; padding-bottom: 0; }
-.vinculo, .vinculo:nth-child(even) { --y: 0px; }
-.vinculo { gap: 10px; padding: 14px 14px 26px; border-radius: 8px; background: #0d0d10; box-shadow: none; color: var(--blanco); }
-.v-foto { margin-bottom: 16px; aspect-ratio: 1 / 1; }
-.v-foto img { filter: none; }
-.v-tit { align-items: center; padding: 0 4px; }
-.vinculo .t-3 { font-family: 'Archivo', var(--f-titulo); font-stretch: 68%; font-weight: 700; font-size: clamp(28px, 2.5vw, 44px); line-height: .92; letter-spacing: -.005em; text-transform: uppercase; color: var(--blanco); }
-.v-fl { margin-top: 0; font-size: 22px; color: rgba(244, 245, 245, .7); }
-.vinculo .t-chico { padding: 0 4px; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.45; color: rgba(244, 245, 245, .82); }
-.vinculo:hover, .vinculo:focus-visible { background: #16161b; box-shadow: none; }
 /* entrada escalonada: cada tarjeta llega desde más abajo que la anterior y todas terminan alineadas */
-.js .eco .vinculo { opacity: 0; translate: 0 calc(70px + var(--i, 0) * 60px); }
-.js .eco.entra .vinculo { opacity: 1; translate: 0 0; transition: opacity .9s ease calc(var(--i) * .12s), translate 1.6s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * .12s), transform .7s var(--ex), background-color .5s ease; }
 
 /* ---------- Una audiencia, seis plataformas: el botón con más aire ---------- */
 .alianzas-cta { margin-top: clamp(64px, 7vw, 112px); }
@@ -795,12 +764,6 @@ html.cargando, .cargando body { overflow: hidden; }
 
 /* ---------- Ecosistema: título sólido; tarjetas con la foto a sangre y títulos con la tipografía del sitio ---------- */
 #ecosistema .titulo { color: var(--negro); }
-.vinculo { padding: 0 0 26px; overflow: hidden; gap: 12px; }
-.v-foto { margin: 0 0 14px; border-radius: 0; aspect-ratio: 4 / 3.4; }
-.v-tit { padding: 0 20px; align-items: flex-start; }
-.vinculo .t-chico { padding: 0 20px; }
-.vinculo .t-3 { font-family: 'Inter Tight', var(--f-titulo); font-stretch: normal; font-weight: 700; font-size: clamp(22px, 1.75vw, 30px); line-height: 1.06; letter-spacing: -.03em; text-transform: none; }
-.v-fl { margin-top: .2em; font-size: 20px; }
 
 /* Estadio: sin botón visible; un clic en el fondo apaga el velo y los textos, suave, y arranca el video con sonido */
 .estadio-v:not(.reproduce) { cursor: pointer; }
@@ -1008,21 +971,6 @@ html.cargando, .cargando body { overflow: hidden; }
 /* ---------- Ecosistema: cuatro tarjetas unidas, a sangre de borde a borde; la foto completa y el texto
    sobre un degradado tinto que sube desde abajo (el del pie, al revés y más vivo) ---------- */
 #ecosistema { padding-bottom: clamp(72px, 9vw, 150px); }   /* aire claro bajo las tarjetas: no se pegan al estadio */
-#ecosistema .eco { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(48px, 6vw, 88px); padding: 0; }
-#ecosistema .vinculo { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; height: clamp(440px, 36vw, 680px); padding: clamp(22px, 2vw, 32px); border-radius: 0; background: #0d0d10; overflow: hidden; isolation: isolate; }
-#ecosistema .vinculo + .vinculo { box-shadow: -1px 0 0 rgba(255, 255, 255, .08); }
-#ecosistema .v-foto { position: absolute; inset: 0; z-index: -2; margin: 0; aspect-ratio: auto; border-radius: 0; }
-#ecosistema .v-foto img { width: 100%; height: 100%; object-fit: cover; filter: none; transform: scale(1.02); transition: transform 1.4s var(--ex), filter .8s ease; }
-#ecosistema .vinculo::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .8s ease;
-  background: linear-gradient(0deg, rgba(6, 6, 7, .94) 0%, rgba(8, 8, 9, .72) 24%, rgba(8, 8, 9, .22) 46%, rgba(8, 8, 9, 0) 60%); }
-#ecosistema .v-tit, #ecosistema .vinculo .t-chico { padding: 0; }
-#ecosistema .vinculo .t-chico { flex: none; max-width: 34ch; color: rgba(244, 245, 245, .86); }
-#ecosistema .vinculo:hover, #ecosistema .vinculo:focus-visible { transform: none; background: #0d0d10; box-shadow: none; }
-#ecosistema .vinculo:hover .v-foto img, #ecosistema .vinculo:focus-visible .v-foto img { transform: scale(1.08); }
-#ecosistema .vinculo:hover::before { opacity: .92; }
-#ecosistema .vinculo:focus-visible { outline: 2px solid var(--blanco); outline-offset: -6px; }
-@media (max-width: 1100px) { #ecosistema .eco { grid-template-columns: repeat(2, minmax(0, 1fr)); } #ecosistema .vinculo { height: clamp(380px, 62vw, 560px); } }
-@media (max-width: 560px) { #ecosistema .eco { grid-template-columns: 1fr; } #ecosistema .vinculo { height: 78svh; max-height: 560px; } }
 
 /* ---------- Alianzas sin botón y con menos aire antes del cierre ---------- */
 #alianzas { padding-bottom: clamp(48px, 5vw, 80px); }
@@ -1147,3 +1095,31 @@ html.cargando, .cargando body { overflow: hidden; }
 #estadio { padding-top: clamp(48px, 6vw, 96px); }
 /* Entretenimiento: Aztlán en puntos sigue al bloque de Aztlán sin espacio muerto (ambos oscuros) */
 .det:has(+ .az) { padding-bottom: clamp(36px, 5svh, 64px); }
+/* Ecosistema en diagonal (Inicio), con la lógica de la bandera de Deporte; la geometría la pone sitio.js */
+.dg-pista { position: relative; height: 200svh; margin-top: clamp(40px, 5vw, 72px); }
+.dg-sticky { position: sticky; top: 0; height: 100svh; min-height: 620px; overflow: hidden; }
+.dg-capsula { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, clip-path; }
+.dg-parte { position: absolute; inset: 0; display: block; color: var(--blanco); text-decoration: none; background: #0d0d10; will-change: clip-path; }
+.dg-img { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; overflow: hidden; will-change: transform; }
+.dg-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ex); }
+.dg-parte:hover .dg-img img, .dg-parte:focus-visible .dg-img img { transform: scale(1.06); }
+.dg-sombra { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(6, 6, 7, .94) 0%, rgba(8, 8, 9, .72) 24%, rgba(8, 8, 9, .22) 46%, rgba(8, 8, 9, 0) 60%); }
+.dg-txt { position: absolute; left: 40px; bottom: clamp(32px, 7svh, 64px); will-change: transform; }
+.dg-n { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 500 11px/1 var(--f-etiqueta); letter-spacing: .18em; opacity: .75; }
+.dg-n::before { content: ''; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--t500, var(--rojo)); }
+.dg-txt .t-3 { margin: 0; font-family: 'Inter Tight', var(--f-titulo); font-weight: 700; font-size: clamp(22px, 2vw, 32px); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; color: var(--blanco); }
+.dg-txt .t-chico { margin: 10px 0 0; max-width: 34ch; font-size: clamp(14px, 1vw, 15px); line-height: 1.45; color: rgba(244, 245, 245, .86); }
+.dg-ir { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font: 500 11px/1 var(--f-etiqueta); letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateX(-10px); transition: opacity .5s ease, transform .7s var(--ex); }
+.dg-ir i { width: 9px; height: 10px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.dg-parte:hover .dg-ir, .dg-parte:focus-visible .dg-ir { opacity: .9; transform: none; }
+.dg-parte:focus-visible { outline: 2px solid var(--blanco); outline-offset: -8px; }
+@media (min-width: 861px) { .js .dg-parte { clip-path: inset(0 100% 0 0); } .js .dg-txt { opacity: 0; } }   /* ocultas hasta que sitio.js dibuja el primer cuadro */
+@media (max-width: 860px) {
+  .dg-pista { height: auto; }
+  .dg-sticky { position: relative; height: auto; min-height: 0; overflow: visible; }
+  .dg-capsula { position: relative; display: flex; flex-direction: column; transform: none !important; clip-path: none !important; }
+  .dg-parte { position: relative; inset: auto; height: 62svh; margin-top: -9svh; clip-path: polygon(0 9svh, 100% 0, 100% calc(100% - 9svh), 0 100%) !important; }
+  .dg-parte:first-child { margin-top: 0; }
+  .dg-txt { left: 20px !important; right: 20px; bottom: 13svh; }
+  .dg-ir { opacity: .9; transform: none; }
+}
