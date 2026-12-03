@@ -549,15 +549,21 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .titular .l2 { margin-left: 16%; }
 .titular .l3 { margin-left: 32%; }
 .titular .l4 { margin-left: 40%; }
+/* "Impulsar el juego." no sube: entra de lado tras su máscara (cada línea mide lo que su texto) */
+.titular .l3, .titular .l4 { width: fit-content; }
 .titular .brillo > span { color: var(--rojo); background-image: linear-gradient(100deg, #b8001f 0%, var(--rojo) 30%, #ff6f61 50%, var(--rojo) 70%, #ff2a48 100%); background-size: 240% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 /* Entrada: cada línea sube desde su máscara en peso ligero y llega al bold al terminar */
 .js .titular .l > span { transform: translateY(112%); font-weight: 900; }
+.js .titular .l3 > span { transform: translateX(-104%); }
+.js .titular .l4 > span { transform: translateX(104%); }
 .js .titular.anima .l > span { animation: tit-sube 1.7s cubic-bezier(.16, 1, .3, 1) forwards, tit-peso 1.1s cubic-bezier(.4, 0, .2, 1) .95s forwards; }
 .js .titular.anima .l2 > span { animation-delay: .1s, 1.05s; }
 .js .titular.anima .l3 > span { animation-delay: .95s, 1.9s; }
 .js .titular.anima .l4 > span { animation-delay: 1.05s, 2s; }
-.js .titular.anima .brillo > span { animation-name: tit-sube, tit-peso, tit-brillo; animation-duration: 1.7s, 1.1s, 2.6s; animation-delay: .95s, 1.9s, 2.15s; animation-timing-function: cubic-bezier(.16, 1, .3, 1), cubic-bezier(.4, 0, .2, 1), ease-in-out; animation-fill-mode: forwards, forwards, forwards; }
-.js .titular.anima .l4.brillo > span { animation-delay: 1.05s, 2s, 2.27s; }
+.js .titular.anima .brillo > span { animation-name: tit-izq, tit-peso, tit-brillo; animation-duration: 1.7s, 1.1s, 2.6s; animation-delay: .95s, 1.9s, 2.15s; animation-timing-function: cubic-bezier(.16, 1, .3, 1), cubic-bezier(.4, 0, .2, 1), ease-in-out; animation-fill-mode: forwards, forwards, forwards; }
+.js .titular.anima .l4.brillo > span { animation-name: tit-der, tit-peso, tit-brillo; animation-delay: 1.05s, 2s, 2.27s; }
+@keyframes tit-izq { from { transform: translateX(-104%); } to { transform: none; } }
+@keyframes tit-der { from { transform: translateX(104%); } to { transform: none; } }
 @keyframes tit-sube { from { transform: translateY(112%); } to { transform: none; } }
 @keyframes tit-peso { from { font-weight: 900; } to { font-weight: var(--w-fin); } }
 /* Después de entrar: el degradado sigue fluyendo y cada línea pasa de bold a black al pasar el cursor */

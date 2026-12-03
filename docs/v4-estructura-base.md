@@ -54,6 +54,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Entrada, medida en palominoprod.com (2 dic):**
       - Allá, cada línea sube tras su máscara en unos 1.7 s, con curva expo (frena fuerte al final) y 0.1 s entre líneas. Aquí se usa lo mismo.
       - Para hacerla más dinámica, cada línea llega además desde un lado (alternando izquierda y derecha) y entra en black (900) para asentarse en bold (800).
+      - "Impulsar el juego." no sube desde abajo (ajuste del 3 dic): entra solo en horizontal, tras su máscara. "Impulsar" llega desde la izquierda y "el juego." desde la derecha.
       - Entra en dos tiempos (ajuste del 2 dic): primero "Construir afición." y, casi un segundo después, "Impulsar el juego.". El barrido lateral es más amplio (14 vw) y algo más rápido (1.75 s).
     - Sombra muy discreta en el titular y en el texto de la portada, para separarlos del video sin que se note.
     - Después de entrar no queda estático:
@@ -76,7 +77,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - **Inicio · Recorrido por el ecosistema (2 dic, propuesta del usuario):** reemplaza a la tesis "Es…" y conserva su titular, "Lo que nos identifica también se construye.". Entra de lleno al ecosistema, como grupoprodi.com, en dos tiempos:
   - **Titular de apertura con pantalla propia (ajuste del 2 dic):** "Lo que nos identifica también se construye." queda centrado en una pantalla negra. Al bajar sale como el inverso de su entrada: cada renglón se abre hacia su lado, el texto de la derecha sube y todo se desvanece con un desenfoque leve. La salida sigue al scroll con inercia, para que sea suave, y termina antes de que entre "Lo que se juega.", así los dos títulos no compiten.
     - Entrada al llegar: cada línea se desliza en horizontal desde su lado (la primera desde la izquierda, la segunda desde la derecha). Los dos renglones quedan desfasados: el segundo, sangrado 1.4 em. Solo "construye." va en rojo desde el inicio; lo que se mueve es su degradado, que fluye despacio de rojo a rosa y de regreso (9 s, en bucle). El texto de la derecha aparece de último.
-  1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Nuevo Estadio Atlas, Pericos de Puebla y Gira de Golf.
+  1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Pericos de Puebla y Gira de Golf. El Nuevo Estadio Atlas salió del recorrido (3 dic) para no alargarlo; tiene su propia sección más abajo.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
   - **Introducciones (ajuste del 2 dic):** "se vive." va en blanco con un brillo lila apenas en la orilla; el morado no funcionaba (3 dic).
     - En el titular, el tono claro de la marca solo aparece en la orilla final, como un brillo, para que domine el color de la marca.
