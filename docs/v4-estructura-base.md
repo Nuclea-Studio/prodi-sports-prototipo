@@ -12,14 +12,24 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Las alternativas descartadas solo viven en la hoja de diseño base.
 - **Componentes** (ajustados el 2 dic con la revisión de la apertura):
   - **Navegación:** solo el logo y un botón de hamburguesa (dos líneas que se vuelven X).
-  - **Menú** (2 dic, tomando como base el de charlesleclerc.com):
-    - A la derecha, tres enlaces grandes: Inicio, Deporte y Entretenimiento.
-    - Al pasar sobre uno, los demás se apagan y aparecen a su lado sus secciones (las marcas en Deporte y Entretenimiento).
-    - Debajo, Alianzas, Contacto y Grupo PRODI.
-    - Abajo a la izquierda, tres tarjetas: una roja con el ícono de estadio para el Nuevo Estadio Atlas, y dos con foto (Pericos y Aztlán).
-    - En móvil, enlaces arriba y tarjetas abajo, sin las secciones flotantes.
+  - **Menú** (2 dic, base charlesleclerc.com; rehecho el mismo día porque el usuario lo vio "aburrido y vacío"):
+    - **Apertura:** una cortina baja desde arriba (clip-path, curva expo). Los títulos suben tras su máscara uno tras otro, como el titular de la portada. Después entran las tarjetas, los enlaces y el pie.
+    - **Fondo vivo y discreto:**
+      - grano de película en movimiento;
+      - dos luces difusas que orbitan despacio y siguen un poco al puntero;
+      - cuatro líneas finas de la retícula que se dibujan al abrir.
+      - La luz toma el color de la marca que se señala: rojo para Atlas e Inicio, verde para Pericos, azul para Gira, morado para Aztlán y Entretenimiento, rosa para FILIAZ y coral para Así Como Suena.
+    - **Títulos:** Inicio, Deporte y Entretenimiento en Inter Tight 800, muy grandes (hasta 190 px), con índice 01–03.
+      - La página actual y la opción señalada llevan el degradado de su color con grano. Las demás se apagan y la opción se recorre un poco a la derecha.
+      - Sus secciones aparecen a un lado, en mayúsculas, subiendo una por una. Las de Entretenimiento salen arriba a la derecha, en el renglón libre.
+    - **Debajo de los títulos:** Alianzas, Contacto y Grupo PRODI.
+    - **Pie del menú:** los seis logos (al pasar, la luz toma su color) y la firma "Un negocio de Grupo PRODI".
+    - **Tarjetas a la izquierda:**
+      - Roja del Nuevo Estadio Atlas, con grano y un destello al pasar.
+      - Dos de vidrio con foto (Pericos y Aztlán), con acercamiento de la foto y flecha en círculo.
+    - **Móvil:** títulos arriba, ajustados al ancho; tarjetas abajo, sin secciones flotantes.
   - **Botones:** píldora con un chip circular de flecha y sin subrayados.
-    - Primario: rojo.
+    - Primario: rojo con grano discreto.
     - Secundario: vidrio sobre fondos oscuros y contorno negro sobre claros.
     - Al pasar el cursor, el fondo se llena desde abajo (blanco, o negro en secciones claras), el chip se vuelve rojo y la flecha sale y vuelve a entrar.
   - **Enlaces sueltos** (sitios oficiales, nuevoestadioatlas.com): píldora fina de contorno. Dentro de un párrafo, solo color rojo claro.
@@ -42,11 +52,14 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Titular:**
     - Escalonado en cuatro líneas en diagonal, como palominoprod.com: "Construir / afición. / Impulsar / el juego.".
     - En bold, en Inter Tight variable: Helvetica Neue no tiene pesos intermedios para animar.
-    - Entrada (versión final del 2 dic): cada línea sube desde su máscara en black (900) y se asienta en bold (800). Se probó también terminar en light; el usuario prefirió el bold.
+    - **Entrada, medida en palominoprod.com (2 dic):**
+      - Allá, cada línea sube tras su máscara en unos 1.7 s, con curva expo (frena fuerte al final) y 0.1 s entre líneas. Aquí se usa lo mismo.
+      - Para hacerla más dinámica, cada línea llega además desde un lado (alternando izquierda y derecha) y entra en black (900) para asentarse en bold (800).
     - Después de entrar no queda estático:
+      - Las líneas siguen desplazándose muy lento en horizontal, en un vaivén de casi un minuto.
       - Al pasar el cursor, cada línea pasa de bold a black.
-      - El degradado de "Impulsar el juego." fluye despacio.
-      - Al bajar, cada línea se desliza unos píxeles en sentido contrario a la de al lado.
+      - El degradado rojo de "Impulsar el juego." fluye despacio y lleva grano discreto.
+      - Al bajar, como en Palomino, las líneas se separan en horizontal: la primera va a la derecha y la última a la izquierda.
     - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
   - **Al bajar:** aparecen el texto de complemento y los botones, y el titular sube un poco.
@@ -65,25 +78,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Al final la figura explota hacia la cámara mientras el fondo se desvanece y deja ver la portada, como ousmaneballondor.fr. El titular entra justo después.
   - **Logo al fondo, vectorizado (ajuste del 2 dic):**
     - El PNG del logo se trazó a vectores (marching squares sobre el canal alfa a 4×, más simplificación). Queda en `sitio/assets/marca/prodi-sports-contorno.svg` y va en línea en la carga.
-    - "PRODI" aparece solo en contorno muy grande. Primero se dibuja; después una luz recorre cada letra, desfasada.
+    - "PRODI" aparece en contorno simple, muy grande y fijo, detrás de la nube. El trazo animado con luz que recorría las letras se quitó por pedido del usuario (2 dic).
     - El contorno y un brillo muy tenue detrás de la figura toman el color de cada marca.
-    - El subtítulo, también en contorno, aparece más tenue.
+    - "Sports & Entertainment Group" va relleno en blanco y **por encima** de las partículas, para jugar con las capas: la figura pasa entre el logo y el subtítulo.
   - **Ritmo:** unos 7 s en lugar de 10. La nube se acerca poco a poco y la cámara empuja hacia adelante en la explosión.
   - Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
   - `?carga=0` la desactiva. Con "reducir movimiento" no se muestra.
-- **Pantalla de carga, alternativa B (2 dic), en 3D:** `v4/web/js/carga-b.js`. Se ve con `?carga=b`; la A sigue por defecto.
-  - Referencia del usuario: la entrada de *Andor* (Star Wars, 2022), en youtube.com/watch?v=g3xEY3C3YUw.
-  - Una primera versión con fotos y luz encima quedó "muy lejos". El usuario pidió elementos en 3D, lo más fieles posible, y se rehízo así.
-  - **Objetos modelados en WebGL** (Three.js 0.160 con importmap; materiales físicos, entorno tenue, *bloom* y tonemapping ACES):
-    - Balón: los 12 pentágonos negros y 20 hexágonos blancos salen del icosaedro truncado, con costuras hundidas y paneles inflados.
-    - Pelota de béisbol: costura hundida y 216 puntadas rojas en V.
-    - Bola de golf: 380 hoyuelos en relieve, sobre su tee.
-    - Rueda de la fortuna: aros, rayos, 24 góndolas, bulbos y patas en A.
-  - **Iluminación como la referencia:** oscuridad casi total. Un foco rasante del color de la marca cruza el objeto (rojo, verde, azul, morado), una contraluz del mismo color dibuja el borde y la cámara se acerca despacio. Planos cerrados, a encuadre de casco.
-  - **Más oscura (2 dic, pedida por el usuario):** el foco que barre baja a .55 (la rueda a 1.1), la exposición a .62 y el bloom a .42. Los paneles blancos del balón, el golf y el cuero del béisbol pasan a gris medio, para que nunca se lean de frente y solo brille el borde. El béisbol usa una contraluz más baja (2.4).
-  - **Logo:** extruido en 3D desde el vector del logo, con biseles. Es metal con reflejos tornasol (iridiscencia) y luces cálida y roja que recorren sus bordes. Después se asienta en un contorno fino rojo con brillo, alineado al logo 3D por proyección de cámara, junto con el subtítulo.
-  - Viñeta y grano de película.
-  - Dura unos 9 s. Un clic, una tecla o la rueda del ratón la adelantan. El logo se ajusta al ancho visible en cualquier pantalla.
+- **Pantalla de carga, alternativa B (2 dic), en 3D: guardada, fuera del sitio.** El usuario eligió la A. La B, con el lenguaje de la entrada de *Andor* (objetos modelados en WebGL, barridos de luz de color, logo en metal tornasol y versión "más oscura"), vive en `respaldo-carga-b/`. Ahí tiene una demo que funciona sola y un LEEME con los pasos para devolverla. La etiqueta git `respaldo-carga-b` marca el último commit que la tenía en el sitio.
 - **Navbar:** blur minimalista (negro al 28 % con desenfoque), sin línea abajo.
 - **Segundo tono de los títulos:** degradado en lugar de color plano.
   - Del 500 al 300 de cada tono.
@@ -97,7 +98,8 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Etiquetas de Deporte y Entretenimiento en la lista de ciudades.
   - Etiquetas en las tarjetas de cifras, que ahora llevan solo número y nombran la marca en el texto.
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
-- **Sin animaciones:** solo transiciones de estado (hover). Todas llegan en la etapa 4.
+- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en el titular, el botón primario, la banda de impacto y la tarjeta roja del menú.
+- **Animaciones:** solo las de la portada, la carga y el menú. Las demás llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
 - **Notas de producción:** apagadas por pedido del usuario. Los atributos `data-prod` siguen en el HTML como referencia de qué foto, video o animación falta decidir, pero ya no se muestran.
 

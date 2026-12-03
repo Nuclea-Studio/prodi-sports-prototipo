@@ -19,12 +19,27 @@
     cortina.addEventListener('click', e => { if (e.target.closest('a')) cerrar(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
   }
+  // Menú vivo: la luz del fondo toma el color de la marca que se señala y sigue
+  // al puntero muy despacio
+  if (cortina) {
+    const actual = cortina.querySelector('[aria-current="page"]');
+    const base = (actual && actual.closest('[data-luz]')) ? actual.closest('[data-luz]').dataset.luz : '#f2002a';
+    const pone = c => cortina.style.setProperty('--luz', c);
+    const señala = e => { const el = e.target.closest && e.target.closest('[data-luz]'); pone(el ? el.dataset.luz : base); };
+    pone(base);
+    cortina.addEventListener('pointerover', señala);
+    cortina.addEventListener('focusin', señala);
+    cortina.addEventListener('pointermove', e => {
+      cortina.style.setProperty('--px', ((e.clientX / innerWidth - .5) * 8).toFixed(2) + 'vw');
+      cortina.style.setProperty('--py', ((e.clientY / innerHeight - .5) * 8).toFixed(2) + 'vh');
+    });
+  }
 
   // Portada del Inicio: entrada del titular, texto al bajar y marcas ligadas al scroll
   const titular = document.querySelector('.titular');
   if (titular) {
     let listo = false;
-    const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); } };
+    const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); titular.dispatchEvent(new Event('entra')); } };
     // Si hay pantalla de carga, el titular entra cuando la figura explota
     const fuentes = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('900 100px "Inter Tight"'), document.fonts.load('800 100px "Inter Tight"')]).catch(() => null) : Promise.resolve();
     const tras = () => fuentes.then(anima);
@@ -34,12 +49,35 @@
     const ultima = titular.querySelector('.l4 > span');
     let vivo = false;
     const despierta = () => { if (!vivo) { vivo = true; titular.classList.add('vivo'); } };
-    if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'tit-entra') despierta(); });
+    if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'tit-peso') despierta(); });
     titular.addEventListener('animationstart', () => setTimeout(despierta, 2600), { once: true });
   }
   const lineas = [...document.querySelectorAll('.titular .l')];
-  const deriva = [-.035, .05, -.045, .07];
   const sinMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Como en Palomino: cada línea llega desde un lado mientras sube tras su máscara,
+  // no se detiene del todo (sigue derivando muy lento) y al bajar las líneas se
+  // separan en horizontal: la primera hacia la derecha, la última hacia la izquierda.
+  if (lineas.length && !sinMov) {
+    const lado = [-1, 1, -1, 1];            // de dónde entra cada línea
+    const abre = [.22, .07, -.06, -.16];     // separación por píxel de scroll
+    const expo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+    let t0 = null;
+    if (titular) titular.addEventListener('entra', () => { t0 = performance.now(); }, { once: true });
+    const mueve = now => {
+      const y = window.scrollY, vw = window.innerWidth / 100;
+      if (y < window.innerHeight * 1.8) {
+        const t = t0 === null ? 0 : (now - t0) / 1000;
+        lineas.forEach((l, i) => {
+          const p = Math.max(0, t - i * .1) / 2.1;
+          const llega = lado[i] * 9 * vw * (1 - expo(p));               // barrido de entrada
+          const deriva = -lado[i] * 1.4 * vw * Math.sin(t / 8);          // sigue, muy lento
+          l.style.transform = `translate3d(${(llega + deriva + y * abre[i]).toFixed(1)}px, 0, 0)`;
+        });
+      }
+      requestAnimationFrame(mueve);
+    };
+    requestAnimationFrame(mueve);
+  }
   const portada = document.querySelector('[data-portada]');
   const marq = document.querySelector('[data-marquesina]');
   if (portada || marq) {
@@ -48,7 +86,6 @@
       pendiente = false;
       const y = window.scrollY;
       if (portada) portada.classList.toggle('bajo', y > window.innerHeight * .12);
-      if (!sinMov && y < window.innerHeight * 1.8) lineas.forEach((l, i) => { l.style.transform = `translate3d(${(y * deriva[i]).toFixed(1)}px, 0, 0)`; });
       if (marq) {
         const g = marq.querySelector('.grupo');
         const w = g ? g.getBoundingClientRect().width : 0;

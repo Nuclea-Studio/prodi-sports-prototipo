@@ -42,6 +42,9 @@ El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo vi
 - Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento. No hay páginas por marca.
 - Ángulo de todo el texto: **el papel de PRODI** en cada marca (funda, incorpora, construye, opera), no lo que ya cuentan los sitios oficiales. Tono: el de grupoprodi.com con más pulso; "la emoción abre, PRODI explica".
 
+## Respaldo de la carga B
+- La pantalla de carga B (3D, lenguaje de la entrada de Andor) quedó guardada el 2 dic para usarla después, **fuera del sitio**: `respaldo-carga-b/` (demo independiente y LEEME) y etiqueta git `respaldo-carga-b`. El sitio usa la carga A. No editar ni borrar el respaldo.
+
 ## Respaldo v3 y elementos aprobados
 - La v3 visual vive congelada en `respaldo-v3/` (etiqueta git `respaldo-v3-visual`), con catálogo de piezas en `respaldo-v3/LEEME.md`. No editarla ni borrarla.
 - **Partículas 3D (Three.js)**, aprobadas por el usuario el 1 dic 2026: se llevarán a la v4 en la etapa de movimiento, sin simplificarlas:

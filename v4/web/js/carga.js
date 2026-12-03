@@ -15,7 +15,7 @@ const fin = () => {
   document.dispatchEvent(new Event('carga-fin'));
 };
 
-if (!raiz.classList.contains('cargando') || raiz.classList.contains('carga-b') || !capa) {
+if (!raiz.classList.contains('cargando') || !capa) {
   if (capa) capa.remove();
 } else {
   arranca().catch(() => fin());
