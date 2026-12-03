@@ -1127,3 +1127,12 @@ html.cargando, .cargando body { overflow: hidden; }
 
 /* Del plano a la tribuna: el título del lado derecho */
 #papel .tt .titulo { grid-column: 1 / -1; justify-self: end; text-align: right; }
+
+/* ---------- Ecosistema: título sólido; tarjetas con la foto a sangre y títulos con la tipografía del sitio ---------- */
+#ecosistema .titulo { color: var(--negro); }
+.vinculo { padding: 0 0 26px; overflow: hidden; gap: 12px; }
+.v-foto { margin: 0 0 14px; border-radius: 0; aspect-ratio: 4 / 3.4; }
+.v-tit { padding: 0 20px; align-items: flex-start; }
+.vinculo .t-chico { padding: 0 20px; }
+.vinculo .t-3 { font-family: 'Inter Tight', var(--f-titulo); font-stretch: normal; font-weight: 700; font-size: clamp(22px, 1.75vw, 30px); line-height: 1.06; letter-spacing: -.03em; text-transform: none; }
+.v-fl { margin-top: .2em; font-size: 20px; }

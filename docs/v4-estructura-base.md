@@ -361,3 +361,17 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Los demás indicadores vuelven a su diseño de antes (cifra blanca con su texto, en columnas) y aparecen abajo a la derecha junto con la misión, contando hacia arriba; se van cuando vuelve el título.
   - En móvil se ven siempre, debajo del texto.
 - **Del plano a la tribuna:** el título pasa al lado derecho.
+
+## Ecosistema: copy nuevo y tarjetas más limpias (3 dic 2026)
+
+- **Título:** "Lo que ninguna marca lograría sola.", en negro sólido, sin degradado.
+- **Intro:** "Ser parte de Grupo PRODI conecta a nuestros clubes, parques y contenidos con la movilidad, la energía y la infraestructura del grupo."
+- **Tarjetas:**
+  - "Un estadio con tren a la puerta"
+  - "Un parque con energía limpia"
+  - "El golf celebra al Atlas"
+  - "Un parque que forma lectores"
+  - Cada texto nombra la marca (Nuevo Estadio Atlas, Aztlán, Gira de Golf, FILIAZ).
+- **Diseño:**
+  - La foto llega a los bordes de la tarjeta.
+  - Los títulos usan la tipografía del sitio (Inter Tight 700, sin mayúsculas ni condensada); la carga de Archivo vuelve a solo lo que usa la pantalla de carga.
