@@ -5,6 +5,30 @@
   const nav = document.querySelector('[data-nav]');
   const menu = nav && nav.querySelector('.menu');
   const cortina = document.getElementById('cortina');
+  const raiz = document.documentElement;
+
+  // Scroll suavizado (Lenis): la rueda ya no avanza a saltos, así las secciones
+  // ligadas al scroll se mueven continuas. Con "reducir movimiento" no se usa.
+  let lenis = null;
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis = new window.Lenis({ lerp: .09, wheelMultiplier: .9, smoothWheel: true });
+    const corre = t => { lenis.raf(t); requestAnimationFrame(corre); };
+    requestAnimationFrame(corre);
+    // durante la pantalla de carga no se puede bajar
+    if (raiz.classList.contains('cargando')) { lenis.stop(); document.addEventListener('carga-fin', () => lenis.start(), { once: true }); }
+    // anclas internas con el mismo desplazamiento suave
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || a.target) return;
+      const u = new URL(a.href, location.href);
+      if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
+      const destino = document.querySelector(u.hash);
+      if (!destino) return;
+      e.preventDefault();
+      setTimeout(() => lenis.scrollTo(destino, { duration: 1.4 }), cortina && cortina.classList.contains('abierta') ? 450 : 0);
+      history.pushState(null, '', u.hash);
+    });
+  }
 
   // La barra se vuelve sólida al bajar
   const solida = () => nav && nav.classList.toggle('solida', window.scrollY > 40 || document.body.classList.contains('sin-apertura'));
@@ -12,7 +36,7 @@
   window.addEventListener('scroll', solida, { passive: true });
 
   // Menú móvil
-  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; };
+  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
   const cerrar = () => { if (cortina && cortina.classList.contains('abierta')) estado(false); };
   if (menu && cortina) {
     menu.addEventListener('click', () => estado(!cortina.classList.contains('abierta')));
@@ -121,7 +145,7 @@
     // la salida del titular sigue al scroll con inercia, para que se sienta suave
     let saleVal = 0, saleMeta = 0, saleGira = false;
     const saleAnima = () => {
-      saleVal += (saleMeta - saleVal) * .1;
+      saleVal += (saleMeta - saleVal) * (lenis ? .2 : .1);
       if (Math.abs(saleMeta - saleVal) < .001) saleVal = saleMeta;
       abre.style.setProperty('--sale', saleVal.toFixed(4));
       if (saleVal !== saleMeta) requestAnimationFrame(saleAnima); else saleGira = false;
@@ -190,7 +214,7 @@
       let sigue = false;
       pistas.forEach(P => {
         const n = P.slides.length;
-        P.val += (P.meta - P.val) * .075;
+        P.val += (P.meta - P.val) * (lenis ? .16 : .075);
         if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
         P.cambio = false;
         P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
