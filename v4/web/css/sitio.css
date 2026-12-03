@@ -71,8 +71,10 @@ a { color: inherit; }
 .t-1 { font-size: clamp(48px, 7.2vw, 124px); line-height: 1.03; letter-spacing: -.045em; }
 .t-2 { font-size: clamp(40px, 5.4vw, 92px); line-height: 1.06; letter-spacing: -.04em; }
 .t-3 { font-size: clamp(24px, 2.4vw, 38px); line-height: 1.12; letter-spacing: -.025em; }
-.g { color: var(--t500, var(--rojo)); background-image: linear-gradient(100deg, var(--t500, var(--rojo)) 10%, var(--t300, var(--rojo-300)) 95%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.fondo-900 .g, .cap .g { background-image: linear-gradient(100deg, var(--t300) 10%, color-mix(in oklab, var(--t300) 45%, #fff) 95%); }
+.g { color: var(--t500, var(--rojo)); --g1: var(--t500, var(--rojo)); --g2: var(--t300, var(--rojo-300)); background-image: linear-gradient(100deg, var(--g1) 0%, var(--g1) 25%, var(--g2) 45%, var(--g3, var(--g2)) 50%, var(--g2) 55%, var(--g1) 75%, var(--g1) 100%); background-size: 260% 100%; background-position: 100% 0; animation: g-fluye 9s cubic-bezier(.45, 0, .55, 1) infinite alternate; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* el degradado de los títulos de dos tiempos fluye despacio de un lado a otro (brillo que recorre la palabra) */
+@keyframes g-fluye { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.fondo-900 .g, .cap .g { --g1: var(--t300); --g2: color-mix(in oklab, var(--t300) 45%, #fff); }
 .t-frase { font-family: var(--f-texto); font-weight: 400; font-size: clamp(24px, 2.25vw, 32px); line-height: 1.24; letter-spacing: -.02em; margin: 0; }
 .t-intro { font-weight: 400; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.5; color: var(--gris-claro); margin: 0; max-width: 34em; }
 .t-cuerpo { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: var(--gris); margin: 0; max-width: 60ch; }
@@ -85,7 +87,7 @@ a { color: inherit; }
 .sec { position: relative; padding: var(--sec) 0; }
 .sec.n2 { background: var(--negro-2); }
 .claro { background: var(--blanco); color: var(--negro); }
-.claro .g { background-image: linear-gradient(100deg, var(--rojo) 10%, var(--rojo-700) 95%); }
+.claro .g { --g1: var(--rojo); --g2: var(--rojo-700); }
 .claro .t-intro { color: #1f2224; }
 .claro .t-cuerpo, .claro .t-chico { color: var(--tinta-2); }
 .claro .t-etiqueta { color: var(--tinta-3); }
@@ -663,12 +665,11 @@ html.cargando, .cargando body { overflow: hidden; }
 .js .rec-abre.entra .ra-l { opacity: 1; transform: none; }
 .js .rec-abre.entra .ra-2 { transition-delay: .12s; }
 /* "construye." ya en rojo; lo que se mueve es el degradado, que fluye despacio de rojo a rosa */
-.rec-abre .ra-2 .g { background-image: linear-gradient(100deg, var(--rojo) 0%, var(--rojo) 25%, var(--rojo-300) 45%, #ff8a7a 50%, var(--rojo-300) 55%, var(--rojo) 75%, var(--rojo) 100%); background-size: 260% 100%; background-position: 100% 0; animation: rec-fluye 9s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
-@keyframes rec-fluye { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.rec-abre .ra-2 .g { --g1: var(--rojo); --g2: var(--rojo-300); --g3: #ff8a7a; }
 .js .rec-abre .texto { opacity: 0; transform: translateY(18px); transition: opacity 1s ease .55s, transform 1.2s cubic-bezier(.16, 1, .3, 1) .55s; }
 .js .rec-abre.entra .texto { opacity: 1; transform: none; }
 @media (max-width: 860px) { .rec-abre .ra-2 { margin-left: .8em; } }
-@media (prefers-reduced-motion: reduce) { .js .rec-abre .ra-l, .js .rec-abre .texto { opacity: 1; transform: none; transition: none; } .rec-abre .ra-2 .g { animation: none; background-position: 70% 0; } }
+@media (prefers-reduced-motion: reduce) { .js .rec-abre .ra-l, .js .rec-abre .texto { opacity: 1; transform: none; transition: none; } .g { animation: none !important; background-position: 70% 0; } }
 .rec { --tinte: #f2002a; position: relative; }
 .rec-escena { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; z-index: 0; background: var(--negro); }
 .rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
@@ -689,7 +690,7 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-intro > .grid { min-height: 150svh; align-items: start; }
 .rec-intro-in { grid-column: 1 / span 9; position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 96px 0 64px; }
 .rec-grande { margin: 0; font-family: 'Inter Tight', var(--f-titulo); font-weight: 800; transition: font-weight 1.6s cubic-bezier(.65, 0, .35, 1); font-size: clamp(64px, min(11vw, 17svh), 200px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); }
-.rec-grande .g { background-image: linear-gradient(100deg, var(--t500) 0%, var(--t500) 70%, var(--t300) 100%); }
+.rec-grande .g { background-image: linear-gradient(100deg, var(--t500) 0%, var(--t500) 70%, var(--t300) 100%); background-size: 100% 100%; animation: none; }
 /* unos segundos después de llegar, el titular baja a un peso ligero */
 .rec-intro.ligera .rec-grande { font-weight: 300; }
 .rec-intro .lbl { font-size: 13px; letter-spacing: .16em; color: rgba(244, 245, 245, .82); }

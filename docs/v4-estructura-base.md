@@ -126,6 +126,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Etiquetas de Deporte y Entretenimiento en la lista de ciudades.
   - Etiquetas en las tarjetas de cifras, que ahora llevan solo número y nombran la marca en el texto.
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
+- **Degradado que fluye en los títulos (2 dic):** todos los títulos de dos tiempos de las tres páginas (la parte en color, clase `.g`) llevan un brillo que recorre la palabra despacio, de un lado a otro, en 9 s y en bucle. En fondo oscuro va del tono de la marca a su versión clara; en fondo claro, de rojo a rojo oscuro; en los capítulos de color, del tono claro a casi blanco. Excepciones: las introducciones del recorrido ("Lo que se juega.", "Lo que se vive.") conservan su brillo fijo en la orilla, y el titular de la portada tiene su propio flujo. Con movimiento reducido queda quieto.
 - **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en la banda de impacto y los títulos del menú. En el titular de la portada y en los botones se quitó.
 - **Animaciones:** solo las de la portada, la carga y el menú. Las demás llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
