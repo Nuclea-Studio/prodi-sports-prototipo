@@ -16,7 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=145">
+<link rel="stylesheet" href="css/sitio.css?v=146">
+<link rel="stylesheet" href="secciones/aztlan-puntos/aztlan-puntos.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="contorno" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="gordo"/><feComposite in="gordo" in2="SourceAlpha" operator="out"/></filter></svg>
@@ -131,6 +133,62 @@
     </div>
   </section>
 
+  <!-- 02b · Aztlán en puntos: el parque en una nube de puntos, con atracciones y recorrido en dron (secciones/aztlan-puntos) -->
+  <section class="az tono-aztlan" id="aztlan-puntos" data-az aria-labelledby="az-titulo">
+    <canvas class="az-lienzo" aria-hidden="true"></canvas>
+    <div class="az-velo" aria-hidden="true"></div>
+
+    <header class="az-cab">
+      <p class="t-etiqueta">Aztlán Parque Urbano · Bosque de Chapultepec</p>
+      <h2 class="t-2" id="az-titulo">Seis hectáreas, <span class="g">punto por punto.</span></h2>
+      <p class="t-intro">Gíralo, elige una atracción o recórrelo en dron: de la rueda que se asoma sobre el bosque a la torre de caída libre.</p>
+      <button type="button" class="az-play" data-az-play><span class="az-play-tri" aria-hidden="true"></span><span>Recorrer el parque</span><span class="az-play-dur">1 min</span></button>
+    </header>
+
+    <nav class="az-indice" aria-label="Atracciones de Aztlán">
+      <ol></ol>
+    </nav>
+
+    <div class="az-marcas" aria-hidden="true"></div>
+
+    <div class="az-pie">
+      <article class="az-ficha" aria-live="polite" hidden>
+        <p class="az-ficha-n"></p>
+        <p class="t-etiqueta az-ficha-tipo"></p>
+        <h3 class="az-ficha-nombre"></h3>
+        <p class="az-ficha-texto"></p>
+        <div class="az-ficha-acciones">
+          <button type="button" class="az-btn" data-az-ant aria-label="Atracción anterior">←</button>
+          <button type="button" class="az-btn" data-az-sig aria-label="Atracción siguiente">→</button>
+          <button type="button" class="az-btn az-btn-txt" data-az-general>Vista general</button>
+          <a class="az-ficha-liga" target="_blank" rel="noopener">Sitio de Aztlán ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="az-vuelo" data-az-vuelo aria-hidden="true">
+      <div class="az-banda az-banda-a"></div>
+      <div class="az-banda az-banda-b"></div>
+      <p class="az-vuelo-rotulo" aria-live="polite"><span class="n"></span><span class="nom"></span><span class="dato"></span></p>
+      <div class="az-vuelo-barra"><span class="hecho"></span><span class="marcas"></span></div>
+      <div class="az-vuelo-pie">
+        <span class="t-etiqueta az-vuelo-titulo">Recorrido · Aztlán</span>
+        <div class="az-vuelo-ctrl">
+          <span class="az-vuelo-tiempo">0:00</span>
+          <button type="button" class="az-btn az-btn-txt" data-az-pausa aria-pressed="false">Pausa</button>
+          <button type="button" class="az-btn az-btn-txt" data-az-salir>Salir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-pista"><span class="az-pista-txt" aria-hidden="true">Arrastra para girar el parque</span><span class="az-cuenta"></span><button type="button" class="az-repetir" data-az-repetir>Repetir la entrada</button></div>
+    <script>
+      // si el módulo 3D no llega a correr (CDN caído, navegador sin módulos), el texto y las cifras se muestran igual
+      setTimeout(() => { const s = document.querySelector('[data-az]'); if (s && !s.classList.contains('arranco')) s.classList.add('sin-gl', 'entra', 'listo'); }, 4000);
+    </script>
+    <noscript><p class="az-sinjs t-intro">Esta sección necesita JavaScript para dibujar el parque.</p></noscript>
+  </section>
+
   <!-- 03 · FILIAZ -->
   <section class="cap-v tono-filiaz" id="filiaz" data-cap>
     <div class="cv-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/filiaz-cap-poster.jpg"><source src="../../sitio/assets/video/filiaz-cap-720.mp4?v=1" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/filiaz-cap-1080.mp4?v=1" type="video/mp4"></video></div>
@@ -218,5 +276,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/sitio.js?v=82"></script>
+<script type="module" src="secciones/aztlan-puntos/aztlan-puntos.js?v=1"></script>
 </body>
 </html>

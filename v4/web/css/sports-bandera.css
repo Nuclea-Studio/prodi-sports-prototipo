@@ -74,9 +74,6 @@
 .sp-aire { height: clamp(72px, 12svh, 140px); background: #fff; }
 @media (max-width: 860px) { .sp-aire { height: 48px; } }
 
-/* integración: título de la bandera (verde, blanco y rojo) en el aire blanco de arriba */
-.sp-aire { height: auto; padding: clamp(88px, 12svh, 150px) 0 clamp(8px, 2svh, 24px); position: relative; z-index: 1; box-shadow: 0 2px 0 #fff; }
-.sp-titulo { row-gap: 16px; align-items: end; }
-.sp-titulo .t-2 { grid-column: 1 / span 7; color: var(--negro); }
-.sp-titulo .t-intro { grid-column: 8 / -1; color: #5d6366; max-width: 30em; }
-@media (max-width: 860px) { .sp-aire { height: auto; padding: 72px 0 24px; } .sp-titulo .t-2, .sp-titulo .t-intro { grid-column: 1 / -1; } }
+/* integración: aire blanco entre la cintilla de jugadores y la bandera (sin textos) */
+.sp-aire { box-sizing: content-box; height: clamp(96px, 14svh, 160px); padding-bottom: 2px; margin-bottom: -2px; position: relative; z-index: 1; }   /* se monta 2 px sobre la bandera: sin costura en scroll fraccionario */
+@media (max-width: 860px) { .sp-aire { height: 56px; } }

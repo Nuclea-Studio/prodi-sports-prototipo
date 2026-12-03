@@ -557,3 +557,27 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - La puerta de Entretenimiento en el Inicio usa el tramo 7–14 s de Aztlán. Así Inicio → portada → capítulo nunca enseñan el mismo tramo.
   - Son archivos nuevos (`*-cap-*.mp4`, `aztlan-puerta-*.mp4`, H.264 con faststart y sin audio), cada uno con su póster. Se cortaron con ffmpeg en lugar de adelantar el video con JS, porque el servidor local no acepta peticiones por rangos y el salto fallaba. Además, quien visita descarga un clip más corto.
 - **Costura:** se tapó una línea gris de medio píxel entre el título de la bandera y la bandera.
+
+## Aztlán en puntos, escudo del Atlas más nítido y ajustes de espacio (3 dic 2026)
+
+- **Aztlán en puntos** (del zip `prodi-aztlan-puntos`), en `v4/web/secciones/aztlan-puntos/`:
+  - Ubicación: en Entretenimiento, justo después del bloque de Aztlán ("De La Feria a Aztlán") y antes de FILIAZ.
+  - Qué es: sección de pantalla completa con el parque en casi 400 mil puntos. Se puede girar, elegir seis atracciones y hacer el recorrido en dron de un minuto.
+  - Revisada antes de integrarla:
+    - todo vive bajo `.az`;
+    - solo lee su `.bin` y su `.json`;
+    - el único enlace externo es el sitio oficial de Aztlán;
+    - los `innerHTML` solo pintan datos fijos.
+  - La página carga el `importmap` de `three@0.160.0`, que el módulo necesita. No se copiaron la demostración ni `herramientas/` (el generador y el mapa de origen).
+  - Copy: se quitaron la fila de cifras (6 ha, 33 atracciones, 85 m, 4,000 mdp) y la entrada que repetía el papel de PRODI, porque la página ya los cuenta. Queda "Seis hectáreas, punto por punto." con una entrada nueva: "Gíralo, elige una atracción o recórrelo en dron: de la rueda que se asoma sobre el bosque a la torre de caída libre."
+  - La cabeza y el índice bajan para no quedar bajo la barra fija.
+- **Escudo del Atlas:**
+  - Muestreo por zonas: la A va más densa, el lado negro más ralo y tenue, y los bordes (silueta y contorno de la A) llevan más puntos, así que el escudo se lee nítido.
+  - Volumen: un abombado ligero, como un escudo real, para que al girar se vea profundidad y no un plano doblado.
+  - Lente más cerrada (24°, desde más lejos): sin la deformación de antes.
+  - Vaivén y seguimiento del cursor más suaves.
+- **Inicio:** aire claro bajo las tarjetas de "La ventaja de jugar en equipo", para que no se peguen al estadio.
+- **Deporte:**
+  - La cintilla de jugadores se funde hacia arriba con el video de la portada, con un degradado a negro sin línea de corte.
+  - La bandera pierde el título y la entrada de arriba; queda solo el aire blanco. El aire se monta 2 px sobre la bandera para que no asome una costura gris al hacer scroll.
+  - Próximos juegos sin espacio muerto arriba: de unos 280 px a unos 60 px entre el enlace de la Gira y los filtros.
