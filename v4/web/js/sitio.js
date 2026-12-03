@@ -167,24 +167,23 @@
         setTimeout(() => p.classList.add('ligera'), sinMov ? 0 : 2200);
       }
     };
-    // Pistas horizontales: el scroll vertical mueve las marcas de lado. Cada marca
-    // descansa un momento al centro y el cambio entre marcas es rápido; el movimiento
-    // sigue al scroll con inercia. Cada capa de la marca corre a su propio ritmo.
+    // Pistas: cada marca tiene dos pantallas (la marca y el papel de PRODI) que pasan
+    // en horizontal; entre marcas el scroll es vertical, con fundido sin cortes. El
+    // movimiento sigue al scroll con inercia y cada capa corre a su propio ritmo.
     const ancho = window.matchMedia('(min-width: 861px)');
     const pistas = [...rec.querySelectorAll('[data-pista]')].map(el => ({
       el, fila: el.querySelector('.rec-fila'), slides: [...el.querySelectorAll('.rec-slide')],
-      nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), val: 0, meta: 0, dentro: false, cambio: false
+      nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), vista: el.querySelector('.rec-vista'), video: el.querySelector('.rs-video'), val: 0, meta: 0, dentro: false, cambio: false
     }));
     let pistaGira = false;
-    // marca activa: entra su contenido y, si tiene video, arranca al segundo sobre la foto
-    const marcaActiva = (sl, on) => {
-      if (sl.classList.contains('activa') === on) return;
-      sl.classList.toggle('activa', on);
-      const v = sl.querySelector('.rs-video');
-      if (!v || sinMov) return;
-      clearTimeout(v._t);
-      if (on) v._t = setTimeout(() => { v.play().then(() => v.classList.add('lista')).catch(() => {}); }, +v.dataset.tras || 1000);
-      else v._t = setTimeout(() => { v.pause(); }, 1600);
+    // pantalla activa: entra su contenido
+    const marcaActiva = (sl, on) => { if (sl.classList.contains('activa') !== on) sl.classList.toggle('activa', on); };
+    // video de la marca: empieza con la foto y arranca un segundo después de llegar
+    const marcaVideo = (P, on) => {
+      const v = P.video; if (!v || sinMov || P.vidOn === on) return;
+      P.vidOn = on; clearTimeout(v._t);
+      if (on) v._t = setTimeout(() => { v.play().then(() => v.classList.add('lista')).catch(() => {}); }, 1000);
+      else v._t = setTimeout(() => v.pause(), 1200);
     };
     rec.querySelectorAll('.rs-video').forEach(v => v.addEventListener('playing', () => v.classList.add('lista')));
     const pistaPinta = () => {
@@ -199,10 +198,10 @@
           const d = k - P.val, a = Math.min(1, Math.abs(d));
           sl.style.setProperty('--d', d.toFixed(4));
           sl.style.setProperty('--a', a.toFixed(4));
-          // el fondo de la que llega se funde encima del de la que se va
-          sl.style.setProperty('--o', (d > 0 ? 1 - suave(0, 1, d) : 1).toFixed(4));
           marcaActiva(sl, a < .32 && P.dentro);
         });
+        P.vista.style.setProperty('--pan', P.val.toFixed(4));
+        marcaVideo(P, P.dentro);
         const on = Math.round(P.val);
         P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
         if (P.nv) P.nv.style.setProperty('--avance', (P.val / Math.max(1, n - 1)).toFixed(4));
@@ -219,7 +218,7 @@
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
         // bordes suaves al entrar y salir en vertical: la pista se funde con la escena
         const h = innerHeight * .5, borde = innerHeight * .38;
-        const v = P.el.querySelector('.rec-vista');
+        const v = P.vista;
         v.style.setProperty('--bt', (borde * Math.min(1, Math.max(0, r.top / h))).toFixed(0) + 'px');
         v.style.setProperty('--bb', (borde * Math.min(1, Math.max(0, (innerHeight - r.bottom) / h))).toFixed(0) + 'px');
         const x = p * (n - 1), k = Math.min(n - 2, Math.floor(x));
@@ -231,6 +230,8 @@
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) marcaActiva(e.target, e.isIntersecting); }), { threshold: .3 });
       pistas.forEach(P => P.slides.forEach(sl => io.observe(sl)));
+      const iov = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) { const P = pistas.find(x => x.vista === e.target); if (P) marcaVideo(P, e.isIntersecting); } }), { threshold: .4 });
+      pistas.forEach(P => { if (P.video) iov.observe(P.vista); });
     }
     // papel de PRODI ⇄ cifras: alternan solos mientras la marca está activa
     const rotas = [...rec.querySelectorAll('.rs-rota')].map(el => ({ el, sl: el.closest('.rec-slide'), tabs: [...el.querySelectorAll('.rs-tabs button')], panes: [...el.querySelectorAll('.rs-pane')], barra: el.querySelector('.rs-tabs'), i: 0, t: 0, quieto: false }));
@@ -256,7 +257,7 @@
     if (rotas.length) requestAnimationFrame(rotaPaso);
     const pinta0 = pinta;
     const pide = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta0(); pistaMide(); }); } };
-    ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
+    ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.vista.style.removeProperty('--pan'); P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
     addEventListener('scroll', pide, { passive: true });
     addEventListener('resize', pide);
     pinta(); pistaMide();

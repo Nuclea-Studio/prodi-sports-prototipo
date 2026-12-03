@@ -694,6 +694,7 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-grande .g { background-image: linear-gradient(100deg, var(--t500) 0%, var(--t500) 70%, var(--t300) 100%); background-size: 100% 100%; animation: none; }
 /* unos segundos después de llegar, el titular baja a un peso ligero */
 .rec-intro.ligera .rec-grande { font-weight: 300; }
+.rec-intro.tono-aztlan .rec-grande .g { background-image: linear-gradient(100deg, var(--blanco) 0%, var(--blanco) 74%, color-mix(in oklab, var(--aztlan-300) 55%, #fff) 100%); }
 .rec-intro .lbl { font-size: 13px; letter-spacing: .16em; color: rgba(244, 245, 245, .82); }
 .rec-intro .lbl::before { content: none; }
 .rec-intro .t-intro { color: var(--blanco); font-size: clamp(18px, 1.5vw, 24px); max-width: 30em; }
@@ -707,16 +708,16 @@ html.cargando, .cargando body { overflow: hidden; }
 /* Marcas: carrusel horizontal dentro del scroll vertical. La pista se fija y el
    scroll mueve las marcas de lado; cada capa se mueve a su propio ritmo (paralaje)
    y los elementos de cada marca entran cuando llega al centro. */
-.rec-pista { --n: 4; height: calc(100svh + (var(--n) - 1) * 125svh); }
+.rec-pista { --n: 2; height: calc(100svh + (var(--n) - 1) * 130svh); }
 .rec-vista { --bt: 0px; --bb: 0px; position: sticky; top: 0; height: 100svh; overflow: clip; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--bt), #000 calc(100% - var(--bb)), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 var(--bt), #000 calc(100% - var(--bb)), transparent 100%); }
 .rec-fila { display: flex; height: 100%; will-change: transform; }
 .rec-slide { --d: 0; --a: 0; --o: 1; position: relative; flex: none; width: 100vw; height: 100%; }
 .rec-vista { background: var(--negro); }
-/* el fondo de cada marca se queda casi fijo y se funde con el de la siguiente (sin corte);
-   solo deriva un poco, mientras el texto sí corre de lado */
-.rs-foto, .rs-tinte { transform: translate3d(calc(var(--d) * -88vw), 0, 0); opacity: var(--o); will-change: transform, opacity; }
-.rs-foto { position: absolute; inset: 0 -16vw; overflow: hidden; }
-.rs-foto img, .rs-foto video { position: absolute; inset: 0; transform: scale(calc(1.05 + var(--a) * .08)); }
+/* la foto (o video) es de la marca, compartida por sus dos pantallas: solo se
+   desplaza un poco mientras el texto pasa de una pantalla a la otra */
+.rs-foto, .rs-tinte { transform: translate3d(calc(var(--pan, 0) * -9vw), 0, 0); will-change: transform; }
+.rs-foto { position: absolute; inset: 0 -12vw; overflow: hidden; }
+.rs-foto img, .rs-foto video { position: absolute; inset: 0; transform: scale(1.06); }
 .rs-video { opacity: 0; transition: opacity 1.4s ease; }
 .rs-video.lista { opacity: 1; }
 .rs-foto img, .rs-foto video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.58); }
@@ -725,7 +726,7 @@ html.cargando, .cargando body { overflow: hidden; }
    del grupo de la foto) y un degradado extendido que sube de intensidad hacia la
    esquina superior derecha; así se aprecia el cambio progresivo entre marcas */
 .rs-foto::after { content: ''; position: absolute; inset: 0; background: var(--t500); mix-blend-mode: color; opacity: .5; }
-.rs-tinte { position: absolute; inset: 0 -16vw; background:
+.rs-tinte { position: absolute; inset: 0 -12vw; background:
   linear-gradient(0deg, rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .18) 55%, rgba(10, 10, 10, .3) 100%),
   linear-gradient(90deg, rgba(10, 10, 10, .5), transparent 62%); }
 .rs-tinte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(205deg, color-mix(in oklab, var(--t500) 62%, transparent) 0%, color-mix(in oklab, var(--t500) 36%, transparent) 35%, color-mix(in oklab, var(--t500) 20%, transparent) 70%, color-mix(in oklab, var(--t500) 14%, transparent) 100%); }
@@ -737,7 +738,9 @@ html.cargando, .cargando body { overflow: hidden; }
 .rs-cab { grid-column: 1 / span 7; display: grid; justify-items: start; gap: 16px; transform: translate3d(calc(var(--d) * 12vw), 0, 0); }
 .rs-cab .t-etiqueta { color: var(--t300); }
 .rs-cab .t-intro { color: rgba(244, 245, 245, .88); max-width: 30em; }
-.rs-der { grid-column: 9 / -1; align-self: end; display: grid; gap: 26px; transform: translate3d(calc(var(--d) * 20vw), 0, 0); }
+.rs-der { grid-column: 7 / -1; align-self: end; display: grid; gap: 30px; transform: translate3d(calc(var(--d) * 14vw), 0, 0); }
+.rs-b .rs-in { align-content: center; padding-top: 120px; }
+.rs-b .rec-vision p { font-size: clamp(22px, 2vw, 32px); }
 /* el papel de PRODI y las cifras alternan solos en el mismo lugar; la línea marca el tiempo */
 .rs-rota { display: grid; gap: 18px; }
 .rs-tabs { position: relative; display: flex; gap: 22px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
@@ -748,11 +751,11 @@ html.cargando, .cargando body { overflow: hidden; }
 .rs-panes { display: grid; }
 .rs-pane { grid-area: 1 / 1; opacity: 0; translate: 0 14px; transition: opacity .5s ease, translate .8s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
 .rs-pane.on { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: .15s; }
-.rs-pane .t-cuerpo { color: rgba(244, 245, 245, .88); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.55; }
-.rs-cifras { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.rs-pane .t-cuerpo { color: rgba(244, 245, 245, .92); font-size: clamp(19px, 1.65vw, 27px); line-height: 1.42; letter-spacing: -.012em; max-width: 34ch; }
+.rs-cifras { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 18px clamp(28px, 3vw, 52px); }
 .rs-cifras li { display: grid; gap: 2px; max-width: 13ch; }
-.rs-cifras b { font-family: 'Inter Tight', var(--f-titulo); font-weight: 700; font-size: clamp(24px, 2vw, 32px); line-height: 1; letter-spacing: -.03em; color: var(--blanco); }
-.rs-cifras span { font-size: 13px; line-height: 1.3; color: rgba(244, 245, 245, .7); }
+.rs-cifras b { font-family: 'Inter Tight', var(--f-titulo); font-weight: 700; font-size: clamp(34px, 3.4vw, 58px); line-height: 1; letter-spacing: -.03em; color: var(--blanco); }
+.rs-cifras span { font-size: 14px; line-height: 1.3; color: rgba(244, 245, 245, .7); }
 .rec-slide .rec-tit, .rec-slide .t-intro, .rec-slide .t-cuerpo { text-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 4px 18px rgba(0, 0, 0, .3); }
 /* entrada de los elementos cuando la marca llega al centro */
 .js .rec-slide .rs-cab > *, .js .rec-slide .rs-der > *, .js .rec-slide .rs-num { opacity: 0; translate: 0 34px; transition: opacity .45s ease, translate .6s cubic-bezier(.7, 0, .2, 1); }
@@ -763,7 +766,8 @@ html.cargando, .cargando body { overflow: hidden; }
 .js .rec-slide.activa .rs-der > :nth-child(1) { transition-delay: .18s; } .js .rec-slide.activa .rs-der > :nth-child(2) { transition-delay: .28s; } .js .rec-slide.activa .rs-der > :nth-child(3) { transition-delay: .38s; }
 /* navegación de la pista: plataforma, marcas y avance */
 .rec-nav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); padding: 0 var(--m) clamp(22px, 3svh, 34px); pointer-events: none; }
-.rn-plat { font: 500 11px/1 var(--f-etiqueta); letter-spacing: .16em; text-transform: uppercase; color: var(--blanco); }
+.rn-plat { font: 500 11px/1 var(--f-etiqueta); letter-spacing: .16em; text-transform: uppercase; color: rgba(244, 245, 245, .6); }
+.rn-marca { font-size: 14px; font-weight: 500; color: var(--blanco); white-space: nowrap; }
 .rec-nav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(14px, 2vw, 32px); font-size: 14px; color: rgba(244, 245, 245, .45); }
 .rec-nav li { transition: color .4s ease; white-space: nowrap; }
 .rec-nav li span { margin-right: 6px; font: 500 10px/1 var(--f-etiqueta); letter-spacing: .1em; }
@@ -788,7 +792,9 @@ html.cargando, .cargando body { overflow: hidden; }
   .rec-vista { position: relative; height: auto; }
   .rec-fila { flex-direction: column; transform: none !important; }
   .rec-slide { height: auto; min-height: 100svh; }
-  .rs-foto, .rs-tinte { transform: none; opacity: 1; inset: 0; }
+  .rs-foto, .rs-tinte { transform: none; inset: 0; }
+  .rs-b .rs-in { padding-top: 12px; }
+  .rs-der { grid-column: 1 / -1; }
   .rec-vista { -webkit-mask-image: none; mask-image: none; background: none; }
   .rs-foto, .rs-tinte { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); }
   .rs-num { position: relative; right: auto; top: auto; justify-items: start; text-align: left; padding: 96px var(--m) 0; transform: none; opacity: 1; }

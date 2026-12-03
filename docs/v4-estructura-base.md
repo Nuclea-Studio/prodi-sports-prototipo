@@ -78,13 +78,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Entrada al llegar: cada línea se desliza en horizontal desde su lado (la primera desde la izquierda, la segunda desde la derecha). Los dos renglones quedan desfasados: el segundo, sangrado 1.4 em. Solo "construye." va en rojo desde el inicio; lo que se mueve es su degradado, que fluye despacio de rojo a rosa y de regreso (9 s, en bucle). El texto de la derecha aparece de último.
   1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Nuevo Estadio Atlas, Pericos de Puebla y Gira de Golf.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
-  - **Introducciones (ajuste del 2 dic):**
+  - **Introducciones (ajuste del 2 dic):** "se vive." va en blanco con un brillo lila apenas en la orilla; el morado no funcionaba (3 dic).
     - En el titular, el tono claro de la marca solo aparece en la orilla final, como un brillo, para que domine el color de la marca.
     - Unos 2 s después de que el titular queda a la vista, pasa de bold (800) a ligero (300) con una transición lenta.
     - "01 · Deporte" ya no lleva estilo de etiqueta: es texto simple, sin cuadro, un poco más grande y más claro para que no se pierda.
     - La escena lleva un ruido de película muy discreto encima, que se va perdiendo al bajar hacia la primera marca.
   - **Escena fija detrás:** foto o video por marca con una capa leve de color de la marca (multiply + soft-light). Al bajar, el color y la foto se mezclan poco a poco hacia la siguiente marca en el último 40 % de cada panel, sin cortes, como nynjfwc26.com.
-  - **Marcas en carrusel horizontal (rehecho el 2 dic, más movido):** tras cada introducción, la pista se fija y el scroll vertical mueve las marcas de lado. Así se combinan el vertical (de Deporte a Entretenimiento) y el horizontal (entre marcas).
+  - **Marcas: horizontal solo dentro de cada marca (ajuste del 3 dic, para no marear):** el vertical es la norma. Cada marca es su propia pista fija con dos pantallas que pasan en horizontal: (1) la marca, con su logo, titular, entrada y cifra gigante, y (2) el papel de PRODI, con la visión (Atlas), el papel ⇄ las cifras y el enlace. De una marca a la siguiente se pasa en vertical, con fundido por arriba y por abajo sobre negro. La foto o el video son de la marca y se comparten entre sus dos pantallas: solo se desplazan un poco mientras el texto pasa. La barra de abajo muestra la plataforma, la marca y sus dos pantallas.
     - Cada marca descansa un momento al centro y el cambio a la siguiente es rápido, siguiendo al scroll con inercia.
     - Paralaje por capas: la foto corre más lento que la marca y la cifra gigante más rápido; el titular y la columna derecha, a ritmos distintos.
     - Entrada de elementos al llegar al centro: la cifra entra de lado y el logo, la etiqueta, el titular, la entrada, el papel, las cifras y el enlace suben escalonados. Al irse se desvanecen rápido.
@@ -98,7 +98,6 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Video del Atlas:** "ATLAS ONDO HOME" (entregado por el usuario, HEVC 1918×1080, 20 s, 23 MB) se convirtió a `sitio/assets/video/atlas-home-1080.mp4` (H.264, 4.2 MB, dos pasadas a 1.65 Mbps), `atlas-home-720.mp4` (3 MB, para móvil) y `atlas-home-poster.jpg`. La marca empieza con la foto y, un segundo después de que la pista llega, el video arranca y aparece encima con un fundido. Se pausa al irse.
     - **El papel de PRODI y las cifras alternan solos** en el mismo lugar: dos pestañas ("El papel de PRODI" · "En cifras") con una línea del color de la marca que marca el tiempo (7 s y 5 s). Se detiene al pasar el cursor y las pestañas se pueden elegir con clic.
     - Los enlaces "Conoce…" van sin subrayado.
-    - Abajo, una barra con la plataforma, los nombres de las marcas (la actual en blanco) y el avance.
     - En móvil no hay carrusel: las marcas van una debajo de otra y sus elementos entran al aparecer.
   - **Copy conciso:** sale de las subpáginas, que siguen siendo el lugar del detalle; aquí solo va el resumen.
   - **Fotos provisionales:** FILIAZ usa juegos de Aztlán y Así Como Suena va solo con color (foto o video por elegir). El video de Deporte es el mismo de la portada, así que no se descarga dos veces.
