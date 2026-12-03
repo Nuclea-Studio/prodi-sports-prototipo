@@ -541,7 +541,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
   linear-gradient(180deg, rgba(10, 10, 10, .3) 0%, rgba(10, 10, 10, .12) 40%, rgba(10, 10, 10, .45) 100%); }
 .portada-in { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 clamp(28px, 4vw, 56px); }
 /* Titular escalonado, en Inter Tight variable para animar el peso */
-.titular { margin: 0; padding: 0 var(--m); --w-fin: 800; font-family: 'Inter Tight', var(--f-titulo); font-weight: var(--w-fin); font-size: clamp(56px, min(13vw, 19svh), 240px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
+.titular { margin: 0; padding: 0 var(--m); --w-fin: 800; font-family: 'Inter Tight', var(--f-titulo); font-weight: var(--w-fin); font-size: clamp(56px, min(13vw, 19svh), 240px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); transition: transform 1.5s cubic-bezier(.16, 1, .3, 1); }
 .titular .l { display: block; overflow: hidden; padding: .1em 0 .24em; margin: -.1em 0 -.24em; will-change: transform; }
 .titular .l > span { display: inline-block; padding: .1em .08em .24em 0; margin: -.1em -.08em -.24em 0; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .14)) drop-shadow(0 6px 22px rgba(0, 0, 0, .26)); }
 .titular .l2 { margin-left: 16%; }
@@ -566,12 +566,23 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 @keyframes tit-fluye { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 @keyframes tit-brillo { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* Texto y botones: aparecen al bajar */
-.portada-txt { position: absolute; left: 0; right: 0; bottom: clamp(28px, 4vw, 56px); row-gap: 24px; align-items: end; opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
+.portada-txt { position: absolute; left: 0; right: 0; bottom: clamp(28px, 4vw, 56px); row-gap: 24px; align-items: end; pointer-events: none; }
 .portada-txt .t-intro { text-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 4px 18px rgba(0, 0, 0, .3); }
 .portada-txt .t-intro { grid-column: 1 / span 5; font-size: clamp(18px, 1.4vw, 22px); color: var(--blanco); }
 .portada-txt .botones { grid-column: 8 / -1; justify-content: flex-end; }
 /* el texto aparece solo, poco después de que el titular termina de entrar, y no espera al scroll */
-.portada.bajo .portada-txt, .portada.lista .portada-txt { opacity: 1; transform: none; pointer-events: auto; }
+/* Entrada escalonada: el texto sube renglón por renglón tras su máscara (como el titular)
+   y después los botones, uno tras otro */
+.portada-txt .t-intro { opacity: 0; transition: opacity 1s ease .25s; }
+.portada-txt .t-intro.partido { opacity: 1; transition: none; }
+.portada-txt .lin { display: block; overflow: hidden; padding: .06em 0 .14em; margin: -.06em 0 -.14em; }
+.portada-txt .lin > span { display: block; transform: translateY(110%); transition: transform 1.2s cubic-bezier(.16, 1, .3, 1) calc(.25s + var(--k, 0) * .09s); }
+.portada-txt .boton { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1), color .4s cubic-bezier(.7, 0, .2, 1); }
+.portada.bajo .portada-txt, .portada.lista .portada-txt { pointer-events: auto; }
+.portada.bajo .t-intro, .portada.lista .t-intro { opacity: 1; }
+.portada.bajo .lin > span, .portada.lista .lin > span { transform: none; }
+.portada.bajo .portada-txt .boton, .portada.lista .portada-txt .boton { opacity: 1; transform: none; transition-delay: .6s, .6s, 0s; }
+.portada.bajo .portada-txt .boton + .boton, .portada.lista .portada-txt .boton + .boton { transition-delay: .72s, .72s, 0s; }
 .portada.bajo .titular, .portada.lista .titular { transform: translateY(-6vh); }
 .portada-aire { height: 80vh; }
 /* Banda de marcas: negra, sube con corte seco encima del video */
@@ -599,7 +610,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
   .js .titular .l > span { transform: none; font-weight: var(--w-fin); animation: none !important; }
   .titular .l { transform: none !important; }
   .pista { animation: none; }
-  .portada-txt, .titular { transition: none; }
+  .portada-txt, .titular, .portada-txt .t-intro, .portada-txt .lin > span, .portada-txt .boton { transition: none !important; }
 }
 
 /* ==========================================================================

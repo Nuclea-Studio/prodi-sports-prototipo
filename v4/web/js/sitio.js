@@ -158,6 +158,25 @@
     pinta();
   }
 
+  // Texto de la portada: se parte en renglones para que suba uno por uno tras su máscara
+  const intro = document.querySelector('.portada-txt .t-intro');
+  if (intro) {
+    const texto = intro.textContent.trim().replace(/\s+/g, ' ');
+    const parte = () => {
+      intro.textContent = '';
+      const ws = texto.split(' ').map((w, k) => { const e = document.createElement('span'); e.textContent = w; intro.append(e); if (k < texto.split(' ').length - 1) intro.append(' '); return e; });
+      const filas = [];
+      ws.forEach(e => { const t = e.offsetTop; const f = filas[filas.length - 1]; if (f && Math.abs(f.t - t) < 4) f.w.push(e.textContent); else filas.push({ t, w: [e.textContent] }); });
+      intro.textContent = '';
+      filas.forEach((f, k) => { const l = document.createElement('span'); l.className = 'lin'; l.style.setProperty('--k', k); const i = document.createElement('span'); i.textContent = f.w.join(' '); l.append(i); intro.append(l, ' '); });
+      intro.classList.add('partido');
+    };
+    const listo = () => { try { parte(); } catch (e) { intro.textContent = texto; } };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(listo);
+    let ancho = innerWidth, espera;
+    addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(listo, 200); });
+  }
+
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.
   // Con "reducir movimiento" activado no arranca solo y se queda el póster.
   const video = document.querySelector('video[data-hero]');

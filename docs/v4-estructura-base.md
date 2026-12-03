@@ -64,6 +64,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
   - **Texto de complemento y botones:** ya no esperan al scroll, porque era muy fácil saltárselos (ajuste del 2 dic). Aparecen solos unos 2.5 s después de que arranca el titular, que sube un poco para dejarles lugar. La portada se queda más tiempo antes de que suba la banda de marcas (80 vh de recorrido en escritorio y 65 vh en móvil).
+  - **Entrada del texto y los botones (ajuste del 2 dic):** el texto se parte en renglones y cada uno sube tras su máscara, uno tras otro, como el titular. Después entran los botones, primero Deporte y luego Entretenimiento. El titular sube más despacio (1.5 s, curva expo) para que no se sienta brusco.
   - Botones sin ruido de textura: rojo limpio.
   - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
     - Los logos corren en una fila infinita lenta (un poco más chicos desde el 2 dic).
