@@ -224,7 +224,6 @@
           sl.style.setProperty('--a', a.toFixed(4));
           marcaActiva(sl, a < .32 && P.dentro);
         });
-        P.vista.style.setProperty('--pan', P.val.toFixed(4));
         marcaVideo(P, P.dentro);
         const on = Math.round(P.val);
         P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
