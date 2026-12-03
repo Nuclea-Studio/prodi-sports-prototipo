@@ -413,3 +413,19 @@ Rehecha con lo definido en el home (pantallas completas, video, tinto por marca,
 6. **Cierre:** "Fútbol, béisbol y golf en una sola conversación." con los botones de patrocinio y "Siguiente: Entretenimiento".
 
 Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior de capítulos.
+
+## Botón Empezar y Entretenimiento rehecha (3 dic 2026)
+
+- **Sala de espera:** el botón es aún más discreto (más chico, borde y texto muy tenues, sin aro rojo al enfocarse con clic). Con el cursor encima pasa a rojo sólido con texto blanco.
+- **Entretenimiento,** con la misma estructura que Deporte:
+  1. **Portada** con los videos de Aztlán, FILIAZ y Así Como Suena relevándose, y el titular en escalón: "Lugares que vuelven a reunirnos." / "Historias que se quedan.". Abajo, "01 Parque · 02 Libros · 03 Podcasts".
+  2. **Aztlán:**
+     - capítulo a pantalla completa (1964, abre La Feria);
+     - detalle con el papel de PRODI, "Lo que hicimos" y cifras (2024, 85 m, 100 % renovable);
+     - impacto en morado (33 atracciones, 6 ha, +6,000 empleos, 4,000 mdp);
+     - "De La Feria a Aztlán." con dos fotos y la línea de cinco momentos (2024 marcado en morado).
+  3. **FILIAZ:** capítulo (2025) y detalle (+70 mil visitantes, +700 sellos, 2 ediciones con invitados de honor).
+  4. **Así Como Suena:** capítulo (2016) y detalle (+50 voces, 3 géneros).
+  5. **"El lugar, lo que pasa ahí y las historias que se cuentan."** sobre blanco, en tres columnas.
+  6. **Cierre:** "Un escenario para tu marca en el corazón de Chapultepec." con "Hablemos de tu evento" (llega con el motivo Eventos) y "Conoce Deporte".
+- El titular de las portadas lleva una sombra suave y la segunda frase subió de opacidad para leerse sobre cielos claros.
