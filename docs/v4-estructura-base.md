@@ -26,7 +26,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 
 | Página | Secciones |
 |---|---|
-| Inicio | Apertura con foco rojo (foto Atlas, humo) · Tesis "Es…" en negro · Nuestro papel en claro · Puertas y Ecosistema en negro 2 · **Nuevo Estadio Atlas** en rojo con impacto 40,000 · Dónde estamos (mapa provisional) · Impacto en claro · Alianzas en negro · Contacto tiñéndose a rojo 950 · Cierre y pie en claro |
+| Inicio | Apertura con foco rojo (video PRODI Sports) · Tesis "Es…" en negro · Nuestro papel en claro · Puertas y Ecosistema en negro 2 · **Nuevo Estadio Atlas** en rojo con impacto 40,000 · Dónde estamos (mapa provisional) · Impacto en claro · Alianzas en negro · Contacto tiñéndose a rojo 950 · Cierre y pie en claro |
 | Deporte | Apertura (foto Atlas, celebración) · **Atlas, el club y la casa**, en rojo, con impacto 2030 · Pericos en verde · Gira en azul · Cómo trabajamos en claro · Alianzas en negro · Pie |
 | Entretenimiento | Apertura (Aztlán de noche) · **Aztlán** en morado con impacto 33 atracciones · FILIAZ en rosa · Así Como Suena en coral · El modelo en claro · Alianzas en negro 2 · Pie |
 
