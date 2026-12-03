@@ -70,7 +70,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
     - Los logos corren en una fila infinita lenta (un poco más chicos desde el 2 dic).
     - Además se desplazan con el scroll, igual que en Palomino.
-    - Logos centrados y con tamaño óptico parejo (3 dic): cada uno tiene un alto según su proporción para ocupar un área parecida; Aztlán, FILIAZ y Así Como Suena ya no se ven chicos. 15 % más de espacio por logo y sombras más angostas, más pegadas a las orillas.
+    - Logos centrados y con tamaño óptico parejo (3 dic): cada uno tiene un alto según su proporción para ocupar un área parecida; Aztlán, FILIAZ y Así Como Suena ya no se ven chicos. 15 % más de espacio por logo y sombras más angostas, más pegadas a las orillas. Después, 15 % más grandes (escala 1.15; 0.83 en móvil).
     - Nunca se ve el mismo logo dos veces (ajuste del 2 dic): cada vuelta lleva los seis una sola vez y dos sombras simétricas, una a cada lado, los desvanecen antes de las orillas. La ventana visible queda centrada y mide justo un juego de seis, sin agregar espacio entre logos. En móvil la sombra queda fuera de la pantalla.
     - Cada logo lleva a su sección (Atlas, Pericos y Gira en Deporte; Aztlán, FILIAZ y Así Como Suena en Entretenimiento). Al pasar el cursor la fila se detiene, los demás logos se atenúan y el señalado crece un poco.
     - Sin etiqueta "nuestras marcas".

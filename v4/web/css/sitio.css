@@ -619,7 +619,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .portada.bajo .titular, .portada.lista .titular { transform: translateY(-5vh); }
 .portada-aire { height: 80vh; }
 /* Banda de marcas: negra, sube con corte seco encima del video */
-.banda-marcas { --ancho: clamp(147px, 14.4vw, 230px); --esc: 1; position: relative; z-index: 2; background: var(--negro); padding: clamp(40px, 5vw, 72px) 0; overflow: hidden; }
+.banda-marcas { --ancho: clamp(147px, 14.4vw, 230px); --esc: 1.15; position: relative; z-index: 2; background: var(--negro); padding: clamp(40px, 5vw, 72px) 0; overflow: hidden; }
 /* sombras a los lados, simétricas: la ventana visible mide justo un juego de seis
    logos y queda centrada, así nunca se ve el mismo dos veces */
 .banda-marcas::after { --p: calc(6 * var(--ancho)); --f: calc(var(--p) * .12); content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--negro) calc(50% - var(--p) / 2), rgba(0, 0, 0, 0) calc(50% - var(--p) / 2 + var(--f)), rgba(0, 0, 0, 0) calc(50% + var(--p) / 2 - var(--f)), var(--negro) calc(50% + var(--p) / 2)); }
@@ -639,7 +639,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 @keyframes marquesina { from { transform: translateX(0); } to { transform: translateX(-25%); } }
 @media (max-width: 860px) {
   .titular { font-size: 17vw; line-height: .95; }
-  .banda-marcas { --esc: .72; }
+  .banda-marcas { --esc: .83; }
   .titular .l2 { margin-left: 8%; } .titular .l3 { margin-left: 16%; } .titular .l4 { margin-left: 20%; }
   .portada-txt .t-intro, .portada-txt .botones { grid-column: 1 / -1; justify-content: flex-start; }
   .portada.bajo .titular, .portada.lista .titular { transform: translateY(-16vh); }
