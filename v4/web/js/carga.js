@@ -7,13 +7,14 @@
 // Antes, una sala de espera: mientras la página precarga (Three.js, la firma sonora,
 // el video de la portada y las fuentes) se ve el logo; al dar "Empezar" arrancan
 // juntas la nube de puntos y la firma sonora (el navegador solo deja sonar audio
-// tras un clic). ?carga=0 la desactiva. Con "reducir movimiento" no se muestra.
+// tras un clic). Se ve al entrar directo o al recargar, no al navegar dentro del sitio
+// (la regla vive en el <head> de index.html). ?carga=0 la desactiva y ?carga=1 la fuerza.
+// Con "reducir movimiento" no se muestra.
 
 const raiz = document.documentElement;
 const capa = document.querySelector('[data-carga="a"]');
 
 const fin = () => {
-  try { sessionStorage.setItem('prodi-carga', '1'); } catch (e) {}
   document.querySelectorAll('[inert]').forEach(e => { e.inert = false; });
   raiz.classList.remove('cargando');
   if (capa) capa.remove();

@@ -612,3 +612,15 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - Christus Muguerza: aparece en el uniforme de Pericos, en el video del sitio.
   - Se dejaron fuera Urrea, Perdura y Omnibus de México (misma lista de Excélsior) para que la cintilla quede limpia. No se encontraron patrocinadores actuales de la Gira ni de Aztlán.
 - **Por ahora son nombres en la tipografía del sitio, no logotipos.** Si se consiguen los logotipos oficiales, se pueden poner en blanco con la misma pauta.
+
+## Pantalla de carga: cuándo se ve (3 dic 2026)
+
+- Antes salía una sola vez por sesión del navegador: al recargar el Inicio ya no aparecía.
+- Ahora se ve siempre que se entra directo al Inicio, desde otro sitio o al recargar.
+- Se salta en estos casos:
+  - al navegar dentro del sitio (desde Deporte, Entretenimiento o Contacto, o con atrás/adelante), para no repetir la sala de espera en cada vuelta;
+  - con un `#ancla` en la dirección;
+  - con `?carga=0`;
+  - con "reducir movimiento".
+- `?carga=1` la fuerza.
+- La regla vive en el `<head>` de `index.html` y usa el tipo de navegación del navegador y la página de origen. Ya no se guarda nada en `sessionStorage`.
