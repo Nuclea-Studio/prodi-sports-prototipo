@@ -113,6 +113,11 @@
     const video = rec.querySelector('.rec-medio video');
     let pend = false, enVista = false;
     const abre = document.querySelector('.rec-abre');
+    // el titular de apertura entra cuando su pantalla está a la vista
+    if (abre && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { abre.classList.add('entra'); io.disconnect(); } }, { threshold: .5, rootMargin: '0px 0px -22% 0px' });
+      io.observe(abre.querySelector('h2'));
+    } else if (abre) abre.classList.add('entra');
     const pinta = () => {
       pend = false;
       if (abre) {

@@ -640,6 +640,17 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-abre { height: 175svh; padding: 0; }
 /* el titular tiene su propia pantalla y se va al bajar, antes de que llegue "Lo que se juega." */
 .rec-abre > .grid { position: sticky; top: 0; height: 100svh; align-content: center; opacity: calc(1 - var(--sale, 0)); transform: translateY(calc(var(--sale, 0) * -8vh)) scale(calc(1 - var(--sale, 0) * .04)); filter: blur(calc(var(--sale, 0) * 8px)); will-change: opacity, transform; }
+.rec-abre .ra-l { display: block; }
+/* entrada: cada línea llega en horizontal desde su lado y luego el rojo barre la segunda de izquierda a derecha */
+.js .rec-abre .ra-l { opacity: 0; transform: translateX(-7vw); transition: opacity 1s ease, transform 1.5s cubic-bezier(.16, 1, .3, 1); }
+.js .rec-abre .ra-l + .ra-l { transform: translateX(7vw); }
+.js .rec-abre.entra .ra-l { opacity: 1; transform: none; }
+.js .rec-abre.entra .ra-l + .ra-l { transition-delay: .12s; }
+.js .rec-abre .ra-l.g { background-image: linear-gradient(90deg, var(--blanco), var(--blanco)), linear-gradient(100deg, var(--t500, var(--rojo)) 10%, var(--t300, var(--rojo-300)) 95%); background-repeat: no-repeat; background-position: 100% 0, 0 0; background-size: 100% 100%, 100% 100%; }
+.js .rec-abre.entra .ra-l.g { background-size: 0% 100%, 100% 100%; transition: opacity 1s ease .12s, transform 1.5s cubic-bezier(.16, 1, .3, 1) .12s, background-size 1.3s cubic-bezier(.65, 0, .35, 1) 1.1s; }
+.js .rec-abre .texto { opacity: 0; transform: translateY(18px); transition: opacity 1s ease .55s, transform 1.2s cubic-bezier(.16, 1, .3, 1) .55s; }
+.js .rec-abre.entra .texto { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rec-abre .ra-l, .js .rec-abre .texto { opacity: 1; transform: none; transition: none; } .js .rec-abre .ra-l.g { background-size: 0% 100%, 100% 100%; } }
 .rec { --tinte: #f2002a; position: relative; }
 .rec-escena { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; z-index: 0; background: var(--negro); }
 .rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
