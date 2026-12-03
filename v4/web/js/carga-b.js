@@ -50,11 +50,11 @@ function balon(det) {
     const surco = Math.exp(-Math.pow(gap / .022, 2));
     const r = 1 - .018 * surco + .006 * smooth(.02, .2, gap);
     v.multiplyScalar(r); pos.setXYZ(i, v.x, v.y, v.z);
-    const base = t1 ? .035 : .86, k = 1 - .75 * surco;
+    const base = t1 ? .03 : .42, k = 1 - .75 * surco;
     col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = base * k;
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
-  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, clearcoat: .7, clearcoatRoughness: .25, envMapIntensity: .08 });
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .5, clearcoat: .45, clearcoatRoughness: .3, envMapIntensity: .04 });
   return new THREE.Mesh(g, m);
 }
 
@@ -73,11 +73,11 @@ function beisbol(seg) {
     const surco = Math.exp(-Math.pow(dm / .018, 2));
     v.multiplyScalar(1 - .012 * surco); pos.setXYZ(i, v.x, v.y, v.z);
     const k = 1 - .35 * surco;
-    col[i * 3] = .74 * k; col[i * 3 + 1] = .72 * k; col[i * 3 + 2] = .67 * k;
+    col[i * 3] = .36 * k; col[i * 3 + 1] = .35 * k; col[i * 3 + 2] = .33 * k;
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
   const grupo = new THREE.Group();
-  grupo.add(new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .62, sheen: .5, sheenRoughness: .6, envMapIntensity: .06 })));
+  grupo.add(new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .62, sheen: .25, sheenRoughness: .6, envMapIntensity: .06 })));
   const N = 108, puntada = new THREE.CapsuleGeometry(.0065, .046, 3, 6);
   const im = new THREE.InstancedMesh(puntada, new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: .55, envMapIntensity: .3 }), N * 2);
   const q = new THREE.Quaternion(), Y = V(0, 1, 0), m4 = new THREE.Matrix4(), uno = V(1, 1, 1);
@@ -109,7 +109,7 @@ function golf(seg) {
   }
   g.computeVertexNormals();
   const grupo = new THREE.Group();
-  grupo.add(new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0xcfcfca, roughness: .32, clearcoat: 1, clearcoatRoughness: .15, envMapIntensity: .08 })));
+  grupo.add(new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0x5e5e5b, roughness: .4, clearcoat: .6, clearcoatRoughness: .22, envMapIntensity: .04 })));
   const perfil = [V(0, -1.02, 0), V(.28, -1.0, 0), V(.2, -1.12, 0), V(.07, -1.2, 0), V(.06, -2.1, 0), V(.02, -2.3, 0), V(0, -2.3, 0)].map(p => new THREE.Vector2(p.x, p.y));
   const tee = new THREE.Mesh(new THREE.LatheGeometry(perfil, 48), new THREE.MeshPhysicalMaterial({ color: 0xe9e4da, roughness: .5, clearcoat: .4, envMapIntensity: .2 }));
   grupo.add(tee);
@@ -172,7 +172,7 @@ function arranca() {
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .55, .7, .62);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .42, .6, .7);
   composer.addPass(bloom); composer.addPass(new OutputPass());
 
   // Luces: barrido de color, contra luz de color y un brillo blanco que acompaña al barrido
@@ -183,9 +183,9 @@ function arranca() {
   const seg = movil ? 150 : 240;
   const TOMAS = [
     { obj: balon(movil ? 48 : 72), color: 0xff1a33, cam: [0, .35, 2.25], mira: [0, .2, 0], pos: [0, -.55, 0], giro: [.3, .25] },
-    { obj: beisbol(seg), color: 0x14c76a, cam: [.15, .3, 2.2], mira: [0, .15, 0], pos: [0, -.55, 0], giro: [.6, -.3] },
+    { obj: beisbol(seg), color: 0x14c76a, cam: [.15, .3, 2.2], mira: [0, .15, 0], pos: [0, -.55, 0], giro: [.6, -.3], contra: 2.4 },
     { obj: golf(seg), color: 0x3d7bff, cam: [0, .42, 2.35], mira: [0, .22, 0], pos: [0, -.62, 0], giro: [.15, .35] },
-    { obj: rueda(), color: 0xa855f7, cam: [1.25, .75, 2.5], mira: [.35, .55, 0], pos: [0, -.2, 0], giro: [.1, -.12], luz: 2.6 }
+    { obj: rueda(), color: 0xa855f7, cam: [1.25, .75, 2.5], mira: [.35, .55, 0], pos: [0, -.2, 0], giro: [.1, -.12], luz: 1.1 }
   ];
   TOMAS.forEach(t => { t.obj.visible = false; t.obj.position.set(...t.pos); t.obj.rotation.set(t.giro[0], 0, 0); scene.add(t.obj); });
   const L = logo(); L.visible = false; scene.add(L);
@@ -230,9 +230,9 @@ function arranca() {
     const c = new THREE.Color(t.color);
     barrido.color.copy(c); contra.color.copy(c); brillo.color.set(0xffffff);
     barrido.target.position.set(...t.pos); contra.target.position.set(...t.pos);
-    barrido.intensity = t.luz || 1.5; contra.intensity = 3.6; brillo.intensity = .18;
-    sweep.x = -4.5; sweep.y = 2.3; sweep.z = .7;
-    tween(renderer, 'toneMappingExposure', .78, .35);
+    barrido.intensity = t.luz || .55; contra.intensity = t.contra || 4.2; brillo.intensity = .06;
+    sweep.x = -4.5; sweep.y = 2.9; sweep.z = .25;
+    tween(renderer, 'toneMappingExposure', .62, .35);
     tween(sweep, 'x', 4.5, dur, x => x);
     tween(camera.position, 'z', t.cam[2] - .28, dur, x => x);
     await espera(dur - .35);

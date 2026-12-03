@@ -80,6 +80,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Bola de golf: 380 hoyuelos en relieve, sobre su tee.
     - Rueda de la fortuna: aros, rayos, 24 góndolas, bulbos y patas en A.
   - **Iluminación como la referencia:** oscuridad casi total. Un foco rasante del color de la marca cruza el objeto (rojo, verde, azul, morado), una contraluz del mismo color dibuja el borde y la cámara se acerca despacio. Planos cerrados, a encuadre de casco.
+  - **Más oscura (2 dic, pedida por el usuario):** el foco que barre baja a .55 (la rueda a 1.1), la exposición a .62 y el bloom a .42. Los paneles blancos del balón, el golf y el cuero del béisbol pasan a gris medio, para que nunca se lean de frente y solo brille el borde. El béisbol usa una contraluz más baja (2.4).
   - **Logo:** extruido en 3D desde el vector del logo, con biseles. Es metal con reflejos tornasol (iridiscencia) y luces cálida y roja que recorren sus bordes. Después se asienta en un contorno fino rojo con brillo, alineado al logo 3D por proyección de cámara, junto con el subtítulo.
   - Viñeta y grano de película.
   - Dura unos 9 s. Un clic, una tecla o la rueda del ratón la adelantan. El logo se ajusta al ancho visible en cualquier pantalla.
