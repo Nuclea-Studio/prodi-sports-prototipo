@@ -17,15 +17,14 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Fondo vivo y discreto:**
       - grano de película en movimiento;
       - dos luces difusas que orbitan despacio y siguen un poco al puntero;
-      - cuatro líneas finas de la retícula que se dibujan al abrir.
       - La luz toma el color de la marca que se señala: rojo para Atlas e Inicio, verde para Pericos, azul para Gira, morado para Aztlán y Entretenimiento, rosa para FILIAZ y coral para Así Como Suena.
     - **Títulos:** Inicio, Deporte y Entretenimiento en Inter Tight 800, muy grandes (hasta 190 px), con índice 01–03.
-      - La página actual y la opción señalada llevan el degradado de su color con grano. Las demás se apagan y la opción se recorre un poco a la derecha.
+      - La página actual y la opción señalada llevan el degradado de su color con grano: Inicio en blanco, Deporte en rojo y Entretenimiento en morado. Las demás se apagan y la opción se recorre un poco a la derecha.
       - Sus secciones aparecen a un lado, en mayúsculas, subiendo una por una. Las de Entretenimiento salen arriba a la derecha, en el renglón libre.
-    - **Debajo de los títulos:** Alianzas, Contacto y Grupo PRODI.
-    - **Pie del menú:** los seis logos (al pasar, la luz toma su color) y la firma "Un negocio de Grupo PRODI".
+    - **Debajo de los títulos:** Alianzas, Contacto y Grupo PRODI, en blanco.
+    - **Pie del menú:** solo los seis logos, más grandes y repartidos a lo ancho, cada uno con un alto según su forma para que pesen parejo. Al pasar el cursor, la luz toma su color. Sin la firma de Grupo PRODI.
     - **Tarjetas a la izquierda:**
-      - Roja del Nuevo Estadio Atlas, con grano y un destello al pasar.
+      - Roja del Nuevo Estadio Atlas, en rojo limpio (sin grano). Todo va en blanco salvo "Atlas", en negro. Tiene un destello al pasar.
       - Dos de vidrio con foto (Pericos y Aztlán), con acercamiento de la foto y flecha en círculo.
     - **Móvil:** títulos arriba, ajustados al ancho; tarjetas abajo, sin secciones flotantes.
   - **Botones:** píldora con un chip circular de flecha y sin subrayados.
@@ -105,7 +104,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Etiquetas de Deporte y Entretenimiento en la lista de ciudades.
   - Etiquetas en las tarjetas de cifras, que ahora llevan solo número y nombran la marca en el texto.
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
-- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en el botón primario, la banda de impacto, la tarjeta roja y los títulos del menú. En el titular de la portada se quitó.
+- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en el botón primario, la banda de impacto y los títulos del menú. En el titular de la portada se quitó.
 - **Animaciones:** solo las de la portada, la carga y el menú. Las demás llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
 - **Notas de producción:** apagadas por pedido del usuario. Los atributos `data-prod` siguen en el HTML como referencia de qué foto, video o animación falta decidir, pero ya no se muestran.
