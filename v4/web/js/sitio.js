@@ -345,11 +345,15 @@
     const coma = m[2].includes(','), dec = (m[2].split('.')[1] || '').length, n = parseFloat(m[2].replace(/,/g, ''));
     const desde = (!coma && !dec && n >= 1900 && n <= 2100) ? n - 28 : 0;
     const t0 = performance.now(), dur = 2000 + Math.min(700, String(Math.round(n)).length * 120);
+    // el número reserva desde el inicio el ancho de su valor final (la unidad de al lado no se mueve)
+    el.textContent = fin; const w = el.getBoundingClientRect().width;
+    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+    el.style.minWidth = Math.ceil(w) + 'px';
     const paso = now => {
       const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = desde + (n - desde) * e;
       const txt = dec ? v.toFixed(dec) : (coma ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
       el.textContent = m[1] + txt + m[3];
-      if (p < 1) requestAnimationFrame(paso);
+      if (p < 1) requestAnimationFrame(paso); else el.style.minWidth = '';
     };
     requestAnimationFrame(paso);
   };
@@ -374,6 +378,13 @@
     mide(); cubre();
     addEventListener('resize', () => { mide(); cubre(); });
     addEventListener('scroll', () => requestAnimationFrame(cubre), { passive: true });
+  }
+
+  // Lo que se anima en bucle se pausa cuando no se ve (cintilla, brillo del titular, degradados)
+  if ('IntersectionObserver' in window) {
+    const enBucle = [...document.querySelectorAll('[data-banda], [data-portada], .sec:has(.g)')];
+    const iob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pausado', !e.isIntersecting)), { rootMargin: '10% 0px' });
+    enBucle.forEach(el => iob.observe(el));
   }
 
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
