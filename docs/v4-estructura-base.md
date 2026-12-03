@@ -668,3 +668,16 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - "Entre juegos, / también se lee." (niñas con libros en Aztlán; foto nueva `filiaz-lectoras-aztlan.jpg`, 415 × 739)
 - Los títulos crecen (hasta 40 px) y cada uno cabe dentro de su corte.
 - Las fotos del golf y de FILIAZ son pequeñas para una pantalla completa: conviene reemplazarlas por versiones de mayor resolución cuando las haya.
+
+## Cintilla de patrocinadores con logotipos (3 dic 2026)
+
+- Los nombres de la cintilla del Inicio pasan a logotipos oficiales:
+  - Se muestran como silueta blanca en gris tenue, que pasa a blanco con el cursor.
+  - Cada uno tiene su altura para que pesen parecido; en móvil, al 80 %.
+- Los archivos están en `sitio/assets/patrocinadores/`, con su origen y tratamiento en el LEEME de esa carpeta. Se obtuvieron de los sitios oficiales de cada marca o de Wikimedia Commons, nunca de sitios de terceros.
+- **Revisión de seguridad:** ningún SVG trae scripts, eventos, contenido incrustado ni referencias externas. Se muestran como `<img>`, así que no ejecutarían nada de todos modos.
+- **Tratamientos:**
+  - Electrolit: sin fondo blanco y sin lema.
+  - Berel: solo el símbolo y la palabra, porque la insignia redonda se volvía un disco blanco.
+  - Christus Muguerza y Seguros Atlas: sin lema.
+  - Mota-Engil: la versión del 80 aniversario (la de su sitio hoy). Su logotipo vertical se veía como una mancha en silueta.
