@@ -238,7 +238,7 @@
           onStateChange: e => {
             // el reproductor se muestra solo cuando ya corre (sus controles de carga no se asoman)
             clearTimeout(muestraT);
-            if (e.data === 1) { sinSubs(); muestraT = setTimeout(() => est.classList.add('yt-listo'), conSonido ? 3000 : 450); }
+            if (e.data === 1) { sinSubs(); muestraT = setTimeout(() => est.classList.add('yt-listo'), conSonido ? 3000 : 2600); }
             else if (!conSonido && (e.data === 3 || e.data === -1)) est.classList.remove('yt-listo');
             if (e.data === 0) { if (conSonido) cierra(); else { player.seekTo(inicio, true); player.playVideo(); } }
           }

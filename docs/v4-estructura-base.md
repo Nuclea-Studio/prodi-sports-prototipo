@@ -515,3 +515,13 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - Los puntos salen de los pixeles de `atlas-fc.png`: rojo, la A en blanco y la parte negra en gris tenue.
   - Al llegar, pasa de polvo al escudo en 2.6 s; después gira apenas y sigue al cursor.
   - Three.js se carga solo cerca del bloque y el render se pausa fuera de pantalla. Con "reducir movimiento" se ve el escudo fijo.
+
+## El estadio vive solo en el Inicio (3 dic 2026)
+
+- **Para no repetir y acortar Deporte,** el módulo del video del Nuevo Estadio Atlas queda solo en el Inicio, con el copy que tenía en Deporte:
+  - título: "Una casa para los próximos cien años.";
+  - etiqueta: "Nuevo Estadio Atlas · Ciudad UdeG, Zapopan";
+  - texto: "Será la casa del Atlas y de los Leones Negros…";
+  - botones: "Hablemos de naming y patrocinio" (a contacto, con el motivo elegido) y nuevoestadioatlas.com.
+- **En Deporte** salen el video y sus cifras rojas, que eran las mismas del Inicio. Queda "Lo que cambia para Guadalajara" (puntos, renders y línea de tiempo), con la etiqueta "Nuevo Estadio Atlas · Ciudad UdeG, Zapopan" y el ancla `#estadio`, así que los enlaces del menú, el pie y las tarjetas siguen llegando.
+- **Video de fondo:** se muestra 2.6 s después de cada arranque o reinicio, para que no se asomen los controles de YouTube.
