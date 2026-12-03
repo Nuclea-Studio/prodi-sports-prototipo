@@ -7,7 +7,7 @@
 // ?carga=0 la desactiva. Con "reducir movimiento" no se muestra.
 
 const raiz = document.documentElement;
-const capa = document.querySelector('[data-carga]');
+const capa = document.querySelector('[data-carga="a"]');
 
 const fin = () => {
   raiz.classList.remove('cargando');
@@ -15,7 +15,7 @@ const fin = () => {
   document.dispatchEvent(new Event('carga-fin'));
 };
 
-if (!raiz.classList.contains('cargando') || !capa) {
+if (!raiz.classList.contains('cargando') || raiz.classList.contains('carga-b') || !capa) {
   if (capa) capa.remove();
 } else {
   arranca().catch(() => fin());

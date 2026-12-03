@@ -552,3 +552,44 @@ html.cargando, .cargando body { overflow: hidden; }
 .carga canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .carga.saliendo .carga-trazo { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
 .carga.saliendo .carga-brillo { opacity: 0; }
+
+/* ==========================================================================
+   Pantalla de carga B (2 dic), a partir de la entrada de Andor (2022):
+   oscuridad casi total, tomas de cada marca reveladas por un barrido de luz
+   de su color, y el logo que emerge con luz por los bordes, un destello
+   tornasol con la paleta de las marcas y se asienta en contorno fino.
+   ?carga=b la muestra.
+   ========================================================================== */
+.carga-b .carga[data-carga="a"], html:not(.carga-b) .carga[data-carga="b"] { display: none !important; }
+.carga-b { cursor: pointer; overflow: hidden; }
+.b-toma { position: absolute; inset: 0; opacity: 0; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 24% 78% at 50% 50%, #000 0%, rgba(0, 0, 0, .55) 36%, transparent 72%); mask-image: radial-gradient(ellipse 24% 78% at 50% 50%, #000 0%, rgba(0, 0, 0, .55) 36%, transparent 72%);
+  -webkit-mask-size: 320% 100%; mask-size: 320% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+.b-toma img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; filter: grayscale(1) contrast(1.45) brightness(1.15); transform: scale(1.02); }
+.b-toma::after { content: ''; position: absolute; inset: 0; background: var(--c); mix-blend-mode: color; }
+.b-toma::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(0, 0, 0, .65) 100%); }
+.b-toma.on { animation: b-aparece .35s ease forwards, b-barre 1.6s cubic-bezier(.45, 0, .25, 1) forwards; }
+.b-toma.on img { animation: b-acerca 1.9s linear forwards; }
+.b-toma.off { opacity: 0 !important; transition: opacity .35s ease; animation-play-state: paused; }
+@keyframes b-aparece { to { opacity: 1; } }
+@keyframes b-barre { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+@keyframes b-acerca { from { transform: scale(1.02); } to { transform: scale(1.12); } }
+/* Logo: cuerpo oscuro, luz que recorre los bordes, destello tornasol y contorno fino final */
+.b-logo { position: absolute; left: 50%; top: 50%; width: min(82vw, 1280px); height: auto; overflow: visible; transform: translate(-50%, -50%); opacity: 0; transition: opacity .7s ease, transform 1.1s cubic-bezier(.2, .7, .1, 1); }
+.b-logo.on { opacity: 1; }
+.b-logo path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.b-cuerpo path { fill: url(#b-metal); stroke: none; }
+.b-cuerpo { opacity: .35; transition: opacity 1s ease; }
+.b-luz path { fill: none; stroke: url(#b-barrido); stroke-width: 2.6; }
+.b-tor path { fill: none; stroke: url(#b-tornasol); stroke-width: 1.6; }
+.b-fino path { fill: none; stroke: #ff2a48; stroke-width: 1.5; }
+.b-fino .b-sub { stroke-width: .8; opacity: .6; }
+.b-fino { opacity: 0; transition: opacity .9s ease; }
+.b-logo.asentado .b-fino { opacity: 1; }
+.b-logo.asentado .b-cuerpo { opacity: .6; }
+.carga-b.saliendo .b-logo { opacity: 0; transform: translate(-50%, -50%) scale(1.06); }
+/* Grano de película, como la referencia */
+.b-grano { position: absolute; inset: -50%; pointer-events: none; opacity: .03; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: b-grano .5s steps(5) infinite; }
+@keyframes b-grano { 0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); } }

@@ -71,7 +71,20 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Ritmo:** unos 7 s en lugar de 10. La nube se acerca poco a poco y la cámara empuja hacia adelante en la explosión.
   - Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
   - `?carga=0` la desactiva. Con "reducir movimiento" no se muestra.
-  - La alternativa B queda pendiente: el usuario la va a describir.
+- **Pantalla de carga, alternativa B (2 dic):** `v4/web/js/carga-b.js`. Se ve con `?carga=b`; la A sigue por defecto.
+  - Referencia del usuario: la entrada de *Andor* (Star Wars, 2022), en youtube.com/watch?v=g3xEY3C3YUw.
+  - Lo que se tomó: oscuridad casi total, primeros planos revelados por barridos de luz de color, y el logo que emerge con luz por los bordes y se asienta como contorno fino. Sin usar nada de Star Wars: todo con piezas de PRODI.
+  - Secuencia (~9 s):
+    1. Cuatro tomas en monocromo del color de su marca, cada una revelada por una luz que la cruza de izquierda a derecha y con un acercamiento lento:
+       - Atlas: cuadro del video de la portada, en rojo.
+       - Pericos: el casco del 12, cuadro del mismo video, en verde.
+       - Gira de Golf, en azul.
+       - Aztlán de noche, en morado.
+    2. Un respiro en negro.
+    3. El logo vectorizado emerge: cuerpo oscuro, una luz blanca y roja que recorre los bordes con brillo y un destello tornasol con los colores de las marcas.
+    4. Se asienta en contorno fino rojo con brillo y da paso a la portada.
+  - Grano de película muy tenue.
+  - Los cuadros del video están en `sitio/assets/carga/`.
 - **Navbar:** blur minimalista (negro al 28 % con desenfoque), sin línea abajo.
 - **Segundo tono de los títulos:** degradado en lugar de color plano.
   - Del 500 al 300 de cada tono.
