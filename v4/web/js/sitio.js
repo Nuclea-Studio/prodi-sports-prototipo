@@ -299,6 +299,43 @@
       requestAnimationFrame(rotaPaso);
     };
     if (rotas.length) requestAnimationFrame(rotaPaso);
+    // Encuadre al soltar: si el scroll se detiene a medio camino dentro del carrusel,
+    // se acomoda solo en la pantalla más cercana (la marca o el papel de PRODI), o en
+    // la marca anterior o siguiente si quedó en el fundido entre dos marcas
+    if (lenis) {
+      let quieto = null, encuadrando = false, dir = 1;
+      const DESC = { inicio: .2, fin: .84, entra: .16 };
+      const destino = () => {
+        if (!ancho.matches) return null;
+        const y = window.scrollY, vh = innerHeight;
+        for (let k = 0; k < pistas.length; k++) {
+          const el = pistas[k].el, T = el.getBoundingClientRect().top + y, R = el.offsetHeight - vh;
+          // a medio deslizamiento horizontal
+          // sigue la dirección en que venías: bajando te lleva al papel de PRODI, subiendo a la marca
+          if (y > T + .34 * R && y < T + .7 * R) { const f = (y - T) / R; const adelante = dir > 0 ? f > .37 : f > .67; return adelante ? T + DESC.fin * R : T + DESC.inicio * R; }
+          // en el fundido hacia la marca siguiente
+          const sig = el.nextElementSibling;
+          if (sig && sig.matches('[data-pista]') && y > T + R + 2 && y < T + R + vh - 2) {
+            const R2 = sig.offsetHeight - vh, T2 = T + el.offsetHeight;
+            const g = (y - (T + R)) / vh; const adelante = dir > 0 ? g > .12 : g > .88;
+            return adelante ? T2 + DESC.entra * R2 : T + DESC.fin * R;
+          }
+        }
+        return null;
+      };
+      lenis.on('scroll', e => {
+        if (encuadrando) return;
+        if (e && e.direction) dir = e.direction;
+        clearTimeout(quieto);
+        quieto = setTimeout(() => {
+          const d = destino();
+          if (d === null || Math.abs(d - window.scrollY) < 4) return;
+          encuadrando = true;
+          lenis.scrollTo(d, { duration: 1.1, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { encuadrando = false; } });
+          setTimeout(() => { encuadrando = false; }, 1400);
+        }, 190);
+      });
+    }
     const pinta0 = pinta;
     const pide = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta0(); pistaMide(); }); } };
     ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.vista.style.removeProperty('--pan'); P.vista.style.transform = ''; P.vista.style.opacity = ''; P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });

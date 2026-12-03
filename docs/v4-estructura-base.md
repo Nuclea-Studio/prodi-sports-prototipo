@@ -97,6 +97,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
       - Entre marcas ya no hay desplazamiento vertical completo: la que se va se queda casi en su lugar (deriva lenta) y se desvanece, mientras la que llega aparece encima desde un poco más abajo. Es un fundido, sin cambio brusco de dirección.
       - Al final del recorrido hay 60 svh de negro para que la última marca termine de desvanecerse antes de la frase de cierre.
       - El contenido de cada pantalla se activa cuando la pista ya llegó.
+      - **Scroll asistido (3 dic):** si el scroll se detiene a medio deslizamiento, se acomoda solo (1.1 s) en la pantalla más cercana siguiendo la dirección en que venías: bajando, al papel de PRODI; subiendo, a la marca. En el fundido entre dos marcas hace lo mismo con la anterior o la siguiente. Solo en escritorio y con el scroll suavizado activo.
     - **Sin cortes entre pantallas (ajuste del 3 dic):**
       - El fondo de cada marca se queda casi fijo y solo deriva un poco. El de la siguiente se funde encima, mientras el texto sí corre de lado; los fondos son más anchos que la pantalla para que la deriva no deje franjas.
       - Al entrar y salir en vertical, la pista se desvanece por arriba y por abajo, y la escena pasa por negro al final de cada introducción y al inicio de la siguiente (las introducciones son más largas: 175 svh).
