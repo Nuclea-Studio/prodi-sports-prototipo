@@ -50,7 +50,7 @@
     let vivo = false;
     const despierta = () => { if (!vivo) { vivo = true; titular.classList.add('vivo'); } };
     if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'tit-peso') despierta(); });
-    titular.addEventListener('animationstart', () => setTimeout(despierta, 3300), { once: true });
+    titular.addEventListener('animationstart', () => setTimeout(despierta, 3700), { once: true });
   }
   const lineas = [...document.querySelectorAll('.titular .l')];
   const sinMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,7 +60,7 @@
   if (lineas.length && !sinMov) {
     const lado = [-1, 1, -1, 1];            // de dónde entra cada línea
     const abre = [.22, .07, -.06, -.16];     // separación por píxel de scroll
-    const tarda = [0, .1, .55, .65];          // primero "Construir afición.", luego "Impulsar el juego." 
+    const tarda = [0, .1, .95, 1.05];          // primero "Construir afición.", luego "Impulsar el juego." 
     const expo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
     let t0 = null;
     if (titular) titular.addEventListener('entra', () => { t0 = performance.now(); }, { once: true });
