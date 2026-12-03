@@ -329,7 +329,7 @@
   grupos.forEach(sel => {
     const porPadre = new Map();
     document.querySelectorAll(sel).forEach(el => {
-      if (vistos.has(el) || el.closest('.rec, .rec-abre, .cortina, .portada, .banda-marcas')) return;
+      if (vistos.has(el) || el.closest('.rec-abre, .cortina, .portada, .banda-marcas')) return;
       vistos.add(el);
       const k = porPadre.get(el.parentNode) || 0; porPadre.set(el.parentNode, k + 1);
       el.classList.add('rv'); el.style.setProperty('--rd', (Math.min(k, 8) * .09).toFixed(2) + 's');

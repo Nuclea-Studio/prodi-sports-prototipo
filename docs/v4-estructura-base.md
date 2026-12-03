@@ -438,4 +438,4 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - En móvil van una debajo de otra.
 - El home pasa de unos 20,000 a unos 11,000 px.
 - **`sitio.js`:** se quitó todo el código del carrusel. La entrada y salida de la apertura, la entrada de Ecosistema y el scroll asistido (cintilla, puertas y estadio a pantalla completa) quedaron como bloques independientes.
-- **Pendiente de limpieza:** las reglas CSS del carrusel (`.rec-*`, `.rs-*`) siguen en `sitio.css` sin uso.
+- **Limpieza (hecha):** se quitaron de `sitio.css` las 165 reglas del carrusel sin uso (`.rec`, `.rec-*` salvo `.rec-abre`, `.rs-*`, `.rn-*`, los estados `activa`, `mision` y `en-vista`, y la animación `rs-entra`). La hoja pasó de 1,334 a 1,160 líneas (129 KB → 111 KB). Se comparó el estilo calculado de cada elemento de las cuatro páginas, en escritorio y móvil, antes y después: cero diferencias.
