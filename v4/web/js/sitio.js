@@ -137,6 +137,15 @@
       const op = new Array(medios.length).fill(0);
       op[med[i]] += 1 - t; op[med[j]] += t;
       medios.forEach((m, k) => { m.style.opacity = Math.min(1, op[k]).toFixed(3); });
+      // ruido discreto en las introducciones; se pierde al bajar a la primera marca
+      const grano = paneles[i].classList.contains('rec-intro') ? 1 - suave(.25, 1, f) : 0;
+      rec.style.setProperty('--grano', grano.toFixed(3));
+      // el titular de la introducción pasa a peso ligero unos segundos después de llegar
+      if (paneles[i].classList.contains('rec-intro') && !paneles[i].dataset.ligera && b.top <= innerHeight * .2) {
+        paneles[i].dataset.ligera = '1';
+        const p = paneles[i];
+        setTimeout(() => p.classList.add('ligera'), sinMov ? 0 : 2200);
+      }
     };
     const pide = () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } };
     addEventListener('scroll', pide, { passive: true });

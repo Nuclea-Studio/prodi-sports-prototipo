@@ -76,6 +76,11 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Titular de apertura con pantalla propia (ajuste del 2 dic):** "Lo que nos identifica también se construye." queda centrado en una pantalla negra. Al bajar se desvanece, sube un poco y se desenfoca, y ya no está cuando entra "Lo que se juega.", así los dos títulos no compiten.
   1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Nuevo Estadio Atlas, Pericos de Puebla y Gira de Golf.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
+  - **Introducciones (ajuste del 2 dic):**
+    - En el titular, el tono claro de la marca solo aparece en la orilla final, como un brillo, para que domine el color de la marca.
+    - Unos 2 s después de que el titular queda a la vista, pasa de bold (800) a ligero (300) con una transición lenta.
+    - "01 · Deporte" ya no lleva estilo de etiqueta: es texto simple, sin cuadro, un poco más grande y más claro para que no se pierda.
+    - La escena lleva un ruido de película muy discreto encima, que se va perdiendo al bajar hacia la primera marca.
   - **Escena fija detrás:** foto o video por marca con una capa leve de color de la marca (multiply + soft-light). Al bajar, el color y la foto se mezclan poco a poco hacia la siguiente marca en el último 40 % de cada panel, sin cortes, como nynjfwc26.com.
   - **Cada marca se siente como una pantalla,** con más espacio para el texto: el titular, el logo y la entrada se quedan fijos a la izquierda (sticky) mientras pasa a la derecha una tarjeta de vidrio oscuro. La tarjeta lleva el papel de PRODI en corto, la visión (solo Atlas), cuatro cifras fuertes y un enlace a su sección.
   - **Copy conciso:** sale de las subpáginas, que siguen siendo el lugar del detalle; aquí solo va el resumen.
