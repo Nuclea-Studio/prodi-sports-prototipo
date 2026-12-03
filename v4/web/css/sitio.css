@@ -569,14 +569,19 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .portada.bajo .titular { transform: translateY(-6vh); }
 .portada-aire { height: 55vh; }
 /* Banda de marcas: negra, sube con corte seco encima del video */
-.banda-marcas { position: relative; z-index: 2; background: var(--negro); padding: clamp(40px, 5vw, 72px) 0; overflow: hidden; }
+.banda-marcas { --ancho: clamp(128px, 12.5vw, 200px); position: relative; z-index: 2; background: var(--negro); padding: clamp(40px, 5vw, 72px) 0; overflow: hidden; }
+/* sombra a la derecha: los logos se pierden antes de la orilla, así nunca se ve
+   el mismo dos veces (la ventana visible es más corta que un juego de seis) */
+.banda-marcas::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; left: calc(6 * var(--ancho) * .58); z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--negro) calc(6 * var(--ancho) * .42 - 4px)); }
 .marquesina { display: flex; will-change: transform; }
-.pista { display: flex; flex: none; animation: marquesina 46s linear infinite; }
+.pista { display: flex; flex: none; animation: marquesina 23s linear infinite; }
+.banda-marcas:hover .pista, .banda-marcas:focus-within .pista { animation-play-state: paused; }
 .grupo { display: flex; flex: none; align-items: center; }
-.banda-marcas .logo { flex: none; width: clamp(128px, 12.5vw, 200px); height: clamp(48px, 4.6vw, 74px); display: grid; place-items: center; }
-.banda-marcas .logo img { max-width: 72%; max-height: 62%; width: auto; height: auto; object-fit: contain; opacity: .82; transition: opacity .3s ease; }
-.banda-marcas .logo:hover img { opacity: 1; }
-@keyframes marquesina { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
+.banda-marcas .logo { flex: none; width: var(--ancho); height: clamp(48px, 4.6vw, 74px); display: grid; place-items: center; }
+.banda-marcas .logo img { max-width: 72%; max-height: 62%; width: auto; height: auto; object-fit: contain; opacity: .82; transition: opacity .35s ease, transform .5s cubic-bezier(.16, 1, .3, 1); }
+.banda-marcas:hover .logo img { opacity: .4; }
+.banda-marcas .logo:hover img, .banda-marcas .logo:focus-visible img { opacity: 1; transform: scale(1.08); }
+@keyframes marquesina { from { transform: translateX(0); } to { transform: translateX(-25%); } }
 @media (max-width: 860px) {
   .titular { font-size: 17vw; line-height: .95; }
   .titular .l2 { margin-left: 8%; } .titular .l3 { margin-left: 16%; } .titular .l4 { margin-left: 20%; }
