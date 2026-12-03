@@ -4,7 +4,7 @@ Proyecto **independiente** del sitio corporativo grupoprodi.com. Mismo grupo, pr
 
 ## Reglas de independencia (obligatorias)
 - **Nunca** leer, editar, mover ni borrar nada en `~/Downloads/grupo-prodi-v1-2026-11-06` (sitio de Grupo PRODI). Si algo de ahí hace falta, pedirlo al usuario y **copiarlo** aquí; nunca enlaces simbólicos, rutas relativas hacia esa carpeta ni scripts que la lean.
-- **Nunca** usar el repositorio `Nuclea-Studio/Grupo-PRODI` como remoto ni empujar a él. Este proyecto tendrá su propio repositorio (por definir con el usuario).
+- **Nunca** usar el repositorio `Nuclea-Studio/Grupo-PRODI` como remoto ni empujar a él. El repositorio propio de este proyecto es `Nuclea-Studio/prodi-sports-prototipo` (público, creado el 3 dic 2026 por decisión del usuario para colaborar en el diseño; remoto `origin`). Aun así, cada push se pregunta antes.
 - **Nunca** usar el equipo/proyecto de Vercel de grupoprodi.com, su `vercel.json`, sus dominios ni su DNS. Si el prototipo se publica, será en un proyecto de Vercel nuevo, con confirmación explícita.
 - **Nunca** reutilizar llaves, tokens ni listas de servicios del sitio PRODI (p. ej. Brevo de la sala de prensa). Cualquier integración aquí usa credenciales propias, y nunca se guardan en el repositorio.
 - Publicar, hacer push, crear proyectos en servicios externos o tocar DNS: siempre preguntar antes y esperar un sí explícito.
