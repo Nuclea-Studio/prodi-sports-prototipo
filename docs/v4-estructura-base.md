@@ -710,3 +710,4 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - **Archivos para Pages:** `.nojekyll`, para servir los archivos tal cual, y un `index.html` en la raíz con la redirección.
 - **Fuera de los buscadores:** las cuatro páginas llevan `noindex, nofollow`, porque es una propuesta y no debe aparecer como sitio oficial.
 - La pantalla de carga se ve al entrar con el enlace. Para saltarla en una presentación, agrega `?carga=0`.
+- **Ajuste de la carga para el enlace publicado:** la raíz redirige a `v4/web/`. Por eso la regla de la carga solo trata como navegación interna lo que viene de una página de `v4/web/`. Al abrir el enlace de presentación sí se ve la pantalla de carga; al volver al Inicio desde Deporte, Entretenimiento o Contacto, se salta.
