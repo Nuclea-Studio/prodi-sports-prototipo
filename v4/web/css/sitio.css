@@ -670,12 +670,13 @@ html.cargando, .cargando body { overflow: hidden; }
 .js .rec-abre.entra .texto { opacity: 1; transform: none; }
 @media (max-width: 860px) { .rec-abre .ra-2 { margin-left: .8em; } }
 @media (prefers-reduced-motion: reduce) { .js .rec-abre .ra-l, .js .rec-abre .texto { opacity: 1; transform: none; transition: none; } .g { animation: none !important; background-position: 70% 0; } }
-.rec { --tinte: #f2002a; position: relative; }
+.rec { --tinte: #f2002a; position: relative; overflow: clip; }
 .rec-escena { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; z-index: 0; background: var(--negro); }
 .rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
 .rec-medio:first-child { opacity: 1; }
 .rec-medio img, .rec-medio video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); filter: saturate(.75) brightness(.62); }
 .rec-sin-foto { background: radial-gradient(80% 70% at 70% 40%, color-mix(in oklab, var(--acs) 30%, transparent), transparent 70%), var(--negro); }
+.rec-negro { position: absolute; inset: 0; background: var(--negro); opacity: var(--negro-k, 0); pointer-events: none; }
 .rec-grano { position: absolute; inset: -50%; z-index: 1; opacity: calc(var(--grano, 0) * .14); mix-blend-mode: screen; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: c-grano .6s steps(6) infinite; }
 .rec-tinte { position: absolute; inset: 0; background: var(--tinte); opacity: .3; mix-blend-mode: multiply; }
 .rec-tinte::after { content: ''; position: absolute; inset: 0; background: var(--tinte); opacity: .5; mix-blend-mode: soft-light; }
@@ -687,7 +688,7 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-panel { position: relative; z-index: 2; }
 .rec-panel .t-intro, .rec-panel .t-cuerpo, .rec-panel h3 { text-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 4px 18px rgba(0, 0, 0, .3); }
 /* Introducciones de plataforma */
-.rec-intro > .grid { min-height: 150svh; align-items: start; }
+.rec-intro > .grid { min-height: 175svh; align-items: start; }
 .rec-intro-in { grid-column: 1 / span 9; position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 96px 0 64px; }
 .rec-grande { margin: 0; font-family: 'Inter Tight', var(--f-titulo); font-weight: 800; transition: font-weight 1.6s cubic-bezier(.65, 0, .35, 1); font-size: clamp(64px, min(11vw, 17svh), 200px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); }
 .rec-grande .g { background-image: linear-gradient(100deg, var(--t500) 0%, var(--t500) 70%, var(--t300) 100%); background-size: 100% 100%; animation: none; }
@@ -707,18 +708,27 @@ html.cargando, .cargando body { overflow: hidden; }
    scroll mueve las marcas de lado; cada capa se mueve a su propio ritmo (paralaje)
    y los elementos de cada marca entran cuando llega al centro. */
 .rec-pista { --n: 4; height: calc(100svh + (var(--n) - 1) * 125svh); }
-.rec-vista { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.rec-vista { --bt: 0px; --bb: 0px; position: sticky; top: 0; height: 100svh; overflow: clip; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--bt), #000 calc(100% - var(--bb)), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 var(--bt), #000 calc(100% - var(--bb)), transparent 100%); }
 .rec-fila { display: flex; height: 100%; will-change: transform; }
-.rec-slide { --d: 0; --a: 0; position: relative; flex: none; width: 100vw; height: 100%; overflow: hidden; background: var(--negro); }
-.rs-foto { position: absolute; inset: 0 -14vw; transform: translate3d(calc(var(--d) * 30vw), 0, 0) scale(calc(1.04 + var(--a) * .1)); will-change: transform; }
-.rs-foto img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.58); }
+.rec-slide { --d: 0; --a: 0; --o: 1; position: relative; flex: none; width: 100vw; height: 100%; }
+.rec-vista { background: var(--negro); }
+/* el fondo de cada marca se queda casi fijo y se funde con el de la siguiente (sin corte);
+   solo deriva un poco, mientras el texto sí corre de lado */
+.rs-foto, .rs-tinte { transform: translate3d(calc(var(--d) * -88vw), 0, 0); opacity: var(--o); will-change: transform, opacity; }
+.rs-foto { position: absolute; inset: 0 -16vw; overflow: hidden; }
+.rs-foto img, .rs-foto video { position: absolute; inset: 0; transform: scale(calc(1.05 + var(--a) * .08)); }
+.rs-video { opacity: 0; transition: opacity 1.4s ease; }
+.rs-video.lista { opacity: 1; }
+.rs-foto img, .rs-foto video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.58); }
 .rs-sin-foto { background: radial-gradient(60% 60% at 70% 45%, color-mix(in oklab, var(--t500) 35%, transparent), transparent 70%), var(--negro); }
-/* color: leve en general y más intenso en la esquina superior derecha */
-.rs-tinte { position: absolute; inset: 0; background:
-  radial-gradient(70% 90% at 100% 0%, color-mix(in oklab, var(--t500) 78%, transparent) 0%, color-mix(in oklab, var(--t500) 32%, transparent) 38%, transparent 72%),
-  linear-gradient(0deg, rgba(10, 10, 10, .88) 0%, rgba(10, 10, 10, .25) 52%, rgba(10, 10, 10, .4) 100%),
-  linear-gradient(90deg, rgba(10, 10, 10, .55), transparent 62%); }
-.rs-tinte::after { content: ''; position: absolute; inset: 0; background: var(--t500); opacity: .16; mix-blend-mode: multiply; }
+/* color: una capa que tiñe toda la foto con el tono de la marca (blend color, dentro
+   del grupo de la foto) y un degradado extendido que sube de intensidad hacia la
+   esquina superior derecha; así se aprecia el cambio progresivo entre marcas */
+.rs-foto::after { content: ''; position: absolute; inset: 0; background: var(--t500); mix-blend-mode: color; opacity: .5; }
+.rs-tinte { position: absolute; inset: 0 -16vw; background:
+  linear-gradient(0deg, rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .18) 55%, rgba(10, 10, 10, .3) 100%),
+  linear-gradient(90deg, rgba(10, 10, 10, .5), transparent 62%); }
+.rs-tinte::after { content: ''; position: absolute; inset: 0; background: linear-gradient(205deg, color-mix(in oklab, var(--t500) 62%, transparent) 0%, color-mix(in oklab, var(--t500) 36%, transparent) 35%, color-mix(in oklab, var(--t500) 20%, transparent) 70%, color-mix(in oklab, var(--t500) 14%, transparent) 100%); }
 /* cifra gigante, en contorno, que se mezcla con la foto y corre más rápido que la marca */
 .rs-num { position: absolute; right: var(--m); top: clamp(84px, 11svh, 130px); display: grid; justify-items: end; gap: 6px; text-align: right; transform: translate3d(calc(var(--d) * 26vw), 0, 0); opacity: calc(1 - var(--a) * .8); pointer-events: none; }
 .rs-num b { font-family: 'Inter Tight', var(--f-titulo); font-weight: 800; font-size: clamp(110px, min(17vw, 30svh), 320px); line-height: .82; letter-spacing: -.055em; color: color-mix(in oklab, var(--t300) 70%, #fff); filter: url(#contorno); }
@@ -728,9 +738,17 @@ html.cargando, .cargando body { overflow: hidden; }
 .rs-cab .t-etiqueta { color: var(--t300); }
 .rs-cab .t-intro { color: rgba(244, 245, 245, .88); max-width: 30em; }
 .rs-der { grid-column: 9 / -1; align-self: end; display: grid; gap: 26px; transform: translate3d(calc(var(--d) * 20vw), 0, 0); }
-.rs-papel { display: grid; gap: 10px; padding-left: 16px; border-left: 2px solid var(--t500); }
-.rs-papel .t-etiqueta { color: var(--blanco); }
-.rs-papel .t-cuerpo { color: rgba(244, 245, 245, .86); font-size: clamp(15px, 1.1vw, 17px); }
+/* el papel de PRODI y las cifras alternan solos en el mismo lugar; la línea marca el tiempo */
+.rs-rota { display: grid; gap: 18px; }
+.rs-tabs { position: relative; display: flex; gap: 22px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.rs-tabs button { all: unset; cursor: pointer; font: 500 11px/1.3 var(--f-etiqueta); letter-spacing: .14em; text-transform: uppercase; color: rgba(244, 245, 245, .5); transition: color .35s ease; }
+.rs-tabs button.on, .rs-tabs button:hover { color: var(--blanco); }
+.rs-tabs button:focus-visible { outline: 1px solid var(--t300); outline-offset: 4px; }
+.rs-prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: calc(var(--p, 0) * 100%); background: var(--t500); }
+.rs-panes { display: grid; }
+.rs-pane { grid-area: 1 / 1; opacity: 0; translate: 0 14px; transition: opacity .5s ease, translate .8s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+.rs-pane.on { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: .15s; }
+.rs-pane .t-cuerpo { color: rgba(244, 245, 245, .88); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.55; }
 .rs-cifras { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .rs-cifras li { display: grid; gap: 2px; max-width: 13ch; }
 .rs-cifras b { font-family: 'Inter Tight', var(--f-titulo); font-weight: 700; font-size: clamp(24px, 2vw, 32px); line-height: 1; letter-spacing: -.03em; color: var(--blanco); }
@@ -752,11 +770,13 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-nav li.on { color: var(--blanco); }
 .rn-barra { flex: 1; height: 1px; background: rgba(255, 255, 255, .18); position: relative; min-width: 60px; }
 .rn-barra b { position: absolute; left: 0; top: -.5px; height: 2px; width: calc(var(--avance, 0) * 100%); background: var(--blanco); }
-.rec-mas { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--t500); font-weight: 500; color: var(--blanco); text-decoration: none; transition: gap .4s cubic-bezier(.16, 1, .3, 1), color .3s ease; }
+.rec-mas { justify-self: start; display: inline-flex; align-items: center; gap: 10px; font-weight: 500; color: var(--blanco); text-decoration: none; transition: gap .4s cubic-bezier(.16, 1, .3, 1), color .3s ease; }
 .rec-mas i { font-style: normal; color: var(--t300); }
 .rec-mas:hover { gap: 16px; color: var(--t300); }
 .rec-cierra { padding-top: clamp(40px, 5vw, 80px); padding-bottom: var(--sec); }
 .rec-cierra .t-frase { grid-column: 1 / span 8; color: var(--gris-claro); }
+/* del negro del recorrido a la sección clara, sin corte */
+.rec-a-claro { height: clamp(220px, 42svh, 460px); margin-top: calc(var(--sec) * -.4); background: linear-gradient(180deg, var(--negro) 0%, color-mix(in oklab, var(--negro) 82%, var(--blanco)) 35%, color-mix(in oklab, var(--negro) 35%, var(--blanco)) 75%, var(--blanco) 100%); }
 @media (max-width: 860px) {
   .rec-abre { height: 150svh; }
   .rec-intro > .grid { min-height: 0; }
@@ -768,7 +788,9 @@ html.cargando, .cargando body { overflow: hidden; }
   .rec-vista { position: relative; height: auto; }
   .rec-fila { flex-direction: column; transform: none !important; }
   .rec-slide { height: auto; min-height: 100svh; }
-  .rs-foto { inset: 0; transform: none; }
+  .rs-foto, .rs-tinte { transform: none; opacity: 1; inset: 0; }
+  .rec-vista { -webkit-mask-image: none; mask-image: none; background: none; }
+  .rs-foto, .rs-tinte { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 78%, transparent 100%); }
   .rs-num { position: relative; right: auto; top: auto; justify-items: start; text-align: left; padding: 96px var(--m) 0; transform: none; opacity: 1; }
   .rs-num b { font-size: clamp(84px, 26vw, 140px); }
   .rs-in { height: auto; padding-top: 28px; padding-bottom: 72px; }

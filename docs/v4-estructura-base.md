@@ -90,7 +90,14 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Entrada de elementos al llegar al centro: la cifra entra de lado y el logo, la etiqueta, el titular, la entrada, el papel, las cifras y el enlace suben escalonados. Al irse se desvanecen rápido.
     - El contorno de las cifras no usa `-webkit-text-stroke`, porque dibuja los trazos traslapados de la fuente variable (el "4" y el "+" salían cruzados). Se hace con un filtro SVG (`#contorno`, dilatar y restar la silueta) que contornea la forma ya unida.
     - Composición mezclada, sin tabla: una cifra gigante en contorno arriba a la derecha (1916, 40,000, 2023, 88, 85 m, +70 mil, +50) mezclada con la foto; el titular abajo a la izquierda; el papel de PRODI con una línea de color; tres cifras chicas en fila y el enlace.
-    - Color de la marca leve en toda la foto y más intenso en la esquina superior derecha.
+    - **Sin cortes entre pantallas (ajuste del 3 dic):**
+      - El fondo de cada marca se queda casi fijo y solo deriva un poco. El de la siguiente se funde encima, mientras el texto sí corre de lado; los fondos son más anchos que la pantalla para que la deriva no deje franjas.
+      - Al entrar y salir en vertical, la pista se desvanece por arriba y por abajo, y la escena pasa por negro al final de cada introducción y al inicio de la siguiente (las introducciones son más largas: 175 svh).
+      - Después del recorrido, un degradado lleva del negro a la sección clara "Del plano a la tribuna". La escena fija ya no se sale del recorrido; antes tapaba la frase de cierre.
+    - **Color de la marca como capa sobre toda la pantalla:** la foto se tiñe con el tono de la marca (blend color al 50 %) y encima hay un degradado extendido que sube de intensidad hacia la esquina superior derecha. Así el paso de un color al siguiente se aprecia de forma progresiva.
+    - **Video del Atlas:** "ATLAS ONDO HOME" (entregado por el usuario, HEVC 1918×1080, 20 s, 23 MB) se convirtió a `sitio/assets/video/atlas-home-1080.mp4` (H.264, 4.2 MB, dos pasadas a 1.65 Mbps), `atlas-home-720.mp4` (3 MB, para móvil) y `atlas-home-poster.jpg`. La marca empieza con la foto y, un segundo después de que la pista llega, el video arranca y aparece encima con un fundido. Se pausa al irse.
+    - **El papel de PRODI y las cifras alternan solos** en el mismo lugar: dos pestañas ("El papel de PRODI" · "En cifras") con una línea del color de la marca que marca el tiempo (7 s y 5 s). Se detiene al pasar el cursor y las pestañas se pueden elegir con clic.
+    - Los enlaces "Conoce…" van sin subrayado.
     - Abajo, una barra con la plataforma, los nombres de las marcas (la actual en blanco) y el avance.
     - En móvil no hay carrusel: las marcas van una debajo de otra y sus elementos entran al aparecer.
   - **Copy conciso:** sale de las subpáginas, que siguen siendo el lugar del detalle; aquí solo va el resumen.

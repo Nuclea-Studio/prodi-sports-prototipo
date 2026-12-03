@@ -153,6 +153,13 @@
       // ruido discreto en las introducciones; se pierde al bajar a la primera marca
       const grano = paneles[i].classList.contains('rec-intro') ? 1 - suave(.25, 1, f) : 0;
       rec.style.setProperty('--grano', grano.toFixed(3));
+      // entre pantallas la escena pasa por negro: al final de cada introducción se
+      // oscurece antes de que llegue la pista, y al inicio de la siguiente se aclara
+      const esIntro = paneles[i].classList.contains('rec-intro');
+      let negro = 0;
+      if (esIntro) negro = Math.max(i > 0 ? 1 - suave(.05, .35, f) : 0, suave(.5, .9, f));
+      else negro = 1;
+      rec.style.setProperty('--negro-k', negro.toFixed(3));
       // el titular de la introducción pasa a peso ligero unos segundos después de llegar
       if (paneles[i].classList.contains('rec-intro') && !paneles[i].dataset.ligera && b.top <= innerHeight * .2) {
         paneles[i].dataset.ligera = '1';
@@ -166,21 +173,35 @@
     const ancho = window.matchMedia('(min-width: 861px)');
     const pistas = [...rec.querySelectorAll('[data-pista]')].map(el => ({
       el, fila: el.querySelector('.rec-fila'), slides: [...el.querySelectorAll('.rec-slide')],
-      nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), val: 0, meta: 0
+      nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), val: 0, meta: 0, dentro: false, cambio: false
     }));
     let pistaGira = false;
+    // marca activa: entra su contenido y, si tiene video, arranca al segundo sobre la foto
+    const marcaActiva = (sl, on) => {
+      if (sl.classList.contains('activa') === on) return;
+      sl.classList.toggle('activa', on);
+      const v = sl.querySelector('.rs-video');
+      if (!v || sinMov) return;
+      clearTimeout(v._t);
+      if (on) v._t = setTimeout(() => { v.play().then(() => v.classList.add('lista')).catch(() => {}); }, +v.dataset.tras || 1000);
+      else v._t = setTimeout(() => { v.pause(); }, 1600);
+    };
+    rec.querySelectorAll('.rs-video').forEach(v => v.addEventListener('playing', () => v.classList.add('lista')));
     const pistaPinta = () => {
       let sigue = false;
       pistas.forEach(P => {
         const n = P.slides.length;
         P.val += (P.meta - P.val) * .09;
         if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
+        P.cambio = false;
         P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
         P.slides.forEach((sl, k) => {
           const d = k - P.val, a = Math.min(1, Math.abs(d));
           sl.style.setProperty('--d', d.toFixed(4));
           sl.style.setProperty('--a', a.toFixed(4));
-          sl.classList.toggle('activa', a < .32);
+          // el fondo de la que llega se funde encima del de la que se va
+          sl.style.setProperty('--o', (d > 0 ? 1 - suave(0, 1, d) : 1).toFixed(4));
+          marcaActiva(sl, a < .32 && P.dentro);
         });
         const on = Math.round(P.val);
         P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
@@ -192,7 +213,15 @@
       if (!ancho.matches) return;
       pistas.forEach(P => {
         const n = P.slides.length, r = P.el.getBoundingClientRect();
+        // la marca solo se activa cuando la pista ya llegó (no mientras entra o sale)
+        const dentro = r.top < innerHeight * .2 && r.bottom > innerHeight * .8;
+        if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; }
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+        // bordes suaves al entrar y salir en vertical: la pista se funde con la escena
+        const h = innerHeight * .5, borde = innerHeight * .38;
+        const v = P.el.querySelector('.rec-vista');
+        v.style.setProperty('--bt', (borde * Math.min(1, Math.max(0, r.top / h))).toFixed(0) + 'px');
+        v.style.setProperty('--bb', (borde * Math.min(1, Math.max(0, (innerHeight - r.bottom) / h))).toFixed(0) + 'px');
         const x = p * (n - 1), k = Math.min(n - 2, Math.floor(x));
         P.meta = x >= n - 1 ? n - 1 : k + suave(.22, .78, x - k);
       });
@@ -200,9 +229,31 @@
     };
     // en móvil van una debajo de otra: los elementos entran al aparecer
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) e.target.classList.toggle('activa', e.isIntersecting); }), { threshold: .3 });
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) marcaActiva(e.target, e.isIntersecting); }), { threshold: .3 });
       pistas.forEach(P => P.slides.forEach(sl => io.observe(sl)));
     }
+    // papel de PRODI ⇄ cifras: alternan solos mientras la marca está activa
+    const rotas = [...rec.querySelectorAll('.rs-rota')].map(el => ({ el, sl: el.closest('.rec-slide'), tabs: [...el.querySelectorAll('.rs-tabs button')], panes: [...el.querySelectorAll('.rs-pane')], barra: el.querySelector('.rs-tabs'), i: 0, t: 0, quieto: false }));
+    const pon = (R, i) => { R.i = i; R.t = 0; R.tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); }); R.panes.forEach((p, k) => p.classList.toggle('on', k === i)); };
+    rotas.forEach(R => {
+      R.tabs.forEach((b, k) => b.addEventListener('click', () => pon(R, k)));
+      R.el.addEventListener('pointerenter', () => { R.quieto = true; });
+      R.el.addEventListener('pointerleave', () => { R.quieto = false; });
+    });
+    const DUR = [7, 5];
+    let rotaAntes = performance.now();
+    const rotaPaso = now => {
+      const dt = Math.min(.1, (now - rotaAntes) / 1000); rotaAntes = now;
+      rotas.forEach(R => {
+        if (!R.sl.classList.contains('activa')) { if (R.i || R.t) pon(R, 0); R.barra.style.setProperty('--p', 0); return; }
+        if (!R.quieto && !sinMov) R.t += dt;
+        const d = DUR[R.i] || 6;
+        if (R.t >= d) pon(R, (R.i + 1) % R.panes.length);
+        R.barra.style.setProperty('--p', (R.t / d).toFixed(3));
+      });
+      requestAnimationFrame(rotaPaso);
+    };
+    if (rotas.length) requestAnimationFrame(rotaPaso);
     const pinta0 = pinta;
     const pide = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta0(); pistaMide(); }); } };
     ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
