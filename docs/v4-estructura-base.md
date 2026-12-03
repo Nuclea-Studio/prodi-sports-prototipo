@@ -304,3 +304,15 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Arrancan como conjunto desde abajo: la última queda en la línea base de la palabra principal (en Inicio, "Impacto" alineado con la base de "Inicio").
   - En Entretenimiento ya no se suben para esquivar las tarjetas; mientras están abiertas, las tarjetas se desvanecen. Se quitó `acomodaSub` de `sitio.js`.
 - **Apertura "Lo que nos identifica…":** el tinto baja a cerca del 30 % de su intensidad.
+
+## Carrusel en una sola pantalla por marca (3 dic 2026)
+
+- Ya no hay segunda pantalla horizontal: cada marca es **una sola pantalla** (150svh en escritorio, antes 320svh), y el recorrido completo pasa de unos 17,000 px a unos 10,000 px.
+- **Alternancia automática:** al llegar a una marca, cada 4.6 s:
+  - el título y su texto se relevan con la misión (la cita, en Atlas) y "El papel de PRODI";
+  - la cifra grande en contorno pasa por todos sus indicadores (el dato original más los que antes estaban en la lista), y cada uno cuenta hacia arriba al aparecer;
+  - "01 La marca / 02 El papel de PRODI" abajo marca qué texto se ve.
+- Quien se detiene ve todo; quien sigue bajando pasa rápido. Al salir de la marca vuelve a su primer estado.
+- **Accesibilidad:** los dos textos siguen en la página y las cifras están en una lista oculta solo a la vista (`.vh`). Con "reducir movimiento" no alterna.
+- **Scroll asistido:** una parada por marca, en su centro. Con teclado, el foco lleva a esa parada.
+- En móvil, la misma alternancia, activada al aparecer cada marca.

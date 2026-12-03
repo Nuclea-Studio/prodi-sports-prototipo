@@ -207,9 +207,9 @@
         setTimeout(() => p.classList.add('ligera'), sinMov ? 0 : 2200);
       }
     };
-    // Pistas: cada marca tiene dos pantallas (la marca y el papel de PRODI) que pasan
-    // en horizontal; entre marcas el scroll es vertical, con fundido sin cortes. El
-    // movimiento sigue al scroll con inercia y cada capa corre a su propio ritmo.
+    // Pistas: una sola pantalla por marca. Al llegar, el título y su texto alternan solos
+    // con la misión y el papel de PRODI, y la cifra grande pasa por sus indicadores: quien
+    // se detiene ve todo; quien sigue bajando pasa rápido. Entre marcas, fundido vertical.
     const ancho = window.matchMedia('(min-width: 861px)');
     const pistas = [...rec.querySelectorAll('[data-pista]')].map(el => ({
       el, fila: el.querySelector('.rec-fila'), slides: [...el.querySelectorAll('.rec-slide')],
@@ -219,10 +219,10 @@
     // los pósters de los videos se cargan cuando la marca está cerca, no al abrir la página
     const ponPoster = P => { const v = P.video; if (v && v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); };
     // con teclado: al enfocar algo dentro de una marca, el scroll lleva a su pantalla
-    pistas.forEach(P => P.slides.forEach((sl, k) => sl.addEventListener('focusin', () => {
+    pistas.forEach(P => P.slides.forEach(sl => sl.addEventListener('focusin', () => {
       if (!ancho.matches) return;
       const vh = innerHeight, T = P.el.getBoundingClientRect().top + window.scrollY, R = P.el.offsetHeight - vh;
-      const y = T + (k === 0 ? .17 : .84) * R;
+      const y = T + .5 * R;
       pausaEncuadre = performance.now() + 1600;
       setTimeout(() => { if (lenis) lenis.scrollTo(y, { duration: .8, force: true, lock: true }); else window.scrollTo(0, y); }, 60);
     })));
@@ -244,12 +244,31 @@
       };
       el._c = requestAnimationFrame(paso);
     };
-    // pantalla activa: entra su contenido y sus cifras cuentan
+    // alternancia: cada pocos segundos cambia el texto (marca ⇄ misión y papel de PRODI)
+    // y la cifra grande pasa al siguiente indicador, que cuenta hacia arriba al aparecer
+    const PASO = 4600;
+    pistas.forEach(P => { P.ts = [...P.el.querySelectorAll('.rs-t')]; P.ns = [...P.el.querySelectorAll('.rs-n')]; P.k = 0; });
+    const muestra = (P, k) => {
+      P.k = k;
+      const t = P.ts.length ? k % P.ts.length : 0, n = P.ns.length ? k % P.ns.length : 0;
+      P.ts.forEach((el, j) => el.classList.toggle('on', j === t));
+      P.ns.forEach((el, j) => { const on = j === n; if (on && !el.classList.contains('on')) { const b = el.querySelector('b'); if (b) setTimeout(() => cuenta(b), 150); } el.classList.toggle('on', on); });
+      P.nav.forEach((li, j) => li.classList.toggle('on', j === t));
+    };
+    const alterna = (P, on) => {
+      clearTimeout(P.tAlt); clearInterval(P.iAlt);
+      if (on) {
+        if (sinMov) return;
+        P.tAlt = setTimeout(() => { muestra(P, P.k + 1); P.iAlt = setInterval(() => muestra(P, P.k + 1), PASO); }, PASO);
+      } else P.tAlt = setTimeout(() => muestra(P, 0), 700);
+    };
+    // pantalla activa: entra su contenido, cuenta su primera cifra y empieza a alternar
     const marcaActiva = (sl, on) => {
       if (sl.classList.contains('activa') === on) return;
       sl.classList.toggle('activa', on);
-      // cuentan solas una vez por visita a la marca (no se reinician con el vaivén del scroll)
-      if (on && !sl.dataset.contado) { sl.dataset.contado = '1'; sl.querySelectorAll('.rs-num b, .rs-cifras b').forEach((b, k) => setTimeout(() => cuenta(b), 200 + k * 160)); }
+      const P = pistas.find(x => x.slides.includes(sl));
+      if (on) { const b = sl.querySelector('.rs-n.on b'); if (b) setTimeout(() => cuenta(b), 200); }
+      if (P) alterna(P, on);
     };
     // video de la marca: empieza con la foto y arranca un segundo después de llegar
     const marcaVideo = (P, on) => {
@@ -263,30 +282,16 @@
     const pistaPinta = () => {
       let sigue = false;
       pistas.forEach(P => {
-        const n = P.slides.length;
-        P.val += (P.meta - P.val) * (lenis ? .2 : .075);
-        if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
         P.cambio = false;
-        P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
-        P.slides.forEach((sl, k) => {
-          const d = k - P.val, a = Math.min(1, Math.abs(d));
-          sl.style.setProperty('--d', d.toFixed(4));
-          sl.style.setProperty('--a', a.toFixed(4));
-          // la primera pantalla entra con la llegada vertical y no se apaga al pasar a la segunda;
-          // la segunda viaja con el panel (su activa solo dispara el conteo de cifras)
-          marcaActiva(sl, k === 0 ? P.llega : (a < .32 && P.dentro));
-        });
+        P.slides.forEach(sl => marcaActiva(sl, P.llega));
         marcaVideo(P, P.video && P.video.closest('.rs-directo') ? P.visible : P.dentro);
-        const on = Math.round(P.val);
-        P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
-        if (P.nv) P.nv.style.setProperty('--avance', (P.val / Math.max(1, n - 1)).toFixed(4));
       });
       if (sigue) requestAnimationFrame(pistaPinta); else pistaGira = false;
     };
     const pistaMide = () => {
       if (!ancho.matches) return;
       pistas.forEach(P => {
-        const n = P.slides.length, r = P.el.getBoundingClientRect();
+        const r = P.el.getBoundingClientRect();
         // la marca solo se activa cuando la pista ya llegó (no mientras entra o sale)
         const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
         if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
@@ -294,8 +299,6 @@
         // la entrada de los textos arranca cuando la marca va a medio camino, no cuando ya llegó
         P.llega = r.top < innerHeight * .5 && r.bottom > innerHeight * .5;
         if (r.top < innerHeight * 2.5 && r.bottom > -innerHeight) ponPoster(P);
-        if (!P.visible) P.slides.forEach(sl => delete sl.dataset.contado);
-        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
         // entre marcas no hay desplazamiento completo: la que se va se queda casi en su
         // lugar (deriva lenta hacia arriba) y se desvanece, y la que llega aparece
         // encima desde un poco más abajo; es un fundido, sin cambio brusco de dirección
@@ -306,9 +309,6 @@
         const op = (1 - suave(.05, .8, entra)) * (1 - suave(.2, .95, sale));
         v.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
         v.style.opacity = op.toFixed(3);
-        // horizontal solo a la mitad del recorrido de la pista: antes y después hay
-        // una pausa larga para leer y para que el cambio de dirección no maree
-        P.meta = suave(.34, .7, p) * (n - 1);
       });
       if (!pistaGira) { pistaGira = true; requestAnimationFrame(pistaPinta); }
     };
@@ -326,11 +326,11 @@
     // la marca anterior o siguiente si quedó en el fundido entre dos marcas
     if (lenis) {
       let quieto = null, dir = 1, ultimaRueda = 0;
-      // paradas: la marca y el papel de PRODI de cada pista; al soltar, siempre se va a
-      // la siguiente parada en la dirección del scroll (si apenas te moviste, regresa)
+      // paradas: el centro de cada marca; al soltar, siempre se va a la siguiente
+      // parada en la dirección del scroll (si apenas te moviste, regresa)
       const paradas = () => {
         const y = window.scrollY, vh = innerHeight, out = [];
-        pistas.forEach(P => { const T = P.el.getBoundingClientRect().top + y, R = P.el.offsetHeight - vh; out.push(T + .17 * R, T + .84 * R); });
+        pistas.forEach(P => { const T = P.el.getBoundingClientRect().top + y, R = P.el.offsetHeight - vh; out.push(T + .5 * R); });
         return out;
       };
       const destino = y => {
