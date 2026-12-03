@@ -375,3 +375,15 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - **Diseño:**
   - La foto llega a los bordes de la tarjeta.
   - Los títulos usan la tipografía del sitio (Inter Tight 700, sin mayúsculas ni condensada); la carga de Archivo vuelve a solo lo que usa la pantalla de carga.
+
+## Estadio por clic, marcador y logo del pie (3 dic 2026)
+
+- **Nuevo Estadio Atlas:**
+  - La sombra del lado inferior izquierdo pasa de rojo a negro.
+  - Parada asistida: si se suelta el scroll cerca, la sección queda a pantalla completa.
+  - Sin botón "Ver video": un clic en el fondo (fuera de los textos y enlaces) apaga con suavidad el velo y los textos y arranca el video con sonido. El botón queda solo para teclado, visible al enfocarlo.
+  - Con sonido, el reproductor aparece 3 s después de empezar (la foto cubre mientras YouTube muestra sus controles de inicio).
+- **Más allá del marcador:** se quitó "Entrada libre"; quedan cinco cifras.
+- **Logo del pie:**
+  - Todo en gris oscuro sólido (#1d1d20), sin contorno.
+  - Al llegar, sube tras su máscara. Con el cursor encima, una luz suave lo aclara alrededor del puntero (segunda capa con máscara radial).

@@ -359,6 +359,9 @@
         if (performance.now() < pausaEncuadre) return;
         // si en un mismo gesto se baja desde antes de la cintilla, el scroll se detiene en ella
         const B = paradaBanda(), yt = lenis.targetScroll;
+        // el estadio: si se suelta cerca, queda a pantalla completa
+        const estS = document.querySelector('[data-estadio]');
+        if (estS && ancho.matches) { const E = estS.getBoundingClientRect().top + window.scrollY; if (Math.abs(yt - E) < innerHeight * .55 && Math.abs(yt - E) > 4) { lenis.scrollTo(E, { lerp: .075 }); return; } }
         if (B !== null && dir > 0 && inicioGesto < B - 8 && yt > innerHeight * .12 && yt < B + innerHeight * 1.7 && Math.abs(yt - B) > 4) { lenis.scrollTo(B, { lerp: .075 }); return; }
         const y = yt, d = destino(y);
         if (d === null || Math.abs(d - y) < 4) return;
@@ -445,7 +448,7 @@
           onStateChange: e => {
             // el reproductor se muestra solo cuando ya corre (sus controles de carga no se asoman)
             clearTimeout(muestraT);
-            if (e.data === 1) { sinSubs(); muestraT = setTimeout(() => est.classList.add('yt-listo'), 450); }
+            if (e.data === 1) { sinSubs(); muestraT = setTimeout(() => est.classList.add('yt-listo'), conSonido ? 3000 : 450); }
             else if (!conSonido && (e.data === 3 || e.data === -1)) est.classList.remove('yt-listo');
             if (e.data === 0) { if (conSonido) cierra(); else { player.seekTo(inicio, true); player.playVideo(); } }
           }
@@ -470,6 +473,8 @@
       fondo(); btnPlay.focus({ preventScroll: true });
     };
     btnPlay.addEventListener('click', abre);
+    // un clic en el fondo (fuera de enlaces y botones) hace lo mismo que "Ver video"
+    est.addEventListener('click', e => { if (conSonido || e.target.closest('a, button, .ev-controles, .ev-info > *')) return; abre(); });
     btnCerrar.addEventListener('click', cierra);
     btnPausa.addEventListener('click', () => { if (!listo) return; if (player.getPlayerState() === 1) { player.pauseVideo(); btnPausa.textContent = 'Seguir'; } else { player.playVideo(); btnPausa.textContent = 'Pausa'; } });
     est.addEventListener('keydown', e => { if (e.key === 'Escape' && conSonido) cierra(); });
@@ -537,16 +542,18 @@
     addEventListener('scroll', () => requestAnimationFrame(cubre), { passive: true });
   }
 
-  // Logo grande del pie: el contorno vectorizado, que se dibuja al llegar
+  // Logo grande del pie: el logo vectorizado en gris oscuro sólido; al llegar sube tras su
+  // máscara y, con el cursor encima, una luz suave lo aclara alrededor del puntero
   const gran = document.querySelector('[data-logo-contorno]');
   if (gran) {
     fetch(gran.dataset.logoContorno).then(r => r.ok ? r.text() : Promise.reject()).then(svg => {
-      gran.innerHTML = svg;
-      const s = gran.querySelector('svg'); if (!s) return;
-      s.setAttribute('aria-hidden', 'true'); s.removeAttribute('width'); s.removeAttribute('height');
-      s.querySelectorAll('path').forEach(p => { const L = Math.ceil(p.getTotalLength()); p.style.setProperty('--L', L); });
-      const dibuja = () => gran.classList.add('dibuja');
-      if ('IntersectionObserver' in window && !sinMov) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { dibuja(); io.disconnect(); } }, { threshold: .3 }); io.observe(gran); } else dibuja();
+      gran.innerHTML = `<div class="gran-base">${svg}</div><div class="gran-luz" aria-hidden="true">${svg}</div>`;
+      gran.querySelectorAll('svg').forEach(s => { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('width'); s.removeAttribute('height'); s.querySelectorAll('[id]').forEach(n => { n.classList.add('l-' + n.id); n.removeAttribute('id'); }); });
+      const luz = gran.querySelector('.gran-luz');
+      gran.addEventListener('pointermove', e => { const r = gran.getBoundingClientRect(); luz.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); luz.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); gran.classList.add('encima'); });
+      gran.addEventListener('pointerleave', () => gran.classList.remove('encima'));
+      const sube = () => gran.classList.add('dibuja');
+      if ('IntersectionObserver' in window && !sinMov) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sube(); io.disconnect(); } }, { threshold: .25 }); io.observe(gran); } else sube();
     }).catch(() => {});
   }
 
