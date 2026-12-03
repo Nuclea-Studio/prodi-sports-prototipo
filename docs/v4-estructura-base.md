@@ -341,3 +341,9 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - El home pierde el contacto fijo y queda más corto.
 - **Cierre:** sobre negro, sin rojo y con menos espacio antes del pie.
 - **Pie:** el rojo baja al fondo, detrás del logo grande. El logo queda con "PRODI" en contorno y "Sports & Entertainment Group" sólido, todo al 62 % (completo con el cursor encima).
+
+## Sala de espera mínima (3 dic 2026)
+
+- La sala de espera queda en negro con un solo botón discreto al centro: borde fino, texto chico en mayúsculas, "Cargando" atenuado y luego "Empezar →".
+- Se quitaron la etiqueta "Experiencia con sonido", "Entrar sin sonido" y la barra de avance.
+- El logo en contorno, el subtítulo y el brillo aparecen hasta que se da Empezar, junto con la nube de puntos y la firma sonora.
