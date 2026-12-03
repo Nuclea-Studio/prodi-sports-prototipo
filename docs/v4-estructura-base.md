@@ -694,3 +694,9 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - **El contacto sigue a mano:** en Deporte y Entretenimiento ya no están los botones "Hablemos…" del cierre; el contacto queda en el menú y en "Escríbenos" del pie.
 - **Limpieza:** salen las reglas de `.cierre`, su entrada en `sitio.js` y el bloque `[data-final]`, que ya no existía en ninguna página.
 - **Cintilla de patrocinadores:** sin la línea gris de arriba; el negro del cierre pasa directo a los logotipos.
+
+## Video propio para el capítulo de Aztlán (3 dic 2026)
+
+- El capítulo de Aztlán en Entretenimiento usa un video nuevo: un recorrido por varias atracciones (sillas voladoras, la rueda, la torre, los peluches). Así ya no repite el de la portada, que es la montaña rusa en primera persona.
+- Archivos: `video/aztlan-recorrido-1080.mp4` (11 MB) y `-720.mp4` (4.9 MB), de 22 s, H.264 con faststart y sin audio, más su póster. El original venía en HEVC con audio.
+- Salen los cortes `aztlan-cap-*`, que eran del mismo video de la portada.
