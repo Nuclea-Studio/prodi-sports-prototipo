@@ -281,3 +281,16 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Sin desborde en escritorio ni en móvil; todas las entradas terminan visibles en las tres páginas; sin imágenes rotas ni sin `alt`.
   - Los controles del video no reciben foco cuando están ocultos, y el foco pasa a Cerrar al abrir el video y regresa a "Ver video" al cerrarlo.
   - Se quitó la regla sin uso `.hacia-rojo`.
+
+## Sala de espera y firma sonora (3 dic 2026)
+
+- **Firma sonora:** `sitio/assets/audio/prodi-firma-sonora.mp3`, copia de "PRODI firma sonora E - multitud original" que entregó el usuario: 4.6 s, golpe a los 0.3 s y multitud que se apaga hacia los 4 s.
+- **Sala de espera** (dentro de la pantalla de carga A, solo en el Inicio):
+  - Se ven el logo en contorno y el subtítulo, la etiqueta "Experiencia con sonido", el botón Empezar (con porcentaje mientras carga) y "Entrar sin sonido".
+  - Mientras tanto se precargan Three.js, la firma sonora (ya decodificada con Web Audio), el video de la portada hasta poder reproducirse y las fuentes. Espera máxima: 10 s.
+  - La página detrás queda inerte hasta entrar.
+- **Al dar Empezar,** la firma sonora y la nube de puntos arrancan en el mismo instante. Los puntos aparecen en 0.35 s y, con el golpe del audio (0.32 s), la cámara se sacude y la figura da un pulso.
+  - Si alguien salta la animación, el sonido se desvanece al estallar.
+  - "Entrar sin sonido" corre la misma animación sin audio.
+  - El navegador solo deja sonar audio después de un clic; por eso existe el botón.
+- `?carga=0` y "reducir movimiento" siguen sin pantalla de carga y sin sonido.

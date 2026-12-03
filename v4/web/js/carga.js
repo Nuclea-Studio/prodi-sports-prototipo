@@ -4,12 +4,16 @@
 // tee (Gira) y rueda de la fortuna (Aztlán), cambiando de color en cada una.
 // Al final la figura explota hacia la cámara y deja ver la portada, como en
 // ousmaneballondor.fr. Fondo negro; el logo de PRODI muy grande y muy tenue.
-// ?carga=0 la desactiva. Con "reducir movimiento" no se muestra.
+// Antes, una sala de espera: mientras la página precarga (Three.js, la firma sonora,
+// el video de la portada y las fuentes) se ve el logo; al dar "Empezar" arrancan
+// juntas la nube de puntos y la firma sonora (el navegador solo deja sonar audio
+// tras un clic). ?carga=0 la desactiva. Con "reducir movimiento" no se muestra.
 
 const raiz = document.documentElement;
 const capa = document.querySelector('[data-carga="a"]');
 
 const fin = () => {
+  document.querySelectorAll('[inert]').forEach(e => { e.inert = false; });
   raiz.classList.remove('cargando');
   if (capa) capa.remove();
   document.dispatchEvent(new Event('carga-fin'));
@@ -138,7 +142,27 @@ function figuras(N) {
 
 /* ---------- Animación ---------- */
 async function arranca() {
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  /* sala de espera: todo se precarga en paralelo y el botón se activa cuando está listo */
+  const sala = capa.querySelector('.carga-espera');
+  const btnSi = sala && sala.querySelector('.ce-empezar'), btnNo = sala && sala.querySelector('.ce-mudo');
+  const pctEl = sala && sala.querySelector('.ce-pct'), barra = sala && sala.querySelector('.ce-barra i');
+  const fuera = [...document.body.children].filter(e => e !== capa && e.tagName !== 'SCRIPT');
+  fuera.forEach(e => { e.inert = true; });
+  let hechos = 0, pct = 0, meta = 0;
+  const TOTAL = 4;
+  const cuenta = pr => pr.then(v => { hechos++; meta = hechos / TOTAL; return v; }, () => { hechos++; meta = hechos / TOTAL; });
+  const pinta = () => { pct += (meta - pct) * .12; if (meta - pct < .002) pct = meta; if (pctEl) pctEl.textContent = Math.round(pct * 100) + '%'; if (barra) barra.style.transform = `scaleX(${pct.toFixed(3)})`; if (pct < 1) requestAnimationFrame(pinta); };
+  requestAnimationFrame(pinta);
+  // firma sonora: se decodifica antes, para que suene exacta con la animación
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const actx = AC ? new AC() : null;
+  const sonidoP = cuenta(actx ? fetch(capa.dataset.sonido).then(r => r.arrayBuffer()).then(b => new Promise((ok, mal) => actx.decodeAudioData(b, ok, mal))) : Promise.resolve(null));
+  // video de la portada: que ya pueda reproducirse al estallar
+  const hv = document.querySelector('video[data-hero]');
+  const videoP = cuenta(hv ? new Promise(ok => { if (hv.readyState >= 3) return ok(); hv.addEventListener('canplaythrough', ok, { once: true }); hv.addEventListener('error', ok, { once: true }); try { hv.load(); } catch (e) { ok(); } }) : Promise.resolve());
+  const fuentesP = cuenta(document.fonts ? document.fonts.ready : Promise.resolve());
+  const threeP = cuenta(import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'));
+  const THREE = await threeP;
   const canvas = capa.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
   const DPR = Math.min(window.devicePixelRatio || 1, 2), movil = innerWidth < 768;
@@ -242,7 +266,7 @@ async function arranca() {
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   };
-  requestAnimationFrame(loop);
+  renderer.compile(scene, camera);
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
   const smooth = x => x * x * (3 - 2 * x);
@@ -283,14 +307,43 @@ async function arranca() {
     renderer.dispose(); geo.dispose(); mat.dispose();
     fin();
   };
+  /* espera a que todo esté listo (máximo 10 s) y a que se elija cómo entrar */
+  await Promise.race([Promise.all([sonidoP, videoP, fuentesP]), espera(10)]);
+  meta = 1;
+  const buffer = await Promise.race([sonidoP, Promise.resolve(null)]);
+  const conSonido = await new Promise(ok => {
+    if (!sala) return ok(false);
+    sala.classList.add('ce-lista');
+    if (btnSi) { btnSi.disabled = false; btnSi.querySelector('.ce-txt').textContent = 'Empezar'; btnSi.focus({ preventScroll: true }); btnSi.addEventListener('click', () => ok(true), { once: true }); }
+    if (btnNo) { btnNo.disabled = false; btnNo.addEventListener('click', () => ok(false), { once: true }); }
+  });
+  if (sala) sala.classList.add('fuera');
+  fuera.forEach(e => { e.inert = false; });
+  capa.classList.add('corre');
+  /* la firma sonora y la nube arrancan en el mismo instante; el golpe del audio
+     (a los 0.3 s) coincide con la aparición de los puntos */
+  let fuente = null, volumen = null;
+  if (conSonido && actx && buffer) {
+    try { await actx.resume(); } catch (e) {}
+    volumen = actx.createGain(); volumen.gain.value = .9; volumen.connect(actx.destination);
+    fuente = actx.createBufferSource(); fuente.buffer = buffer; fuente.connect(volumen);
+    fuente.start(actx.currentTime + .02);
+  }
+  last = performance.now();
+  requestAnimationFrame(loop);
+  setTimeout(() => { sacude = .22; acerca.s = escala * .94; }, 320);
+  document.addEventListener('carga-explota', () => { if (volumen) volumen.gain.setTargetAtTime(0, actx.currentTime + .4, .5); }, { once: true });
+
   const salta = () => sal();
-  capa.addEventListener('click', salta);
-  addEventListener('keydown', salta, { once: true });
-  addEventListener('wheel', salta, { once: true, passive: true });
+  setTimeout(() => {
+    capa.addEventListener('click', salta);
+    addEventListener('keydown', salta, { once: true });
+    addEventListener('wheel', salta, { once: true, passive: true });
+  }, 400);
 
   /* secuencia: balón → béisbol → golf → rueda → explosión */
   const PASOS = [['balon', '#F2002A', .16], ['beisbol', '#00A54F', .42], ['golf', '#2563EB', .8], ['rueda', '#9333EA', .6]];
-  tween(U.uAlpha, 'value', 1, .6);
+  tween(U.uAlpha, 'value', 1, .35, easeOut3);
   for (let k = 0; k < PASOS.length && !saliendo; k++) {
     const [fig, col, bajo] = PASOS[k];
     color(col, .9); tween(U.uLow, 'value', bajo, .9);
