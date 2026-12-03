@@ -624,3 +624,14 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - con "reducir movimiento".
 - `?carga=1` la fuerza.
 - La regla vive en el `<head>` de `index.html` y usa el tipo de navegación del navegador y la página de origen. Ya no se guarda nada en `sessionStorage`.
+
+## Ajustes: Guadalajara más compacta, tarjetas más altas y cintilla sin etiqueta (3 dic 2026)
+
+- **Deporte:** entre el enlace del Atlas y "Lo que cambia para Guadalajara" había 317 px vacíos (el padding de los dos bloques); ahora son unos 130 px.
+- **Tarjetas de renders y video:** más altas, 634 px en escritorio a 1440 (antes 446) y 278 px en móvil. Siguen iguales entre sí y crecen a lo ancho con el cursor.
+- **Cintilla de patrocinadores:** sin la etiqueta "Patrocinadores y aliados"; los nombres ocupan todo el ancho.
+- **Logotipos pendientes:**
+  - Ninguno de los nueve está en Wikimedia Commons.
+  - Mota-Engil publica el suyo en su kit de prensa oficial.
+  - Los demás solo aparecen en sitios de terceros con licencias poco claras, de los que no se descarga nada.
+  - Se espera que lleguen los archivos oficiales (SVG, o PNG con fondo transparente) para cambiar los nombres por logotipos en blanco.
