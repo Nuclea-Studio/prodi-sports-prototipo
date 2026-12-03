@@ -1013,3 +1013,11 @@ html.cargando, .cargando body { overflow: hidden; }
 .ev-play:not(:focus-visible) .ev-circ::after { animation: none; }
 .ev-play:focus-visible .ev-circ::after { animation: ev-pulso 2.6s cubic-bezier(.16, 1, .3, 1) infinite; }
 @media (prefers-reduced-motion: reduce) { .ev-play:focus-visible .ev-circ::after { animation: none; } }
+
+/* ---------- Responsive: áreas táctiles de 40 px sin mover el diseño, y textos de al menos 11 px ---------- */
+@media (max-width: 860px) {
+  .pie .col a, .pie-mail, .c-link, .pie-firma a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .pie .col ul { gap: 22px; }
+  .nav .marca { padding-block: 10px; margin-block: -10px; }
+}
+.dh-dep span { font-size: 11px; }
