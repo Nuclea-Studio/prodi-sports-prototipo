@@ -186,7 +186,7 @@
       op[med[i]] += 1 - t; op[med[j]] += t;
       medios.forEach((m, k) => { m.style.opacity = Math.min(1, op[k]).toFixed(3); });
       // ruido discreto en las introducciones; se pierde al bajar a la primera marca
-      const grano = paneles[i].classList.contains('rec-intro') && !paneles[i].classList.contains('rec-vive') ? 1 - suave(.25, 1, f) : 0;
+      const grano = paneles[i].classList.contains('rec-intro') ? 1 - suave(.25, 1, f) : 0;
       rec.style.setProperty('--grano', grano.toFixed(3));
       // entre pantallas la escena pasa por negro: al final de cada introducción se
       // oscurece antes de que llegue la pista, y al inicio de la siguiente se aclara
@@ -212,7 +212,17 @@
       el, fila: el.querySelector('.rec-fila'), slides: [...el.querySelectorAll('.rec-slide')],
       nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), vista: el.querySelector('.rec-vista'), video: el.querySelector('.rs-video'), val: 0, meta: 0, dentro: false, cambio: false
     }));
-    let pistaGira = false;
+    let pistaGira = false, pausaEncuadre = 0;
+    // los pósters de los videos se cargan cuando la marca está cerca, no al abrir la página
+    const ponPoster = P => { const v = P.video; if (v && v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); };
+    // con teclado: al enfocar algo dentro de una marca, el scroll lleva a su pantalla
+    pistas.forEach(P => P.slides.forEach((sl, k) => sl.addEventListener('focusin', () => {
+      if (!ancho.matches) return;
+      const vh = innerHeight, T = P.el.getBoundingClientRect().top + window.scrollY, R = P.el.offsetHeight - vh;
+      const y = T + (k === 0 ? .17 : .84) * R;
+      pausaEncuadre = performance.now() + 1600;
+      setTimeout(() => { if (lenis) lenis.scrollTo(y, { duration: .8, force: true, lock: true }); else window.scrollTo(0, y); }, 60);
+    })));
     // cifras que cuentan hacia arriba cuando llega su pantalla (los años parten de unos
     // años antes; lo que no es número, como "Gratis" o "Marca", se queda igual)
     const cuenta = el => {
@@ -276,6 +286,7 @@
         const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
         if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
         P.visible = r.top < innerHeight && r.bottom > 0;
+        if (r.top < innerHeight * 2.5 && r.bottom > -innerHeight) ponPoster(P);
         if (!P.visible) P.slides.forEach(sl => delete sl.dataset.contado);
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
         // entre marcas no hay desplazamiento completo: la que se va se queda casi en su
@@ -300,29 +311,9 @@
       pistas.forEach(P => P.slides.forEach(sl => io.observe(sl)));
       const iov = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) { const P = pistas.find(x => x.vista === e.target); if (P) marcaVideo(P, e.isIntersecting); } }), { threshold: .4 });
       pistas.forEach(P => { if (P.video) iov.observe(P.vista); });
+      const iop = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const P = pistas.find(x => x.vista === e.target); if (P) ponPoster(P); } }), { rootMargin: '150% 0px' });
+      pistas.forEach(P => iop.observe(P.vista));
     }
-    // papel de PRODI ⇄ cifras: alternan solos mientras la marca está activa
-    const rotas = [...rec.querySelectorAll('.rs-rota')].map(el => ({ el, sl: el.closest('.rec-slide'), tabs: [...el.querySelectorAll('.rs-tabs button')], panes: [...el.querySelectorAll('.rs-pane')], barra: el.querySelector('.rs-tabs'), i: 0, t: 0, quieto: false }));
-    const pon = (R, i) => { R.i = i; R.t = 0; R.tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); }); R.panes.forEach((p, k) => p.classList.toggle('on', k === i)); };
-    rotas.forEach(R => {
-      R.tabs.forEach((b, k) => b.addEventListener('click', () => pon(R, k)));
-      R.el.addEventListener('pointerenter', () => { R.quieto = true; });
-      R.el.addEventListener('pointerleave', () => { R.quieto = false; });
-    });
-    const DUR = [7, 5];
-    let rotaAntes = performance.now();
-    const rotaPaso = now => {
-      const dt = Math.min(.1, (now - rotaAntes) / 1000); rotaAntes = now;
-      rotas.forEach(R => {
-        if (!R.sl.classList.contains('activa')) { if (R.i || R.t) pon(R, 0); R.barra.style.setProperty('--p', 0); return; }
-        if (!R.quieto && !sinMov) R.t += dt;
-        const d = DUR[R.i] || 6;
-        if (R.t >= d) pon(R, (R.i + 1) % R.panes.length);
-        R.barra.style.setProperty('--p', (R.t / d).toFixed(3));
-      });
-      requestAnimationFrame(rotaPaso);
-    };
-    if (rotas.length) requestAnimationFrame(rotaPaso);
     // Encuadre al soltar: si el scroll se detiene a medio camino dentro del carrusel,
     // se acomoda solo en la pantalla más cercana (la marca o el papel de PRODI), o en
     // la marca anterior o siguiente si quedó en el fundido entre dos marcas
@@ -353,6 +344,7 @@
         if (e && e.direction) dir = e.direction;
         clearTimeout(quieto);
         quieto = setTimeout(() => {
+          if (performance.now() < pausaEncuadre) return;
           const d = destino();
           if (d === null || Math.abs(d - window.scrollY) < 4) return;
           encuadrando = true;

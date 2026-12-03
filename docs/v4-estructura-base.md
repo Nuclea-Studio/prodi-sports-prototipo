@@ -218,3 +218,14 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Mapa de puntos de México en "Dónde estamos".
 - Cifras que cuentan hacia arriba en los momentos de impacto.
 - Cambio de color al hacer scroll entre capítulos, como ousmaneballondor.fr.
+
+## Auditoría general (3 dic 2026)
+
+- **Verificado sin problemas:** sin errores de consola; sin enlaces internos rotos ni archivos faltantes; todas las imágenes con `alt`; sin desborde horizontal en las tres páginas (escritorio y móvil); foco visible global; contraste del gris secundario correcto.
+- **Mejoras aplicadas:**
+  - Pósteres de los videos del recorrido diferidos (`data-poster`): se cargan al acercarse a cada marca (escritorio a 2.5 pantallas, móvil con IntersectionObserver a 150 %). Al abrir la página ya no se descargan los seis.
+  - El grano del recorrido se pausa cuando la sección no está a la vista.
+  - Enlaces "Conoce…" con área táctil mayor (padding de 10 px sin mover el diseño).
+  - Teclado: al llegar con Tab a un enlace del carrusel, la página salta a la parada donde ese texto está a la vista (sin chocar con el scroll asistido).
+  - Limpieza de código muerto: restos de "se vive" (rec-vive, rec-pase, variables @property), pestañas papel⇄cifras.
+- **Pendiente de decisión:** sección `#marcas` ("Lo que se juega y lo que se vive") duplicada con el recorrido; enlace "Aviso de privacidad" con `href="#"`; favicon y metadatos para compartir (cuando haya dominio y marca cuadrada); contraste de etiquetas de Gira y Aztlán en texto de 11 px (3.8:1 y 3.7:1, bajo 4.5:1).
