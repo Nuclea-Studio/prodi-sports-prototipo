@@ -92,7 +92,7 @@ a { color: inherit; }
 .sec { position: relative; padding: var(--sec) 0; }
 .sec.n2 { background: var(--negro-2); }
 .claro { background: var(--blanco); color: var(--negro); }
-.claro .g { --g1: var(--rojo); --g2: var(--rojo-700); }
+.claro .g { --g1: var(--rojo); --g2: #ff5c86; }
 .claro .t-intro { color: #1f2224; }
 .claro .t-cuerpo, .claro .t-chico { color: var(--tinta-2); }
 .claro .t-etiqueta { color: var(--tinta-3); }
@@ -339,22 +339,19 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 /* Ciclo (Nuestro papel) */
 /* Del plano a la tribuna: una sola línea que avanza desde la izquierda con el scroll;
    cada paso aparece cuando la línea lo alcanza. Sin líneas por paso. */
-#papel { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(120px, 13vw, 210px) 0; }
-#papel .titulo { font-size: clamp(48px, 6.4vw, 112px); line-height: 1; }
-#papel .t-intro { font-size: clamp(19px, 1.45vw, 23px); color: var(--tinta-2); }
-.ciclo { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); margin-top: clamp(32px, 5vw, 80px); }
+#papel { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(84px, 13svh, 170px) 0 clamp(48px, 9svh, 120px); }
+#papel .titulo { font-size: clamp(44px, min(6.4vw, 11.5svh), 112px); line-height: 1; }
+#papel .t-intro { font-size: clamp(17px, min(1.45vw, 2.6svh), 23px); color: var(--tinta-2); }
+.ciclo { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); margin-top: clamp(28px, 8svh, 110px); }
 .ciclo-linea { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--linea-clara); }
-.ciclo-linea i { position: absolute; left: 0; top: -1px; height: 3px; width: calc(var(--avance, 0) * 100%); background: linear-gradient(90deg, var(--rojo-700), var(--rojo)); }
-.paso { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; padding-top: 44px; }
-.paso::before { content: ''; position: absolute; top: -6px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--rojo); box-shadow: 0 0 0 5px var(--blanco); }
+.ciclo-linea i { position: absolute; left: 0; top: 0; height: 1px; width: calc(var(--avance, 0) * 100%); background: var(--tinta-3); }
+.paso { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: clamp(10px, 1.8svh, 16px); padding-top: clamp(24px, 4.4svh, 44px); }
 .js .paso { opacity: 0; translate: 0 28px; transition: opacity .8s ease, translate 1.2s cubic-bezier(.16, 1, .3, 1); }
-.js .paso::before { transform: scale(0); transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
 .js .paso.ve { opacity: 1; translate: 0 0; }
-.js .paso.ve::before { transform: scale(1); }
 .paso .i { font: 500 13px/1 var(--f-etiqueta); letter-spacing: .12em; color: var(--rojo-700); }
-.paso .t-3 { font-size: clamp(28px, 2.5vw, 42px); font-weight: 500; letter-spacing: -.035em; line-height: 1.04; }
-#papel .paso .t-chico { font-size: clamp(15px, 1.05vw, 17px); line-height: 1.5; }
-.paso .caso { padding-top: 4px; font-size: 14px; line-height: 1.4; color: var(--rojo-700); font-weight: 500; }
+.paso .t-3 { font-size: clamp(24px, min(2.5vw, 4.6svh), 42px); font-weight: 500; letter-spacing: -.035em; line-height: 1.04; }
+#papel .paso .t-chico { font-size: clamp(14px, min(1.05vw, 1.9svh), 17px); line-height: 1.5; }
+.paso .caso { padding-top: clamp(16px, 4svh, 44px); font-size: 13px; line-height: 1.4; color: var(--tinta-3); font-weight: 400; }
 
 /* Puertas (Deporte y Entretenimiento) */
 .puertas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
@@ -489,11 +486,10 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .cifras, .eco, .cuatro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ciclo { grid-template-columns: 1fr; row-gap: 44px; padding-left: 34px; }
+  .ciclo { grid-template-columns: 1fr; row-gap: 44px; padding-left: 28px; }
   .ciclo-linea { left: 6px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
-  .ciclo-linea i { left: -1px; top: 0; width: 3px; height: calc(var(--avance, 0) * 100%); }
+  .ciclo-linea i { left: 0; top: 0; width: 1px; height: calc(var(--avance, 0) * 100%); }
   .paso { padding-top: 0; grid-template-rows: auto; gap: 10px; }
-  .paso::before { top: 2px; left: -34px; }
   .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
   .impacto .cifra:nth-child(3) { border-left: 0; padding-left: 0; }
   .impacto .cifras { row-gap: 32px; }
@@ -778,15 +774,15 @@ html.cargando, .cargando body { overflow: hidden; }
 .rs-foto img, .rs-foto video { position: absolute; inset: 0; transform: scale(1.06); }
 .rs-video { opacity: 0; transition: opacity 1.4s ease; }
 .rs-video.lista { opacity: 1; }
-.rs-foto img, .rs-foto video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.58); }
+.rs-foto img, .rs-foto video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) brightness(.8); }
 .rs-sin-foto { background: radial-gradient(60% 60% at 70% 45%, color-mix(in oklab, var(--t500) 35%, transparent), transparent 70%), var(--negro); }
 /* color: una capa que tiñe toda la foto con el tono de la marca (blend color, dentro
    del grupo de la foto) y un degradado extendido que sube de intensidad hacia la
    esquina superior derecha; así se aprecia el cambio progresivo entre marcas */
-.rs-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(235deg, var(--t500) 0%, var(--t500) 30%, transparent 80%); mix-blend-mode: color; opacity: .42; }
+.rs-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(235deg, var(--t500) 0%, var(--t500) 30%, transparent 80%); mix-blend-mode: color; opacity: .34; }
 .rs-tinte { position: absolute; inset: 0; background:
-  linear-gradient(90deg, rgba(10, 10, 10, .9) 8%, rgba(10, 10, 10, .62) 34%, rgba(10, 10, 10, .22) 62%, rgba(10, 10, 10, .08) 100%),
-  linear-gradient(0deg, rgba(10, 10, 10, .8) 0%, rgba(10, 10, 10, .12) 50%, rgba(10, 10, 10, .2) 100%); }
+  linear-gradient(90deg, rgba(10, 10, 10, .72) 4%, rgba(10, 10, 10, .4) 30%, rgba(10, 10, 10, .08) 58%, rgba(10, 10, 10, 0) 100%),
+  linear-gradient(0deg, rgba(10, 10, 10, .66) 0%, rgba(10, 10, 10, .06) 46%, rgba(10, 10, 10, .14) 100%); }
 .rs-tinte::after { content: ''; position: absolute; inset: 0; background: radial-gradient(75% 95% at 92% 0%, color-mix(in oklab, var(--t500) 60%, transparent) 0%, color-mix(in oklab, var(--t500) 26%, transparent) 38%, color-mix(in oklab, var(--t500) 7%, transparent) 68%, transparent 92%); }
 /* cifra gigante, en contorno, que se mezcla con la foto y corre más rápido que la marca */
 .rs-num { position: absolute; right: var(--m); top: clamp(84px, 11svh, 130px); display: grid; justify-items: end; gap: 6px; text-align: right; transform: translate3d(calc(var(--d) * 26vw), 0, 0); opacity: calc(1 - var(--a) * .8); pointer-events: none; }
