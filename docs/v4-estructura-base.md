@@ -84,7 +84,14 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - "01 · Deporte" ya no lleva estilo de etiqueta: es texto simple, sin cuadro, un poco más grande y más claro para que no se pierda.
     - La escena lleva un ruido de película muy discreto encima, que se va perdiendo al bajar hacia la primera marca.
   - **Escena fija detrás:** foto o video por marca con una capa leve de color de la marca (multiply + soft-light). Al bajar, el color y la foto se mezclan poco a poco hacia la siguiente marca en el último 40 % de cada panel, sin cortes, como nynjfwc26.com.
-  - **Cada marca se siente como una pantalla,** con más espacio para el texto: el titular, el logo y la entrada se quedan fijos a la izquierda (sticky) mientras pasa a la derecha una tarjeta de vidrio oscuro. La tarjeta lleva el papel de PRODI en corto, la visión (solo Atlas), cuatro cifras fuertes y un enlace a su sección.
+  - **Marcas en carrusel horizontal (rehecho el 2 dic, más movido):** tras cada introducción, la pista se fija y el scroll vertical mueve las marcas de lado. Así se combinan el vertical (de Deporte a Entretenimiento) y el horizontal (entre marcas).
+    - Cada marca descansa un momento al centro y el cambio a la siguiente es rápido, siguiendo al scroll con inercia.
+    - Paralaje por capas: la foto corre más lento que la marca y la cifra gigante más rápido; el titular y la columna derecha, a ritmos distintos.
+    - Entrada de elementos al llegar al centro: la cifra entra de lado y el logo, la etiqueta, el titular, la entrada, el papel, las cifras y el enlace suben escalonados. Al irse se desvanecen rápido.
+    - Composición mezclada, sin tabla: una cifra gigante en contorno arriba a la derecha (1916, 40,000, 2023, 88, 85 m, +70 mil, +50) mezclada con la foto; el titular abajo a la izquierda; el papel de PRODI con una línea de color; tres cifras chicas en fila y el enlace.
+    - Color de la marca leve en toda la foto y más intenso en la esquina superior derecha.
+    - Abajo, una barra con la plataforma, los nombres de las marcas (la actual en blanco) y el avance.
+    - En móvil no hay carrusel: las marcas van una debajo de otra y sus elementos entran al aparecer.
   - **Copy conciso:** sale de las subpáginas, que siguen siendo el lugar del detalle; aquí solo va el resumen.
   - **Fotos provisionales:** FILIAZ usa juegos de Aztlán y Así Como Suena va solo con color (foto o video por elegir). El video de Deporte es el mismo de la portada, así que no se descarga dos veces.
   - **Móvil:** sin sticky. Titular y tarjeta van uno debajo del otro sobre la escena fija.

@@ -160,10 +160,55 @@
         setTimeout(() => p.classList.add('ligera'), sinMov ? 0 : 2200);
       }
     };
-    const pide = () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } };
+    // Pistas horizontales: el scroll vertical mueve las marcas de lado. Cada marca
+    // descansa un momento al centro y el cambio entre marcas es rápido; el movimiento
+    // sigue al scroll con inercia. Cada capa de la marca corre a su propio ritmo.
+    const ancho = window.matchMedia('(min-width: 861px)');
+    const pistas = [...rec.querySelectorAll('[data-pista]')].map(el => ({
+      el, fila: el.querySelector('.rec-fila'), slides: [...el.querySelectorAll('.rec-slide')],
+      nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), val: 0, meta: 0
+    }));
+    let pistaGira = false;
+    const pistaPinta = () => {
+      let sigue = false;
+      pistas.forEach(P => {
+        const n = P.slides.length;
+        P.val += (P.meta - P.val) * .09;
+        if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
+        P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
+        P.slides.forEach((sl, k) => {
+          const d = k - P.val, a = Math.min(1, Math.abs(d));
+          sl.style.setProperty('--d', d.toFixed(4));
+          sl.style.setProperty('--a', a.toFixed(4));
+          sl.classList.toggle('activa', a < .32);
+        });
+        const on = Math.round(P.val);
+        P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
+        if (P.nv) P.nv.style.setProperty('--avance', (P.val / Math.max(1, n - 1)).toFixed(4));
+      });
+      if (sigue) requestAnimationFrame(pistaPinta); else pistaGira = false;
+    };
+    const pistaMide = () => {
+      if (!ancho.matches) return;
+      pistas.forEach(P => {
+        const n = P.slides.length, r = P.el.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+        const x = p * (n - 1), k = Math.min(n - 2, Math.floor(x));
+        P.meta = x >= n - 1 ? n - 1 : k + suave(.22, .78, x - k);
+      });
+      if (!pistaGira) { pistaGira = true; requestAnimationFrame(pistaPinta); }
+    };
+    // en móvil van una debajo de otra: los elementos entran al aparecer
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) e.target.classList.toggle('activa', e.isIntersecting); }), { threshold: .3 });
+      pistas.forEach(P => P.slides.forEach(sl => io.observe(sl)));
+    }
+    const pinta0 = pinta;
+    const pide = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta0(); pistaMide(); }); } };
+    ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
     addEventListener('scroll', pide, { passive: true });
     addEventListener('resize', pide);
-    pinta();
+    pinta(); pistaMide();
   }
 
   // Texto de la portada: se parte en renglones para que suba uno por uno tras su máscara
