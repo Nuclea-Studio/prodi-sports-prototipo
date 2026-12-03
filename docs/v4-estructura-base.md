@@ -11,7 +11,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - `sitio.css` ya trae los valores aprobados como valores por defecto: Helvetica Neue Regular en títulos, texto como grupoprodi.com, paleta con escalas 100–950, transiciones y retícula.
   - Las alternativas descartadas solo viven en la hoja de diseño base.
 - **Componentes** (ajustados el 2 dic con la revisión de la apertura):
-  - **Navegación:** solo el logo y un botón de hamburguesa (dos líneas que se vuelven X). Todo lo demás va adentro de un menú a pantalla completa: las cinco secciones grandes y numeradas en rojo, la lista de marcas y el enlace a Grupo PRODI.
+  - **Navegación:** solo el logo y un botón de hamburguesa (dos líneas que se vuelven X).
+  - **Menú** (2 dic, tomando como base el de charlesleclerc.com):
+    - A la derecha, tres enlaces grandes: Inicio, Deporte y Entretenimiento.
+    - Al pasar sobre uno, los demás se apagan y aparecen a su lado sus secciones (las marcas en Deporte y Entretenimiento).
+    - Debajo, Alianzas, Contacto y Grupo PRODI.
+    - Abajo a la izquierda, tres tarjetas: una roja con el ícono de estadio para el Nuevo Estadio Atlas, y dos con foto (Pericos y Aztlán).
+    - En móvil, enlaces arriba y tarjetas abajo, sin las secciones flotantes.
   - **Botones:** píldora con un chip circular de flecha y sin subrayados.
     - Primario: rojo.
     - Secundario: vidrio sobre fondos oscuros y contorno negro sobre claros.
@@ -28,10 +34,19 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Botones a la derecha.
   - Marcas juntas a la izquierda, con el escudo del Atlas en su versión de contorno (`atlas-fc-on.png`) para que se lea.
   - Botón de pausa al final de la franja.
+- **Titular del Inicio (2 dic):** "Construir país también se juega." Sustituye a "Aquí jugamos de local". Retoma el "Construir país" de grupoprodi.com y le da el doble sentido del deporte y de los juegos del parque.
+- **Segundo tono de los títulos:** en color en lugar de gris. Es el rojo, o el color de la marca en su capítulo (el tono claro sobre los fondos oscuros de color); sobre claro, rojo.
+- **Ruido fuera (2 dic):**
+  - Botón de pausa del video. Con "reducir movimiento" activado sigue sin arrancar solo.
+  - Botón amarillo de notas.
+  - Esquinas diagonales.
+  - Mapa provisional con puntos: Presencia queda como título y lista de ciudades, y el mapa de puntos llega en la etapa de animación.
+  - Etiquetas de Deporte y Entretenimiento en la lista de ciudades.
+  - Etiquetas en las tarjetas de cifras, que ahora llevan solo número y nombran la marca en el texto.
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
 - **Sin animaciones:** solo transiciones de estado (hover). Todas llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
-- **Notas de producción:** el botón amarillo, abajo a la izquierda, muestra en cada pantalla qué foto, video o animación falta decidir. Se guarda por navegador y está apagado por defecto.
+- **Notas de producción:** se muestran u ocultan con la tecla **N**, sin botón visible para no meter ruido. En cada pantalla dicen qué foto, video o animación falta decidir. Se guarda por navegador y está apagado por defecto.
 
 ## Recorrido y tonos (esqueleto aprobado)
 

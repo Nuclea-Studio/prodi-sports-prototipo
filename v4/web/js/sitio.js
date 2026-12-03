@@ -20,32 +20,25 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
   }
 
-  // Notas de producción: fotos, videos y animaciones por elegir
+  // Notas de producción (fotos, videos y animaciones por elegir): sin botón visible;
+  // se muestran u ocultan con la tecla N para revisar pantalla a pantalla
   const CLAVE = 'v4-notas-produccion';
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'prod-btn';
-  const pinta = on => { document.body.classList.toggle('ver-prod', on); btn.textContent = on ? 'Ocultar notas de producción' : 'Ver notas de producción'; btn.setAttribute('aria-pressed', String(on)); };
-  let inicial = false;
-  try { inicial = localStorage.getItem(CLAVE) === '1'; } catch (e) {}
-  pinta(inicial);
-  btn.addEventListener('click', () => { const on = !document.body.classList.contains('ver-prod'); pinta(on); try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch (e) {} });
-  document.body.appendChild(btn);
+  const pinta = on => document.body.classList.toggle('ver-prod', on);
+  try { pinta(localStorage.getItem(CLAVE) === '1'); } catch (e) {}
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const on = !document.body.classList.contains('ver-prod'); pinta(on);
+    try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch (e) {}
+  });
 
-  // Video de apertura: aparece con opacidad solo cuando ya reproduce; botón de pausa
+  // Video de apertura: aparece con opacidad solo cuando ya reproduce.
+  // Con "reducir movimiento" activado no arranca solo y se queda el póster.
   const video = document.querySelector('video[data-hero]');
   if (video) {
-    const vbtn = document.querySelector('[data-video-btn]');
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const marca = () => video.classList.add('lista');
     video.addEventListener('playing', marca);
     if (!video.paused && video.readyState >= 3) marca();
-    const pintaBtn = () => { if (!vbtn) return; const p = video.paused; vbtn.setAttribute('aria-label', p ? 'Reproducir el video' : 'Pausar el video'); vbtn.classList.toggle('pausado', p); };
-    if (quieto) { video.removeAttribute('autoplay'); video.pause(); }
-    if (vbtn) {
-      vbtn.hidden = false;
-      vbtn.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
-      video.addEventListener('play', pintaBtn); video.addEventListener('pause', pintaBtn); pintaBtn();
-    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
   }
 
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división

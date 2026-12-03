@@ -110,6 +110,8 @@ Análisis de grupoprodi.com: Inicio, Ecosistema, Nuestra historia y Manifiesto, 
 
 **Firma emocional:** *Aquí jugamos de local.* Jugar de local es jugar en casa, y PRODI construye y opera esas casas.
 
+> **Cambio (2 dic, estructura base):** el usuario pidió un titular con la fuerza de "Construir país" ligado al deporte. La apertura del Inicio ahora dice **"Construir país también se juega."** "Aquí jugamos de local" sale del sitio por ahora.
+
 **Tres pilares**, que se repiten en Inicio, Deporte y Entretenimiento:
 
 | Pilar | Qué dice | Pruebas |
