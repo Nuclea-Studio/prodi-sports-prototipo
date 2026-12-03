@@ -20,16 +20,31 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
   }
 
-  // Notas de producción (fotos, videos y animaciones por elegir): sin botón visible;
-  // se muestran u ocultan con la tecla N para revisar pantalla a pantalla
-  const CLAVE = 'v4-notas-produccion';
-  const pinta = on => document.body.classList.toggle('ver-prod', on);
-  try { pinta(localStorage.getItem(CLAVE) === '1'); } catch (e) {}
-  document.addEventListener('keydown', e => {
-    if (e.key.toLowerCase() !== 'n' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
-    const on = !document.body.classList.contains('ver-prod'); pinta(on);
-    try { localStorage.setItem(CLAVE, on ? '1' : '0'); } catch (e) {}
-  });
+  // Portada del Inicio: entrada del titular, texto al bajar y marcas ligadas al scroll
+  const titular = document.querySelector('.titular');
+  if (titular) {
+    let listo = false;
+    const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); } };
+    if (document.fonts && document.fonts.load) document.fonts.load('800 100px "Inter Tight"').then(anima, anima);
+    setTimeout(anima, 1400);
+  }
+  const portada = document.querySelector('[data-portada]');
+  const marq = document.querySelector('[data-marquesina]');
+  if (portada || marq) {
+    let pendiente = false;
+    const tick = () => {
+      pendiente = false;
+      const y = window.scrollY;
+      if (portada) portada.classList.toggle('bajo', y > window.innerHeight * .12);
+      if (marq) {
+        const g = marq.querySelector('.grupo');
+        const w = g ? g.getBoundingClientRect().width : 0;
+        if (w) marq.style.transform = `translate3d(${-((y * .3) % w)}px, 0, 0)`;
+      }
+    };
+    window.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(tick); } }, { passive: true });
+    tick();
+  }
 
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.
   // Con "reducir movimiento" activado no arranca solo y se queda el póster.

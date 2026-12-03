@@ -34,8 +34,28 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Botones a la derecha.
   - Marcas juntas a la izquierda, con el escudo del Atlas en su versión de contorno (`atlas-fc-on.png`) para que se lea.
   - Botón de pausa al final de la franja.
-- **Titular del Inicio (2 dic):** "Construir país también se juega." Sustituye a "Aquí jugamos de local". Retoma el "Construir país" de grupoprodi.com y le da el doble sentido del deporte y de los juegos del parque.
-- **Segundo tono de los títulos:** en color en lugar de gris. Es el rojo, o el color de la marca en su capítulo (el tono claro sobre los fondos oscuros de color); sobre claro, rojo.
+- **Titular del Inicio (2 dic):** el usuario eligió la opción F, **"Construir afición. Impulsar el juego."**, la estructura de grupoprodi.com ("Construir país. Impulsar el futuro.") en lenguaje deportivo. Antes se probaron "Aquí jugamos de local" y "Construir país también se juega"; el comparador temporal ya se borró.
+- **Portada del Inicio (2 dic, propuesta):**
+  - **Video:** fijo a pantalla completa, con una capa más ligera y versión más HD.
+    - 1080p a 3.6 Mbps, 11.9 MB.
+    - 720p a 1.7 Mbps, 5.6 MB, para móvil.
+  - **Titular:**
+    - Escalonado en cuatro líneas en diagonal, como palominoprod.com: "Construir / afición. / Impulsar / el juego.".
+    - En bold, en Inter Tight variable: Helvetica Neue no tiene pesos intermedios para animar.
+    - Entrada: cada línea sube desde su máscara en peso ligero (200) y llega al bold (800) al terminar.
+    - "Impulsar el juego." va en un degradado rojo con un brillo que lo recorre una vez.
+    - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
+  - **Al bajar:** aparecen el texto de complemento y los botones, y el titular sube un poco.
+  - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
+    - Los logos corren en una fila infinita lenta.
+    - Además se desplazan con el scroll, igual que en Palomino.
+    - Sin etiqueta "nuestras marcas".
+  - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.
+- **Navbar:** blur minimalista (negro al 28 % con desenfoque), sin línea abajo.
+- **Segundo tono de los títulos:** degradado en lugar de color plano.
+  - Del 500 al 300 de cada tono.
+  - En los capítulos de color, del 300 a casi blanco.
+  - Sobre claro, del rojo al rojo 700.
 - **Ruido fuera (2 dic):**
   - Botón de pausa del video. Con "reducir movimiento" activado sigue sin arrancar solo.
   - Botón amarillo de notas.
@@ -46,7 +66,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
 - **Sin animaciones:** solo transiciones de estado (hover). Todas llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
-- **Notas de producción:** se muestran u ocultan con la tecla **N**, sin botón visible para no meter ruido. En cada pantalla dicen qué foto, video o animación falta decidir. Se guarda por navegador y está apagado por defecto.
+- **Notas de producción:** apagadas por pedido del usuario. Los atributos `data-prod` siguen en el HTML como referencia de qué foto, video o animación falta decidir, pero ya no se muestran.
 
 ## Recorrido y tonos (esqueleto aprobado)
 

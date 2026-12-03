@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRODI Sports &amp; Entertainment Group · Construir país también se juega</title>
+<title>PRODI Sports &amp; Entertainment Group · Construir afición. Impulsar el juego.</title>
 <meta name="description" content="La plataforma de Deporte y Entretenimiento de Grupo PRODI: construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/sitio.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -52,31 +53,40 @@
 
 <main id="contenido">
 
-  <!-- 01 · Apertura (A) · negro con foco rojo -->
-  <section class="apertura" id="inicio" data-prod="Video: PRODI Sports Video hero banner (28 s, sin sonido, en bucle). 1080p en escritorio (5.5 MB) y 720p en móvil (3.2 MB). Póster: su primer cuadro. Pendiente: sumar tomas de Aztlán, FILIAZ y Así Como Suena.">
-    <div class="fondo" style="background-image:url(../../sitio/assets/video/prodi-sports-hero-poster.jpg)">
-      <img src="../../sitio/assets/video/prodi-sports-hero-poster.jpg" alt="" width="1600" height="900" fetchpriority="high">
-      <video data-hero muted loop playsinline autoplay preload="auto" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg" aria-hidden="true">
-        <source src="../../sitio/assets/video/prodi-sports-hero-720.mp4" type="video/mp4" media="(max-width: 860px)">
-        <source src="../../sitio/assets/video/prodi-sports-hero-1080.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="grid">
-      <h1 class="t-display" data-titular>Construir país<br><span class="g">también se juega.</span></h1>
-      <div class="abajo">
-        <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
-        <div class="botones"><a class="boton" href="deporte.html"><span class="caja"><i>→</i></span><span>Deporte</span></a><a class="boton fantasma" href="entretenimiento.html"><span class="caja"><i>→</i></span><span>Entretenimiento</span></a></div>
+  <!-- 01 · Portada: video fijo, titular escalonado; el texto y los botones salen al bajar; la banda de marcas sube encima con corte seco -->
+  <div class="portada" data-portada>
+    <section class="apertura portada-hero" id="inicio" data-prod="Video: PRODI Sports Video hero banner (28 s, sin sonido, en bucle), versión HD. Titular F.">
+      <div class="fondo" style="background-image:url(../../sitio/assets/video/prodi-sports-hero-poster.jpg)">
+        <img src="../../sitio/assets/video/prodi-sports-hero-poster.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        <video data-hero muted loop playsinline autoplay preload="auto" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg" aria-hidden="true">
+          <source src="../../sitio/assets/video/prodi-sports-hero-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)">
+          <source src="../../sitio/assets/video/prodi-sports-hero-1080.mp4?v=hd" type="video/mp4">
+        </video>
       </div>
-      <div class="franja" aria-label="Nuestras marcas">
-        <img class="logo-blanco alto" src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC" width="423" height="480">
-        <img class="logo-blanco alto" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla" width="387" height="414">
-        <img class="logo-blanco alto" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana" width="527" height="463">
-        <img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano" width="783" height="450">
-        <img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ" width="956" height="456">
-        <img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena" width="480" height="101">
+      <div class="portada-in">
+        <h1 class="titular" data-titular aria-label="Construir afición. Impulsar el juego.">
+          <span class="l l1" aria-hidden="true"><span>Construir</span></span>
+          <span class="l l2" aria-hidden="true"><span>afición.</span></span>
+          <span class="l l3 brillo" aria-hidden="true"><span>Impulsar</span></span>
+          <span class="l l4 brillo" aria-hidden="true"><span>el juego.</span></span>
+        </h1>
+        <div class="grid portada-txt">
+          <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
+          <div class="botones"><a class="boton" href="deporte.html"><span class="caja"><i>→</i></span><span>Deporte</span></a><a class="boton fantasma" href="entretenimiento.html"><span class="caja"><i>→</i></span><span>Entretenimiento</span></a></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <div class="portada-aire" aria-hidden="true"></div>
+    <section class="banda-marcas" aria-label="Nuestras marcas" data-banda>
+      <div class="marquesina" data-marquesina>
+        <div class="pista">
+          <div class="grupo"><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC" width="423" height="480" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla" width="387" height="414" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana" width="527" height="463" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano" width="783" height="450" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ" width="956" height="456" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena" width="480" height="101" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></span></div>
+          <div class="grupo" aria-hidden="true"><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></span></div>
+          <div class="grupo" aria-hidden="true"><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></span><span class="logo"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- 02 · Tesis (E) · negro -->
   <section class="sec" id="vision">
@@ -297,6 +307,5 @@
 </footer>
 
 <script src="js/sitio.js"></script>
-<script src="js/titulares.js"></script>
 </body>
 </html>
