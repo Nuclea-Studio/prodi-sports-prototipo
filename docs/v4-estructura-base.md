@@ -107,12 +107,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Video del Atlas:** "ATLAS ONDO HOME" (entregado por el usuario, HEVC 1918×1080, 20 s, 23 MB) se convirtió a `sitio/assets/video/atlas-home-1080.mp4` (H.264, 4.2 MB, dos pasadas a 1.65 Mbps), `atlas-home-720.mp4` (3 MB, para móvil) y `atlas-home-poster.jpg`. La marca empieza con la foto y, un segundo después de que la pista llega, el video arranca y aparece encima con un fundido. Se pausa al irse.
     - **Video de Pericos:** "pericos fondo home" (entregado por el usuario, HEVC 1918×1080, 12.6 s, 14 MB) se convirtió a `pericos-home-1080.mp4` (2.6 MB), `pericos-home-720.mp4` (1.6 MB) y `pericos-home-poster.jpg`. Mismo comportamiento: foto primero y video al segundo de llegar.
     - **Video de la Gira de Golf:** "golf fondo" (entregado por el usuario, HEVC 1918×1080, 18.8 s, 22 MB) se convirtió a `golf-home-1080.mp4` (3.9 MB), `golf-home-720.mp4` (2.4 MB) y `golf-home-poster.jpg`. Mismo comportamiento.
+    - **Videos de FILIAZ y Así Como Suena:** "Filiaz home fondo" (23.5 s, 28 MB) y "Así como suena" (21 s, 22 MB), entregados por el usuario, se convirtieron a `filiaz-home-*` (4.7 MB en 1080 y 2.8 MB en 720) y `acs-home-*` (4.1 MB y 2.5 MB). Como no tenían foto propia, la imagen inicial es el primer cuadro de cada video. Ya no quedan marcas con foto provisional ni solo con color.
     - **Video de Aztlán:** "Aztlán" (entregado por el usuario, HEVC 1926×1080, 30.5 s, 36 MB) se convirtió a `aztlan-home-1080.mp4` (5.6 MB), `aztlan-home-720.mp4` (3.5 MB) y `aztlan-home-poster.jpg`. Mismo comportamiento.
     - **Segunda pantalla sin alternar (ajuste del 3 dic):** como ya hay espacio, el papel de PRODI y las cifras van juntos, uno debajo del otro. La visión del Atlas va sin línea, grande, en Inter Tight 700 y con comillas del color de la marca.
     - Los enlaces "Conoce…" van sin subrayado.
     - En móvil no hay carrusel: las marcas van una debajo de otra y sus elementos entran al aparecer.
   - **Copy conciso:** sale de las subpáginas, que siguen siendo el lugar del detalle; aquí solo va el resumen.
-  - **Fotos provisionales:** FILIAZ usa juegos de Aztlán y Así Como Suena va solo con color (foto o video por elegir). El video de Deporte es el mismo de la portada, así que no se descarga dos veces.
+  - Todas las marcas tienen video de fondo. El video de la introducción de Deporte es el mismo de la portada, así que no se descarga dos veces.
   - **Móvil:** sin sticky. Titular y tarjeta van uno debajo del otro sobre la escena fija.
   - Al final, la frase de cierre: "En Grupo PRODI llevamos al deporte y al entretenimiento la misma forma de trabajar…".
 - **Pantalla de carga, alternativa A (2 dic):** `v4/web/js/carga.js`.
