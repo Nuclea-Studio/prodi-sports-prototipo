@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:ital,wght@0,200..900;1,500..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=146">
+<link rel="stylesheet" href="css/sitio.css?v=147">
 <link rel="stylesheet" href="css/sports-bandera.css?v=7">
 <link rel="stylesheet" href="secciones/protagonistas/protagonistas.css?v=1">
 <link rel="stylesheet" href="secciones/proximos-juegos/proximos-juegos.css?v=1">
@@ -208,9 +208,24 @@
         <li><span class="i">04</span><h3>Un modelo con la universidad</h3><p>La UdeG aporta el terreno y participa de los beneficios; PRODI invierte, construye y opera.</p></li>
       </ul>
     </div>
-    <div class="grid bloque ciu-fotos">
-      <figure class="ciu-f1"><img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-plaza-aficionados.jpg" alt="Render de la plaza para aficionados del Nuevo Estadio Atlas" width="1600" height="893" loading="lazy"><figcaption>La plaza, abierta a la ciudad todo el año.</figcaption></figure>
-      <figure class="ciu-f2"><img src="../../sitio/assets/fotos/m/render-interior-nuevo-estadio-atlas.jpg" alt="Render del interior del Nuevo Estadio Atlas con la afición" width="1600" height="893" loading="lazy"><figcaption>El interior, pensado para la afición rojinegra.</figcaption></figure>
+    <!-- dos tarjetas iguales: una relevando los renders, la otra con el video del proyecto; con el cursor, la señalada crece -->
+    <div class="grid bloque ciu-fotos ciu-par">
+      <figure class="ciu-c ciu-galeria" data-galeria>
+        <div class="ciu-marco">
+          <img class="on" src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-plaza-aficionados.jpg" alt="Render de la plaza para aficionados del Nuevo Estadio Atlas" data-pie="La plaza, abierta a la ciudad todo el año." width="1600" height="893" loading="lazy">
+          <img src="../../sitio/assets/fotos/m/render-interior-nuevo-estadio-atlas.jpg" alt="Render del interior del Nuevo Estadio Atlas con la afición" data-pie="El interior, pensado para la afición rojinegra." width="1600" height="893" loading="lazy">
+          <img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-concierto.jpg" alt="Render del Nuevo Estadio Atlas durante un concierto" data-pie="El mismo recinto, listo para conciertos." width="1600" height="892" loading="lazy">
+          <img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-aereo-noche.jpg" alt="Render aéreo del Nuevo Estadio Atlas de noche, con la afición alrededor" data-pie="Noche de partido, vista desde el aire." width="1600" height="892" loading="lazy">
+        </div>
+        <figcaption>La plaza, abierta a la ciudad todo el año.</figcaption>
+      </figure>
+      <figure class="ciu-c ciu-video">
+        <div class="ciu-marco">
+          <img class="ciu-poster" src="../../sitio/assets/video/estadio-atlas-renders-poster.jpg" alt="" width="1600" height="900" loading="lazy">
+          <video muted loop playsinline preload="none" aria-label="Recorrido en video por los renders del Nuevo Estadio Atlas"><source src="../../sitio/assets/video/estadio-atlas-renders-720.mp4?v=1" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/estadio-atlas-renders-1080.mp4?v=1" type="video/mp4"></video>
+        </div>
+        <figcaption>Del partido al concierto, en un mismo recinto.</figcaption>
+      </figure>
     </div>
     <div class="grid bloque">
       <ol class="ciu-tl">
@@ -325,7 +340,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=82"></script>
+<script src="js/sitio.js?v=83"></script>
 <script src="js/sports-bandera.js?v=1"></script>
 <script src="secciones/protagonistas/protagonistas.js?v=1" defer></script>
 <script src="secciones/proximos-juegos/proximos-juegos.js?v=1" defer></script>

@@ -581,3 +581,19 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - La cintilla de jugadores se funde hacia arriba con el video de la portada, con un degradado a negro sin línea de corte.
   - La bandera pierde el título y la entrada de arriba; queda solo el aire blanco. El aire se monta 2 px sobre la bandera para que no asome una costura gris al hacer scroll.
   - Próximos juegos sin espacio muerto arriba: de unos 280 px a unos 60 px entre el enlace de la Gira y los filtros.
+
+## Lo que cambia para Guadalajara: dos tarjetas iguales, renders y video (3 dic 2026)
+
+- **Las dos tarjetas** de "Lo que cambia para Guadalajara" (Deporte) ahora miden lo mismo: mitad y mitad, con la misma altura. Con el cursor encima, la señalada crece a lo ancho y la otra cede espacio, como las puertas del Inicio. En móvil van apiladas y del mismo tamaño.
+- **Tarjeta de renders:**
+  - Releva cuatro renders con fundido, cada uno con su pie: la plaza, el interior, el concierto y la vista aérea de noche.
+  - Empieza en la plaza (de día) para contrastar con el video, que abre de noche.
+  - Solo cambia mientras se ve; con "reducir movimiento" se queda en la primera.
+- **Tarjeta de video:** el recorrido animado del proyecto (aérea con fuegos artificiales, interior, plaza y concierto), en bucle y sin sonido.
+  - Corre solo mientras se ve.
+  - Encima del póster aparece con opacidad cuando ya reproduce.
+  - Pie: "Del partido al concierto, en un mismo recinto."
+- **Archivos nuevos:**
+  - `fotos/m/nuevo-estadio-atlas-aereo-noche.jpg` y `fotos/m/nuevo-estadio-atlas-concierto.jpg` (1600 px). La plaza y el interior ya estaban en el sitio y eran los mismos renders.
+  - `video/estadio-atlas-renders-1080.mp4` (6.3 MB) y `-720.mp4` (3 MB): H.264 con faststart, sin audio, más su póster.
+- El mismo módulo de fotos en "De La Feria a Aztlán" (Entretenimiento) no cambia.

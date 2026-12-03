@@ -306,6 +306,25 @@
     new IntersectionObserver(es => es.forEach(e => { if (sinMov) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 }).observe(cap);
   });
 
+  // Deporte · Lo que cambia para Guadalajara: una tarjeta releva los renders (con su pie) y la otra
+  // corre el video; ambas solo se mueven mientras se ven
+  document.querySelectorAll('[data-galeria]').forEach(g => {
+    const fotos = [...g.querySelectorAll('.ciu-marco img')], pie = g.querySelector('figcaption');
+    if (fotos.length < 2 || !('IntersectionObserver' in window)) return;
+    let i = 0, t = 0, vis = false;
+    const pon = j => {
+      fotos[i].classList.remove('on'); i = j; fotos[i].classList.add('on');
+      pie.classList.add('cambia'); setTimeout(() => { pie.textContent = fotos[i].dataset.pie; pie.classList.remove('cambia'); }, 380);
+    };
+    const sigue = () => { clearTimeout(t); if (sinMov || !vis) return; t = setTimeout(() => { pon((i + 1) % fotos.length); sigue(); }, 4200); };
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) sigue(); else clearTimeout(t); }), { threshold: .25 }).observe(g);
+  });
+  document.querySelectorAll('.ciu-video video').forEach(v => {
+    v.addEventListener('playing', () => v.classList.add('lista'));
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => es.forEach(e => { if (sinMov) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 }).observe(v);
+  });
+
   // Entradas generales: los elementos suben y aparecen al llegar, en orden dentro de su grupo
   const grupos = [
     '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
