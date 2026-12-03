@@ -42,7 +42,17 @@
   window.addEventListener('scroll', solida, { passive: true });
 
   // Menú móvil
-  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
+  // Sub-opciones de la última palabra (a la izquierda): alineadas a sus mayúsculas; si chocarían con las tarjetas, suben solo lo necesario
+  const acomodaSub = () => {
+    const li = cortina && cortina.querySelector('.c-princ > li:last-child'), sub = li && li.querySelector('.c-sub'), tar = cortina && cortina.querySelector('.c-tarjetas');
+    if (!sub || !tar) return;
+    li.style.removeProperty('--sube');
+    const s = sub.getBoundingClientRect(), t = tar.getBoundingClientRect();
+    const choca = s.width && s.left < t.right + 16 && s.right > t.left;
+    if (choca && s.bottom > t.top - 18) li.style.setProperty('--sube', Math.ceil(s.bottom - t.top + 18) + 'px');
+  };
+  if (cortina) addEventListener('resize', () => { if (cortina.classList.contains('abierta')) acomodaSub(); });
+  const estado = abre => { if (abre) acomodaSub(); cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
   const cerrar = () => { if (cortina && cortina.classList.contains('abierta')) estado(false); };
   if (menu && cortina) {
     menu.addEventListener('click', () => estado(!cortina.classList.contains('abierta')));
@@ -261,7 +271,7 @@
       let sigue = false;
       pistas.forEach(P => {
         const n = P.slides.length;
-        P.val += (P.meta - P.val) * (lenis ? .16 : .075);
+        P.val += (P.meta - P.val) * (lenis ? .2 : .075);
         if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
         P.cambio = false;
         P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
@@ -269,7 +279,9 @@
           const d = k - P.val, a = Math.min(1, Math.abs(d));
           sl.style.setProperty('--d', d.toFixed(4));
           sl.style.setProperty('--a', a.toFixed(4));
-          marcaActiva(sl, a < .32 && P.dentro);
+          // la primera pantalla entra con la llegada vertical y no se apaga al pasar a la segunda;
+          // la segunda viaja con el panel (su activa solo dispara el conteo de cifras)
+          marcaActiva(sl, k === 0 ? P.llega : (a < .32 && P.dentro));
         });
         marcaVideo(P, P.video && P.video.closest('.rs-directo') ? P.visible : P.dentro);
         const on = Math.round(P.val);
@@ -286,6 +298,8 @@
         const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
         if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
         P.visible = r.top < innerHeight && r.bottom > 0;
+        // la entrada de los textos arranca cuando la marca va a medio camino, no cuando ya llegó
+        P.llega = r.top < innerHeight * .5 && r.bottom > innerHeight * .5;
         if (r.top < innerHeight * 2.5 && r.bottom > -innerHeight) ponPoster(P);
         if (!P.visible) P.slides.forEach(sl => delete sl.dataset.contado);
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
@@ -318,7 +332,7 @@
     // se acomoda solo en la pantalla más cercana (la marca o el papel de PRODI), o en
     // la marca anterior o siguiente si quedó en el fundido entre dos marcas
     if (lenis) {
-      let quieto = null, encuadrando = false, dir = 1;
+      let quieto = null, dir = 1, ultimaRueda = 0;
       // paradas: la marca y el papel de PRODI de cada pista; al soltar, siempre se va a
       // la siguiente parada en la dirección del scroll (si apenas te moviste, regresa)
       const paradas = () => {
@@ -326,9 +340,9 @@
         pistas.forEach(P => { const T = P.el.getBoundingClientRect().top + y, R = P.el.offsetHeight - vh; out.push(T + .17 * R, T + .84 * R); });
         return out;
       };
-      const destino = () => {
+      const destino = y => {
         if (!ancho.matches) return null;
-        const y = window.scrollY, vh = innerHeight, ps = paradas();
+        const vh = innerHeight, ps = paradas();
         if (!ps.length) return null;
         // entrando desde la introducción: si ya se asoma la primera marca, se completa
         if (y < ps[0]) return (dir > 0 && y > ps[0] - vh * 1.1) ? ps[0] : null;
@@ -339,18 +353,31 @@
         if (f < .02 || f > .98) return null;
         return (dir > 0 ? f > .08 : f > .92) ? b : a;
       };
+      // con rueda o trackpad: al soltar se cambia el destino de la misma inercia hacia la
+      // parada (sin frenar y volver a arrancar); se decide con el punto donde iba a quedar
+      const encuadra = () => {
+        if (performance.now() < pausaEncuadre) return;
+        const y = lenis.targetScroll, d = destino(y);
+        if (d === null || Math.abs(d - y) < 4) return;
+        lenis.scrollTo(d, { lerp: .075 });
+      };
+      addEventListener('wheel', e => {
+        if (Math.abs(e.deltaY) > .5) dir = e.deltaY > 0 ? 1 : -1;
+        ultimaRueda = performance.now();
+        clearTimeout(quieto); quieto = setTimeout(encuadra, 110);
+      }, { passive: true });
+      // con teclado o barra: el encuadre espera a que el scroll se detenga
       lenis.on('scroll', e => {
-        if (encuadrando) return;
+        if (performance.now() - ultimaRueda < 700) return;
         if (e && e.direction) dir = e.direction;
         clearTimeout(quieto);
         quieto = setTimeout(() => {
-          if (performance.now() < pausaEncuadre) return;
-          const d = destino();
+          if (performance.now() < pausaEncuadre || performance.now() - ultimaRueda < 700) return;
+          const d = destino(window.scrollY);
           if (d === null || Math.abs(d - window.scrollY) < 4) return;
-          encuadrando = true;
-          lenis.scrollTo(d, { duration: 1, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { encuadrando = false; } });
-          setTimeout(() => { encuadrando = false; }, 1400);
-        }, 140);
+          pausaEncuadre = performance.now() + 1200;
+          lenis.scrollTo(d, { duration: 1, easing: x => 1 - Math.pow(1 - x, 3) });
+        }, 160);
       });
     }
     const pinta0 = pinta;

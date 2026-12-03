@@ -228,4 +228,19 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Enlaces "Conoce…" con área táctil mayor (padding de 10 px sin mover el diseño).
   - Teclado: al llegar con Tab a un enlace del carrusel, la página salta a la parada donde ese texto está a la vista (sin chocar con el scroll asistido).
   - Limpieza de código muerto: restos de "se vive" (rec-vive, rec-pase, variables @property), pestañas papel⇄cifras.
-- **Pendiente de decisión:** sección `#marcas` ("Lo que se juega y lo que se vive") duplicada con el recorrido; enlace "Aviso de privacidad" con `href="#"`; favicon y metadatos para compartir (cuando haya dominio y marca cuadrada); contraste de etiquetas de Gira y Aztlán en texto de 11 px (3.8:1 y 3.7:1, bajo 4.5:1).
+- **Pendiente de decisión:** enlace "Aviso de privacidad" con `href="#"`; favicon y metadatos para compartir (cuando haya dominio y marca cuadrada); contraste de etiquetas de Gira y Aztlán en texto de 11 px (3.8:1 y 3.7:1, bajo 4.5:1).
+
+## Ajustes tras la auditoría (3 dic 2026)
+
+- **Sección de puertas quitada** ("Lo que se juega y lo que se vive", `#marcas`): repetía el recorrido. Ecosistema recupera su espacio superior.
+- **Video de Así Como Suena:** se recortaron los primeros 1.6 s, donde se veían el botón de play y la barra del reproductor. El original ya no estaba, así que se recodificó desde la versión HD (1080 CRF 18, 720 CRF 23); póster nuevo; `?v=hd2`.
+- **Menú:**
+  - Las sub opciones arrancan a la altura de las mayúsculas de la palabra principal (`--fm` y `--fsub` en cada renglón).
+  - En Entretenimiento, la lista va a la izquierda; si chocaría con las tarjetas, sube solo lo necesario (`acomodaSub` en `sitio.js`).
+- **Detalles de color en rojo intenso** (no el rosa): enlaces secundarios del menú, enlaces dentro de texto, flecha y hover de "Conoce…", avisos del formulario.
+  - Las cifras y el "puente" de Deporte y Entretenimiento se quedan en el tono claro porque van sobre fondo rojo oscuro.
+- **Carrusel más fluido** (escritorio):
+  - La segunda pantalla (el papel de PRODI) viaja con el panel, con sus elementos en capas, y llega quieta; ya no entra vacía para luego subir sus textos.
+  - La primera pantalla ya no se apaga al pasar a la segunda.
+  - La entrada de cada marca arranca a medio camino de su llegada vertical, no después.
+  - El encuadre asistido redirige la misma inercia de la rueda o el trackpad hacia la parada (Lenis `scrollTo` con `lerp`), sin frenar y volver a arrancar. Con teclado o barra sigue esperando a que el scroll se detenga.
