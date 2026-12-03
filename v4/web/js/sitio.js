@@ -99,6 +99,44 @@
     tick();
   }
 
+  // Recorrido por el ecosistema: la escena fija cambia de foto y de color poco a
+  // poco según el panel que se lee (sin cortes: el color se mezcla en el último
+  // tramo de cada panel hacia el del siguiente, como nynjfwc26.com).
+  const rec = document.querySelector('[data-recorrido]');
+  if (rec) {
+    const paneles = [...rec.querySelectorAll('.rec-panel')];
+    const medios = [...rec.querySelectorAll('.rec-medio')];
+    const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    const cols = paneles.map(p => rgb(p.dataset.color || '#f2002a'));
+    const med = paneles.map(p => +p.dataset.medio || 0);
+    const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const video = rec.querySelector('.rec-medio video');
+    let pend = false, enVista = false;
+    const pinta = () => {
+      pend = false;
+      const r = rec.getBoundingClientRect();
+      enVista = r.top < innerHeight && r.bottom > 0;
+      if (video) { if (enVista && !sinMov && video.paused) video.play().catch(() => {}); else if (!enVista && !video.paused) video.pause(); }
+      if (!enVista) return;
+      const c = innerHeight * .5;
+      let i = paneles.findIndex(p => { const b = p.getBoundingClientRect(); return b.top <= c && b.bottom > c; });
+      if (i < 0) i = paneles[0].getBoundingClientRect().top > c ? 0 : paneles.length - 1;
+      const b = paneles[i].getBoundingClientRect();
+      const f = (c - b.top) / b.height;
+      const j = Math.min(i + 1, paneles.length - 1);
+      const t = j === i ? 0 : suave(.6, 1, f);
+      const col = cols[i].map((v, k) => Math.round(v + (cols[j][k] - v) * t));
+      rec.style.setProperty('--tinte', `rgb(${col.join(',')})`);
+      const op = new Array(medios.length).fill(0);
+      op[med[i]] += 1 - t; op[med[j]] += t;
+      medios.forEach((m, k) => { m.style.opacity = Math.min(1, op[k]).toFixed(3); });
+    };
+    const pide = () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } };
+    addEventListener('scroll', pide, { passive: true });
+    addEventListener('resize', pide);
+    pinta();
+  }
+
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.
   // Con "reducir movimiento" activado no arranca solo y se queda el póster.
   const video = document.querySelector('video[data-hero]');

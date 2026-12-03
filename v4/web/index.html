@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="css/sitio.css?v=35">
+<link rel="stylesheet" href="css/sitio.css?v=36">
 <script>(function(d){d.classList.add('js');var q=location.search;if(!/[?&]carga=0/.test(q)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('cargando');}})(document.documentElement)</script>
 </head>
 <body>
@@ -103,23 +103,162 @@
     </section>
   </div>
 
-  <!-- 02 · Tesis (E) · negro -->
-  <section class="sec" id="vision">
-    <div class="grid tt">
-      <h2 class="t-2 titulo">Lo que nos identifica <span class="g">también se construye.</span></h2>
-      <div class="texto"><p class="t-intro">Un club, un parque, un torneo: son parte de la identidad de una comunidad y, como cualquier infraestructura, necesitan visión, inversión y operación de largo plazo para permanecer.</p></div>
+  <!-- 02 · Recorrido por el ecosistema · escena fija con foto o video por marca,
+       capa de color que cambia poco a poco con el scroll (como nynjfwc26.com) -->
+  <section class="recorrido" id="vision">
+    <div class="sec rec-abre">
+      <div class="grid tt">
+        <h2 class="t-2 titulo">Lo que nos identifica <span class="g">también se construye.</span></h2>
+        <div class="texto"><p class="t-intro">Un club, un parque, un torneo: son parte de la identidad de una comunidad y, como cualquier infraestructura, necesitan visión, inversión y operación de largo plazo para permanecer.</p></div>
+      </div>
     </div>
-    <div class="grid bloque">
-      <ol class="lista">
-        <li class="tono-pericos"><span class="i">01</span><p class="t-frase">Es devolverle a Puebla el equipo que estaba por quedarse sin temporada.</p><p class="de"><b>Pericos de Puebla</b><span>Campeón de la Liga Mexicana de Béisbol 2023</span></p></li>
-        <li class="tono-gira"><span class="i">02</span><p class="t-frase">Es crear el circuito de golf que México no tenía.</p><p class="de"><b>Gira de Golf Profesional Mexicana</b><span>88 torneos</span></p></li>
-        <li class="tono-aztlan"><span class="i">03</span><p class="t-frase">Es volver a encender la rueda de Chapultepec.</p><p class="de"><b>Aztlán</b><span>33 atracciones</span></p></li>
-        <li class="tono-rojo"><span class="i">04</span><p class="t-frase">Es darle al Atlas, a sus 110 años, la casa que merece.</p><p class="de"><b>Nuevo Estadio Atlas</b><span>Primer partido en 2030</span></p></li>
-        <li class="tono-filiaz"><span class="i">05</span><p class="t-frase">Es convertir un parque de diversiones en una feria del libro.</p><p class="de"><b>FILIAZ</b><span>+70 mil visitantes en su primera edición</span></p></li>
-        <li class="tono-acs"><span class="i">06</span><p class="t-frase">Es contar el país en voz alta.</p><p class="de"><b>Así Como Suena</b><span>+50 voces</span></p></li>
-      </ol>
-      <p class="t-cuerpo" style="margin-top:32px">En Grupo PRODI llevamos al deporte y al entretenimiento la misma forma de trabajar con la que participamos en la construcción del país.</p>
+    <div class="rec" data-recorrido>
+      <div class="rec-escena" aria-hidden="true">
+        <div class="rec-medio" data-i="0"><video muted loop playsinline preload="none" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg"><source src="../../sitio/assets/video/prodi-sports-hero-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/prodi-sports-hero-1080.mp4?v=hd" type="video/mp4"></video></div>
+        <div class="rec-medio" data-i="1"><img src="../../sitio/assets/fotos/m/atlas-fc-cancha-humo-luces.jpg" alt="" width="1600" height="893" loading="lazy"></div>
+        <div class="rec-medio" data-i="2"><img src="../../sitio/assets/fotos/m/render-interior-nuevo-estadio-atlas.jpg" alt="" width="1600" height="893" loading="lazy"></div>
+        <div class="rec-medio" data-i="3"><img src="../../sitio/assets/fotos/m/pericos-de-puebla-bateador.jpg" alt="" width="1600" height="893" loading="lazy"></div>
+        <div class="rec-medio" data-i="4"><img src="../../sitio/assets/historia/m/historia-2017-gira-de-golf.jpg" alt="" width="1600" height="893" loading="lazy"></div>
+        <div class="rec-medio" data-i="5"><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="" width="1600" height="893" loading="lazy"></div>
+        <div class="rec-medio" data-i="6"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="" width="1600" height="893" loading="lazy"></div>
+        <div class="rec-medio rec-sin-foto" data-i="7"></div>
+        <div class="rec-tinte"></div>
+        <div class="rec-velo"></div>
+      </div>
+      <article class="rec-panel rec-intro tono-rojo" data-color="#f2002a" data-medio="0">
+        <div class="grid">
+          <div class="rec-intro-in">
+            <p class="lbl t-etiqueta">01 · Deporte</p>
+            <h3 class="rec-grande">Lo que <span class="g">se juega.</span></h3>
+            <p class="t-intro">Clubes y torneos que forman parte de la identidad de sus comunidades, y la infraestructura que necesitan para crecer.</p>
+            <ol class="rec-indice"><li><span>01</span>Atlas FC</li><li><span>02</span>Nuevo Estadio Atlas</li><li><span>03</span>Pericos de Puebla</li><li><span>04</span>Gira de Golf Profesional Mexicana</li></ol>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-rojo" data-color="#f2002a" data-medio="1">
+        <div class="grid">
+          <header class="rec-fija">
+            <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy">
+            <p class="t-etiqueta">Atlas FC · Guadalajara, Jalisco</p>
+            <h3 class="rec-tit">110 años de historia rojinegra.</h3>
+            <p class="t-intro">Uno de los clubes más históricos de México, con una afición que ha sostenido su identidad durante más de un siglo.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">En julio de 2026 el Atlas se suma a Grupo PRODI con un plan de transformación integral: infraestructura, operación, tecnología y formación de talento. El club se queda en Guadalajara.</p></div>
+            <blockquote class="rec-vision"><p>Fortalecerlo sin cambiar su esencia y devolverle su papel de formador de talento.</p></blockquote>
+            <ul class="rec-cifras"><li><b>1916</b><span>Fundación</span></li><li><b>2026</b><span>Se suma a Grupo PRODI</span></li><li><b>3</b><span>Títulos de liga</span></li><li><b>2030</b><span>Estrena casa</span></li></ul>
+            <a class="rec-mas" href="deporte.html#atlas">Conoce el Atlas <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-rojo" data-color="#8f0019" data-medio="2">
+        <div class="grid">
+          <header class="rec-fija">
+            <svg class="rec-logo rec-ico" viewBox="0 0 120 76" aria-hidden="true"><rect x="3" y="3" width="114" height="70" rx="35" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="31" y="21" width="58" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M60 21v34" stroke="currentColor" stroke-width="2.5"/><circle cx="60" cy="38" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+            <p class="t-etiqueta">Nuevo Estadio Atlas · Ciudad UdeG, Zapopan</p>
+            <h3 class="rec-tit">Una casa a la altura de su historia.</h3>
+            <p class="t-intro">Casa del Atlas y de los Leones Negros, en el corazón de Ciudad UdeG.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">El proyecto donde mejor se ve lo que hacemos: lo imaginamos, promovemos, financiamos, desarrollamos y vamos a operar junto con la Universidad de Guadalajara, con inversión 100 % privada.</p></div>
+            
+            <ul class="rec-cifras"><li><b>40,000</b><span>Lugares</span></li><li><b>16 ha</b><span>En Ciudad UdeG</span></li><li><b>+61,000 m²</b><span>De espacio público</span></li><li><b>2030</b><span>Primer partido</span></li></ul>
+            <a class="rec-mas" href="deporte.html#estadio">Conoce el estadio <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-pericos" data-color="#00a54f" data-medio="3">
+        <div class="grid">
+          <header class="rec-fija">
+            <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy">
+            <p class="t-etiqueta">Pericos de Puebla · Puebla</p>
+            <h3 class="rec-tit">Del rescate al campeonato.</h3>
+            <p class="t-intro">84 años de béisbol en Puebla y una de las aficiones más apasionadas del país.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">En 2018, cuando el equipo estaba por quedarse sin temporada, lo incorporamos al grupo. Renovamos el Estadio Hermanos Serdán, abrimos una academia y en 2023 fue campeón.</p></div>
+            
+            <ul class="rec-cifras"><li><b>1942</b><span>Fundación</span></li><li><b>2018</b><span>Se suma a Grupo PRODI</span></li><li><b>2023</b><span>Campeón de la Liga Mexicana</span></li><li><b>6</b><span>Temporadas seguidas en postemporada</span></li></ul>
+            <a class="rec-mas" href="deporte.html#pericos">Conoce a Pericos <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-gira" data-color="#2563eb" data-medio="4">
+        <div class="grid">
+          <header class="rec-fija">
+            <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy">
+            <p class="t-etiqueta">Gira de Golf Profesional Mexicana</p>
+            <h3 class="rec-tit">Un circuito que México no tenía.</h3>
+            <p class="t-intro">El principal circuito profesional de golf del país.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">La fundamos en 2017 para cerrar una brecha: el talento existía, el camino profesional no. Hoy da puntos para el Ranking Mundial Oficial de Golf.</p></div>
+            
+            <ul class="rec-cifras"><li><b>2017</b><span>La fundamos</span></li><li><b>88</b><span>Torneos organizados</span></li><li><b>31</b><span>Nacionalidades</span></li><li><b>2023</b><span>Puntos para el Ranking Mundial</span></li></ul>
+            <a class="rec-mas" href="deporte.html#gira">Conoce la Gira <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-intro tono-aztlan" data-color="#9333ea" data-medio="5">
+        <div class="grid">
+          <div class="rec-intro-in">
+            <p class="lbl t-etiqueta">02 · Entretenimiento</p>
+            <h3 class="rec-grande">Lo que <span class="g">se vive.</span></h3>
+            <p class="t-intro">Espacios, programación y contenidos que convierten el tiempo libre en experiencias compartidas.</p>
+            <ol class="rec-indice"><li><span>01</span>Aztlán Parque Urbano</li><li><span>02</span>FILIAZ</li><li><span>03</span>Así Como Suena</li></ol>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-aztlan" data-color="#9333ea" data-medio="5">
+        <div class="grid">
+          <header class="rec-fija">
+            <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy">
+            <p class="t-etiqueta">Aztlán Parque Urbano · Chapultepec, CDMX</p>
+            <h3 class="rec-tit">Volvimos a Chapultepec.</h3>
+            <p class="t-intro">El antiguo parque de diversiones de Chapultepec, convertido en un parque urbano de nueva generación.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">En 1993 remodelamos La Feria en 100 días y la operamos hasta el 2000. En 2020 ganamos el concurso para transformarla: diseñamos, construimos y hoy operamos Aztlán.</p></div>
+            
+            <ul class="rec-cifras"><li><b>1993</b><span>Primera concesión</span></li><li><b>2024</b><span>Reabre como Aztlán</span></li><li><b>33</b><span>Atracciones</span></li><li><b>100 %</b><span>Energía renovable</span></li></ul>
+            <a class="rec-mas" href="entretenimiento.html#aztlan">Conoce Aztlán <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-filiaz" data-color="#ec4899" data-medio="6" data-prod="Foto por elegir: niñas y niños leyendo en el pasto, con el parque detrás. Actual: juegos de Aztlán.">
+        <div class="grid">
+          <header class="rec-fija">
+            <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy">
+            <p class="t-etiqueta">FILIAZ · Feria del Libro Infantil y Juvenil</p>
+            <h3 class="rec-tit">Un parque que también se lee.</h3>
+            <p class="t-intro">Libros, autores, ilustradores y talleres para niñas, niños y jóvenes, dentro de Aztlán.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">Nace en 2025 para darle al parque una programación cultural propia, con visitas escolares gratuitas entre semana.</p></div>
+            
+            <ul class="rec-cifras"><li><b>2025</b><span>Primera edición</span></li><li><b>+70 mil</b><span>Visitantes en su primera edición</span></li><li><b>+700</b><span>Sellos editoriales</span></li></ul>
+            <a class="rec-mas" href="entretenimiento.html#filiaz">Conoce FILIAZ <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
+      <article class="rec-panel rec-marca tono-acs" data-color="#f26a67" data-medio="7" data-prod="Foto o video por elegir: cabina de grabación, dos micrófonos y una conversación en curso. Actual: solo color.">
+        <div class="grid">
+          <header class="rec-fija">
+            <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy">
+            <p class="t-etiqueta">Así Como Suena · Podcasts y producción sonora</p>
+            <h3 class="rec-tit">Historias que se escuchan.</h3>
+            <p class="t-intro">Una plataforma mexicana de podcasts que cuenta el país con periodismo, cultura y narrativas originales.</p>
+          </header>
+          <div class="rec-info">
+            <div class="rec-papel"><p class="lbl t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">Parte del ecosistema PRODI desde su fundación: aporta lo que completa a los recintos, las historias, con series propias y podcasts de marca.</p></div>
+            
+            <ul class="rec-cifras"><li><b>2016</b><span>Fundación</span></li><li><b>+50</b><span>Voces</span></li><li><b>3</b><span>Géneros: crónica, cultura y deporte</span></li></ul>
+            <a class="rec-mas" href="entretenimiento.html#acs">Conoce Así Como Suena <i aria-hidden="true">→</i></a>
+          </div>
+        </div>
+      </article>
     </div>
+    <div class="grid rec-cierra"><p class="t-frase">En Grupo PRODI llevamos al deporte y al entretenimiento la misma forma de trabajar con la que participamos en la construcción del país.</p></div>
   </section>
 
   <!-- 03 · Nuestro papel (B + E) · claro -->
@@ -321,7 +460,7 @@
   </div>
 </footer>
 
-<script src="js/sitio.js?v=12"></script>
+<script src="js/sitio.js?v=13"></script>
 <script type="module" src="js/carga.js?v=12"></script>
 </body>
 </html>

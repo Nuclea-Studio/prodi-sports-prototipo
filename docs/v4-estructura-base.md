@@ -72,6 +72,15 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Cada logo lleva a su sección (Atlas, Pericos y Gira en Deporte; Aztlán, FILIAZ y Así Como Suena en Entretenimiento). Al pasar el cursor la fila se detiene, los demás logos se atenúan y el señalado crece un poco.
     - Sin etiqueta "nuestras marcas".
   - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.
+- **Inicio · Recorrido por el ecosistema (2 dic, propuesta del usuario):** reemplaza a la tesis "Es…" y conserva su titular, "Lo que nos identifica también se construye.". Entra de lleno al ecosistema, como grupoprodi.com, en dos tiempos:
+  1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Nuevo Estadio Atlas, Pericos de Puebla y Gira de Golf.
+  2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
+  - **Escena fija detrás:** foto o video por marca con una capa leve de color de la marca (multiply + soft-light). Al bajar, el color y la foto se mezclan poco a poco hacia la siguiente marca en el último 40 % de cada panel, sin cortes, como nynjfwc26.com.
+  - **Cada marca se siente como una pantalla,** con más espacio para el texto: el titular, el logo y la entrada se quedan fijos a la izquierda (sticky) mientras pasa a la derecha una tarjeta de vidrio oscuro. La tarjeta lleva el papel de PRODI en corto, la visión (solo Atlas), cuatro cifras fuertes y un enlace a su sección.
+  - **Copy conciso:** sale de las subpáginas, que siguen siendo el lugar del detalle; aquí solo va el resumen.
+  - **Fotos provisionales:** FILIAZ usa juegos de Aztlán y Así Como Suena va solo con color (foto o video por elegir). El video de Deporte es el mismo de la portada, así que no se descarga dos veces.
+  - **Móvil:** sin sticky. Titular y tarjeta van uno debajo del otro sobre la escena fija.
+  - Al final, la frase de cierre: "En Grupo PRODI llevamos al deporte y al entretenimiento la misma forma de trabajar…".
 - **Pantalla de carga, alternativa A (2 dic):** `v4/web/js/carga.js`.
   - Nube de puntos con Three.js 0.160, con las figuras y el shader del respaldo v3.
   - Secuencia sobre fondo negro, con transición de color entre figuras:
@@ -118,7 +127,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 
 | Página | Secciones |
 |---|---|
-| Inicio | Apertura con foco rojo (video PRODI Sports) · Tesis "Es…" en negro · Nuestro papel en claro · Puertas y Ecosistema en negro 2 · **Nuevo Estadio Atlas** en rojo con impacto 40,000 · Dónde estamos (mapa provisional) · Impacto en claro · Alianzas en negro · Contacto tiñéndose a rojo 950 · Cierre y pie en claro |
+| Inicio | Apertura con foco rojo (video PRODI Sports) · Recorrido por el ecosistema con escena fija y color progresivo · Nuestro papel en claro · Puertas y Ecosistema en negro 2 · **Nuevo Estadio Atlas** en rojo con impacto 40,000 · Dónde estamos (mapa provisional) · Impacto en claro · Alianzas en negro · Contacto tiñéndose a rojo 950 · Cierre y pie en claro |
 | Deporte | Apertura (foto Atlas, celebración) · **Atlas, el club y la casa**, en rojo, con impacto 2030 · Pericos en verde · Gira en azul · Cómo trabajamos en claro · Alianzas en negro · Pie |
 | Entretenimiento | Apertura (Aztlán de noche) · **Aztlán** en morado con impacto 33 atracciones · FILIAZ en rosa · Así Como Suena en coral · El modelo en claro · Alianzas en negro 2 · Pie |
 

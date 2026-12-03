@@ -631,3 +631,65 @@ html.cargando, .cargando body { overflow: hidden; }
 .portada-hero .fondo { transition: transform 1.9s cubic-bezier(.16, 1, .3, 1), filter 1.2s ease; }
 .cargando:not(.explota) .portada-hero .fondo { transform: scale(1.22); filter: brightness(.45) blur(8px); }
 .carga.saliendo .carga-brillo { opacity: 0; }
+
+/* ---------- Recorrido por el ecosistema (Inicio) ----------
+   Escena fija detrás (foto o video por marca) con una capa leve de color que
+   cambia poco a poco con el scroll, como nynjfwc26.com. Cada marca se siente
+   como una pantalla: el titular se queda fijo y la información pasa a su lado. */
+.recorrido { position: relative; background: var(--negro); }
+.rec-abre { padding-bottom: clamp(48px, 6vw, 96px); }
+.rec { --tinte: #f2002a; position: relative; }
+.rec-escena { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; z-index: 0; background: var(--negro); }
+.rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.rec-medio:first-child { opacity: 1; }
+.rec-medio img, .rec-medio video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); filter: saturate(.75) brightness(.62); }
+.rec-sin-foto { background: radial-gradient(80% 70% at 70% 40%, color-mix(in oklab, var(--acs) 30%, transparent), transparent 70%), var(--negro); }
+.rec-tinte { position: absolute; inset: 0; background: var(--tinte); opacity: .3; mix-blend-mode: multiply; }
+.rec-tinte::after { content: ''; position: absolute; inset: 0; background: var(--tinte); opacity: .5; mix-blend-mode: soft-light; }
+.rec-velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .5) 46%, rgba(10, 10, 10, .28) 100%), linear-gradient(0deg, rgba(10, 10, 10, .6), transparent 40%); }
+/* bordes de la escena: entra y sale desde el negro sin corte */
+.rec::before, .rec::after { content: ''; position: absolute; left: 0; right: 0; height: 40svh; z-index: 1; pointer-events: none; }
+.rec::before { top: 0; background: linear-gradient(180deg, var(--negro), rgba(10, 10, 10, 0)); }
+.rec::after { bottom: 0; background: linear-gradient(0deg, var(--negro), rgba(10, 10, 10, 0)); }
+.rec-panel { position: relative; z-index: 2; }
+.rec-panel .t-intro, .rec-panel .t-cuerpo, .rec-panel h3 { text-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 4px 18px rgba(0, 0, 0, .3); }
+/* Introducciones de plataforma */
+.rec-intro > .grid { min-height: 150svh; align-items: start; }
+.rec-intro-in { grid-column: 1 / span 9; position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 96px 0 64px; }
+.rec-grande { margin: 0; font-family: 'Inter Tight', var(--f-titulo); font-weight: 800; font-size: clamp(64px, min(11vw, 17svh), 200px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); }
+.rec-intro .t-intro { color: var(--blanco); font-size: clamp(18px, 1.5vw, 24px); max-width: 30em; }
+.rec-indice { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 34px; font-size: clamp(15px, 1.15vw, 18px); color: var(--gris-claro); }
+.rec-indice span { margin-right: 8px; font: 500 11px/1 var(--f-etiqueta); letter-spacing: .1em; color: var(--t300); }
+/* Marcas: titular fijo a la izquierda, información a la derecha */
+.rec-marca > .grid { min-height: 190svh; align-items: start; padding-bottom: 16svh; }
+.rec-fija { grid-column: 1 / span 6; position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 96px 0 56px; }
+.rec-logo { height: clamp(56px, 5.4vw, 84px); width: auto; max-width: 220px; object-fit: contain; object-position: left; margin-bottom: 6px; }
+.rec-ico { width: clamp(84px, 7vw, 116px); color: var(--blanco); }
+.rec-fija .t-etiqueta { color: var(--t300); }
+.rec-tit { margin: 0; font-family: 'Inter Tight', var(--f-titulo); font-weight: 800; font-size: clamp(44px, min(5.8vw, 10svh), 104px); line-height: .96; letter-spacing: -.045em; color: var(--blanco); }
+.rec-fija .t-intro { color: rgba(244, 245, 245, .86); max-width: 30em; }
+.rec-info { grid-column: 8 / -1; display: grid; gap: 28px; margin-top: 62svh; padding: clamp(24px, 2.4vw, 36px); border-radius: 18px; background: rgba(10, 10, 10, .5); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.rec-papel { display: grid; gap: 12px; }
+.rec-papel .lbl { color: var(--blanco); }
+.rec-papel .t-cuerpo { color: rgba(244, 245, 245, .82); }
+.rec-vision { margin: 0; padding-left: 18px; border-left: 2px solid var(--t500); }
+.rec-vision p { margin: 0; font-size: clamp(19px, 1.5vw, 24px); line-height: 1.35; letter-spacing: -.015em; font-style: italic; color: var(--blanco); }
+.rec-cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.rec-cifras li { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.rec-cifras b { font-family: 'Inter Tight', var(--f-titulo); font-weight: 700; font-size: clamp(28px, 2.6vw, 42px); line-height: 1; letter-spacing: -.035em; color: var(--blanco); }
+.rec-cifras span { font-size: 14px; line-height: 1.35; color: var(--gris-claro); }
+.rec-mas { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--t500); font-weight: 500; color: var(--blanco); text-decoration: none; transition: gap .4s cubic-bezier(.16, 1, .3, 1), color .3s ease; }
+.rec-mas i { font-style: normal; color: var(--t300); }
+.rec-mas:hover { gap: 16px; color: var(--t300); }
+.rec-cierra { padding-top: clamp(40px, 5vw, 80px); padding-bottom: var(--sec); }
+.rec-cierra .t-frase { grid-column: 1 / span 8; color: var(--gris-claro); }
+@media (max-width: 860px) {
+  .rec-intro > .grid { min-height: 0; }
+  .rec-intro-in { grid-column: 1 / -1; position: relative; min-height: 100svh; }
+  .rec-marca > .grid { min-height: 0; padding-bottom: 18svh; }
+  .rec-fija { grid-column: 1 / -1; position: relative; min-height: 0; padding: 22svh 0 28px; }
+  .rec-info { grid-column: 1 / -1; margin-top: 0; }
+  .rec-velo { background: linear-gradient(180deg, rgba(10, 10, 10, .45), rgba(10, 10, 10, .7)); }
+  .rec-cierra .t-frase { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .rec-medio { transition: none; } }
