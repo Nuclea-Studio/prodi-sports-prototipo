@@ -389,7 +389,7 @@
 
   // Lo que se anima en bucle se pausa cuando no se ve (cintilla, brillo del titular, degradados)
   if ('IntersectionObserver' in window) {
-    const enBucle = [...document.querySelectorAll('[data-banda], [data-portada], .sec:has(.g)')];
+    const enBucle = [...document.querySelectorAll('[data-banda], [data-portada], [data-patro], .sec:has(.g)')];
     const iob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pausado', !e.isIntersecting)), { rootMargin: '10% 0px' });
     enBucle.forEach(el => iob.observe(el));
   }

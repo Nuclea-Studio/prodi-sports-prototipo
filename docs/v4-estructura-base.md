@@ -597,3 +597,18 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - `fotos/m/nuevo-estadio-atlas-aereo-noche.jpg` y `fotos/m/nuevo-estadio-atlas-concierto.jpg` (1600 px). La plaza y el interior ya estaban en el sitio y eran los mismos renders.
   - `video/estadio-atlas-renders-1080.mp4` (6.3 MB) y `-720.mp4` (3 MB): H.264 con faststart, sin audio, más su póster.
 - El mismo módulo de fotos en "De La Feria a Aztlán" (Entretenimiento) no cambia.
+
+## Cintilla de patrocinadores y aliados en el Inicio (3 dic 2026)
+
+- **Dónde:** al final del Inicio, entre el cierre y el pie, sobre negro y con una línea fina arriba.
+- **Cómo se ve:** a la izquierda, la etiqueta "Patrocinadores y aliados"; a la derecha, los nombres en gris tenue que corren despacio, con fundido en los bordes.
+  - Con el cursor se detienen y el nombre señalado pasa a blanco.
+  - Se pausa fuera de pantalla. Con "reducir movimiento" queda fija, en renglones.
+  - En móvil, la etiqueta va arriba y los nombres abajo.
+- **Nombres** (investigación del 3 dic 2026, fuentes públicas):
+  - Mota-Engil México: socio del grupo.
+  - Caliente y Charly: patrocinador de la camiseta y fabricante del Atlas, según Football Kit Archive y Players of Life.
+  - Seguros Atlas, Electrolit, Berel, Totalplay y Red Cola: de la lista de patrocinadores del Atlas que publicó Excélsior.
+  - Christus Muguerza: aparece en el uniforme de Pericos, en el video del sitio.
+  - Se dejaron fuera Urrea, Perdura y Omnibus de México (misma lista de Excélsior) para que la cintilla quede limpia. No se encontraron patrocinadores actuales de la Gira ni de Aztlán.
+- **Por ahora son nombres en la tipografía del sitio, no logotipos.** Si se consiguen los logotipos oficiales, se pueden poner en blanco con la misma pauta.
