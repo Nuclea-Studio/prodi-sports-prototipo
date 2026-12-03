@@ -16,14 +16,14 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Apertura:** una cortina baja desde arriba (clip-path, curva expo). Los títulos suben tras su máscara uno tras otro, como el titular de la portada. Después entran las tarjetas, los enlaces y el pie.
     - **Fondo vivo y discreto:**
       - grano de película en movimiento;
-      - dos luces difusas que orbitan despacio y siguen un poco al puntero. En reposo son tenues y se encienden al señalar un título, sección o logo;
+      - dos luces difusas que orbitan despacio y siguen un poco al puntero. En reposo son tenues y se encienden al señalar un título, sección o logo; el rojo (Inicio, Deporte, Atlas) sube más, porque sobre negro se leía apagado;
       - La luz toma el color de la marca que se señala: rojo para Atlas e Inicio, verde para Pericos, azul para Gira, morado para Aztlán y Entretenimiento, rosa para FILIAZ y coral para Así Como Suena.
     - **Títulos:** Inicio, Deporte y Entretenimiento en Inter Tight 800, muy grandes (hasta 190 px), con índice 01–03.
       - La página actual y la opción señalada llevan el degradado de su color con grano: Inicio en blanco, Deporte en rojo y Entretenimiento en morado. Las demás se apagan y la opción se recorre un poco a la derecha.
-      - Sus secciones aparecen a un lado, en mayúsculas, subiendo una por una. Las de Entretenimiento salen arriba a la derecha, en el renglón libre.
+      - Sus secciones aparecen a un lado, en mayúsculas, subiendo una por una. Las de Entretenimiento salen a su izquierda, alineadas a la derecha junto al índice. En pantallas bajas (menos de 820 px de alto), donde chocarían con las tarjetas, vuelven arriba a la derecha.
     - **Debajo de los títulos:** Alianzas, Contacto y Grupo PRODI, en blanco.
     - **Pie del menú:** solo los seis logos, grandes y pegados a la izquierda (en móvil, dos filas de tres), cada uno con un alto según su forma para que pesen parejo. Al pasar el cursor, la luz toma su color. Sin la firma de Grupo PRODI.
-    - **Tarjetas a la izquierda:** compactas (máx. 372 px de ancho) para no quitarle jerarquía a los títulos.
+    - **Tarjetas a la izquierda:** compactas (máx. 420 px de ancho; la roja con un alto de hasta 226 px) para no quitarle jerarquía a los títulos.
       - Roja del Nuevo Estadio Atlas, en rojo limpio (sin grano). Todo va en blanco salvo "Atlas", en negro. Tiene un destello al pasar.
       - Dos negras con foto pequeña (Pericos y Aztlán). Al pasar, el claro sube desde abajo como cortina: texto en negro, la foto recupera su color y se acerca, y la flecha queda en círculo negro.
     - **Móvil:** títulos arriba, ajustados al ancho; tarjetas abajo, sin secciones flotantes.
