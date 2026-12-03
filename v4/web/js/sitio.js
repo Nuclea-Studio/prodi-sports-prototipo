@@ -190,7 +190,7 @@
       let sigue = false;
       pistas.forEach(P => {
         const n = P.slides.length;
-        P.val += (P.meta - P.val) * .09;
+        P.val += (P.meta - P.val) * .075;
         if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
         P.cambio = false;
         P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
@@ -213,16 +213,22 @@
       pistas.forEach(P => {
         const n = P.slides.length, r = P.el.getBoundingClientRect();
         // la marca solo se activa cuando la pista ya llegó (no mientras entra o sale)
-        const dentro = r.top < innerHeight * .2 && r.bottom > innerHeight * .8;
+        const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
         if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-        // bordes suaves al entrar y salir en vertical: la pista se funde con la escena
-        const h = innerHeight * .5, borde = innerHeight * .38;
-        const v = P.vista;
-        v.style.setProperty('--bt', (borde * Math.min(1, Math.max(0, r.top / h))).toFixed(0) + 'px');
-        v.style.setProperty('--bb', (borde * Math.min(1, Math.max(0, (innerHeight - r.bottom) / h))).toFixed(0) + 'px');
-        const x = p * (n - 1), k = Math.min(n - 2, Math.floor(x));
-        P.meta = x >= n - 1 ? n - 1 : k + suave(.22, .78, x - k);
+        // entre marcas no hay desplazamiento completo: la que se va se queda casi en su
+        // lugar (deriva lenta hacia arriba) y se desvanece, y la que llega aparece
+        // encima desde un poco más abajo; es un fundido, sin cambio brusco de dirección
+        const vh = innerHeight, v = P.vista;
+        const entra = Math.min(1, Math.max(0, r.top / vh));
+        const sale = Math.min(1, Math.max(0, (vh - r.bottom) / vh));
+        const dy = (sale - entra) * vh * .78;
+        const op = (1 - suave(.05, .8, entra)) * (1 - suave(.2, .95, sale));
+        v.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+        v.style.opacity = op.toFixed(3);
+        // horizontal solo a la mitad del recorrido de la pista: antes y después hay
+        // una pausa larga para leer y para que el cambio de dirección no maree
+        P.meta = suave(.2, .6, p) * (n - 1);
       });
       if (!pistaGira) { pistaGira = true; requestAnimationFrame(pistaPinta); }
     };
@@ -257,7 +263,7 @@
     if (rotas.length) requestAnimationFrame(rotaPaso);
     const pinta0 = pinta;
     const pide = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta0(); pistaMide(); }); } };
-    ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.vista.style.removeProperty('--pan'); P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
+    ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.vista.style.removeProperty('--pan'); P.vista.style.transform = ''; P.vista.style.opacity = ''; P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
     addEventListener('scroll', pide, { passive: true });
     addEventListener('resize', pide);
     pinta(); pistaMide();
