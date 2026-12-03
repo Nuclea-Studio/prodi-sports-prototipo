@@ -188,12 +188,10 @@
           imgs[i].style.left = izqB + 'px';
           imgs[i].style.width = (Z + s - izqB) + 'px';
           imgs[i].style.transform = `scale(${(1.04 - .03 * (peso[i] - 1)).toFixed(4)})`;
-          // texto abajo a la izquierda, dentro de su corte: de la diagonal por arriba del texto a la diagonal por abajo
-          const t = txts[i], alto = t.offsetHeight, bajo = parseFloat(getComputedStyle(t).bottom), yArr = H - bajo - alto, yAbj = H - bajo;
+          // título abajo a la izquierda, dentro de su corte: arranca donde la diagonal pasa por su parte de arriba
+          const t = txts[i], alto = t.offsetHeight, bajo = parseFloat(getComputedStyle(t).bottom), yArr = H - bajo - alto;
           const izq = i ? A + s * (1 - yArr / H) + 28 : 32;
-          const der = Math.min((i < n - 1 ? des(b[i + 1]) : W + s) + s * (1 - yAbj / H) - 28, W - 40);
           t.style.left = izq.toFixed(1) + 'px';
-          t.style.maxWidth = Math.max(der - izq, 150).toFixed(1) + 'px';
           const e = cl(E * 1.5 - i * .14, 0, 1);
           t.style.opacity = cl(e * 1.4 - .4, 0, 1).toFixed(3);
           t.style.transform = `translate3d(${((1 - e) * 30).toFixed(1)}px, 0, 0)`;
@@ -243,25 +241,6 @@
       ultimaRueda = performance.now();
       clearTimeout(quieto); quieto = setTimeout(encuadra, 110);
     }, { passive: true });
-  }
-
-  // Texto de la portada: se parte en renglones para que suba uno por uno tras su máscara
-  const intro = document.querySelector('.portada-txt .t-intro');
-  if (intro) {
-    const texto = intro.textContent.trim().replace(/\s+/g, ' ');
-    const parte = () => {
-      intro.textContent = '';
-      const ws = texto.split(' ').map((w, k) => { const e = document.createElement('span'); e.textContent = w; intro.append(e); if (k < texto.split(' ').length - 1) intro.append(' '); return e; });
-      const filas = [];
-      ws.forEach(e => { const t = e.offsetTop; const f = filas[filas.length - 1]; if (f && Math.abs(f.t - t) < 4) f.w.push(e.textContent); else filas.push({ t, w: [e.textContent] }); });
-      intro.textContent = '';
-      filas.forEach((f, k) => { const l = document.createElement('span'); l.className = 'lin'; l.style.setProperty('--k', k); const i = document.createElement('span'); i.textContent = f.w.join(' '); l.append(i); intro.append(l, ' '); });
-      intro.classList.add('partido');
-    };
-    const listo = () => { try { parte(); } catch (e) { intro.textContent = texto; } };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(listo);
-    let ancho = innerWidth, espera;
-    addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(listo, 200); });
   }
 
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.

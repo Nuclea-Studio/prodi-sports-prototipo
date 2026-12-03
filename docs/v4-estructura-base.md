@@ -654,3 +654,17 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - En móvil son bandas diagonales apiladas, como la bandera. Con "reducir movimiento" se ven completas, sin entrada.
 - La geometría la pone `sitio.js` y solo corre cerca de la pantalla. En escritorio, los cortes quedan ocultos hasta el primer cuadro, para que no asomen apilados.
 - Salen las reglas viejas de las tarjetas (`.eco`, `.vinculo`, `.v-foto`, `.v-tit`, `.v-fl`) y el script de su entrada.
+
+## Portada sin texto y diagonal con títulos nuevos (3 dic 2026)
+
+- **Portada del Inicio:**
+  - Sale el párrafo "Construimos y operamos los lugares donde México se reúne…".
+  - Los dos botones (Deporte y Entretenimiento) quedan transparentes, como el de Entretenimiento, y ambos a la izquierda.
+  - Sale también el script que partía ese párrafo en renglones, con sus estilos.
+- **Ecosistema en diagonal:** sin descripciones, sin números y sin los triángulos de arriba; solo un título de dos renglones, a la misma altura en las cuatro:
+  - "Al estadio / se llega en tren." (render aéreo del estadio de noche)
+  - "La rueda gira / con energía limpia." (Aztlán de noche desde el aire)
+  - "El golf también / juega para el Atlas." (golfista de la Gira; foto nueva `gira-golf-swing.jpg`, 596 × 335)
+  - "Entre juegos, / también se lee." (niñas con libros en Aztlán; foto nueva `filiaz-lectoras-aztlan.jpg`, 415 × 739)
+- Los títulos crecen (hasta 40 px) y cada uno cabe dentro de su corte.
+- Las fotos del golf y de FILIAZ son pequeñas para una pantalla completa: conviene reemplazarlas por versiones de mayor resolución cuando las haya.
