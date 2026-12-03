@@ -12,6 +12,7 @@
   let lenis = null;
   if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new window.Lenis({ lerp: .09, wheelMultiplier: .9, smoothWheel: true });
+    window.prodiLenis = lenis;   // lo usan secciones con su propio movimiento (p. ej. la bandera de Deporte)
     const corre = t => { lenis.raf(t); requestAnimationFrame(corre); };
     requestAnimationFrame(corre);
     // durante la pantalla de carga no se puede bajar
@@ -134,28 +135,13 @@
   const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const ancho = window.matchMedia('(min-width: 861px)');
 
-  // Apertura "Lo que nos identifica también se construye": entra al verse y sale con el scroll
+  // Apertura "Lo que nos identifica también se construye": entra al verse
   const abre = document.querySelector('.rec-abre');
   if (abre) {
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { abre.classList.add('entra'); io.disconnect(); } }, { threshold: .5, rootMargin: '0px 0px -22% 0px' });
       io.observe(abre.querySelector('h2'));
     } else abre.classList.add('entra');
-    let saleVal = 0, saleMeta = 0, saleGira = false, pendA = false;
-    const saleAnima = () => {
-      saleVal += (saleMeta - saleVal) * (lenis ? .2 : .1);
-      if (Math.abs(saleMeta - saleVal) < .001) saleVal = saleMeta;
-      abre.style.setProperty('--sale', saleVal.toFixed(4));
-      if (saleVal !== saleMeta) requestAnimationFrame(saleAnima); else saleGira = false;
-    };
-    const mideA = () => {
-      pendA = false;
-      const a = abre.getBoundingClientRect(), viaje = a.height - innerHeight;
-      saleMeta = sinMov ? 0 : suave(.25, 1, -a.top / Math.max(1, viaje));
-      if (!saleGira) { saleGira = true; requestAnimationFrame(saleAnima); }
-    };
-    addEventListener('scroll', () => { if (!pendA) { pendA = true; requestAnimationFrame(mideA); } }, { passive: true });
-    mideA();
   }
 
   // Ecosistema: las tarjetas entran una por una al llegar

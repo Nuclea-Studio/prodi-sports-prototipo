@@ -323,17 +323,20 @@ async function arranca() {
   capa.classList.add('corre');
   /* la firma sonora y la nube arrancan en el mismo instante; el golpe del audio
      (a los 0.3 s) coincide con la aparición de los puntos */
-  let fuente = null, volumen = null;
+  let fuente = null, volumen = null, inicioSonido = 0;
   if (conSonido && actx && buffer) {
     try { await actx.resume(); } catch (e) {}
     volumen = actx.createGain(); volumen.gain.value = .9; volumen.connect(actx.destination);
     fuente = actx.createBufferSource(); fuente.buffer = buffer; fuente.connect(volumen);
     fuente.start(actx.currentTime + .02);
+    inicioSonido = actx.currentTime;
   }
   last = performance.now();
   requestAnimationFrame(loop);
   setTimeout(() => { sacude = .22; acerca.s = escala * .94; }, 320);
-  document.addEventListener('carga-explota', () => { if (volumen) volumen.gain.setTargetAtTime(0, actx.currentTime + .4, .5); }, { once: true });
+  // la firma (7 s) acompaña toda la entrada y se apaga sola con la explosión; si alguien
+  // salta la animación antes, el sonido se desvanece al estallar
+  document.addEventListener('carga-explota', () => { if (volumen && actx.currentTime - inicioSonido < 5.4) volumen.gain.setTargetAtTime(0, actx.currentTime + .3, .45); }, { once: true });
 
   const salta = () => sal();
   setTimeout(() => {

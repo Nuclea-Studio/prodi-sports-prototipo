@@ -577,13 +577,9 @@ html.cargando, .cargando body { overflow: hidden; }
    cambia poco a poco con el scroll, como nynjfwc26.com. Cada marca se siente
    como una pantalla: el titular se queda fijo y la información pasa a su lado. */
 .recorrido { position: relative; background: var(--negro); overflow-x: clip; }
-.rec-abre { height: 175svh; padding: 0; }
+.rec-abre { padding: clamp(120px, 14vw, 210px) 0 clamp(96px, 11vw, 170px); }
 /* el titular tiene su propia pantalla y se va al bajar, antes de que llegue "Lo que se juega." */
-.rec-abre > .grid { position: sticky; top: 0; height: 100svh; align-content: center; opacity: calc(1 - var(--sale, 0) * var(--sale, 0)); filter: blur(calc(var(--sale, 0) * 5px)); will-change: opacity, filter; }
 /* salida: todo sube y se disuelve (el primer renglón un poco más rápido) */
-.rec-abre .ra-l { translate: 0 calc(var(--sale, 0) * -12vh); }
-.rec-abre .ra-2 { translate: 0 calc(var(--sale, 0) * -8vh); }
-.rec-abre .texto { translate: 0 calc(var(--sale, 0) * -10vh); }
 .rec-abre .ra-l { display: block; }
 .rec-abre .ra-2 { margin-left: 1.4em; }
 /* entrada: cada línea llega en horizontal desde su lado; después el rojo barre "construye." despacio, de izquierda a derecha */
@@ -601,7 +597,6 @@ html.cargando, .cargando body { overflow: hidden; }
 /* navegación de la pista: plataforma, marcas y avance */
 
 @media (max-width: 860px) {
-  .rec-abre { height: 150svh; }
   
   
   
@@ -1009,3 +1004,33 @@ html.cargando, .cargando body { overflow: hidden; }
 
 /* Detalle de marca sin lista al lado: el papel de PRODI toma más ancho */
 .det-in:not(:has(.det-extra)) .det-papel { grid-column: 1 / span 9; }
+
+/* ---------- Ecosistema: cuatro tarjetas unidas, a sangre de borde a borde; la foto completa y el texto
+   sobre un degradado tinto que sube desde abajo (el del pie, al revés y más vivo) ---------- */
+#ecosistema { padding-bottom: 0; }
+#ecosistema .eco { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(48px, 6vw, 88px); padding: 0; }
+#ecosistema .vinculo { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; height: clamp(440px, 36vw, 680px); padding: clamp(22px, 2vw, 32px); border-radius: 0; background: #0d0d10; overflow: hidden; isolation: isolate; }
+#ecosistema .vinculo + .vinculo { box-shadow: -1px 0 0 rgba(255, 255, 255, .08); }
+#ecosistema .v-foto { position: absolute; inset: 0; z-index: -2; margin: 0; aspect-ratio: auto; border-radius: 0; }
+#ecosistema .v-foto img { width: 100%; height: 100%; object-fit: cover; filter: none; transform: scale(1.02); transition: transform 1.4s var(--ex), filter .8s ease; }
+#ecosistema .vinculo::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity .8s ease;
+  background: radial-gradient(90% 46% at 50% 100%, rgba(242, 0, 42, .34), transparent 72%),
+              linear-gradient(0deg, rgba(30, 0, 4, .94) 0%, rgba(70, 0, 8, .72) 24%, rgba(70, 0, 8, .2) 46%, rgba(70, 0, 8, 0) 60%); }
+#ecosistema .v-tit, #ecosistema .vinculo .t-chico { padding: 0; }
+#ecosistema .vinculo .t-chico { flex: none; max-width: 34ch; color: rgba(244, 245, 245, .86); }
+#ecosistema .vinculo:hover, #ecosistema .vinculo:focus-visible { transform: none; background: #0d0d10; box-shadow: none; }
+#ecosistema .vinculo:hover .v-foto img, #ecosistema .vinculo:focus-visible .v-foto img { transform: scale(1.08); }
+#ecosistema .vinculo:hover::before { opacity: .92; }
+#ecosistema .vinculo:focus-visible { outline: 2px solid var(--blanco); outline-offset: -6px; }
+@media (max-width: 1100px) { #ecosistema .eco { grid-template-columns: repeat(2, minmax(0, 1fr)); } #ecosistema .vinculo { height: clamp(380px, 62vw, 560px); } }
+@media (max-width: 560px) { #ecosistema .eco { grid-template-columns: 1fr; } #ecosistema .vinculo { height: 78svh; max-height: 560px; } }
+
+/* ---------- Alianzas sin botón y con menos aire antes del cierre ---------- */
+#alianzas { padding-bottom: clamp(48px, 5vw, 80px); }
+.cierre { padding-top: clamp(72px, 8vw, 130px); }
+
+/* ---------- Pie: el rojo del fondo más intenso y llamativo ---------- */
+.pie { background:
+  radial-gradient(70% 95% at 82% 112%, rgba(242, 0, 42, .5), rgba(150, 0, 20, .26) 42%, transparent 74%),
+  radial-gradient(45% 70% at 8% 120%, rgba(170, 0, 24, .22), transparent 70%),
+  var(--negro); }

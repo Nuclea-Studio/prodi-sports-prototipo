@@ -472,3 +472,29 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - copys más concretos en puertas, portada de Entretenimiento, alianzas y cierre;
 - "Lo que ninguna marca lograría sola" pasa a "La ventaja de jugar en equipo." con una explicación real;
 - "seis plataformas" pasa a "seis marcas".
+
+## Bandera de Marlon en Deporte, Ecosistema a sangre y firma sonora F (3 dic 2026)
+
+- **Sección Sports · bandera** (bundle `seccion/sports-bandera` de Marlon, traído a la rama local `bundle/sports-bandera` sin mezclarlo). Va en `deporte.html` justo debajo de la portada, tal cual:
+  - Pericos, Gira y Atlas en tres diagonales a 12°, el ángulo del logo.
+  - La cápsula crece desde el blanco hasta los bordes.
+  - Al pasar el cursor, cada parte se abre y corre su video.
+  - Los títulos van en itálica y responden a la velocidad del scroll.
+  - Sus archivos son `css/sports-bandera.css` y `js/sports-bandera.js`, más dos imágenes en `sitio/assets/video/`.
+  - Adaptaciones para integrarla, sin cambiar cómo se ve:
+    - sus estilos quedan encerrados en `.sp-pista` (traía `:focus-visible{outline:none}` global);
+    - usa el Lenis del sitio (`window.prodiLenis`) en vez de crear otro;
+    - sin la guía de trabajo de la bandera;
+    - el rótulo "Deporte" baja para no quedar bajo la barra;
+    - se pausa lejos de la pantalla;
+    - se suma la Inter Tight itálica a la carga de fuentes.
+- **Ecosistema** ("La ventaja de jugar en equipo."): las cuatro tarjetas forman una sola franja de borde a borde, sin separación ni esquinas.
+  - La foto ocupa toda la tarjeta y el texto va abajo, sobre un degradado tinto que sube desde abajo (el rojo del pie, al revés y más vivo).
+  - En hover la foto se acerca. En tablet van en dos columnas y en móvil en una.
+- **Alianzas:** sin el botón "Solicita la presentación comercial" y con menos aire antes del cierre.
+- **Pie:** el rojo del fondo, más intenso.
+- **"Lo que nos identifica también se construye.":** deja de ser pantalla completa fija (175svh) y pasa a una sección compacta. Conserva su entrada y se quitó el efecto de salida.
+- **Firma sonora F (7 s):** reemplaza a la E en `sitio/assets/audio/prodi-firma-sonora.mp3`, con `?v=f`.
+  - Mismo golpe a los 0.3 s, con la multitud extendida hasta los 6.4 s: acompaña toda la entrada y se apaga con la explosión (a los 6.1 s).
+  - Solo se desvanece a la fuerza si alguien salta la animación antes de tiempo.
+- "De Guadalajara a Chapultepec" ya se había quitado en la auditoría de copy.
