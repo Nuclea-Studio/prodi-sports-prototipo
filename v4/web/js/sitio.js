@@ -260,7 +260,7 @@
         v.style.opacity = op.toFixed(3);
         // horizontal solo a la mitad del recorrido de la pista: antes y después hay
         // una pausa larga para leer y para que el cambio de dirección no maree
-        P.meta = suave(.2, .6, p) * (n - 1);
+        P.meta = suave(.34, .7, p) * (n - 1);
       });
       if (!pistaGira) { pistaGira = true; requestAnimationFrame(pistaPinta); }
     };

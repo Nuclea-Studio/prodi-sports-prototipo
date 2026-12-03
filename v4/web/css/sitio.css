@@ -758,7 +758,7 @@ html.cargando, .cargando body { overflow: hidden; }
 /* Marcas: carrusel horizontal dentro del scroll vertical. La pista se fija y el
    scroll mueve las marcas de lado; cada capa se mueve a su propio ritmo (paralaje)
    y los elementos de cada marca entran cuando llega al centro. */
-.rec-pista { --n: 2; height: calc(100svh + (var(--n) - 1) * 175svh); }
+.rec-pista { --n: 2; height: calc(100svh + (var(--n) - 1) * 220svh); }
 .rec-vista { position: sticky; top: 0; height: 100svh; overflow: clip; will-change: transform, opacity; }
 .rec-fila { display: flex; height: 100%; will-change: transform; }
 .rec-slide { --d: 0; --a: 0; --o: 1; position: relative; flex: none; width: 100vw; height: 100%; }

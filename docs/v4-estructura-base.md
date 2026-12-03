@@ -96,7 +96,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - El contorno de las cifras no usa `-webkit-text-stroke`, porque dibuja los trazos traslapados de la fuente variable (el "4" y el "+" salían cruzados). Se hace con un filtro SVG (`#contorno`, dilatar y restar la silueta) que contornea la forma ya unida.
     - Composición mezclada, sin tabla: una cifra gigante en contorno arriba a la derecha (1916, 40,000, 2023, 88, 85 m, +70 mil, +50) mezclada con la foto; el titular abajo a la izquierda; el papel de PRODI con una línea de color; tres cifras chicas en fila y el enlace.
     - **Cambio de dirección sin mareo (ajuste del 3 dic):**
-      - Cada pista tiene una pausa al inicio (20 % de su recorrido) y otra más larga al final (40 %). El horizontal solo ocurre a la mitad, con curva suave e inercia, así no se encadena con el vertical.
+      - Cada pista tiene una pausa al inicio (34 % de su recorrido, unos 75 vh, para que no sea fácil pasarse la primera pantalla) y otra al final (30 %). El horizontal solo ocurre a la mitad, con curva suave e inercia, así no se encadena con el vertical.
       - Entre marcas ya no hay desplazamiento vertical completo: la que se va se queda casi en su lugar (deriva lenta) y se desvanece, mientras la que llega aparece encima desde un poco más abajo. Es un fundido, sin cambio brusco de dirección.
       - Al final del recorrido hay 60 svh de negro para que la última marca termine de desvanecerse antes de la frase de cierre.
       - El contenido de cada pantalla se activa cuando la pista ya llegó.
