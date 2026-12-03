@@ -160,7 +160,7 @@ async function arranca() {
     vertexShader: `
       attribute vec3 aFrom; attribute vec3 aTo; attribute float aHiFrom; attribute float aHiTo; attribute float aRand;
       uniform float uProgress; uniform float uTime; uniform float uSize; uniform float uPR; uniform float uAlpha; uniform float uExplode; uniform float uFade; uniform float uLow;
-      varying float vHi; varying float vA; varying float vS;
+      varying float vHi; varying float vA; varying float vS; varying float vE;
       void main(){
         float t = clamp(uProgress*1.35 - aRand*0.35, 0.0, 1.0); t = t*t*(3.0-2.0*t);
         vec3 p = mix(aFrom, aTo, t);
@@ -178,18 +178,23 @@ async function arranca() {
         mv.z += max(e, 0.0) * v * (5.0 + fract(aRand*3.7) * 9.0);
         float z = -mv.z;
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = z < 0.25 ? 0.0 : min(uSize * uPR * (0.65 + aRand*0.9) * (8.5 / z) * (1.0 + max(e, 0.0)*1.2), 26.0 * uPR);
+        gl_PointSize = z < 0.25 ? 0.0 : min(uSize * uPR * (0.65 + aRand*0.9) * (8.5 / z) * (1.0 + max(e, 0.0)*1.0), 20.0 * uPR);
         vS = gl_PointSize / uPR;
+        vE = max(e, 0.0);
         vHi = mix(aHiFrom, aHiTo, t);
         vA = uAlpha * (1.0 - uFade) * (1.0 + max(e, 0.0)*0.6) * smoothstep(0.25, 1.4, z) * (0.45 + 0.55*fract(aRand*13.7)) * mix(uLow, 1.3, clamp(max(vHi, e*0.8), 0.0, 1.0));
       }`,
     fragmentShader: `
-      uniform vec3 uColor; uniform vec3 uBase; varying float vHi; varying float vA; varying float vS;
+      uniform vec3 uColor; uniform vec3 uBase; varying float vHi; varying float vA; varying float vS; varying float vE;
       void main(){
         vec2 c = gl_PointCoord - 0.5; float d = length(c); if (d > 0.5) discard;
-        /* los puntos chicos son suaves; los que pasan cerca de la cámara, nodos nítidos */
-        float a = smoothstep(0.5, 0.4 * clamp((vS - 4.0) / 12.0, 0.0, 1.0), d);
+        /* antes del estallido, puntos suaves; al estallar se vuelven luz: halo gaussiano
+           con un centro brillante, nunca discos sólidos (se veían como gotas de pintura) */
+        float base = smoothstep(0.5, 0.0, d);
+        float halo = exp(-d * d * 22.0), nucleo = exp(-d * d * 120.0);
+        float a = mix(base, halo * 0.55 + nucleo * 0.9, clamp(vE * 1.6, 0.0, 1.0));
         vec3 col = mix(uBase, uColor, clamp(vHi, 0.0, 1.0));
+        col = mix(col, vec3(1.0), nucleo * clamp(vE * 1.6, 0.0, 1.0) * 0.6);
         gl_FragColor = vec4(col, a * vA * 0.95);
       }`
   });

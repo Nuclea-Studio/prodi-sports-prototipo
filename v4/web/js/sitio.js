@@ -221,10 +221,10 @@
       if (!m || sinMov) { el.textContent = fin; return; }
       const coma = m[2].includes(','), n = parseFloat(m[2].replace(/,/g, ''));
       const desde = (!coma && n >= 1900 && n <= 2100) ? n - 28 : 0;
-      const t0 = performance.now(), dur = 1500 + Math.min(700, String(Math.round(n)).length * 120);
+      const t0 = performance.now(), dur = 2100 + Math.min(600, String(Math.round(n)).length * 120);
       cancelAnimationFrame(el._c);
       const paso = now => {
-        const p = Math.min(1, (now - t0) / dur), e = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
         const v = Math.round(desde + (n - desde) * e);
         el.textContent = m[1] + (coma ? v.toLocaleString('en-US') : v) + m[3];
         if (p < 1) el._c = requestAnimationFrame(paso);
@@ -235,7 +235,8 @@
     const marcaActiva = (sl, on) => {
       if (sl.classList.contains('activa') === on) return;
       sl.classList.toggle('activa', on);
-      if (on) sl.querySelectorAll('.rs-num b, .rs-cifras b').forEach((b, k) => setTimeout(() => cuenta(b), 180 + k * 140));
+      // cuentan solas una vez por visita a la marca (no se reinician con el vaivén del scroll)
+      if (on && !sl.dataset.contado) { sl.dataset.contado = '1'; sl.querySelectorAll('.rs-num b, .rs-cifras b').forEach((b, k) => setTimeout(() => cuenta(b), 200 + k * 160)); }
     };
     // video de la marca: empieza con la foto y arranca un segundo después de llegar
     const marcaVideo = (P, on) => {
@@ -275,6 +276,7 @@
         const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
         if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
         P.visible = r.top < innerHeight && r.bottom > 0;
+        if (!P.visible) P.slides.forEach(sl => delete sl.dataset.contado);
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
         // entre marcas no hay desplazamiento completo: la que se va se queda casi en su
         // lugar (deriva lenta hacia arriba) y se desvanece, y la que llega aparece
@@ -294,7 +296,7 @@
     };
     // en móvil van una debajo de otra: los elementos entran al aparecer
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) marcaActiva(e.target, e.isIntersecting); }), { threshold: .3 });
+      const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) { if (!e.isIntersecting) delete e.target.dataset.contado; marcaActiva(e.target, e.isIntersecting); } }), { threshold: .3 });
       pistas.forEach(P => P.slides.forEach(sl => io.observe(sl)));
       const iov = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) { const P = pistas.find(x => x.vista === e.target); if (P) marcaVideo(P, e.isIntersecting); } }), { threshold: .4 });
       pistas.forEach(P => { if (P.video) iov.observe(P.vista); });
@@ -326,24 +328,25 @@
     // la marca anterior o siguiente si quedó en el fundido entre dos marcas
     if (lenis) {
       let quieto = null, encuadrando = false, dir = 1;
-      const DESC = { inicio: .2, fin: .84, entra: .16 };
+      // paradas: la marca y el papel de PRODI de cada pista; al soltar, siempre se va a
+      // la siguiente parada en la dirección del scroll (si apenas te moviste, regresa)
+      const paradas = () => {
+        const y = window.scrollY, vh = innerHeight, out = [];
+        pistas.forEach(P => { const T = P.el.getBoundingClientRect().top + y, R = P.el.offsetHeight - vh; out.push(T + .17 * R, T + .84 * R); });
+        return out;
+      };
       const destino = () => {
         if (!ancho.matches) return null;
-        const y = window.scrollY, vh = innerHeight;
-        for (let k = 0; k < pistas.length; k++) {
-          const el = pistas[k].el, T = el.getBoundingClientRect().top + y, R = el.offsetHeight - vh;
-          // a medio deslizamiento horizontal
-          // sigue la dirección en que venías: bajando te lleva al papel de PRODI, subiendo a la marca
-          if (y > T + .34 * R && y < T + .7 * R) { const f = (y - T) / R; const adelante = dir > 0 ? f > .37 : f > .67; return adelante ? T + DESC.fin * R : T + DESC.inicio * R; }
-          // en el fundido hacia la marca siguiente
-          const sig = el.nextElementSibling;
-          if (sig && sig.matches('[data-pista]') && y > T + R + 2 && y < T + R + vh - 2) {
-            const R2 = sig.offsetHeight - vh, T2 = T + el.offsetHeight;
-            const g = (y - (T + R)) / vh; const adelante = dir > 0 ? g > .12 : g > .88;
-            return adelante ? T2 + DESC.entra * R2 : T + DESC.fin * R;
-          }
-        }
-        return null;
+        const y = window.scrollY, vh = innerHeight, ps = paradas();
+        if (!ps.length) return null;
+        // entrando desde la introducción: si ya se asoma la primera marca, se completa
+        if (y < ps[0]) return (dir > 0 && y > ps[0] - vh * 1.1) ? ps[0] : null;
+        if (y > ps[ps.length - 1]) return null;
+        let k = 0; while (k < ps.length - 1 && ps[k + 1] <= y) k++;
+        const a = ps[k], b = ps[k + 1]; if (b === undefined) return null;
+        const f = (y - a) / (b - a);
+        if (f < .02 || f > .98) return null;
+        return (dir > 0 ? f > .08 : f > .92) ? b : a;
       };
       lenis.on('scroll', e => {
         if (encuadrando) return;
@@ -353,9 +356,9 @@
           const d = destino();
           if (d === null || Math.abs(d - window.scrollY) < 4) return;
           encuadrando = true;
-          lenis.scrollTo(d, { duration: 1.1, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { encuadrando = false; } });
+          lenis.scrollTo(d, { duration: 1, easing: x => 1 - Math.pow(1 - x, 3), onComplete: () => { encuadrando = false; } });
           setTimeout(() => { encuadrando = false; }, 1400);
-        }, 190);
+        }, 140);
       });
     }
     const pinta0 = pinta;
