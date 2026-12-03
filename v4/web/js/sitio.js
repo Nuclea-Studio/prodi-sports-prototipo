@@ -213,8 +213,30 @@
       nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), vista: el.querySelector('.rec-vista'), video: el.querySelector('.rs-video'), val: 0, meta: 0, dentro: false, cambio: false
     }));
     let pistaGira = false;
-    // pantalla activa: entra su contenido
-    const marcaActiva = (sl, on) => { if (sl.classList.contains('activa') !== on) sl.classList.toggle('activa', on); };
+    // cifras que cuentan hacia arriba cuando llega su pantalla (los años parten de unos
+    // años antes; lo que no es número, como "Gratis" o "Marca", se queda igual)
+    const cuenta = el => {
+      const fin = el.dataset.fin || el.textContent; el.dataset.fin = fin;
+      const m = fin.match(/^([^\d]*)([\d][\d.,]*)(.*)$/s);
+      if (!m || sinMov) { el.textContent = fin; return; }
+      const coma = m[2].includes(','), n = parseFloat(m[2].replace(/,/g, ''));
+      const desde = (!coma && n >= 1900 && n <= 2100) ? n - 28 : 0;
+      const t0 = performance.now(), dur = 1500 + Math.min(700, String(Math.round(n)).length * 120);
+      cancelAnimationFrame(el._c);
+      const paso = now => {
+        const p = Math.min(1, (now - t0) / dur), e = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        const v = Math.round(desde + (n - desde) * e);
+        el.textContent = m[1] + (coma ? v.toLocaleString('en-US') : v) + m[3];
+        if (p < 1) el._c = requestAnimationFrame(paso);
+      };
+      el._c = requestAnimationFrame(paso);
+    };
+    // pantalla activa: entra su contenido y sus cifras cuentan
+    const marcaActiva = (sl, on) => {
+      if (sl.classList.contains('activa') === on) return;
+      sl.classList.toggle('activa', on);
+      if (on) sl.querySelectorAll('.rs-num b, .rs-cifras b').forEach((b, k) => setTimeout(() => cuenta(b), 180 + k * 140));
+    };
     // video de la marca: empieza con la foto y arranca un segundo después de llegar
     const marcaVideo = (P, on) => {
       const v = P.video; if (!v || sinMov || P.vidOn === on) return;
