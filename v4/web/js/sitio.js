@@ -400,41 +400,6 @@
     addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(listo, 200); });
   }
 
-  // Del plano a la tribuna: la línea avanza con el scroll y cada paso aparece al alcanzarlo
-  const ciclo = document.querySelector('[data-ciclo]');
-  if (ciclo) {
-    const pasos = [...ciclo.querySelectorAll('.paso')];
-    const vertical = window.matchMedia('(max-width: 1100px)');
-    let pendC = false;
-    const avanza = () => {
-      pendC = false;
-      const vh = innerHeight;
-      let p;
-      if (vertical.matches) {
-        const r = ciclo.getBoundingClientRect();
-        p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .2)));
-      } else {
-        // escritorio: la sección está fija; la línea avanza con el scroll dentro de ella
-        const sec = ciclo.closest('[data-papel]'), r = sec.getBoundingClientRect();
-        p = Math.min(1, Math.max(0, (-r.top - vh * .15) / ((r.height - vh) * .72)));
-      }
-      if (sinMov) p = 1;
-      ciclo.style.setProperty('--avance', p.toFixed(4));
-      pasos.forEach((el, k) => el.classList.toggle('ve', p > (vertical.matches ? k / pasos.length : k / pasos.length * .92) + .015));
-      actual = pasos.filter(el => el.classList.contains('ve')).length - 1;
-      fotos();
-    };
-    // en escritorio se ve una sola foto a la vez: la del último paso alcanzado; cuando la
-    // línea termina, el cursor sobre un paso muestra la suya
-    let actual = -1, encima = null;
-    const fotos = () => { const k = encima !== null && actual === pasos.length - 1 ? encima : actual; pasos.forEach((el, j) => el.classList.toggle('con-foto', j === k)); };
-    pasos.forEach((el, k) => el.addEventListener('mouseenter', () => { encima = k; fotos(); }));
-    ciclo.addEventListener('mouseleave', () => { encima = null; fotos(); });
-    addEventListener('scroll', () => { if (!pendC) { pendC = true; requestAnimationFrame(avanza); } }, { passive: true });
-    addEventListener('resize', avanza);
-    avanza();
-  }
-
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.
   // Con "reducir movimiento" activado no arranca solo y se queda el póster.
   const video = document.querySelector('video[data-hero]');
@@ -501,7 +466,7 @@
 
   // Entradas generales: los elementos suben y aparecen al llegar, en orden dentro de su grupo
   const grupos = [
-    '#papel .tt > *', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
+    '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
     '#presencia .tit', '.lugares li', '.marcador .m-tit', '.m-cifras li',
     '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
     '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .col', '.pie .gran',

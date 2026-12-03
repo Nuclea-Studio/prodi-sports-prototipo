@@ -316,3 +316,15 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - **Accesibilidad:** los dos textos siguen en la página y las cifras están en una lista oculta solo a la vista (`.vh`). Con "reducir movimiento" no alterna.
 - **Scroll asistido:** una parada por marca, en su centro. Con teclado, el foco lleva a esa parada.
 - En móvil, la misma alternancia, activada al aparecer cada marca.
+
+## Del plano a la tribuna y Ecosistema más limpios (3 dic 2026)
+
+- **Frase quitada:** "En Grupo PRODI llevamos al deporte y al entretenimiento…" al final del recorrido. El recorrido termina con corte seco al blanco.
+- **Del plano a la tribuna** (`#papel`):
+  - Título en negro sólido, sin degradado y sin el texto de introducción.
+  - Ya no se fija, no tiene línea de avance ni fotos: cinco columnas de texto (número, verbo, texto y caso) que entran escalonadas. Se quitó su código de `sitio.js`.
+- **Lo que una marca sola no puede hacer** (`#ecosistema`):
+  - Sigue sobre el mismo fondo blanco, con tarjetas al estilo de la referencia CL16: casi negras, foto cuadrada, título condensado en mayúsculas (Archivo al 68 % de ancho; se amplió la carga de Archivo a 62–125 de ancho) con flecha, y texto.
+  - Sin etiqueta del par y sin puntos de color.
+  - Entrada escalonada: cada tarjeta llega desde más abajo que la anterior y todas terminan alineadas.
+- **Corrección:** `--ex` (la curva de las transiciones) solo existía dentro del menú, así que las transiciones de las tarjetas y del logo del pie no corrían. Ahora vive en `:root`.
