@@ -525,3 +525,13 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - botones: "Hablemos de naming y patrocinio" (a contacto, con el motivo elegido) y nuevoestadioatlas.com.
 - **En Deporte** salen el video y sus cifras rojas, que eran las mismas del Inicio. Queda "Lo que cambia para Guadalajara" (puntos, renders y línea de tiempo), con la etiqueta "Nuevo Estadio Atlas · Ciudad UdeG, Zapopan" y el ancla `#estadio`, así que los enlaces del menú, el pie y las tarjetas siguen llegando.
 - **Video de fondo:** se muestra 2.6 s después de cada arranque o reinicio, para que no se asomen los controles de YouTube.
+
+## Puertas en diagonal y sombra negra en Ecosistema (3 dic 2026)
+
+- **Puertas del Inicio:**
+  - La división entre Deporte y Entretenimiento ahora es diagonal, a 12° (el ángulo del logo PRODI, como la bandera de Deporte).
+  - Las dos ocupan la pantalla completa y se recortan con `clip-path`. Con el cursor encima, el corte se desplaza (`--x` de .5 a .58 o .42, animado con `@property`) y da más espacio a la puerta señalada.
+  - El video y el velo de cada puerta se acomodan a su lado.
+  - Los títulos ajustan su tamaño para no pasar el corte; en reposo miden lo mismo.
+  - En móvil van apiladas, con el mismo corte diagonal entre ambas.
+- **Tarjetas de Ecosistema:** el degradado que sube desde abajo pasa de tinto a negro.
