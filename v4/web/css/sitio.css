@@ -709,11 +709,17 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
 .rec-medio:first-child { opacity: 1; }
 .rec-medio img, .rec-medio video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); filter: saturate(.75) brightness(.62); }
+/* Entretenimiento: varias fotos del parque que se relevan solas, con un acercamiento lento */
+.rec-pase img { position: absolute; inset: 0; opacity: 0; filter: saturate(1.1) brightness(.72); animation: rec-pase 21s linear infinite; }
+.rec-pase img:nth-child(2) { animation-delay: 7s; }
+.rec-pase img:nth-child(3) { animation-delay: 14s; }
+@keyframes rec-pase { 0% { opacity: 0; transform: scale(1.14); } 10% { opacity: 1; } 33% { opacity: 1; } 43% { opacity: 0; transform: scale(1.03); } 100% { opacity: 0; transform: scale(1.03); } }
+.rec:not(.en-vista) .rec-pase img { animation-play-state: paused; }
 .rec-sin-foto { background: radial-gradient(80% 70% at 70% 40%, color-mix(in oklab, var(--acs) 30%, transparent), transparent 70%), var(--negro); }
 .rec-negro { position: absolute; inset: 0; background: var(--negro); opacity: var(--negro-k, 0); pointer-events: none; }
 .rec-grano { position: absolute; inset: -50%; z-index: 1; opacity: calc(var(--grano, 0) * .14); mix-blend-mode: screen; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: c-grano .6s steps(6) infinite; }
-.rec-tinte { position: absolute; inset: 0; background: var(--tinte); opacity: .3; mix-blend-mode: multiply; }
-.rec-tinte::after { content: ''; position: absolute; inset: 0; background: var(--tinte); opacity: .5; mix-blend-mode: soft-light; }
+.rec-tinte { position: absolute; inset: 0; background: var(--tinte); opacity: calc(.3 * var(--tinte-k, 1)); mix-blend-mode: multiply; }
+.rec-tinte::after { content: ''; position: absolute; inset: 0; background: var(--tinte); opacity: calc(.5 * var(--tinte-k, 1)); mix-blend-mode: soft-light; }
 .rec-velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 10, .82) 0%, rgba(10, 10, 10, .5) 46%, rgba(10, 10, 10, .28) 100%), linear-gradient(0deg, rgba(10, 10, 10, .6), transparent 40%); }
 /* bordes de la escena: entra y sale desde el negro sin corte */
 .rec::before, .rec::after { content: ''; position: absolute; left: 0; right: 0; height: 40svh; z-index: 1; pointer-events: none; }
@@ -728,7 +734,9 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-grande .g { background-image: linear-gradient(100deg, var(--t500) 0%, var(--t500) 70%, var(--t300) 100%); background-size: 100% 100%; animation: none; }
 /* unos segundos después de llegar, el titular baja a un peso ligero */
 .rec-intro.ligera .rec-grande { font-weight: 300; }
-.rec-intro.tono-aztlan .rec-grande .g { background-image: linear-gradient(100deg, var(--blanco) 0%, var(--blanco) 74%, color-mix(in oklab, var(--aztlan-300) 55%, #fff) 100%); }
+.rec-intro.tono-aztlan .rec-grande .g { background-image: linear-gradient(100deg, #8b7bff 0%, #c86bff 18%, #ff6fb1 36%, #ffb65c 52%, #ff6fb1 68%, #c86bff 84%, #8b7bff 100%); background-size: 320% 100%; background-position: 0 0; animation: vive-luces 9s ease-in-out infinite alternate; }
+@keyframes vive-luces { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.rec-intro.tono-aztlan.ligera .rec-grande { font-weight: 500; }
 .rec-intro .lbl { font-size: 13px; letter-spacing: .16em; color: rgba(244, 245, 245, .82); }
 .rec-intro .lbl::before { content: none; }
 .rec-intro .t-intro { color: var(--blanco); font-size: clamp(18px, 1.5vw, 24px); max-width: 30em; }
@@ -832,4 +840,4 @@ html.cargando, .cargando body { overflow: hidden; }
   .rs-cab, .rs-der { grid-column: 1 / -1; transform: none; }
   .rec-nav { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .rec-slide .rs-cab > *, .rec-slide .rs-der > *, .rec-slide .rs-num { opacity: 1 !important; translate: 0 0 !important; transition: none !important; } .rec-medio { transition: none; } .rec-grano { animation: none; } .rec-grande { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rec-pase img { animation: none; } .rec-pase img:first-child { opacity: 1; } .rec-intro.tono-aztlan .rec-grande .g { animation: none; } .rec-slide .rs-cab > *, .rec-slide .rs-der > *, .rec-slide .rs-num { opacity: 1 !important; translate: 0 0 !important; transition: none !important; } .rec-medio { transition: none; } .rec-grano { animation: none; } .rec-grande { transition: none; } }

@@ -79,7 +79,10 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Entrada al llegar: cada línea se desliza en horizontal desde su lado (la primera desde la izquierda, la segunda desde la derecha). Los dos renglones quedan desfasados: el segundo, sangrado 1.4 em. Solo "construye." va en rojo desde el inicio; lo que se mueve es su degradado, que fluye despacio de rojo a rosa y de regreso (9 s, en bucle). El texto de la derecha aparece de último.
   1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Pericos de Puebla y Gira de Golf. El Nuevo Estadio Atlas salió del recorrido (3 dic) para no alargarlo; tiene su propia sección más abajo.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
-  - **Introducciones (ajuste del 2 dic):** "se vive." va en blanco con un brillo lila apenas en la orilla; el morado no funcionaba (3 dic).
+  - **Introducciones (ajuste del 2 dic):** "Lo que se vive." (rehecho el 3 dic, se sentía muerta):
+    - "se vive." lleva un degradado con los colores de las luces de la rueda (violeta, morado, rosa y ámbar) que se mueve despacio de lado a lado. Su peso final es 500, no ligero, para que el color tenga presencia.
+    - El fondo son tres fotos del parque que se relevan solas cada 7 s con un acercamiento lento: Aztlán de noche, el atardecer aéreo (nueva, entregada por el usuario) y los juegos.
+    - El tinte morado de la escena baja al 28 % para que se vean los colores reales de las fotos.
     - En el titular, el tono claro de la marca solo aparece en la orilla final, como un brillo, para que domine el color de la marca.
     - Unos 2 s después de que el titular queda a la vista, pasa de bold (800) a ligero (300) con una transición lenta.
     - "01 · Deporte" ya no lleva estilo de etiqueta: es texto simple, sin cuadro, un poco más grande y más claro para que no se pierda.
@@ -104,6 +107,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Video del Atlas:** "ATLAS ONDO HOME" (entregado por el usuario, HEVC 1918×1080, 20 s, 23 MB) se convirtió a `sitio/assets/video/atlas-home-1080.mp4` (H.264, 4.2 MB, dos pasadas a 1.65 Mbps), `atlas-home-720.mp4` (3 MB, para móvil) y `atlas-home-poster.jpg`. La marca empieza con la foto y, un segundo después de que la pista llega, el video arranca y aparece encima con un fundido. Se pausa al irse.
     - **Video de Pericos:** "pericos fondo home" (entregado por el usuario, HEVC 1918×1080, 12.6 s, 14 MB) se convirtió a `pericos-home-1080.mp4` (2.6 MB), `pericos-home-720.mp4` (1.6 MB) y `pericos-home-poster.jpg`. Mismo comportamiento: foto primero y video al segundo de llegar.
     - **Video de la Gira de Golf:** "golf fondo" (entregado por el usuario, HEVC 1918×1080, 18.8 s, 22 MB) se convirtió a `golf-home-1080.mp4` (3.9 MB), `golf-home-720.mp4` (2.4 MB) y `golf-home-poster.jpg`. Mismo comportamiento.
+    - **Video de Aztlán:** "Aztlán" (entregado por el usuario, HEVC 1926×1080, 30.5 s, 36 MB) se convirtió a `aztlan-home-1080.mp4` (5.6 MB), `aztlan-home-720.mp4` (3.5 MB) y `aztlan-home-poster.jpg`. Mismo comportamiento.
     - **Segunda pantalla sin alternar (ajuste del 3 dic):** como ya hay espacio, el papel de PRODI y las cifras van juntos, uno debajo del otro. La visión del Atlas va sin línea, grande, en Inter Tight 700 y con comillas del color de la marca.
     - Los enlaces "Conoce…" van sin subrayado.
     - En móvil no hay carrusel: las marcas van una debajo de otra y sus elementos entran al aparecer.

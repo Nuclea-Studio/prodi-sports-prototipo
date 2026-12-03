@@ -139,6 +139,7 @@
     const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
     const cols = paneles.map(p => rgb(p.dataset.color || '#f2002a'));
     const med = paneles.map(p => +p.dataset.medio || 0);
+    const kt = paneles.map(p => p.dataset.tinteK ? +p.dataset.tinteK : 1);
     const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const video = rec.querySelector('.rec-medio video');
     let pend = false, enVista = false;
@@ -166,6 +167,7 @@
       }
       const r = rec.getBoundingClientRect();
       enVista = r.top < innerHeight && r.bottom > 0;
+      rec.classList.toggle('en-vista', enVista);
       if (video) { if (enVista && !sinMov && video.paused) video.play().catch(() => {}); else if (!enVista && !video.paused) video.pause(); }
       if (!enVista) return;
       const c = innerHeight * .5;
@@ -177,6 +179,7 @@
       const t = j === i ? 0 : suave(.6, 1, f);
       const col = cols[i].map((v, k) => Math.round(v + (cols[j][k] - v) * t));
       rec.style.setProperty('--tinte', `rgb(${col.join(',')})`);
+      rec.style.setProperty('--tinte-k', (kt[i] + (kt[j] - kt[i]) * t).toFixed(3));
       const op = new Array(medios.length).fill(0);
       op[med[i]] += 1 - t; op[med[j]] += t;
       medios.forEach((m, k) => { m.style.opacity = Math.min(1, op[k]).toFixed(3); });
