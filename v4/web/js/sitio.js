@@ -50,7 +50,7 @@
     let vivo = false;
     const despierta = () => { if (!vivo) { vivo = true; titular.classList.add('vivo'); } };
     if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'tit-peso') despierta(); });
-    titular.addEventListener('animationstart', () => setTimeout(despierta, 2600), { once: true });
+    titular.addEventListener('animationstart', () => setTimeout(despierta, 3300), { once: true });
   }
   const lineas = [...document.querySelectorAll('.titular .l')];
   const sinMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,6 +60,7 @@
   if (lineas.length && !sinMov) {
     const lado = [-1, 1, -1, 1];            // de dónde entra cada línea
     const abre = [.22, .07, -.06, -.16];     // separación por píxel de scroll
+    const tarda = [0, .1, .55, .65];          // primero "Construir afición.", luego "Impulsar el juego." 
     const expo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
     let t0 = null;
     if (titular) titular.addEventListener('entra', () => { t0 = performance.now(); }, { once: true });
@@ -68,8 +69,8 @@
       if (y < window.innerHeight * 1.8) {
         const t = t0 === null ? 0 : (now - t0) / 1000;
         lineas.forEach((l, i) => {
-          const p = Math.max(0, t - i * .1) / 2.1;
-          const llega = lado[i] * 9 * vw * (1 - expo(p));               // barrido de entrada
+          const p = Math.max(0, t - tarda[i]) / 1.75;
+          const llega = lado[i] * 14 * vw * (1 - expo(p));              // barrido de entrada
           const deriva = -lado[i] * 1.4 * vw * Math.sin(t / 8);          // sigue, muy lento
           l.style.transform = `translate3d(${(llega + deriva + y * abre[i]).toFixed(1)}px, 0, 0)`;
         });

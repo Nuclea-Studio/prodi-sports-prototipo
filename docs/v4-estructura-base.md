@@ -54,6 +54,8 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Entrada, medida en palominoprod.com (2 dic):**
       - Allá, cada línea sube tras su máscara en unos 1.7 s, con curva expo (frena fuerte al final) y 0.1 s entre líneas. Aquí se usa lo mismo.
       - Para hacerla más dinámica, cada línea llega además desde un lado (alternando izquierda y derecha) y entra en black (900) para asentarse en bold (800).
+      - Entra en dos tiempos (ajuste del 2 dic): primero "Construir afición." y, medio segundo después, "Impulsar el juego.". El barrido lateral es más amplio (14 vw) y algo más rápido (1.75 s).
+    - Sombra muy discreta en el titular y en el texto de la portada, para separarlos del video sin que se note.
     - Después de entrar no queda estático:
       - Las líneas siguen desplazándose muy lento en horizontal, en un vaivén de casi un minuto.
       - Al pasar el cursor, cada línea pasa de bold a black.
