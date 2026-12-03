@@ -54,7 +54,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - **Entrada, medida en palominoprod.com (2 dic):**
       - Allá, cada línea sube tras su máscara en unos 1.7 s, con curva expo (frena fuerte al final) y 0.1 s entre líneas. Aquí se usa lo mismo.
       - Para hacerla más dinámica, cada línea llega además desde un lado (alternando izquierda y derecha) y entra en black (900) para asentarse en bold (800).
-      - "Impulsar el juego." no sube desde abajo (ajuste del 3 dic): entra solo en horizontal, tras su máscara. "Impulsar" llega desde la izquierda y "el juego." desde la derecha.
+      - "Impulsar el juego." no sube desde abajo (ajuste del 3 dic): entra solo en horizontal y desde el borde de la pantalla, sin máscara en su renglón; antes parecía salir de un corte imaginario. "Impulsar" llega desde la izquierda y "el juego." desde la derecha.
       - Entra en dos tiempos (ajuste del 2 dic): primero "Construir afición." y, casi un segundo después, "Impulsar el juego.". El barrido lateral es más amplio (14 vw) y algo más rápido (1.75 s).
     - Sombra muy discreta en el titular y en el texto de la portada, para separarlos del video sin que se note.
     - Después de entrar no queda estático:
@@ -65,17 +65,18 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
   - **Texto de complemento y botones:** ya no esperan al scroll, porque era muy fácil saltárselos (ajuste del 2 dic). Aparecen solos unos 2.5 s después de que arranca el titular, que sube un poco para dejarles lugar. La portada se queda más tiempo antes de que suba la banda de marcas (80 vh de recorrido en escritorio y 65 vh en móvil).
-  - **Entrada del texto y los botones (ajuste del 2 dic):** el texto se parte en renglones y cada uno sube tras su máscara, uno tras otro, como el titular. Después entran los botones, primero Deporte y luego Entretenimiento. El titular sube más despacio (1.5 s, curva expo) para que no se sienta brusco.
+  - **Entrada del texto y los botones (ajuste del 2 dic):** el texto se parte en renglones y cada uno sube tras su máscara, uno tras otro, como el titular. Después entran los botones, primero Deporte y luego Entretenimiento. El titular sube más despacio y menos (2.2 s, 5 vh). Los renglones y los botones suben más lento, con fundido, sin golpe.
   - Botones sin ruido de textura: rojo limpio.
   - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
     - Los logos corren en una fila infinita lenta (un poco más chicos desde el 2 dic).
     - Además se desplazan con el scroll, igual que en Palomino.
+    - Logos centrados y con tamaño óptico parejo (3 dic): cada uno tiene un alto según su proporción para ocupar un área parecida; Aztlán, FILIAZ y Así Como Suena ya no se ven chicos. 15 % más de espacio por logo y sombras más angostas, más pegadas a las orillas.
     - Nunca se ve el mismo logo dos veces (ajuste del 2 dic): cada vuelta lleva los seis una sola vez y dos sombras simétricas, una a cada lado, los desvanecen antes de las orillas. La ventana visible queda centrada y mide justo un juego de seis, sin agregar espacio entre logos. En móvil la sombra queda fuera de la pantalla.
     - Cada logo lleva a su sección (Atlas, Pericos y Gira en Deporte; Aztlán, FILIAZ y Así Como Suena en Entretenimiento). Al pasar el cursor la fila se detiene, los demás logos se atenúan y el señalado crece un poco.
     - Sin etiqueta "nuestras marcas".
   - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.
 - **Inicio · Recorrido por el ecosistema (2 dic, propuesta del usuario):** reemplaza a la tesis "Es…" y conserva su titular, "Lo que nos identifica también se construye.". Entra de lleno al ecosistema, como grupoprodi.com, en dos tiempos:
-  - **Titular de apertura con pantalla propia (ajuste del 2 dic):** "Lo que nos identifica también se construye." queda centrado en una pantalla negra. Al bajar sale como el inverso de su entrada: cada renglón se abre hacia su lado, el texto de la derecha sube y todo se desvanece con un desenfoque leve. La salida sigue al scroll con inercia, para que sea suave, y termina antes de que entre "Lo que se juega.", así los dos títulos no compiten.
+  - **Titular de apertura con pantalla propia (ajuste del 2 dic):** "Lo que nos identifica también se construye." queda centrado en una pantalla negra. Al bajar sube y se disuelve (el primer renglón un poco más rápido), con un desenfoque leve; antes se abría hacia los lados y parecía la entrada en reversa. La salida sigue al scroll con inercia, para que sea suave, y termina antes de que entre "Lo que se juega.", así los dos títulos no compiten.
     - Entrada al llegar: cada línea se desliza en horizontal desde su lado (la primera desde la izquierda, la segunda desde la derecha). Los dos renglones quedan desfasados: el segundo, sangrado 1.4 em. Solo "construye." va en rojo desde el inicio; lo que se mueve es su degradado, que fluye despacio de rojo a rosa y de regreso (9 s, en bucle). El texto de la derecha aparece de último.
   1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Pericos de Puebla y Gira de Golf. El Nuevo Estadio Atlas salió del recorrido (3 dic) para no alargarlo; tiene su propia sección más abajo.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
@@ -83,7 +84,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - "se vive." lleva un degradado con los colores de las luces de la rueda (violeta, morado, rosa y ámbar) que se mueve despacio de lado a lado. Su peso final es 500, no ligero, para que el color tenga presencia.
     - El fondo son tres fotos del parque que se relevan solas cada 7 s con un acercamiento lento: Aztlán de noche, el atardecer aéreo (nueva, entregada por el usuario) y los juegos.
     - El tinte morado de la escena baja al 28 % para que se vean los colores reales de las fotos.
-    - En el titular, el tono claro de la marca solo aparece en la orilla final, como un brillo, para que domine el color de la marca.
+    - En "se juega." domina el rojo y un brillo muy discreto lo recorre despacio (12 s, ida y vuelta).
     - Unos 2 s después de que el titular queda a la vista, pasa de bold (800) a ligero (300) con una transición lenta.
     - "01 · Deporte" ya no lleva estilo de etiqueta: es texto simple, sin cuadro, un poco más grande y más claro para que no se pierda.
     - La escena lleva un ruido de película muy discreto encima, que se va perdiendo al bajar hacia la primera marca.
