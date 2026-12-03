@@ -774,6 +774,8 @@ html.cargando, .cargando body { overflow: hidden; }
 .rs-foto img, .rs-foto video { position: absolute; inset: 0; transform: scale(1.06); }
 .rs-video { opacity: 0; transition: opacity 1.4s ease; }
 .rs-video.lista { opacity: 1; }
+/* todas menos el Atlas arrancan directo en el video (sin foto antes) */
+.rs-directo .rs-video { opacity: 1; transition: none; }
 .rs-foto img, .rs-foto video { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) brightness(.8); }
 .rs-sin-foto { background: radial-gradient(60% 60% at 70% 45%, color-mix(in oklab, var(--t500) 35%, transparent), transparent 70%), var(--negro); }
 /* color: una capa que tiñe toda la foto con el tono de la marca (blend color, dentro

@@ -219,7 +219,8 @@
     const marcaVideo = (P, on) => {
       const v = P.video; if (!v || sinMov || P.vidOn === on) return;
       P.vidOn = on; clearTimeout(v._t);
-      if (on) v._t = setTimeout(() => { v.play().then(() => v.classList.add('lista')).catch(() => {}); }, 1000);
+      const espera = v.closest('.rs-directo') ? 0 : 1000;
+      if (on) v._t = setTimeout(() => { v.play().then(() => v.classList.add('lista')).catch(() => {}); }, espera);
       else v._t = setTimeout(() => v.pause(), 1200);
     };
     rec.querySelectorAll('.rs-video').forEach(v => v.addEventListener('playing', () => v.classList.add('lista')));
@@ -237,7 +238,7 @@
           sl.style.setProperty('--a', a.toFixed(4));
           marcaActiva(sl, a < .32 && P.dentro);
         });
-        marcaVideo(P, P.dentro);
+        marcaVideo(P, P.video && P.video.closest('.rs-directo') ? P.visible : P.dentro);
         const on = Math.round(P.val);
         P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
         if (P.nv) P.nv.style.setProperty('--avance', (P.val / Math.max(1, n - 1)).toFixed(4));
@@ -251,6 +252,7 @@
         // la marca solo se activa cuando la pista ya llegó (no mientras entra o sale)
         const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
         if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
+        P.visible = r.top < innerHeight && r.bottom > 0;
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
         // entre marcas no hay desplazamiento completo: la que se va se queda casi en su
         // lugar (deriva lenta hacia arriba) y se desvanece, y la que llega aparece
