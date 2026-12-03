@@ -31,7 +31,13 @@
   }
 
   // La barra se vuelve sólida al bajar
-  const solida = () => nav && nav.classList.toggle('solida', window.scrollY > 40 || document.body.classList.contains('sin-apertura'));
+  const claras = [...document.querySelectorAll('.claro')];
+  const solida = () => {
+    if (!nav) return;
+    nav.classList.toggle('solida', window.scrollY > 40 || document.body.classList.contains('sin-apertura'));
+    // sobre una sección clara el velo se aclara y el menú pasa a negro
+    nav.classList.toggle('sobre-claro', claras.some(c => { const r = c.getBoundingClientRect(); return r.top <= 38 && r.bottom >= 38; }));
+  };
   solida();
   window.addEventListener('scroll', solida, { passive: true });
 
