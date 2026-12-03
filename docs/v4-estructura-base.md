@@ -328,3 +328,16 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Sin etiqueta del par y sin puntos de color.
   - Entrada escalonada: cada tarjeta llega desde más abajo que la anterior y todas terminan alineadas.
 - **Corrección:** `--ex` (la curva de las transiciones) solo existía dentro del menú, así que las transiciones de las tarjetas y del logo del pie no corrían. Ahora vive en `:root`.
+
+## Estadio, contacto aparte, cierre y pie (3 dic 2026)
+
+- **Nuevo Estadio Atlas:**
+  - Corte seco arriba (sin la banda de degradado); el velo es más ligero y solo del lado del texto.
+  - El video de YouTube trae franjas negras (2.35:1 dentro de 16:9): el iframe se agranda con unidades de contenedor (`235cqh`) hasta que su imagen cubre la sección, y ya no se ve la franja abajo.
+  - Subtítulos apagados (`unloadModule('captions')`). El reproductor se muestra 450 ms después de empezar a correr y se oculta si se queda cargando, para que no se asomen sus controles.
+- **Una audiencia, seis plataformas:** el botón baja (`.alianzas-cta`).
+- **Contacto en su propia página** (`contacto.html`): Hablemos con sus bloques de apoyo y el formulario.
+  - Todos los enlaces a contacto apuntan ahí. Los de patrocinio llegan con `?motivo=patrocinios` ya elegido.
+  - El home pierde el contacto fijo y queda más corto.
+- **Cierre:** sobre negro, sin rojo y con menos espacio antes del pie.
+- **Pie:** el rojo baja al fondo, detrás del logo grande. El logo queda con "PRODI" en contorno y "Sports & Entertainment Group" sólido, todo al 62 % (completo con el cursor encima).

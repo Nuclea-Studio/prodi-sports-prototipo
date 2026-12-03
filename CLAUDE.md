@@ -43,7 +43,7 @@ El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo vi
 - No adelantar una etapa: cada una se aprueba antes de pasar a la siguiente.
 - Es una propuesta: no se valida nada con PRODI por ahora; se trabaja con lo que ya hay (grupoprodi.com y fuentes públicas) y se pule después. Sin marcas de "validar" en las páginas.
 - Grupo PRODI y Mota-Engil México son el mismo grupo: lo atribuido a Mota-Engil México (p. ej. Aztlán) se cuenta como de PRODI.
-- Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento. No hay páginas por marca.
+- Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento, más una página de **Contacto** (`v4/web/contacto.html`, pedida el 3 dic para acortar el home). No hay páginas por marca.
 - Ángulo de todo el texto: **el papel de PRODI** en cada marca (funda, incorpora, construye, opera), no lo que ya cuentan los sitios oficiales. Tono: el de grupoprodi.com con más pulso; "la emoción abre, PRODI explica".
 
 ## Respaldo de la carga B

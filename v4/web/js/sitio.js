@@ -420,7 +420,9 @@
   if (est) {
     const id = est.dataset.yt, inicio = +est.dataset.inicio || 0;
     const btnPlay = est.querySelector('.ev-play'), btnPausa = est.querySelector('.ev-pausa'), btnCerrar = est.querySelector('.ev-cerrar');
-    let player = null, listo = false, conSonido = false, visible = false, pedido = false;
+    let player = null, listo = false, conSonido = false, visible = false, pedido = false, muestraT = 0;
+    // subtítulos apagados
+    const sinSubs = () => { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) {} };
     const fondo = () => { if (!player || !listo) return; if (conSonido) return; player.mute(); if (visible && !sinMov) player.playVideo(); else player.pauseVideo(); };
     const crea = () => {
       if (player || !window.YT || !window.YT.Player) return;
@@ -428,9 +430,12 @@
         videoId: id, host: 'https://www.youtube-nocookie.com',
         playerVars: { autoplay: sinMov ? 0 : 1, mute: 1, controls: 0, cc_load_policy: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, start: inicio },
         events: {
-          onReady: () => { listo = true; const f = player.getIframe(); f.setAttribute('title', 'Video del Nuevo Estadio Atlas'); f.setAttribute('tabindex', '-1'); fondo(); },
+          onReady: () => { listo = true; const f = player.getIframe(); f.setAttribute('title', 'Video del Nuevo Estadio Atlas'); f.setAttribute('tabindex', '-1'); sinSubs(); fondo(); },
           onStateChange: e => {
-            if (e.data === 1) est.classList.add('yt-listo');
+            // el reproductor se muestra solo cuando ya corre (sus controles de carga no se asoman)
+            clearTimeout(muestraT);
+            if (e.data === 1) { sinSubs(); muestraT = setTimeout(() => est.classList.add('yt-listo'), 450); }
+            else if (!conSonido && (e.data === 3 || e.data === -1)) est.classList.remove('yt-listo');
             if (e.data === 0) { if (conSonido) cierra(); else { player.seekTo(inicio, true); player.playVideo(); } }
           }
         }
@@ -537,6 +542,9 @@
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
   const form = document.querySelector('[data-contacto]');
   if (form) {
+    // si se llega desde un botón de patrocinio, el motivo ya viene elegido (?motivo=patrocinios)
+    const motivo = new URLSearchParams(location.search).get('motivo');
+    if (motivo) { const r = form.querySelector(`input[name="motivo"][value="${CSS.escape(motivo)}"]`); if (r) r.checked = true; }
     form.addEventListener('submit', e => {
       e.preventDefault();
       const aviso = form.querySelector('.aviso');
