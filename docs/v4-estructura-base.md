@@ -71,20 +71,18 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Ritmo:** unos 7 s en lugar de 10. La nube se acerca poco a poco y la cámara empuja hacia adelante en la explosión.
   - Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
   - `?carga=0` la desactiva. Con "reducir movimiento" no se muestra.
-- **Pantalla de carga, alternativa B (2 dic):** `v4/web/js/carga-b.js`. Se ve con `?carga=b`; la A sigue por defecto.
+- **Pantalla de carga, alternativa B (2 dic), en 3D:** `v4/web/js/carga-b.js`. Se ve con `?carga=b`; la A sigue por defecto.
   - Referencia del usuario: la entrada de *Andor* (Star Wars, 2022), en youtube.com/watch?v=g3xEY3C3YUw.
-  - Lo que se tomó: oscuridad casi total, primeros planos revelados por barridos de luz de color, y el logo que emerge con luz por los bordes y se asienta como contorno fino. Sin usar nada de Star Wars: todo con piezas de PRODI.
-  - Secuencia (~9 s):
-    1. Cuatro tomas en monocromo del color de su marca, cada una revelada por una luz que la cruza de izquierda a derecha y con un acercamiento lento:
-       - Atlas: cuadro del video de la portada, en rojo.
-       - Pericos: el casco del 12, cuadro del mismo video, en verde.
-       - Gira de Golf, en azul.
-       - Aztlán de noche, en morado.
-    2. Un respiro en negro.
-    3. El logo vectorizado emerge: cuerpo oscuro, una luz blanca y roja que recorre los bordes con brillo y un destello tornasol con los colores de las marcas.
-    4. Se asienta en contorno fino rojo con brillo y da paso a la portada.
-  - Grano de película muy tenue.
-  - Los cuadros del video están en `sitio/assets/carga/`.
+  - Una primera versión con fotos y luz encima quedó "muy lejos". El usuario pidió elementos en 3D, lo más fieles posible, y se rehízo así.
+  - **Objetos modelados en WebGL** (Three.js 0.160 con importmap; materiales físicos, entorno tenue, *bloom* y tonemapping ACES):
+    - Balón: los 12 pentágonos negros y 20 hexágonos blancos salen del icosaedro truncado, con costuras hundidas y paneles inflados.
+    - Pelota de béisbol: costura hundida y 216 puntadas rojas en V.
+    - Bola de golf: 380 hoyuelos en relieve, sobre su tee.
+    - Rueda de la fortuna: aros, rayos, 24 góndolas, bulbos y patas en A.
+  - **Iluminación como la referencia:** oscuridad casi total. Un foco rasante del color de la marca cruza el objeto (rojo, verde, azul, morado), una contraluz del mismo color dibuja el borde y la cámara se acerca despacio. Planos cerrados, a encuadre de casco.
+  - **Logo:** extruido en 3D desde el vector del logo, con biseles. Es metal con reflejos tornasol (iridiscencia) y luces cálida y roja que recorren sus bordes. Después se asienta en un contorno fino rojo con brillo, alineado al logo 3D por proyección de cámara, junto con el subtítulo.
+  - Viñeta y grano de película.
+  - Dura unos 9 s. Un clic, una tecla o la rueda del ratón la adelantan. El logo se ajusta al ancho visible en cualquier pantalla.
 - **Navbar:** blur minimalista (negro al 28 % con desenfoque), sin línea abajo.
 - **Segundo tono de los títulos:** degradado en lugar de color plano.
   - Del 500 al 300 de cada tono.
