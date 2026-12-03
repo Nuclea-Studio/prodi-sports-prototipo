@@ -539,7 +539,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .titular .l2 { margin-left: 16%; }
 .titular .l3 { margin-left: 32%; }
 .titular .l4 { margin-left: 40%; }
-.titular .brillo > span { color: var(--rojo); background-image: var(--ruido), linear-gradient(100deg, #b8001f 0%, var(--rojo) 30%, #ff6f61 50%, var(--rojo) 70%, #ff2a48 100%); background-size: 220px 220px, 240% 100%; background-position: 0 0, 100% 0; background-blend-mode: soft-light, normal; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.titular .brillo > span { color: var(--rojo); background-image: linear-gradient(100deg, #b8001f 0%, var(--rojo) 30%, #ff6f61 50%, var(--rojo) 70%, #ff2a48 100%); background-size: 240% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 /* Entrada: cada línea sube desde su máscara en peso ligero y llega al bold al terminar */
 .js .titular .l > span { transform: translateY(112%); font-weight: 900; }
 .js .titular.anima .l > span { animation: tit-sube 1.7s cubic-bezier(.16, 1, .3, 1) forwards, tit-peso 1.1s cubic-bezier(.4, 0, .2, 1) .95s forwards; }
@@ -552,11 +552,11 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 @keyframes tit-peso { from { font-weight: 900; } to { font-weight: var(--w-fin); } }
 /* Después de entrar: el degradado sigue fluyendo y cada línea pasa de bold a black al pasar el cursor */
 .js .titular.vivo .l > span { transform: none; font-weight: var(--w-fin); animation: none; transition: font-weight .6s cubic-bezier(.2, .7, .1, 1); }
-.js .titular.vivo .brillo > span { background-position: 0 0, 0% 0; animation: tit-fluye 11s ease-in-out infinite alternate; }
+.js .titular.vivo .brillo > span { background-position: 0% 0; animation: tit-fluye 11s ease-in-out infinite alternate; }
 .js .titular.vivo .l4.brillo > span { animation-delay: -5.5s; }
 .js .titular.vivo .l > span:hover { font-weight: 900; }
-@keyframes tit-fluye { from { background-position: 0 0, 0% 0; } to { background-position: 0 0, 100% 0; } }
-@keyframes tit-brillo { from { background-position: 0 0, 100% 0; } to { background-position: 0 0, 0% 0; } }
+@keyframes tit-fluye { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@keyframes tit-brillo { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* Texto y botones: aparecen al bajar */
 .portada-txt { position: absolute; left: 0; right: 0; bottom: clamp(28px, 4vw, 56px); row-gap: 24px; align-items: end; opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .1, 1); pointer-events: none; }
 .portada-txt .t-intro { grid-column: 1 / span 5; font-size: clamp(18px, 1.4vw, 22px); color: var(--blanco); }
@@ -603,11 +603,26 @@ html.cargando, .cargando body { overflow: hidden; }
 .carga-trazo .base { opacity: 0; animation: trazo-aparece 1.1s ease .15s forwards; }
 .carga-trazo path { fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .5; }
 @keyframes trazo-aparece { to { opacity: 1; } }
-/* "Sports & Entertainment Group" por encima de las partículas: juega con las capas */
-.carga-sports { z-index: 2; color: var(--blanco); }
-.carga-sports .sub { fill: currentColor; opacity: 0; transform: translateY(14px); transform-box: fill-box; animation: sports-entra 1.1s cubic-bezier(.16, 1, .3, 1) .5s forwards; }
-@keyframes sports-entra { to { opacity: .92; transform: none; } }
+/* "Sports & Entertainment Group" en texto real, ancho como en el logo (Archivo expandida), semitransparente y por encima de las partículas */
+.carga-sports { z-index: 2; aspect-ratio: 726 / 189; container-type: inline-size; color: var(--blanco); }
+.carga-sports span { position: absolute; left: 0; bottom: -.16em; white-space: nowrap; font-family: 'Archivo', var(--f-etiqueta); font-stretch: 125%; font-weight: 600; font-size: 3.35cqw; line-height: 1; letter-spacing: .5em; text-transform: uppercase; opacity: 0; transform: translateY(.5em); animation: sports-entra 1.2s cubic-bezier(.16, 1, .3, 1) .45s forwards; }
+@keyframes sports-entra { to { opacity: .5; transform: none; } }
 .carga canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .carga.saliendo .carga-trazo { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
-.carga.saliendo .carga-sports { opacity: 0; transform: translate(-50%, -50%) scale(1.2); transition-duration: .9s; }
+.carga.saliendo .carga-sports { opacity: 0; transform: translate(-50%, -50%) scale(1.35); transition-duration: .5s, .9s; }
+/* Explosión: destello, dos ondas de choque y un iris que abre el negro hacia el video */
+@property --hueco { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.carga.saliendo .carga-fondo { -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hueco), #000 calc(var(--hueco) * 1.35 + 1px)); mask-image: radial-gradient(circle at 50% 50%, transparent var(--hueco), #000 calc(var(--hueco) * 1.35 + 1px)); animation: carga-iris 1.15s cubic-bezier(.65, 0, .2, 1) .05s forwards; }
+@keyframes carga-iris { from { --hueco: 0px; } to { --hueco: 120vmax; } }
+.carga-destello { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: screen; background: radial-gradient(circle at 50% 50%, #fff 0, color-mix(in oklab, var(--c) 75%, #fff) 9%, color-mix(in oklab, var(--c) 45%, transparent) 26%, transparent 58%); }
+.carga.saliendo .carga-destello { animation: carga-destello .85s cubic-bezier(.2, .7, .1, 1) forwards; }
+@keyframes carga-destello { 0% { opacity: 0; transform: scale(.4); } 10% { opacity: 1; } 100% { opacity: 0; transform: scale(1.9); } }
+.carga-onda { position: absolute; left: 50%; top: 50%; z-index: 3; width: 44vmin; height: 44vmin; margin: -22vmin 0 0 -22vmin; border-radius: 50%; pointer-events: none; opacity: 0; border: 2px solid color-mix(in oklab, var(--c) 60%, #fff); box-shadow: 0 0 40px color-mix(in oklab, var(--c) 70%, transparent), inset 0 0 30px color-mix(in oklab, var(--c) 50%, transparent); }
+.carga-onda.o2 { border-width: 1px; border-color: rgba(255, 255, 255, .7); box-shadow: none; }
+.carga.saliendo .carga-onda { animation: carga-onda 1.05s cubic-bezier(.16, 1, .3, 1) forwards; }
+.carga.saliendo .carga-onda.o2 { animation-duration: 1.3s; animation-delay: .09s; }
+@keyframes carga-onda { 0% { opacity: 1; transform: scale(.15); } 70% { opacity: .35; } 100% { opacity: 0; transform: scale(5.5); } }
+/* El video de la portada espera detrás, cerca y oscuro, y entra de golpe con la explosión */
+.portada-hero .fondo { transition: transform 1.9s cubic-bezier(.16, 1, .3, 1), filter 1.2s ease; }
+.cargando:not(.explota) .portada-hero .fondo { transform: scale(1.22); filter: brightness(.45) blur(8px); }
 .carga.saliendo .carga-brillo { opacity: 0; }

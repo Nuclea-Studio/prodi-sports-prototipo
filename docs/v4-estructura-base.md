@@ -58,7 +58,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Después de entrar no queda estático:
       - Las líneas siguen desplazándose muy lento en horizontal, en un vaivén de casi un minuto.
       - Al pasar el cursor, cada línea pasa de bold a black.
-      - El degradado rojo de "Impulsar el juego." fluye despacio y lleva grano discreto.
+      - El degradado rojo de "Impulsar el juego." fluye despacio (sin grano: el usuario lo prefirió limpio).
       - Al bajar, como en Palomino, las líneas se separan en horizontal: la primera va a la derecha y la última a la izquierda.
     - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
@@ -75,12 +75,19 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     2. Pelota de béisbol en verde (Pericos).
     3. Bola de golf con tee en azul (Gira).
     4. Rueda de la fortuna en morado (Aztlán).
-  - Al final la figura explota hacia la cámara mientras el fondo se desvanece y deja ver la portada, como ousmaneballondor.fr. El titular entra justo después.
+  - **Explosión final (reforzada el 2 dic):**
+    1. **Anticipación:** la figura se contrae y se ilumina un cuarto de segundo.
+    2. **Estallido:** destello blanco con el color de la figura, dos ondas de choque y una sacudida de cámara. Los puntos salen disparados hacia la cámara, más grandes y brillantes.
+    3. **Iris:** el negro se abre desde el centro hacia el video.
+    4. **El video entra de golpe:** esperaba detrás, acercado, oscuro y desenfocado.
+    5. **El titular arranca durante la explosión,** mientras aún vuelan las partículas.
   - **Logo al fondo, vectorizado (ajuste del 2 dic):**
     - El PNG del logo se trazó a vectores (marching squares sobre el canal alfa a 4×, más simplificación). Queda en `sitio/assets/marca/prodi-sports-contorno.svg` y va en línea en la carga.
     - "PRODI" aparece en contorno simple, muy grande y fijo, detrás de la nube. El trazo animado con luz que recorría las letras se quitó por pedido del usuario (2 dic).
     - El contorno y un brillo muy tenue detrás de la figura toman el color de cada marca.
-    - "Sports & Entertainment Group" va relleno en blanco y **por encima** de las partículas, para jugar con las capas: la figura pasa entre el logo y el subtítulo.
+    - "Sports & Entertainment Group" va **por encima** de las partículas, para jugar con las capas: la figura pasa entre el logo y el subtítulo.
+      - Es texto real, ya no vectorizado (el trazado salía mal): Archivo expandida (125 %) en 600, la más cercana a la del logo.
+      - Va en blanco al 50 % para no competir con la nube, con el espaciado ajustado por código al ancho de "PRODI".
   - **Ritmo:** unos 7 s en lugar de 10. La nube se acerca poco a poco y la cámara empuja hacia adelante en la explosión.
   - Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
   - `?carga=0` la desactiva. Con "reducir movimiento" no se muestra.
@@ -98,7 +105,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Etiquetas de Deporte y Entretenimiento en la lista de ciudades.
   - Etiquetas en las tarjetas de cifras, que ahora llevan solo número y nombran la marca en el texto.
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
-- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en el titular, el botón primario, la banda de impacto y la tarjeta roja del menú.
+- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en el botón primario, la banda de impacto, la tarjeta roja y los títulos del menú. En el titular de la portada se quitó.
 - **Animaciones:** solo las de la portada, la carga y el menú. Las demás llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
 - **Notas de producción:** apagadas por pedido del usuario. Los atributos `data-prod` siguen en el HTML como referencia de qué foto, video o animación falta decidir, pero ya no se muestran.

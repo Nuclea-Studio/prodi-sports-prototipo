@@ -43,7 +43,7 @@
     // Si hay pantalla de carga, el titular entra cuando la figura explota
     const fuentes = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('900 100px "Inter Tight"'), document.fonts.load('800 100px "Inter Tight"')]).catch(() => null) : Promise.resolve();
     const tras = () => fuentes.then(anima);
-    if (document.documentElement.classList.contains('cargando')) { document.addEventListener('carga-fin', tras, { once: true }); setTimeout(anima, 15000); }
+    if (document.documentElement.classList.contains('cargando')) { document.addEventListener('carga-explota', () => setTimeout(tras, 420), { once: true }); document.addEventListener('carga-fin', tras, { once: true }); setTimeout(anima, 15000); }
     else { tras(); setTimeout(anima, 1400); }
     // Al terminar la entrada, el titular queda "vivo": respira y el degradado fluye
     const ultima = titular.querySelector('.l4 > span');

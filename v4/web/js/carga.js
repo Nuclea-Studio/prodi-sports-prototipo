@@ -152,14 +152,14 @@ async function arranca() {
   const aFrom = new THREE.BufferAttribute(from, 3), aTo = new THREE.BufferAttribute(to, 3), aHf = new THREE.BufferAttribute(hf, 1), aHt = new THREE.BufferAttribute(ht, 1);
   geo.setAttribute('aFrom', aFrom); geo.setAttribute('aTo', aTo); geo.setAttribute('aHiFrom', aHf); geo.setAttribute('aHiTo', aHt); geo.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
   const U = {
-    uProgress: { value: 1 }, uTime: { value: 0 }, uSize: { value: movil ? 3.1 : 2.9 }, uPR: { value: DPR }, uAlpha: { value: 0 }, uExplode: { value: 0 }, uLow: { value: .6 },
+    uProgress: { value: 1 }, uTime: { value: 0 }, uSize: { value: movil ? 3.1 : 2.9 }, uPR: { value: DPR }, uAlpha: { value: 0 }, uExplode: { value: 0 }, uFade: { value: 0 }, uFlash: { value: 0 }, uLow: { value: .6 },
     uColor: { value: new THREE.Vector3(1, 1, 1) }, uBase: { value: new THREE.Vector3(1, 1, 1) }
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
       attribute vec3 aFrom; attribute vec3 aTo; attribute float aHiFrom; attribute float aHiTo; attribute float aRand;
-      uniform float uProgress; uniform float uTime; uniform float uSize; uniform float uPR; uniform float uAlpha; uniform float uExplode; uniform float uLow;
+      uniform float uProgress; uniform float uTime; uniform float uSize; uniform float uPR; uniform float uAlpha; uniform float uExplode; uniform float uFade; uniform float uFlash; uniform float uLow;
       varying float vHi; varying float vA;
       void main(){
         float t = clamp(uProgress*1.35 - aRand*0.35, 0.0, 1.0); t = t*t*(3.0-2.0*t);
@@ -167,22 +167,22 @@ async function arranca() {
         float m = sin(t*3.14159265);
         p += normalize(p + vec3(0.0001)) * m * (0.35 + aRand*1.0);
         p += 0.02 * vec3(sin(uTime*0.9 + aRand*40.0), cos(uTime*0.8 + aRand*31.0), sin(uTime*0.7 + aRand*23.0));
-        /* explosión: hacia afuera y hacia la cámara */
-        float e = uExplode * uExplode;
-        p += normalize(p + vec3(0.0001)) * e * (2.5 + aRand*9.0);
-        p.z += e * (1.5 + aRand*7.5);
+        /* explosión: primero se contrae un instante (uExplode < 0), luego estalla hacia afuera y hacia la cámara */
+        float e = uExplode * abs(uExplode);
+        p += normalize(p + vec3(0.0001)) * e * (3.5 + aRand*15.0);
+        p.z += max(e, 0.0) * (2.0 + aRand*11.0);
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = uSize * uPR * (0.65 + aRand*0.9) * (8.5 / max(-mv.z, 0.6)) * (1.0 + e*1.6);
+        gl_PointSize = uSize * uPR * (0.65 + aRand*0.9) * (8.5 / max(-mv.z, 0.6)) * (1.0 + max(e, 0.0)*2.6 + uFlash*0.8);
         vHi = mix(aHiFrom, aHiTo, t);
-        vA = uAlpha * (1.0 - smoothstep(0.35, 1.0, uExplode)) * (0.45 + 0.55*fract(aRand*13.7)) * mix(uLow, 1.3, clamp(vHi, 0.0, 1.0));
+        vA = uAlpha * (1.0 - uFade) * (1.0 + uFlash*1.6) * (0.45 + 0.55*fract(aRand*13.7)) * mix(uLow, 1.3, clamp(vHi, 0.0, 1.0));
       }`,
     fragmentShader: `
-      uniform vec3 uColor; uniform vec3 uBase; varying float vHi; varying float vA;
+      uniform vec3 uColor; uniform vec3 uBase; uniform float uFlash; varying float vHi; varying float vA;
       void main(){
         vec2 c = gl_PointCoord - 0.5; float d = length(c); if (d > 0.5) discard;
         float a = smoothstep(0.5, 0.0, d);
-        vec3 col = mix(uBase, uColor, clamp(vHi, 0.0, 1.0));
+        vec3 col = mix(mix(uBase, uColor, clamp(vHi, 0.0, 1.0)), vec3(1.0), uFlash*0.55);
         gl_FragColor = vec4(col, a * vA * 0.95);
       }`
   });
@@ -191,14 +191,27 @@ async function arranca() {
   const escala = movil ? .62 : 1; group.scale.setScalar(escala);
   const acerca = { s: escala };
 
+  /* el subtítulo en texto real ocupa el mismo ancho que "PRODI", como en el logo */
+  const sub = capa.querySelector('.carga-sports span');
+  const ajusta = () => {
+    if (!sub) return;
+    sub.style.letterSpacing = '0px';
+    const W = sub.parentElement.clientWidth, w0 = sub.getBoundingClientRect().width, n = sub.textContent.length;
+    if (W && w0) sub.style.letterSpacing = Math.max(0, (W - w0) / (n - 1)) + 'px';
+  };
+  ajusta();
+  if (document.fonts) document.fonts.load('600 40px "Archivo"').then(ajusta).catch(() => {});
+  addEventListener('resize', ajusta);
+
   /* interpolaciones propias (sin GSAP) */
   const tweens = [];
   const easeIO = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   const easeIn = x => x * x * x;
+  const easeOut = x => 1 - Math.pow(1 - x, 4);
   const tween = (obj, key, val, dur, ease = easeIO) => new Promise(res => tweens.push({ obj, key, a: obj[key], b: val, t0: performance.now(), dur: dur * 1000, ease, res }));
   const espera = s => new Promise(r => setTimeout(r, s * 1000));
 
-  let spin = 0, mx = 0, my = 0, tmx = 0, tmy = 0, vivo = true, last = performance.now();
+  let sacude = 0, spin = 0, mx = 0, my = 0, tmx = 0, tmy = 0, vivo = true, last = performance.now();
   const mueve = e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; };
   addEventListener('pointermove', mueve);
   const loop = now => {
@@ -213,6 +226,7 @@ async function arranca() {
     spin += dt * .001; mx += (tmx - mx) * .05; my += (tmy - my) * .05;
     acerca.s += (escala * 1.1 - acerca.s) * .004; group.scale.setScalar(acerca.s);
     group.rotation.y = Math.sin(spin * .55) * .62 + mx * .5; group.rotation.x = Math.sin(spin * .37) * .12 + my * .3;
+    if (sacude > .002) { camera.position.x = (Math.random() - .5) * sacude * .14; camera.position.y = (Math.random() - .5) * sacude * .14; sacude *= .88; } else if (sacude) { camera.position.x = camera.position.y = 0; sacude = 0; }
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   };
@@ -243,9 +257,17 @@ async function arranca() {
   let saliendo = false;
   const sal = async () => {
     if (saliendo) return; saliendo = true;
-    capa.classList.add('saliendo');
-    tween(camera.position, 'z', 6.2, 1.05, easeIn);
-    await tween(U.uExplode, 'value', 1, 1.05, easeIn);
+    // anticipación: la figura se contrae y se ilumina un instante
+    tween(U.uFlash, 'value', .35, .22, easeIn);
+    await tween(U.uExplode, 'value', -.2, .24, easeIn);
+    // estallido: destello, ondas, sacudida, iris hacia el video y los puntos salen disparados
+    capa.classList.add('saliendo'); raiz.classList.add('explota');
+    document.dispatchEvent(new Event('carga-explota'));
+    U.uFlash.value = 1; tween(U.uFlash, 'value', 0, .8, easeOut);
+    sacude = 1;
+    tween(camera.position, 'z', 5.2, 1.2, easeOut);
+    setTimeout(() => tween(U.uFade, 'value', 1, .9, easeIn), 250);
+    await tween(U.uExplode, 'value', 1, 1.2, easeOut);
     vivo = false; removeEventListener('pointermove', mueve);
     renderer.dispose(); geo.dispose(); mat.dispose();
     fin();
