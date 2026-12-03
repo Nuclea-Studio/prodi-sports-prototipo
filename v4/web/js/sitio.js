@@ -42,17 +42,7 @@
   window.addEventListener('scroll', solida, { passive: true });
 
   // Menú móvil
-  // Sub-opciones de la última palabra (a la izquierda): alineadas a sus mayúsculas; si chocarían con las tarjetas, suben solo lo necesario
-  const acomodaSub = () => {
-    const li = cortina && cortina.querySelector('.c-princ > li:last-child'), sub = li && li.querySelector('.c-sub'), tar = cortina && cortina.querySelector('.c-tarjetas');
-    if (!sub || !tar) return;
-    li.style.removeProperty('--sube');
-    const s = sub.getBoundingClientRect(), t = tar.getBoundingClientRect();
-    const choca = s.width && s.left < t.right + 16 && s.right > t.left;
-    if (choca && s.bottom > t.top - 18) li.style.setProperty('--sube', Math.ceil(s.bottom - t.top + 18) + 'px');
-  };
-  if (cortina) addEventListener('resize', () => { if (cortina.classList.contains('abierta')) acomodaSub(); });
-  const estado = abre => { if (abre) acomodaSub(); cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
+  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
   const cerrar = () => { if (cortina && cortina.classList.contains('abierta')) estado(false); };
   if (menu && cortina) {
     menu.addEventListener('click', () => estado(!cortina.classList.contains('abierta')));

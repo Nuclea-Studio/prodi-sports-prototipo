@@ -294,3 +294,13 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - "Entrar sin sonido" corre la misma animación sin audio.
   - El navegador solo deja sonar audio después de un clic; por eso existe el botón.
 - `?carga=0` y "reducir movimiento" siguen sin pantalla de carga y sin sonido.
+
+## Menú y apertura más discretos (3 dic 2026)
+
+- **Fondo del menú:**
+  - El tinto queda más discreto y vive en una capa (`.c-fondo::before`).
+  - Con el cursor sobre Deporte o Entretenimiento, esa capa casi desaparece y el fondo pasa a negro, para que luzca el brillo de cada sección.
+- **Sub opciones del menú:**
+  - Arrancan como conjunto desde abajo: la última queda en la línea base de la palabra principal (en Inicio, "Impacto" alineado con la base de "Inicio").
+  - En Entretenimiento ya no se suben para esquivar las tarjetas; mientras están abiertas, las tarjetas se desvanecen. Se quitó `acomodaSub` de `sitio.js`.
+- **Apertura "Lo que nos identifica…":** el tinto baja a cerca del 30 % de su intensidad.
