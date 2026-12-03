@@ -689,7 +689,7 @@ html.cargando, .cargando body { overflow: hidden; }
 .carga.saliendo .carga-trazo { opacity: 0; transform: translate(-50%, -50%) scale(1.12); }
 .carga.saliendo .carga-sports { opacity: 0; transform: translate(-50%, -50%) scale(1.35); transition-duration: .5s, .9s; }
 /* Explosión: destello, dos ondas de choque y un iris que abre el negro hacia el video */
-.carga.saliendo .carga-fondo { opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1) .85s; }
+.carga.saliendo .carga-fondo { opacity: 0; transition: opacity .75s cubic-bezier(.4, 0, .2, 1) .45s; }
 /* El video de la portada espera detrás, cerca y oscuro, y entra de golpe con la explosión */
 .portada-hero .fondo { transition: transform 1.9s cubic-bezier(.16, 1, .3, 1), filter 1.2s ease; }
 .cargando:not(.explota) .portada-hero .fondo { transform: scale(1.22); filter: brightness(.45) blur(8px); }

@@ -132,7 +132,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Explosión final (rehecha el 2 dic, con los puntos como en ousmaneballondor.fr):** sin destello de luz, sin ondas y sin iris; el impacto lo dan solo los puntos.
     1. **Anticipación:** la figura se contrae un instante, sin luz.
     2. **Estallido:** cada punto sale disparado en su dirección, con velocidad propia, y vuela hacia la cámara. La figura se abre como un túnel de nodos que llena la pantalla. Al estallar, los puntos se vuelven luz: un halo suave con centro brillante, nunca discos sólidos (se veían como gotas de pintura, ajuste del 3 dic); los cercanos crecen menos. La cámara empuja hacia adelante con una sacudida leve.
-    3. **El negro se desvanece detrás de los puntos** cuando ya llenan la pantalla, y los últimos nodos se apagan sobre el video.
+    3. **El negro se desvanece detrás de los puntos** cuando ya llenan la pantalla, y los últimos nodos se apagan sobre el video. Salida ágil (3 dic): toda la explosión dura 1.5 s (antes 2.4); los puntos se apagan desde 0.6 s y el negro se va entre 0.45 y 1.2 s.
     4. **El video** esperaba detrás, acercado, oscuro y desenfocado, y se asienta mientras tanto.
     5. **El titular arranca durante la explosión,** mientras aún vuelan las partículas.
   - **Logo al fondo, vectorizado (ajuste del 2 dic):**

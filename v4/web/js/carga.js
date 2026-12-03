@@ -276,9 +276,9 @@ async function arranca() {
     capa.classList.add('saliendo'); raiz.classList.add('explota');
     document.dispatchEvent(new Event('carga-explota'));
     sacude = .35;
-    tween(camera.position, 'z', 5, 2.4, easeOut3);
-    setTimeout(() => tween(U.uFade, 'value', 1, 1.2, easeIn), 1200);
-    await tween(U.uExplode, 'value', 1, 2.4, easeOut2);
+    tween(camera.position, 'z', 4.6, 1.5, easeOut3);
+    setTimeout(() => tween(U.uFade, 'value', 1, .8, easeIn), 600);
+    await tween(U.uExplode, 'value', 1, 1.5, easeOut2);
     vivo = false; removeEventListener('pointermove', mueve);
     renderer.dispose(); geo.dispose(); mat.dispose();
     fin();
