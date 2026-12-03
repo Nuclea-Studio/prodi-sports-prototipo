@@ -258,3 +258,26 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - En escritorio se ve una sola foto a la vez: la del último paso que alcanzó la línea. Al terminar la línea, el cursor sobre un paso muestra la suya.
   - La sección es un poco más alta (340svh) para que cada paso tenga más recorrido.
   - En móvil y tablet siguen apareciendo todas, una por paso.
+
+## Segunda mitad del home y auditoría (3 dic 2026)
+
+- **Nuevo Estadio Atlas** (`#estadio`):
+  - A pantalla completa con el video de YouTube `lG6DwrfLboc` de fondo, en silencio y en loop desde el segundo 5. Se usa youtube-nocookie y la API de iframes, que se carga cuando la sección se acerca.
+  - El tinto va del lado del texto y se abre hacia el video.
+  - Con "Ver video", los textos se van y el video arranca desde el inicio con sonido. Quedan los controles Pausa y Cerrar; también se cierra con Esc o al salir de la pantalla.
+  - La foto cubre los saltos del reproductor.
+  - Con "reducir movimiento" no arranca solo.
+- **Sin banda de transición** entre las cifras del estadio y "De Guadalajara a Chapultepec." El título queda todo en blanco.
+- **Más allá del marcador**:
+  - A pantalla completa, al estilo de grupoprodi.com: enunciado grande (segunda frase en gris) y seis cifras grandes con unidad, que cuentan al llegar.
+  - Se suma 4.87 millones de asistentes, que sale de las cifras de "Una audiencia, seis plataformas" (ahí quedan solo los formatos, con hover).
+- **Tinto** (#4a0007 → #260002): en la apertura "Lo que nos identifica también se construye." (con el título todo en blanco) y en el fondo del menú.
+- **Hablemos**:
+  - Los textos de apoyo pasan a bloques con etiqueta: Prensa, con enlace a la sala de prensa, y Boletos, horarios y partidos, con los logos de los sitios oficiales.
+  - El formulario queda fijo y la invitación final ("Participamos activamente…") entra encima en tinto, que se pierde en el negro del pie.
+- **Pie negro** en las tres páginas: el logo grande es el contorno vectorizado (`prodi-sports-contorno.svg`), que se dibuja al llegar y se rellena de rojo en hover.
+- **Entradas en todo el sitio:** los títulos, textos, listas, cifras y columnas que no tenían animación suben y aparecen al llegar, en orden (`.rv` / `.vis` en `sitio.js`). Las cifras del estadio y del marcador cuentan.
+- **Auditoría:**
+  - Sin desborde en escritorio ni en móvil; todas las entradas terminan visibles en las tres páginas; sin imágenes rotas ni sin `alt`.
+  - Los controles del video no reciben foco cuando están ocultos, y el foco pasa a Cerrar al abrir el video y regresa a "Ver video" al cerrarlo.
+  - Se quitó la regla sin uso `.hacia-rojo`.

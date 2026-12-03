@@ -459,6 +459,126 @@
     else arranca();
   }
 
+  // Nuevo Estadio Atlas: video de YouTube de fondo, sin sonido y en loop. Con "Ver video"
+  // se van los textos y arranca desde el inicio con sonido; "Cerrar" regresa al fondo.
+  const est = document.querySelector('[data-estadio]');
+  if (est) {
+    const id = est.dataset.yt, inicio = +est.dataset.inicio || 0;
+    const btnPlay = est.querySelector('.ev-play'), btnPausa = est.querySelector('.ev-pausa'), btnCerrar = est.querySelector('.ev-cerrar');
+    let player = null, listo = false, conSonido = false, visible = false, pedido = false;
+    const fondo = () => { if (!player || !listo) return; if (conSonido) return; player.mute(); if (visible && !sinMov) player.playVideo(); else player.pauseVideo(); };
+    const crea = () => {
+      if (player || !window.YT || !window.YT.Player) return;
+      player = new window.YT.Player(est.querySelector('[data-yt-player]'), {
+        videoId: id, host: 'https://www.youtube-nocookie.com',
+        playerVars: { autoplay: sinMov ? 0 : 1, mute: 1, controls: 0, cc_load_policy: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, start: inicio },
+        events: {
+          onReady: () => { listo = true; const f = player.getIframe(); f.setAttribute('title', 'Video del Nuevo Estadio Atlas'); f.setAttribute('tabindex', '-1'); fondo(); },
+          onStateChange: e => {
+            if (e.data === 1) est.classList.add('yt-listo');
+            if (e.data === 0) { if (conSonido) cierra(); else { player.seekTo(inicio, true); player.playVideo(); } }
+          }
+        }
+      });
+    };
+    const carga = () => {
+      if (pedido) return; pedido = true;
+      const previo = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (previo) previo(); crea(); };
+      if (window.YT && window.YT.Player) crea();
+      else { const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.appendChild(sc); }
+    };
+    const abre = () => {
+      carga(); conSonido = true; est.classList.add('reproduce'); est.classList.remove('yt-listo'); // la foto cubre el salto al inicio
+      const va = () => { if (!listo) { setTimeout(va, 150); return; } player.seekTo(0, true); player.unMute(); player.setVolume(100); player.playVideo(); };
+      va(); btnPausa.textContent = 'Pausa'; setTimeout(() => btnCerrar.focus({ preventScroll: true }), 500);
+    };
+    const cierra = () => {
+      conSonido = false; est.classList.remove('reproduce', 'yt-listo');
+      if (listo) { player.mute(); player.seekTo(inicio, true); }
+      fondo(); btnPlay.focus({ preventScroll: true });
+    };
+    btnPlay.addEventListener('click', abre);
+    btnCerrar.addEventListener('click', cierra);
+    btnPausa.addEventListener('click', () => { if (!listo) return; if (player.getPlayerState() === 1) { player.pauseVideo(); btnPausa.textContent = 'Seguir'; } else { player.playVideo(); btnPausa.textContent = 'Pausa'; } });
+    est.addEventListener('keydown', e => { if (e.key === 'Escape' && conSonido) cierra(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) carga(); }), { rootMargin: '120% 0px' }).observe(est);
+      // fuera de pantalla se pausa; si estaba con sonido, vuelve a su estado de fondo
+      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (!visible && conSonido) cierra(); else fondo(); }), { threshold: .15 }).observe(est);
+    } else carga();
+  }
+
+  // Entradas generales: los elementos suben y aparecen al llegar, en orden dentro de su grupo
+  const grupos = [
+    '#papel .tt > *', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
+    '#presencia .tit', '.lugares li', '.marcador .m-tit', '.m-cifras li',
+    '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
+    '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .col', '.pie .gran',
+    '.sec .tt > *', '.marca-cap .info > *', '.marca-cap .media > *', '.datos li'
+  ];
+  const vistos = new Set();
+  grupos.forEach(sel => {
+    const porPadre = new Map();
+    document.querySelectorAll(sel).forEach(el => {
+      if (vistos.has(el) || el.closest('.rec, .rec-abre, .cortina, .portada, .banda-marcas')) return;
+      vistos.add(el);
+      const k = porPadre.get(el.parentNode) || 0; porPadre.set(el.parentNode, k + 1);
+      el.classList.add('rv'); el.style.setProperty('--rd', (Math.min(k, 8) * .09).toFixed(2) + 's');
+    });
+  });
+  // cifras que cuentan hacia arriba al aparecer (con decimales, comas, prefijos y unidades)
+  const contar = el => {
+    const fin = el.dataset.fin || el.textContent; el.dataset.fin = fin;
+    const m = fin.match(/^([^\d]*)([\d][\d.,]*)(.*)$/s);
+    if (!m || sinMov) { el.textContent = fin; return; }
+    const coma = m[2].includes(','), dec = (m[2].split('.')[1] || '').length, n = parseFloat(m[2].replace(/,/g, ''));
+    const desde = (!coma && !dec && n >= 1900 && n <= 2100) ? n - 28 : 0;
+    const t0 = performance.now(), dur = 2000 + Math.min(700, String(Math.round(n)).length * 120);
+    const paso = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = desde + (n - desde) * e;
+      const txt = dec ? v.toFixed(dec) : (coma ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
+      el.textContent = m[1] + txt + m[3];
+      if (p < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+  const cuentan = [...document.querySelectorAll('[data-cuenta]')];
+  if ('IntersectionObserver' in window && !sinMov) {
+    const ir = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vis'); ir.unobserve(e.target);
+      e.target.querySelectorAll('[data-cuenta]').forEach((c, k) => setTimeout(() => contar(c), 250 + k * 120));
+      if (e.target.matches('[data-cuenta]')) setTimeout(() => contar(e.target), 250);
+    }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(el => ir.observe(el));
+    cuentan.filter(c => !c.closest('.rv')).forEach(c => ir.observe(c));
+  } else document.querySelectorAll('.rv').forEach(el => el.classList.add('vis'));
+
+  // Cierre: el formulario se queda fijo y la invitación final entra encima, sin otra sección larga
+  const final = document.querySelector('[data-final]');
+  if (final) {
+    const cto = final.querySelector('.contacto-fijo'), cierre = final.querySelector('.cierre');
+    const mide = () => { cto.style.setProperty('--tope', Math.min(0, innerHeight - cto.offsetHeight) + 'px'); };
+    const cubre = () => { const r = cierre.getBoundingClientRect(), vh = innerHeight; const c = Math.min(1, Math.max(0, (vh - r.top) / vh)); cto.style.setProperty('--cubre', c.toFixed(3)); };
+    mide(); cubre();
+    addEventListener('resize', () => { mide(); cubre(); });
+    addEventListener('scroll', () => requestAnimationFrame(cubre), { passive: true });
+  }
+
+  // Logo grande del pie: el contorno vectorizado, que se dibuja al llegar
+  const gran = document.querySelector('[data-logo-contorno]');
+  if (gran) {
+    fetch(gran.dataset.logoContorno).then(r => r.ok ? r.text() : Promise.reject()).then(svg => {
+      gran.innerHTML = svg;
+      const s = gran.querySelector('svg'); if (!s) return;
+      s.setAttribute('aria-hidden', 'true'); s.removeAttribute('width'); s.removeAttribute('height');
+      s.querySelectorAll('path').forEach(p => { const L = Math.ceil(p.getTotalLength()); p.style.setProperty('--L', L); });
+      const dibuja = () => gran.classList.add('dibuja');
+      if ('IntersectionObserver' in window && !sinMov) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { dibuja(); io.disconnect(); } }, { threshold: .3 }); io.observe(gran); } else dibuja();
+    }).catch(() => {});
+  }
+
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
   const form = document.querySelector('[data-contacto]');
   if (form) {
