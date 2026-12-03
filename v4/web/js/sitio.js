@@ -325,7 +325,10 @@
     // se acomoda solo en la pantalla más cercana (la marca o el papel de PRODI), o en
     // la marca anterior o siguiente si quedó en el fundido entre dos marcas
     if (lenis) {
-      let quieto = null, dir = 1, ultimaRueda = 0;
+      let quieto = null, dir = 1, ultimaRueda = 0, inicioGesto = 0;
+      // la cintilla de marcas: parada al bajar desde la portada (completa al pie de la pantalla)
+      const banda = document.querySelector('[data-banda]');
+      const paradaBanda = () => { if (!banda || !ancho.matches) return null; return banda.getBoundingClientRect().bottom + window.scrollY - innerHeight; };
       // paradas: el centro de cada marca; al soltar, siempre se va a la siguiente
       // parada en la dirección del scroll (si apenas te moviste, regresa)
       const paradas = () => {
@@ -350,12 +353,16 @@
       // parada (sin frenar y volver a arrancar); se decide con el punto donde iba a quedar
       const encuadra = () => {
         if (performance.now() < pausaEncuadre) return;
-        const y = lenis.targetScroll, d = destino(y);
+        // si en un mismo gesto se baja desde antes de la cintilla, el scroll se detiene en ella
+        const B = paradaBanda(), yt = lenis.targetScroll;
+        if (B !== null && dir > 0 && inicioGesto < B - 8 && yt > innerHeight * .12 && yt < B + innerHeight * 1.7 && Math.abs(yt - B) > 4) { lenis.scrollTo(B, { lerp: .075 }); return; }
+        const y = yt, d = destino(y);
         if (d === null || Math.abs(d - y) < 4) return;
         lenis.scrollTo(d, { lerp: .075 });
       };
       addEventListener('wheel', e => {
         if (Math.abs(e.deltaY) > .5) dir = e.deltaY > 0 ? 1 : -1;
+        if (performance.now() - ultimaRueda > 320) inicioGesto = window.scrollY;
         ultimaRueda = performance.now();
         clearTimeout(quieto); quieto = setTimeout(encuadra, 110);
       }, { passive: true });

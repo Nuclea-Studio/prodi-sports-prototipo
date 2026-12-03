@@ -347,3 +347,8 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - La sala de espera queda en negro con un solo botón discreto al centro: borde fino, texto chico en mayúsculas, "Cargando" atenuado y luego "Empezar →".
 - Se quitaron la etiqueta "Experiencia con sonido", "Entrar sin sonido" y la barra de avance.
 - El logo en contorno, el subtítulo y el brillo aparecen hasta que se da Empezar, junto con la nube de puntos y la firma sonora.
+
+## Parada en la cintilla de marcas (3 dic 2026)
+
+- Bajando desde la portada era fácil pasarse la cintilla en un solo gesto. Ahora, en escritorio con rueda o trackpad, si un gesto empieza antes de la cintilla y termina más allá (hasta 1.7 pantallas después), el scroll asistido se detiene con la cintilla completa al pie de la pantalla y la portada encima.
+- El siguiente gesto sigue libre. Subir no se ve afectado.
