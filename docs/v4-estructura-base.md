@@ -68,7 +68,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
     - Los logos corren en una fila infinita lenta (un poco más chicos desde el 2 dic).
     - Además se desplazan con el scroll, igual que en Palomino.
-    - Nunca se ve el mismo logo dos veces (ajuste del 2 dic): cada vuelta lleva los seis una sola vez y una sombra a la derecha los desvanece antes de la orilla. La ventana visible siempre es más corta que un juego de seis, sin agregar espacio entre logos. En móvil la sombra queda fuera de la pantalla.
+    - Nunca se ve el mismo logo dos veces (ajuste del 2 dic): cada vuelta lleva los seis una sola vez y dos sombras simétricas, una a cada lado, los desvanecen antes de las orillas. La ventana visible queda centrada y mide justo un juego de seis, sin agregar espacio entre logos. En móvil la sombra queda fuera de la pantalla.
     - Cada logo lleva a su sección (Atlas, Pericos y Gira en Deporte; Aztlán, FILIAZ y Así Como Suena en Entretenimiento). Al pasar el cursor la fila se detiene, los demás logos se atenúan y el señalado crece un poco.
     - Sin etiqueta "nuestras marcas".
   - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.

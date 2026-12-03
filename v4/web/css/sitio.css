@@ -576,9 +576,9 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .portada-aire { height: 80vh; }
 /* Banda de marcas: negra, sube con corte seco encima del video */
 .banda-marcas { --ancho: clamp(128px, 12.5vw, 200px); position: relative; z-index: 2; background: var(--negro); padding: clamp(40px, 5vw, 72px) 0; overflow: hidden; }
-/* sombra a la derecha: los logos se pierden antes de la orilla, así nunca se ve
-   el mismo dos veces (la ventana visible es más corta que un juego de seis) */
-.banda-marcas::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; left: calc(6 * var(--ancho) * .58); z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0), var(--negro) calc(6 * var(--ancho) * .42 - 4px)); }
+/* sombras a los lados, simétricas: la ventana visible mide justo un juego de seis
+   logos y queda centrada, así nunca se ve el mismo dos veces */
+.banda-marcas::after { --p: calc(6 * var(--ancho)); --f: calc(var(--p) * .2); content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--negro) calc(50% - var(--p) / 2), rgba(0, 0, 0, 0) calc(50% - var(--p) / 2 + var(--f)), rgba(0, 0, 0, 0) calc(50% + var(--p) / 2 - var(--f)), var(--negro) calc(50% + var(--p) / 2)); }
 .marquesina { display: flex; will-change: transform; }
 .pista { display: flex; flex: none; animation: marquesina 23s linear infinite; }
 .banda-marcas:hover .pista, .banda-marcas:focus-within .pista { animation-play-state: paused; }
