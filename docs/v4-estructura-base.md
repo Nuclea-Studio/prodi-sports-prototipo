@@ -74,18 +74,18 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     2. Pelota de béisbol en verde (Pericos).
     3. Bola de golf con tee en azul (Gira).
     4. Rueda de la fortuna en morado (Aztlán).
-  - **Explosión final (reforzada el 2 dic):**
-    1. **Anticipación:** la figura se contrae y se ilumina un cuarto de segundo.
-    2. **Estallido:** destello blanco con el color de la figura, dos ondas de choque y una sacudida de cámara. Los puntos salen disparados hacia la cámara, más grandes y brillantes.
-    3. **Iris:** el negro se abre desde el centro hacia el video.
-    4. **El video entra de golpe:** esperaba detrás, acercado, oscuro y desenfocado.
+  - **Explosión final (rehecha el 2 dic, con los puntos como en ousmaneballondor.fr):** sin destello de luz, sin ondas y sin iris; el impacto lo dan solo los puntos.
+    1. **Anticipación:** la figura se contrae un instante, sin luz.
+    2. **Estallido:** cada punto sale disparado en su dirección, con velocidad propia, y vuela hacia la cámara. La figura se abre como un túnel de nodos que llena la pantalla; los que pasan cerca se ven grandes y nítidos. La cámara empuja hacia adelante con una sacudida leve.
+    3. **El negro se desvanece detrás de los puntos** cuando ya llenan la pantalla, y los últimos nodos se apagan sobre el video.
+    4. **El video** esperaba detrás, acercado, oscuro y desenfocado, y se asienta mientras tanto.
     5. **El titular arranca durante la explosión,** mientras aún vuelan las partículas.
   - **Logo al fondo, vectorizado (ajuste del 2 dic):**
     - El PNG del logo se trazó a vectores (marching squares sobre el canal alfa a 4×, más simplificación). Queda en `sitio/assets/marca/prodi-sports-contorno.svg` y va en línea en la carga.
     - "PRODI" aparece en contorno simple, muy grande y fijo, detrás de la nube. El trazo animado con luz que recorría las letras se quitó por pedido del usuario (2 dic).
     - El contorno y un brillo muy tenue detrás de la figura toman el color de cada marca.
     - "Sports & Entertainment Group" va **por encima** de las partículas, para jugar con las capas: la figura pasa entre el logo y el subtítulo.
-      - Es texto real, ya no vectorizado (el trazado salía mal): Archivo expandida (125 %) en 600, la más cercana a la del logo.
+      - Es texto real, ya no vectorizado (el trazado salía mal): Archivo expandida (125 %) en 600, la más cercana a la del logo. Va al 30 % de opacidad para no competir con la nube.
       - Va en blanco al 50 % para no competir con la nube, con el espaciado ajustado por código al ancho de "PRODI".
   - **Ritmo:** unos 7 s en lugar de 10. La nube se acerca poco a poco y la cámara empuja hacia adelante en la explosión.
   - Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
