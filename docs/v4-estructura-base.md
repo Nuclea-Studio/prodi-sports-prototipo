@@ -429,3 +429,13 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   5. **"El lugar, lo que pasa ahí y las historias que se cuentan."** sobre blanco, en tres columnas.
   6. **Cierre:** "Un escenario para tu marca en el corazón de Chapultepec." con "Hablemos de tu evento" (llega con el motivo Eventos) y "Conoce Deporte".
 - El titular de las portadas lleva una sombra suave y la segunda frase subió de opacidad para leerse sobre cielos claros.
+
+## Home más simple: dos puertas en lugar del carrusel (3 dic 2026)
+
+- El carrusel de seis marcas repetía el detalle de las subpáginas. Ahora, después de "Lo que nos identifica también se construye.", hay **una sola pantalla con dos puertas**:
+  - **Deporte** ("Lo que se juega.") y **Entretenimiento** ("Lo que se vive."), cada una con su video de fondo, un texto corto, los logos de sus marcas y el enlace a su página.
+  - Con el cursor encima, la puerta se abre (ocupa más ancho y su video se aviva) y la otra se apaga. El título se ajusta al ancho de su puerta.
+  - En móvil van una debajo de otra.
+- El home pasa de unos 20,000 a unos 11,000 px.
+- **`sitio.js`:** se quitó todo el código del carrusel. La entrada y salida de la apertura, la entrada de Ecosistema y el scroll asistido (cintilla, puertas y estadio a pantalla completa) quedaron como bloques independientes.
+- **Pendiente de limpieza:** las reglas CSS del carrusel (`.rec-*`, `.rs-*`) siguen en `sitio.css` sin uso.
