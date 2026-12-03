@@ -254,6 +254,10 @@
       P.ts.forEach((el, j) => el.classList.toggle('on', j === t));
       P.ns.forEach((el, j) => { const on = j === n; if (on && !el.classList.contains('on')) { const b = el.querySelector('b'); if (b) setTimeout(() => cuenta(b), 150); } el.classList.toggle('on', on); });
       P.nav.forEach((li, j) => li.classList.toggle('on', j === t));
+      // con la misión aparecen, abajo a la derecha, los demás indicadores (y cuentan)
+      const sl = P.slides[0], mision = t === 1;
+      if (sl && mision && !sl.classList.contains('mision')) sl.querySelectorAll('.rs-cifras b').forEach((b, j) => setTimeout(() => cuenta(b), 300 + j * 140));
+      if (sl) sl.classList.toggle('mision', mision);
     };
     const alterna = (P, on) => {
       clearTimeout(P.tAlt); clearInterval(P.iAlt);

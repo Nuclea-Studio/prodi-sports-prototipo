@@ -352,3 +352,12 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 
 - Bajando desde la portada era fácil pasarse la cintilla en un solo gesto. Ahora, en escritorio con rueda o trackpad, si un gesto empieza antes de la cintilla y termina más allá (hasta 1.7 pantallas después), el scroll asistido se detiene con la cintilla completa al pie de la pantalla y la portada encima.
 - El siguiente gesto sigue libre. Subir no se ve afectado.
+
+## Carrusel: misión arriba e indicadores abajo a la derecha (3 dic 2026)
+
+- La misión y "El papel de PRODI" salen arriba, justo debajo del tag, en lugar del título; el título también arranca ahí. Ya no queda el hueco que dejaba el texto pegado abajo.
+- **Indicadores:**
+  - La cifra principal en contorno (la de arriba a la derecha) queda fija.
+  - Los demás indicadores vuelven a su diseño de antes (cifra blanca con su texto, en columnas) y aparecen abajo a la derecha junto con la misión, contando hacia arriba; se van cuando vuelve el título.
+  - En móvil se ven siempre, debajo del texto.
+- **Del plano a la tribuna:** el título pasa al lado derecho.
