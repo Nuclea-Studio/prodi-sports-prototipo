@@ -647,7 +647,7 @@ html.cargando, .cargando body { overflow: hidden; }
    Escena fija detrás (foto o video por marca) con una capa leve de color que
    cambia poco a poco con el scroll, como nynjfwc26.com. Cada marca se siente
    como una pantalla: el titular se queda fijo y la información pasa a su lado. */
-.recorrido { position: relative; background: var(--negro); }
+.recorrido { position: relative; background: var(--negro); overflow-x: clip; }
 .rec-abre { height: 175svh; padding: 0; }
 /* el titular tiene su propia pantalla y se va al bajar, antes de que llegue "Lo que se juega." */
 .rec-abre > .grid { position: sticky; top: 0; height: 100svh; align-content: center; opacity: calc(1 - var(--sale, 0)); transform: translateY(calc(var(--sale, 0) * -8vh)) scale(calc(1 - var(--sale, 0) * .04)); filter: blur(calc(var(--sale, 0) * 8px)); will-change: opacity, transform; }
