@@ -473,7 +473,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
   linear-gradient(180deg, rgba(10, 10, 10, .3) 0%, rgba(10, 10, 10, .12) 40%, rgba(10, 10, 10, .45) 100%); }
 .portada-in { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 clamp(28px, 4vw, 56px); }
 /* Titular escalonado, en Inter Tight variable para animar el peso */
-.titular { margin: 0; padding: 0 var(--m); --w-fin: 300; --w-res: 390; font-family: 'Inter Tight', var(--f-titulo); font-weight: var(--w-fin); font-size: clamp(56px, min(13vw, 19svh), 240px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
+.titular { margin: 0; padding: 0 var(--m); --w-fin: 800; font-family: 'Inter Tight', var(--f-titulo); font-weight: var(--w-fin); font-size: clamp(56px, min(13vw, 19svh), 240px); line-height: .92; letter-spacing: -.05em; color: var(--blanco); transition: transform 1s cubic-bezier(.2, .7, .1, 1); }
 .titular .l { display: block; overflow: hidden; padding: .1em 0 .24em; margin: -.1em 0 -.24em; will-change: transform; }
 .titular .l > span { display: inline-block; padding: .1em .08em .24em 0; margin: -.1em -.08em -.24em 0; filter: drop-shadow(0 2px 28px rgba(0, 0, 0, .35)); }
 .titular .l2 { margin-left: 16%; }
@@ -489,14 +489,11 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .js .titular.anima .brillo > span { animation-name: tit-entra, tit-brillo; animation-duration: 1.7s, 2.6s; animation-delay: .24s, 1.5s; animation-timing-function: cubic-bezier(.2, .7, .1, 1), ease-in-out; animation-fill-mode: forwards, forwards; }
 .js .titular.anima .l4.brillo > span { animation-delay: .36s, 1.62s; }
 @keyframes tit-entra { 0% { transform: translateY(110%); font-weight: 900; } 45% { transform: none; font-weight: 900; } 100% { transform: none; font-weight: var(--w-fin); } }
-/* Después de entrar: el titular respira muy poco (peso) y el degradado fluye despacio */
-.js .titular.vivo .l > span { transform: none; font-weight: var(--w-fin); animation: tit-respira 6.5s ease-in-out infinite alternate; }
-.js .titular.vivo .l2 > span { animation-delay: -1.6s; }
-.js .titular.vivo .l3 > span { animation-delay: -3.2s; }
-.js .titular.vivo .l4 > span { animation-delay: -4.8s; }
-.js .titular.vivo .brillo > span { background-position: 0% 0; animation: tit-respira 6.5s ease-in-out infinite alternate, tit-fluye 11s ease-in-out infinite alternate; }
-.js .titular.vivo .l4.brillo > span { animation-delay: -4.8s, -5.5s; }
-@keyframes tit-respira { from { font-weight: var(--w-fin); } to { font-weight: var(--w-res); } }
+/* Después de entrar: el degradado sigue fluyendo y cada línea pasa de bold a black al pasar el cursor */
+.js .titular.vivo .l > span { transform: none; font-weight: var(--w-fin); animation: none; transition: font-weight .6s cubic-bezier(.2, .7, .1, 1); }
+.js .titular.vivo .brillo > span { background-position: 0% 0; animation: tit-fluye 11s ease-in-out infinite alternate; }
+.js .titular.vivo .l4.brillo > span { animation-delay: -5.5s; }
+.js .titular.vivo .l > span:hover { font-weight: 900; }
 @keyframes tit-fluye { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 @keyframes tit-brillo { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 /* Texto y botones: aparecen al bajar */
@@ -516,7 +513,7 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .banda-marcas .logo:hover img { opacity: 1; }
 @keyframes marquesina { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
 @media (max-width: 860px) {
-  .titular { --w-fin: 420; --w-res: 500; font-size: 17vw; line-height: .95; }
+  .titular { font-size: 17vw; line-height: .95; }
   .titular .l2 { margin-left: 8%; } .titular .l3 { margin-left: 16%; } .titular .l4 { margin-left: 20%; }
   .portada-txt .t-intro, .portada-txt .botones { grid-column: 1 / -1; justify-content: flex-start; }
   .portada.bajo .titular { transform: translateY(-16vh); }
@@ -528,3 +525,16 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
   .pista { animation: none; }
   .portada-txt, .titular { transition: none; }
 }
+
+/* ==========================================================================
+   Pantalla de carga A (2 dic): nube de puntos que pasa por balón, béisbol,
+   golf y rueda, cambiando de color, y explota para dar entrada a la portada
+   ========================================================================== */
+.carga { position: fixed; inset: 0; z-index: 100; display: none; cursor: pointer; }
+.cargando .carga { display: block; }
+html.cargando, .cargando body { overflow: hidden; }
+.carga-fondo { position: absolute; inset: 0; background: var(--negro); transition: opacity 1s cubic-bezier(.4, 0, .2, 1) .2s; }
+.carga-logo { position: absolute; left: 50%; top: 50%; width: min(90vw, 1500px); height: auto; transform: translate(-50%, -50%); opacity: .055; pointer-events: none; transition: opacity .5s ease; }
+.carga canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.carga.saliendo .carga-fondo { opacity: 0; }
+.carga.saliendo .carga-logo { opacity: 0; }

@@ -42,8 +42,11 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - **Titular:**
     - Escalonado en cuatro líneas en diagonal, como palominoprod.com: "Construir / afición. / Impulsar / el juego.".
     - En bold, en Inter Tight variable: Helvetica Neue no tiene pesos intermedios para animar.
-    - Entrada (ajustada el 2 dic): cada línea sube desde su máscara en bold (900) y se aligera hasta su peso final. Ese peso es light (300) en escritorio y 420 en móvil, para que el rojo se lea sobre el video.
-    - Después de entrar no queda estático: el peso respira muy poco (300 a 390, desfasado por línea), el degradado de "Impulsar el juego." fluye despacio y, al bajar, cada línea se desliza unos píxeles en sentido contrario a la de al lado.
+    - Entrada (versión final del 2 dic): cada línea sube desde su máscara en black (900) y se asienta en bold (800). Se probó también terminar en light; el usuario prefirió el bold.
+    - Después de entrar no queda estático:
+      - Al pasar el cursor, cada línea pasa de bold a black.
+      - El degradado de "Impulsar el juego." fluye despacio.
+      - Al bajar, cada línea se desliza unos píxeles en sentido contrario a la de al lado.
     - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
   - **Al bajar:** aparecen el texto de complemento y los botones, y el titular sube un poco.
@@ -52,6 +55,18 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Además se desplazan con el scroll, igual que en Palomino.
     - Sin etiqueta "nuestras marcas".
   - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.
+- **Pantalla de carga, alternativa A (2 dic):** `v4/web/js/carga.js`.
+  - Nube de puntos con Three.js 0.160, con las figuras y el shader del respaldo v3.
+  - Secuencia sobre fondo negro, con transición de color entre figuras:
+    1. Balón de fútbol en rojo (Atlas), en lugar del estadio. Es nuevo: las costuras salen de las fronteras entre las 32 caras del icosaedro truncado, y los pentágonos van densos y los hexágonos ralos.
+    2. Pelota de béisbol en verde (Pericos).
+    3. Bola de golf con tee en azul (Gira).
+    4. Rueda de la fortuna en morado (Aztlán).
+  - Al final la figura explota hacia la cámara mientras el fondo se desvanece y deja ver la portada, como ousmaneballondor.fr. El titular entra justo después.
+  - Logo de la división muy grande y muy tenue al fondo (5.5 %).
+  - Dura unos 10 s. Un clic, una tecla o la rueda del ratón la adelantan a la explosión.
+  - `?carga=0` la desactiva. Con "reducir movimiento" no se muestra.
+  - La alternativa B queda pendiente: el usuario la va a describir.
 - **Navbar:** blur minimalista (negro al 28 % con desenfoque), sin línea abajo.
 - **Segundo tono de los títulos:** degradado en lugar de color plano.
   - Del 500 al 300 de cada tono.

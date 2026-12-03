@@ -25,14 +25,17 @@
   if (titular) {
     let listo = false;
     const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); } };
-    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('900 100px "Inter Tight"'), document.fonts.load('300 100px "Inter Tight"')]).then(anima, anima);
-    setTimeout(anima, 1400);
+    // Si hay pantalla de carga, el titular entra cuando la figura explota
+    const fuentes = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('900 100px "Inter Tight"'), document.fonts.load('800 100px "Inter Tight"')]).catch(() => null) : Promise.resolve();
+    const tras = () => fuentes.then(anima);
+    if (document.documentElement.classList.contains('cargando')) { document.addEventListener('carga-fin', tras, { once: true }); setTimeout(anima, 15000); }
+    else { tras(); setTimeout(anima, 1400); }
     // Al terminar la entrada, el titular queda "vivo": respira y el degradado fluye
     const ultima = titular.querySelector('.l4 > span');
     let vivo = false;
     const despierta = () => { if (!vivo) { vivo = true; titular.classList.add('vivo'); } };
     if (ultima) ultima.addEventListener('animationend', e => { if (e.animationName === 'tit-entra') despierta(); });
-    setTimeout(despierta, 4200);
+    titular.addEventListener('animationstart', () => setTimeout(despierta, 2600), { once: true });
   }
   const lineas = [...document.querySelectorAll('.titular .l')];
   const deriva = [-.035, .05, -.045, .07];
