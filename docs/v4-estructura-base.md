@@ -73,6 +73,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Sin etiqueta "nuestras marcas".
   - **Movimiento reducido:** el titular aparece ya en bold, sin animación, y la fila de marcas se queda quieta.
 - **Inicio · Recorrido por el ecosistema (2 dic, propuesta del usuario):** reemplaza a la tesis "Es…" y conserva su titular, "Lo que nos identifica también se construye.". Entra de lleno al ecosistema, como grupoprodi.com, en dos tiempos:
+  - **Titular de apertura con pantalla propia (ajuste del 2 dic):** "Lo que nos identifica también se construye." queda centrado en una pantalla negra. Al bajar se desvanece, sube un poco y se desenfoca, y ya no está cuando entra "Lo que se juega.", así los dos títulos no compiten.
   1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Nuevo Estadio Atlas, Pericos de Puebla y Gira de Golf.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
   - **Escena fija detrás:** foto o video por marca con una capa leve de color de la marca (multiply + soft-light). Al bajar, el color y la foto se mezclan poco a poco hacia la siguiente marca en el último 40 % de cada panel, sin cortes, como nynjfwc26.com.

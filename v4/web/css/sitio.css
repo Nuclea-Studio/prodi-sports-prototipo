@@ -637,7 +637,9 @@ html.cargando, .cargando body { overflow: hidden; }
    cambia poco a poco con el scroll, como nynjfwc26.com. Cada marca se siente
    como una pantalla: el titular se queda fijo y la información pasa a su lado. */
 .recorrido { position: relative; background: var(--negro); }
-.rec-abre { padding-bottom: clamp(48px, 6vw, 96px); }
+.rec-abre { height: 175svh; padding: 0; }
+/* el titular tiene su propia pantalla y se va al bajar, antes de que llegue "Lo que se juega." */
+.rec-abre > .grid { position: sticky; top: 0; height: 100svh; align-content: center; opacity: calc(1 - var(--sale, 0)); transform: translateY(calc(var(--sale, 0) * -8vh)) scale(calc(1 - var(--sale, 0) * .04)); filter: blur(calc(var(--sale, 0) * 8px)); will-change: opacity, transform; }
 .rec { --tinte: #f2002a; position: relative; }
 .rec-escena { position: sticky; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; z-index: 0; background: var(--negro); }
 .rec-medio { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
@@ -684,6 +686,7 @@ html.cargando, .cargando body { overflow: hidden; }
 .rec-cierra { padding-top: clamp(40px, 5vw, 80px); padding-bottom: var(--sec); }
 .rec-cierra .t-frase { grid-column: 1 / span 8; color: var(--gris-claro); }
 @media (max-width: 860px) {
+  .rec-abre { height: 150svh; }
   .rec-intro > .grid { min-height: 0; }
   .rec-intro-in { grid-column: 1 / -1; position: relative; min-height: 100svh; }
   .rec-marca > .grid { min-height: 0; padding-bottom: 18svh; }

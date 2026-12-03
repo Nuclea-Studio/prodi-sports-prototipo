@@ -112,8 +112,15 @@
     const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const video = rec.querySelector('.rec-medio video');
     let pend = false, enVista = false;
+    const abre = document.querySelector('.rec-abre');
     const pinta = () => {
       pend = false;
+      if (abre) {
+        // 0 mientras se lee; llega a 1 antes de que el siguiente título entre a la pantalla
+        const a = abre.getBoundingClientRect(), viaje = a.height - innerHeight;
+        const sale = sinMov ? 0 : suave(.35, 1, -a.top / Math.max(1, viaje));
+        abre.style.setProperty('--sale', sale.toFixed(3));
+      }
       const r = rec.getBoundingClientRect();
       enVista = r.top < innerHeight && r.bottom > 0;
       if (video) { if (enVista && !sinMov && video.paused) video.play().catch(() => {}); else if (!enVista && !video.paused) video.pause(); }
