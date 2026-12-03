@@ -39,7 +39,9 @@
   const titular = document.querySelector('.titular');
   if (titular) {
     let listo = false;
-    const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); titular.dispatchEvent(new Event('entra')); } };
+    const portadaEl = titular.closest('[data-portada]');
+    // el texto de complemento y los botones aparecen solos poco después del titular
+    const anima = () => { if (!listo) { listo = true; titular.classList.add('anima'); titular.dispatchEvent(new Event('entra')); if (portadaEl) setTimeout(() => portadaEl.classList.add('lista'), 2500); } };
     // Si hay pantalla de carga, el titular entra cuando la figura explota
     const fuentes = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load('900 100px "Inter Tight"'), document.fonts.load('800 100px "Inter Tight"')]).catch(() => null) : Promise.resolve();
     const tras = () => fuentes.then(anima);

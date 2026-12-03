@@ -63,7 +63,8 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
       - Al bajar, como en Palomino, las líneas se separan en horizontal: la primera va a la derecha y la última a la izquierda.
     - El degradado ya no corta las letras que bajan (p, j, g): cada línea tiene aire arriba y abajo dentro de su máscara.
     - Tamaño limitado por el alto de la pantalla para que nunca la desborde.
-  - **Al bajar:** aparecen el texto de complemento y los botones, y el titular sube un poco.
+  - **Texto de complemento y botones:** ya no esperan al scroll, porque era muy fácil saltárselos (ajuste del 2 dic). Aparecen solos unos 2.5 s después de que arranca el titular, que sube un poco para dejarles lugar. La portada se queda más tiempo antes de que suba la banda de marcas (80 vh de recorrido en escritorio y 65 vh en móvil).
+  - Botones sin ruido de textura: rojo limpio.
   - **Banda de marcas:** negra, sube encima del video con corte seco, como Palomino.
     - Los logos corren en una fila infinita lenta (un poco más chicos desde el 2 dic).
     - Además se desplazan con el scroll, igual que en Palomino.
@@ -108,7 +109,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - Etiquetas de Deporte y Entretenimiento en la lista de ciudades.
   - Etiquetas en las tarjetas de cifras, que ahora llevan solo número y nombran la marca en el texto.
 - **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
-- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en el botón primario, la banda de impacto y los títulos del menú. En el titular de la portada se quitó.
+- **Grano en el rojo (2 dic):** el rojo lleva un grano muy discreto (ruido fractal en soft-light, en sRGB para no deslavarlo) en la banda de impacto y los títulos del menú. En el titular de la portada y en los botones se quitó.
 - **Animaciones:** solo las de la portada, la carga y el menú. Las demás llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
 - **Notas de producción:** apagadas por pedido del usuario. Los atributos `data-prod` siguen en el HTML como referencia de qué foto, video o animación falta decidir, pero ya no se muestran.
