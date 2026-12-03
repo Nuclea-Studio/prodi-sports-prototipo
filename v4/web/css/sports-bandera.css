@@ -10,7 +10,7 @@
 
 
 /* ===== sección ===== */
-.sp-pista{position:relative;height:210svh}
+.sp-pista{position:relative;height:210svh;background:#fff}
 .sp{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;background:#fff}
 /* cápsula: arranca encogida (rectángulo redondeado sobre blanco) y crece hasta los bordes */
 .sp-capsula{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,clip-path}
@@ -73,3 +73,10 @@
 /* integración: más aire arriba, en blanco, antes de la cápsula */
 .sp-aire { height: clamp(72px, 12svh, 140px); background: #fff; }
 @media (max-width: 860px) { .sp-aire { height: 48px; } }
+
+/* integración: título de la bandera (verde, blanco y rojo) en el aire blanco de arriba */
+.sp-aire { height: auto; padding: clamp(88px, 12svh, 150px) 0 clamp(8px, 2svh, 24px); position: relative; z-index: 1; box-shadow: 0 2px 0 #fff; }
+.sp-titulo { row-gap: 16px; align-items: end; }
+.sp-titulo .t-2 { grid-column: 1 / span 7; color: var(--negro); }
+.sp-titulo .t-intro { grid-column: 8 / -1; color: #5d6366; max-width: 30em; }
+@media (max-width: 860px) { .sp-aire { height: auto; padding: 72px 0 24px; } .sp-titulo .t-2, .sp-titulo .t-intro { grid-column: 1 / -1; } }

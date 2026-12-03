@@ -535,3 +535,25 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - Los títulos ajustan su tamaño para no pasar el corte; en reposo miden lo mismo.
   - En móvil van apiladas, con el mismo corte diagonal entre ambas.
 - **Tarjetas de Ecosistema:** el degradado que sube desde abajo pasa de tinto a negro.
+
+## Deporte: bandera con título, cintillas en negro y escudo sin marco; Entretenimiento sin video repetido (3 dic 2026)
+
+- **Título de la bandera** (las tres tarjetas en verde, blanco y rojo): "Verde, blanco y rojo." con la entrada "Tres disciplinas forman una misma bandera: el deporte también construye país." Va sobre blanco, título a la izquierda y entrada a la derecha (apilados en móvil).
+- **Protagonistas en la portada:**
+  - La cintilla de jugadores sube al final de la portada, como la banda de marcas del Inicio: la portada queda fija y la franja negra sube sobre ella al bajar.
+  - Al empezar a bajar, los textos de la portada salen antes de que llegue la cintilla.
+  - Fila centrada y con más aire arriba y abajo.
+- **Próximos juegos** pasa justo arriba de "Cuatro compromisos con cada institución.", en negro, con encabezado y tira centrados.
+- **Escudo del Atlas en nube de puntos:**
+  - Más grande: el escudo ocupa casi toda su caja (hasta 600 px).
+  - Sin marco: el lienzo es más grande que la caja y se desvanece hacia los bordes con una máscara radial, así que el polvo nunca se corta en un cuadro.
+  - Ya no se voltea: el giro sigue al cursor medido sobre la pantalla y tiene tope (±0.6 rad de lado, ±0.25 rad hacia arriba o abajo).
+- **Titulares de portada (Deporte y Entretenimiento):** la máscara de cada línea tiene más aire abajo, para que no se corten las colas de la g, la q o la p.
+- **Videos sin repetir en el recorrido:**
+  - La portada de Entretenimiento solo enseña los primeros 6.5 s de cada clip, así que los capítulos usan cortes propios que empiezan después:
+    - Aztlán desde el segundo 14;
+    - FILIAZ desde el 10;
+    - Así Como Suena desde el 10.15, con el segundo conductor.
+  - La puerta de Entretenimiento en el Inicio usa el tramo 7–14 s de Aztlán. Así Inicio → portada → capítulo nunca enseñan el mismo tramo.
+  - Son archivos nuevos (`*-cap-*.mp4`, `aztlan-puerta-*.mp4`, H.264 con faststart y sin audio), cada uno con su póster. Se cortaron con ffmpeg en lugar de adelantar el video con JS, porque el servidor local no acepta peticiones por rangos y el salto fallaba. Además, quien visita descarga un clip más corto.
+- **Costura:** se tapó una línea gris de medio píxel entre el título de la bandera y la bandera.

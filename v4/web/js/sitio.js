@@ -293,6 +293,8 @@
     const sigue = () => { clearTimeout(tRel); if (sinMov) return; tRel = setTimeout(() => { k = (k + 1) % vids.length; pon(k); sigue(); }, 6500); };
     if (!sinMov) { vids[0].play().catch(() => {}); sigue(); }
     requestAnimationFrame(() => setTimeout(() => dh.classList.add('entra'), 150));
+    // como en el Inicio: al empezar a bajar, los textos de la portada salen antes de que suba la cintilla
+    if (dh.closest('.dep-portada')) { const baja = () => dh.classList.toggle('bajo', window.scrollY > innerHeight * .06); addEventListener('scroll', baja, { passive: true }); baja(); }
     // pasar el cursor por un deporte lo muestra de inmediato
     marcas.forEach((m, i) => m.addEventListener('mouseenter', () => { if (sinMov || i === k) return; k = i; pon(i); sigue(); }));
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { vids[k].play().catch(() => {}); sigue(); } else { clearTimeout(tRel); vids.forEach(v => v.pause()); } }), { threshold: .1 }).observe(dh);

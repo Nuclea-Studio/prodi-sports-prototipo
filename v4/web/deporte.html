@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:ital,wght@0,200..900;1,500..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=140">
-<link rel="stylesheet" href="css/sports-bandera.css?v=2">
+<link rel="stylesheet" href="css/sitio.css?v=145">
+<link rel="stylesheet" href="css/sports-bandera.css?v=5">
 <link rel="stylesheet" href="secciones/protagonistas/protagonistas.css?v=1">
 <link rel="stylesheet" href="secciones/proximos-juegos/proximos-juegos.css?v=1">
 </head>
@@ -67,7 +67,8 @@
 
 <main id="contenido">
 
-  <!-- 01 · Portada: fútbol, béisbol y golf se relevan de fondo; el titular entra en escalón -->
+  <!-- 01 · Portada fija; al bajar, la cintilla negra de protagonistas sube encima (como la de logos del Inicio) -->
+  <div class="dep-portada">
   <section class="dep-hero" data-dep-hero>
     <div class="dh-fondo" aria-hidden="true">
       <video class="on" muted loop playsinline preload="auto" poster="../../sitio/assets/video/atlas-home-poster.jpg" data-dep="0"><source src="../../sitio/assets/video/atlas-home-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/atlas-home-1080.mp4?v=hd" type="video/mp4"></video>
@@ -84,9 +85,52 @@
       </div>
     </div>
   </section>
+  <!-- ===== Protagonistas: banda tipo Stories (Atlas FC, Pericos de Puebla, Gira de Golf) =====
+       data-img: carpeta de las imágenes, relativa a la página. El visor se mueve solo al final del <body>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="pr-g-pericos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#89ce99"/><stop offset=".55" stop-color="#00a54f"/><stop offset="1" stop-color="#036a31"/></linearGradient>
+      <linearGradient id="pr-g-gira" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e8e9"/><stop offset="1" stop-color="#8d9497"/></linearGradient>
+      <filter id="pr-contorno" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="gordo"/><feComposite in="gordo" in2="SourceAlpha" operator="out"/></filter>
+      <linearGradient id="pr-g-atlas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4f"/><stop offset=".5" stop-color="#f2002a"/><stop offset="1" stop-color="#a50019"/></linearGradient>
+    </defs>
+  </svg>
+
+  <section class="pr" id="protagonistas" data-img="secciones/protagonistas/img/" aria-label="Protagonistas de Atlas FC, Pericos de Puebla y la Gira de Golf Profesional Mexicana">
+    <ul class="pr-fila" id="pr-fila"></ul>
+    <button class="pr-fl ant" id="pr-ant" type="button" aria-label="Ver anteriores" disabled></button>
+    <button class="pr-fl sig" id="pr-sig" type="button" aria-label="Ver siguientes"></button>
+  </section>
+
+  <div class="vi" id="pr-visor" role="dialog" aria-modal="true" data-lenis-prevent aria-label="Historia" hidden>
+    <div class="vi-fondo" aria-hidden="true"><img id="pr-vi-fondo" alt=""></div>
+    <button class="vi-lado ant" id="pr-vi-ant" type="button" aria-label="Historia anterior"></button>
+    <div class="vi-tarjeta" id="pr-vi-tarjeta">
+      <div class="vi-cuadro" id="pr-vi-cuadro"></div>
+      <div class="vi-toque izq" aria-hidden="true"></div>
+      <div class="vi-toque der" aria-hidden="true"></div>
+      <div class="vi-cab">
+        <div class="vi-barras" id="pr-vi-barras"></div>
+        <div class="vi-id">
+          <span class="vi-logo"><img id="pr-vi-logo" alt=""></span>
+          <span class="vi-quien"><b id="pr-vi-quien"></b><span id="pr-vi-sub"></span></span>
+          <button class="vi-btn vi-pausa" id="pr-vi-pausa" type="button" aria-label="Pausar"></button>
+          <button class="vi-btn vi-x" id="pr-vi-x" type="button" aria-label="Cerrar"></button>
+        </div>
+      </div>
+    </div>
+    <button class="vi-lado sig" id="pr-vi-sig" type="button" aria-label="Historia siguiente"></button>
+  </div>
+  <!-- ===== fin de Protagonistas ===== -->
+  </div>
 
   <!-- 01b · Sección Sports: la bandera (Pericos · Gira · Atlas), de Marlon -->
-  <div class="sp-aire nav-claro" aria-hidden="true"></div>
+  <div class="sp-aire nav-claro">
+    <div class="grid sp-titulo">
+      <h2 class="t-2">Verde, blanco y rojo.</h2>
+      <p class="t-intro">Tres disciplinas forman una misma bandera: el deporte también construye país.</p>
+    </div>
+  </div>
   <div class="sp-pista" data-sp-pista>
   <section class="sp" id="sports" aria-label="Deporte" data-sp>
     <div class="sp-capsula" data-capsula>
@@ -132,60 +176,6 @@
     </div>
   </section>
   </div>
-
-  <!-- ===== Protagonistas: banda tipo Stories (Atlas FC, Pericos de Puebla, Gira de Golf) =====
-       data-img: carpeta de las imágenes, relativa a la página. El visor se mueve solo al final del <body>. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="pr-g-pericos" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#89ce99"/><stop offset=".55" stop-color="#00a54f"/><stop offset="1" stop-color="#036a31"/></linearGradient>
-      <linearGradient id="pr-g-gira" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e8e9"/><stop offset="1" stop-color="#8d9497"/></linearGradient>
-      <filter id="pr-contorno" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="gordo"/><feComposite in="gordo" in2="SourceAlpha" operator="out"/></filter>
-      <linearGradient id="pr-g-atlas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4f"/><stop offset=".5" stop-color="#f2002a"/><stop offset="1" stop-color="#a50019"/></linearGradient>
-    </defs>
-  </svg>
-
-  <section class="pr" id="protagonistas" data-img="secciones/protagonistas/img/" aria-label="Protagonistas de Atlas FC, Pericos de Puebla y la Gira de Golf Profesional Mexicana">
-    <ul class="pr-fila" id="pr-fila"></ul>
-    <button class="pr-fl ant" id="pr-ant" type="button" aria-label="Ver anteriores" disabled></button>
-    <button class="pr-fl sig" id="pr-sig" type="button" aria-label="Ver siguientes"></button>
-  </section>
-
-  <div class="vi" id="pr-visor" role="dialog" aria-modal="true" data-lenis-prevent aria-label="Historia" hidden>
-    <div class="vi-fondo" aria-hidden="true"><img id="pr-vi-fondo" alt=""></div>
-    <button class="vi-lado ant" id="pr-vi-ant" type="button" aria-label="Historia anterior"></button>
-    <div class="vi-tarjeta" id="pr-vi-tarjeta">
-      <div class="vi-cuadro" id="pr-vi-cuadro"></div>
-      <div class="vi-toque izq" aria-hidden="true"></div>
-      <div class="vi-toque der" aria-hidden="true"></div>
-      <div class="vi-cab">
-        <div class="vi-barras" id="pr-vi-barras"></div>
-        <div class="vi-id">
-          <span class="vi-logo"><img id="pr-vi-logo" alt=""></span>
-          <span class="vi-quien"><b id="pr-vi-quien"></b><span id="pr-vi-sub"></span></span>
-          <button class="vi-btn vi-pausa" id="pr-vi-pausa" type="button" aria-label="Pausar"></button>
-          <button class="vi-btn vi-x" id="pr-vi-x" type="button" aria-label="Cerrar"></button>
-        </div>
-      </div>
-    </div>
-    <button class="vi-lado sig" id="pr-vi-sig" type="button" aria-label="Historia siguiente"></button>
-  </div>
-  <!-- ===== fin de Protagonistas ===== -->
-
-  <!-- ===== Próximos juegos: Atlas FC, Pericos de Puebla y Gira de Golf =====
-       data-img: carpeta de los logos, relativa a la página. -->
-  <section class="pj" id="proximos" data-img="secciones/proximos-juegos/img/" aria-labelledby="pj-titulo">
-    <h2 id="pj-titulo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Próximos juegos</h2>
-    <div class="pj-cab">
-      <div class="pj-filtros" role="group" aria-label="Filtrar por disciplina" id="pj-filtros"></div>
-      <div class="pj-der">
-        <button class="pj-fl ant" id="pj-ant" type="button" aria-label="Ver juegos anteriores" disabled></button>
-        <button class="pj-fl sig" id="pj-sig" type="button" aria-label="Ver juegos siguientes"></button>
-        <a class="pj-todos" href="#pj-calendarios" id="pj-todos">Calendarios oficiales<i aria-hidden="true"></i></a>
-      </div>
-    </div>
-    <ul class="pj-tira" id="pj-tira"></ul>
-  </section>
-  <!-- ===== fin de Próximos juegos ===== -->
 
   <!-- 02 · Atlas FC -->
   <section class="cap-v tono-rojo" id="atlas" data-cap>
@@ -281,6 +271,22 @@
     </div>
   </section>
 
+  <!-- ===== Próximos juegos: Atlas FC, Pericos de Puebla y Gira de Golf =====
+       data-img: carpeta de los logos, relativa a la página. -->
+  <section class="pj" id="proximos" data-img="secciones/proximos-juegos/img/" aria-labelledby="pj-titulo">
+    <h2 id="pj-titulo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Próximos juegos</h2>
+    <div class="pj-cab">
+      <div class="pj-filtros" role="group" aria-label="Filtrar por disciplina" id="pj-filtros"></div>
+      <div class="pj-der">
+        <button class="pj-fl ant" id="pj-ant" type="button" aria-label="Ver juegos anteriores" disabled></button>
+        <button class="pj-fl sig" id="pj-sig" type="button" aria-label="Ver juegos siguientes"></button>
+        <a class="pj-todos" href="#pj-calendarios" id="pj-todos">Calendarios oficiales<i aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <ul class="pj-tira" id="pj-tira"></ul>
+  </section>
+  <!-- ===== fin de Próximos juegos ===== -->
+
   <!-- 06 · Cómo trabajamos · claro -->
   <section class="sec claro" id="como">
     <div class="grid tt">
@@ -324,10 +330,10 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=80"></script>
+<script src="js/sitio.js?v=82"></script>
 <script src="js/sports-bandera.js?v=1"></script>
 <script src="secciones/protagonistas/protagonistas.js?v=1" defer></script>
 <script src="secciones/proximos-juegos/proximos-juegos.js?v=1" defer></script>
-<script type="module" src="js/escudo-atlas.js?v=1"></script>
+<script type="module" src="js/escudo-atlas.js?v=3"></script>
 </body>
 </html>
