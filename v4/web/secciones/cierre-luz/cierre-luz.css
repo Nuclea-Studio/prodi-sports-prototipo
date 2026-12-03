@@ -1,0 +1,52 @@
+/* Cierre con luz · banner de salida de la portada
+   Tres barras rojas continuas, iguales y con la misma separación, iluminan la pared
+   del fondo y una sola frase. La frase no tiene color propio: lo que se ve es la luz
+   que le cae. La pared termina antes de los bordes y deja un margen negro alrededor.
+   Todo vive bajo .cl; toma --negro y --f-titulo de sitio.css. */
+
+.cl {
+  position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate;
+  display: grid; place-items: center;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  background: var(--negro, #0a0a0a); color: var(--blanco, #f4f5f5);
+}
+.cl-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.cl-txt { position: relative; text-align: center; margin-top: clamp(40px, 8svh, 96px); }
+/* una sola línea: el tamaño baja con el ancho para que la frase nunca se parta */
+.cl-frase {
+  margin: 0;
+  font: 400 min(clamp(24px, 4.4vw, 92px), calc((100vw - 48px) / 15)) / 1.06 var(--f-titulo, 'Helvetica Neue', 'Inter Tight', Helvetica, Arial, sans-serif);
+  letter-spacing: -.04em; white-space: nowrap;
+}
+
+/* entrada: en la portada la sección anterior (contacto) termina en rojo 950; este velo
+   lo continúa unos centímetros para que no quede un corte entre las dos */
+.cl.cl-de-rojo::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: clamp(56px, 10svh, 120px); pointer-events: none;
+  background: linear-gradient(180deg, var(--rojo-950, #2a0002) 0%, rgba(42, 0, 2, .6) 30%, rgba(42, 0, 2, .22) 64%, rgba(42, 0, 2, 0) 100%);
+}
+
+/* el texto real se queda (leer, seleccionar, traducir); lo que se ve es la luz sobre él.
+   Antes de que arranque la luz (o sin JavaScript) la frase se ve en rojo. */
+.cl [data-cl-luz] { color: #e0283c; }
+.cl.cl-gl [data-cl-luz] { color: transparent; }
+.cl [data-cl-luz]::selection { color: transparent; background: rgba(242, 0, 42, .3); }
+
+/* sin WebGL2 (navegadores viejos o si el navegador suelta el contexto): la misma idea con
+   CSS. Tres barras con el mismo largo y la misma separación que en WebGL, la pared con un
+   resplandor fijo y la frase en rojo. */
+.cl.cl-sin-gl .cl-lienzo { display: none; }
+.cl.cl-sin-gl {
+  background:
+    radial-gradient(44% 34% at 50% 34%, rgba(150, 8, 18, .5), rgba(90, 4, 10, .22) 55%, transparent 78%),
+    var(--negro, #0a0a0a);
+}
+.cl.cl-sin-gl::before {
+  content: ""; position: absolute; left: 15%; right: 15%; top: clamp(72px, 16.5%, 168px); height: 3px;
+  background: linear-gradient(90deg, #ff3346 0 30.48%, transparent 0 34.76%, #ff3346 0 65.24%, transparent 0 69.52%, #ff3346 0);
+  filter: drop-shadow(0 0 3px rgba(255, 30, 45, .9)) drop-shadow(0 0 14px rgba(255, 30, 45, .45));
+}
+@media (max-width: 699px) {
+  .cl.cl-sin-gl::before { left: 8.5%; right: 8.5%; background: linear-gradient(90deg, #ff3346 0 29.32%, transparent 0 35.34%, #ff3346 0 64.66%, transparent 0 70.68%, #ff3346 0); }
+}

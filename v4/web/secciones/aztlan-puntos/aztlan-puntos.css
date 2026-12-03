@@ -1,0 +1,195 @@
+/* Aztlán en puntos · prototipo de sección
+   Noche morada (aztlan-950) que se va a negro; texto del sitio (sitio.css);
+   marcadores en triángulo; el activo, el play y el avance en morado Aztlán (sin rojo). */
+
+
+.az {
+  --tri: 10px;
+  --acento: color-mix(in oklab, var(--aztlan) 60%, var(--aztlan-300));   /* morado vivo: activo, play, avance */
+  --borde: rgba(244, 245, 245, .14);
+  position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden;
+  scroll-margin-top: -80px;   /* sitio.css reserva 80 px arriba para la barra fija; esta sección ocupa la pantalla y se alinea al borde */
+  background:
+    radial-gradient(90% 70% at 52% 66%, #23073f 0%, #12031f 38%, #07020c 74%, #050208 100%);
+  color: var(--blanco); isolation: isolate;
+}
+.az-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.az-lienzo.arrastra { cursor: grabbing; }
+.az-velo {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(120% 90% at 50% 55%, transparent 55%, rgba(5, 2, 8, .75) 100%),
+    linear-gradient(180deg, rgba(5, 2, 8, .7) 0%, transparent 26%, transparent 78%, rgba(5, 2, 8, .65) 100%);
+}
+.az-velo::before { content: ""; position: absolute; inset: 0; opacity: .55; transition: opacity .8s ease;
+  background: radial-gradient(42% 48% at 100% 0%, rgba(5, 2, 8, .9), transparent 72%), radial-gradient(48% 46% at 0% 100%, rgba(5, 2, 8, .9), transparent 72%); }
+.az.enfoque .az-velo::before { opacity: 1; }
+.az-velo::after { content: ""; position: absolute; inset: 0; background-image: var(--ruido); background-size: 220px; opacity: .07; mix-blend-mode: soft-light; }
+
+/* ---------- cabeza ---------- */
+.az-cab { position: absolute; z-index: 3; left: var(--m); top: clamp(28px, 6vh, 72px); max-width: min(40rem, 46vw); pointer-events: none; }
+.az-cab .t-etiqueta { color: var(--aztlan-300); margin-bottom: 18px; }
+.az-cab .t-2 { font-size: clamp(36px, 4.4vw, 76px); }
+.az-cab .t-intro { margin-top: 18px; max-width: 30em; color: color-mix(in oklab, var(--gris-claro) 86%, var(--aztlan-300)); }
+.az-cab, .az-indice, .az-marcas, .az-pie { transition: opacity .6s ease; }
+.az-cab > * { opacity: 0; translate: 0 14px; transition: opacity 1.2s ease, translate 1.4s cubic-bezier(.2, .7, .1, 1); }
+.az.entra .az-cab > * { opacity: 1; translate: 0 0; }
+.az.entra .az-cab > :nth-child(2) { transition-delay: .15s; }
+.az.entra .az-cab > :nth-child(3) { transition-delay: .3s; }
+.az.entra .az-cab > :nth-child(4) { transition-delay: .45s; }
+
+/* botón de play: el triángulo de PRODI */
+.az-play { all: unset; box-sizing: border-box; pointer-events: auto; cursor: pointer; margin-top: 26px; display: inline-flex; align-items: center; gap: 12px;
+  height: 46px; padding: 0 20px 0 17px; border: 1px solid rgba(244, 245, 245, .26); border-radius: 999px; background: rgba(7, 2, 12, .4);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font-family: var(--f-etiqueta); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--blanco);
+  transition: opacity 1.2s ease, translate 1.4s cubic-bezier(.2, .7, .1, 1), border-color .3s ease, background .3s ease; }
+.az-play:hover, .az-play:focus-visible { border-color: var(--acento); background: rgba(147, 51, 234, .16); }
+.az-play:focus-visible { outline: 1px solid var(--aztlan-300); outline-offset: 4px; }
+.az-play-tri { width: 11px; height: 12px; background: var(--acento); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: transform .4s cubic-bezier(.2, .7, .1, 1); }
+.az-play:hover .az-play-tri { transform: translateX(2px); }
+.az-play-dur { color: var(--gris-etiqueta); letter-spacing: .08em; }
+.az.enfoque .az-cab .az-play { opacity: 0; pointer-events: none; }
+
+/* ---------- índice (arriba a la derecha, en el cielo que deja el triángulo) ---------- */
+.az-indice { position: absolute; z-index: 3; right: var(--m); top: clamp(28px, 6vh, 72px); }
+.az-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.az-indice li { opacity: 0; translate: 12px 0; transition: opacity .9s ease, translate 1s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(var(--i) * 70ms + .2s); }
+.az.listo .az-indice li { opacity: 1; translate: 0 0; }
+.az-item {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; gap: 10px;
+  width: min(300px, 24vw); padding: 9px 0; border-top: 1px solid var(--borde); color: var(--gris); transition: color .35s ease;
+}
+.az-indice li:last-child .az-item { border-bottom: 1px solid var(--borde); }
+.az-item .n { font-family: var(--f-titulo); font-style: italic; font-size: 13px; letter-spacing: .02em; color: var(--gris-etiqueta); transition: color .35s ease; }
+.az-item .nom { font-family: var(--f-texto); font-size: 15px; line-height: 1.25; letter-spacing: -.005em; }
+.az-item .dato { font-family: var(--f-etiqueta); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gris-etiqueta); }
+.az-item:hover, .az-item:focus-visible, .az-item[aria-current="true"] { color: var(--blanco); }
+.az-item:hover .n, .az-item:focus-visible .n { color: var(--aztlan-300); }
+.az-item[aria-current="true"] .n { color: var(--acento); }
+.az-item:focus-visible { outline: 1px solid var(--aztlan-300); outline-offset: 4px; }
+
+/* ---------- marcadores: triángulo que apunta al juego ---------- */
+.az-marcas { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.az-marca {
+  position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  translate: -50% -100%; opacity: 0; transition: opacity .6s ease;
+  background: none; border: 0; padding: 6px 8px 0; color: var(--blanco); font: inherit;
+}
+.az.listo .az-marca.vis { opacity: 1; }
+.az-marca .et { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.az-marca .n { font-family: var(--f-titulo); font-style: italic; font-size: 13px; color: var(--gris-claro); }
+.az-marca .nom { font-family: var(--f-etiqueta); font-weight: 500; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--blanco);
+  max-width: 0; overflow: hidden; opacity: 0; transition: max-width .5s cubic-bezier(.2, .7, .1, 1), opacity .4s ease; }
+.az-marca .tri { width: var(--tri); height: calc(var(--tri) * .9); background: var(--blanco); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: background .3s ease, transform .4s ease; }
+.az-marca .tallo { width: 1px; height: 18px; background: linear-gradient(180deg, rgba(244, 245, 245, .55), transparent); margin-top: -6px; }
+.az-marca:hover .nom, .az-marca:focus-visible .nom, .az-marca.hover .nom { max-width: 14em; opacity: 1; }
+.az-marca:hover .tri, .az-marca.hover .tri { background: var(--aztlan-300); transform: translateY(2px); }
+.az-marca.activa .tri { background: var(--acento); }
+.az-marca.activa .nom { max-width: 14em; opacity: 1; }
+.az.enfoque .az-marca:not(.activa) { opacity: 0 !important; pointer-events: none; }
+.az-cab .t-2, .az-cab .t-intro { transition: opacity .8s ease, translate 1.4s cubic-bezier(.2, .7, .1, 1); }
+.az.enfoque .az-cab .t-2, .az.enfoque .az-cab .t-intro { opacity: 0; }
+
+/* ---------- pie: cifras o ficha ---------- */
+.az-pie { position: absolute; z-index: 3; left: var(--m); bottom: clamp(24px, 5vh, 56px); max-width: min(34rem, 44vw); }
+.az-cifras { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(20px, 3vw, 48px); transition: opacity .5s ease, translate .6s ease; }
+.az-cifras li { display: grid; gap: 4px; opacity: 0; translate: 0 10px; transition: opacity 1s ease, translate 1.1s cubic-bezier(.2, .7, .1, 1); transition-delay: calc(var(--i, 0) * 90ms + .4s); }
+.az.listo .az-cifras li { opacity: 1; translate: 0 0; }
+.az-cifras b { font-family: var(--f-titulo); font-weight: 400; font-size: clamp(26px, 2.4vw, 40px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.az-cifras span { white-space: nowrap; font-family: var(--f-etiqueta); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris-etiqueta); }
+.az.enfoque .az-cifras { opacity: 0; translate: 0 10px; pointer-events: none; }
+
+.az-ficha { position: absolute; left: 0; bottom: 0; width: min(34rem, 44vw); }
+.az-ficha[hidden] { display: block; visibility: hidden; }
+.az-ficha > * { opacity: 0; translate: 0 10px; transition: opacity .6s ease, translate .7s cubic-bezier(.2, .7, .1, 1); }
+.az-ficha.vis > * { opacity: 1; translate: 0 0; }
+.az-ficha.vis > :nth-child(2) { transition-delay: .06s; } .az-ficha.vis > :nth-child(3) { transition-delay: .12s; }
+.az-ficha.vis > :nth-child(4) { transition-delay: .18s; } .az-ficha.vis > :nth-child(5) { transition-delay: .24s; }
+.az-ficha-n { margin: 0 0 6px; font-family: var(--f-titulo); font-style: italic; font-size: 15px; color: var(--acento); }
+.az-ficha-tipo { color: var(--aztlan-300); }
+.az-ficha-nombre { margin: 10px 0 0; font-family: var(--f-titulo); font-weight: 400; font-size: clamp(30px, 3vw, 52px); line-height: 1.04; letter-spacing: -.035em; }
+.az-ficha-texto { margin: 12px 0 0; font-size: clamp(16px, 1.15vw, 18px); line-height: 1.5; color: var(--gris-claro); max-width: 30em; }
+.az-ficha-acciones { display: flex; align-items: center; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+.az-btn { all: unset; box-sizing: border-box; cursor: pointer; height: 36px; min-width: 36px; padding: 0 12px; display: inline-grid; place-items: center;
+  border: 1px solid var(--borde); border-radius: 999px; font-family: var(--f-etiqueta); font-size: 13px; color: var(--blanco); transition: border-color .3s ease, background .3s ease; }
+.az-btn:hover, .az-btn:focus-visible { border-color: rgba(244, 245, 245, .5); background: rgba(244, 245, 245, .06); }
+.az-btn-txt { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+.az-ficha-liga { margin-left: 8px; font-family: var(--f-etiqueta); font-size: 13px; font-weight: 500; color: var(--aztlan-300); text-decoration: none; }
+.az-ficha-liga:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- pista y repetir ---------- */
+.az-pista { position: absolute; z-index: 3; right: var(--m); bottom: clamp(24px, 5vh, 56px); margin: 0; display: grid; justify-items: end; gap: 6px;
+  font-family: var(--f-etiqueta); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris-etiqueta); opacity: 0; transition: opacity 1s ease .8s; }
+.az.listo .az-pista { opacity: 1; }
+.az-cuenta { font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--gris-etiqueta) 70%, var(--aztlan-300)); }
+.az-repetir { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; color: var(--gris-etiqueta); border-bottom: 1px solid var(--borde); padding-bottom: 2px; }
+.az-repetir:hover, .az-repetir:focus-visible { color: var(--blanco); }
+/* sin JavaScript o si el módulo 3D no llega (ver index.html): el texto queda visible */
+@media (scripting: none) { .az-cab > *, .az-cifras li { opacity: 1; translate: 0 0; } }
+.az.sin-gl .az-pista { display: none; }
+.az-sinjs { position: absolute; left: var(--m); bottom: var(--m); z-index: 3; }
+
+/* ---------- recorrido en dron ---------- */
+.az { --banda: clamp(40px, 10vh, 108px); }
+.az.vuelo .az-cab, .az.vuelo .az-indice, .az.vuelo .az-marcas, .az.vuelo .az-pie, .az.vuelo .az-pista { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.az.vuelo .az-cab *, .az.vuelo .az-indice *, .az.vuelo .az-pie * { pointer-events: none; }
+.az-vuelo { position: absolute; inset: 0; z-index: 4; pointer-events: none; visibility: hidden; transition: visibility 0s linear 1.1s; }
+.az.vuelo .az-vuelo { visibility: visible; transition-delay: 0s; }
+.az-banda { position: absolute; left: 0; right: 0; height: var(--banda); background: #030106; transform: scaleY(0); transition: transform 1.1s cubic-bezier(.7, 0, .2, 1); }
+.az-banda-a { top: 0; transform-origin: top; }
+.az-banda-b { bottom: 0; transform-origin: bottom; }
+.az.vuelo .az-banda { transform: scaleY(1); }
+.az-vuelo-rotulo { position: absolute; left: var(--m); bottom: calc(var(--banda) + clamp(20px, 3.5vh, 40px)); margin: 0; display: grid; gap: 8px;
+  opacity: 0; translate: 0 10px; transition: opacity .6s ease, translate .7s cubic-bezier(.2, .7, .1, 1); }
+.az-vuelo-rotulo.vis { opacity: 1; translate: 0 0; }
+.az-vuelo-rotulo .n { font-family: var(--f-titulo); font-style: italic; font-size: 15px; color: var(--acento); }
+.az-vuelo-rotulo .nom { font-family: var(--f-titulo); font-size: clamp(30px, 3.2vw, 54px); line-height: 1.02; letter-spacing: -.035em; }
+.az-vuelo-rotulo .dato { font-family: var(--f-etiqueta); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--aztlan-300); }
+.az-vuelo-barra { position: absolute; left: 0; right: 0; bottom: var(--banda); height: 1px; background: rgba(244, 245, 245, .12); opacity: 0; transition: opacity .6s ease; }
+.az.vuelo .az-vuelo-barra { opacity: 1; transition-delay: .7s; }
+.az-vuelo-barra .hecho { position: absolute; inset: 0; background: var(--acento); transform-origin: left; transform: scaleX(0); }
+.az-vuelo-barra i { position: absolute; bottom: 4px; width: 8px; height: 7px; margin-left: -4px; background: rgba(244, 245, 245, .45); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.az-vuelo-pie { position: absolute; left: var(--m); right: var(--m); bottom: 0; height: var(--banda); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  opacity: 0; transition: opacity .6s ease; }
+.az.vuelo .az-vuelo-pie { opacity: 1; transition-delay: .7s; }
+.az-vuelo-titulo { color: var(--gris-etiqueta); white-space: nowrap; }
+.az-vuelo-ctrl { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.az-vuelo-tiempo { margin-right: 8px; font-family: var(--f-etiqueta); font-size: 11px; letter-spacing: .1em; color: var(--gris-etiqueta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.az-vuelo .az-btn:focus-visible { outline: 1px solid var(--aztlan-300); outline-offset: 3px; }
+
+/* ---------- móvil ---------- */
+@media (max-width: 767px) {
+  .az { min-height: 560px; }
+  .az-cab { top: 22px; right: var(--m); max-width: none; }
+  .az-cab .t-etiqueta { margin-bottom: 10px; }
+  .az-cab .t-2 { font-size: 34px; }
+  .az-cab .t-intro { font-size: 15px; margin-top: 10px; }
+  .az-indice { top: auto; bottom: 16px; left: 0; right: 0; translate: none; }
+  .az-indice ol { display: flex; gap: 8px; overflow-x: auto; padding: 0 var(--m); scrollbar-width: none; scroll-snap-type: x mandatory; }
+  .az-indice ol::-webkit-scrollbar { display: none; }
+  .az-indice li { flex: none; scroll-snap-align: start; }
+  .az-item { width: auto; grid-template-columns: auto auto; gap: 8px; padding: 9px 14px; border: 1px solid var(--borde) !important; border-radius: 999px; background: rgba(7, 2, 12, .55); backdrop-filter: blur(6px); }
+  .az-item .dato { display: none; }
+  .az-item[aria-current="true"] { border-color: var(--acento) !important; }
+  .az-pie { left: var(--m); right: var(--m); bottom: 72px; max-width: none; }
+  .az-cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px; }
+  .az-cifras b { font-size: 20px; }
+  .az-cifras span { font-size: 9px; letter-spacing: .06em; }
+  .az-ficha { width: auto; right: 0; padding: 16px; margin: 0 -8px; border-radius: 14px; background: rgba(7, 2, 12, .72); backdrop-filter: blur(10px); border: 1px solid var(--borde); }
+  .az-ficha-nombre { font-size: 26px; }
+  .az-ficha-texto { font-size: 15px; }
+  .az-ficha-acciones { margin-top: 12px; }
+  .az-pista { display: none; }
+  .az-marca .nom { display: none; }
+  .az-play { margin-top: 16px; height: 42px; }
+  .az { --banda: clamp(44px, 8vh, 72px); }
+  .az-vuelo-titulo { display: none; }
+  .az-vuelo-pie { justify-content: flex-end; }
+  .az-vuelo-rotulo .nom { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .az-cab > *, .az-indice li, .az-cifras li, .az-ficha > *, .az-banda, .az-vuelo-rotulo { transition: none; }
+}

@@ -3,15 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- prototipo: fuera de los buscadores -->
 <title>Entretenimiento · PRODI Sports &amp; Entertainment Group</title>
 <meta name="description" content="Aztlán Parque Urbano, FILIAZ y Así Como Suena: recuperamos espacios emblemáticos, los operamos todos los días y los llenamos de programación y de historias.">
 <meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="PRODI Sports &amp; Entertainment Group">
+<meta property="og:title" content="Entretenimiento · PRODI Sports &amp; Entertainment Group">
+<meta property="og:description" content="Aztlán Parque Urbano, FILIAZ y Así Como Suena: recuperamos espacios emblemáticos, los operamos todos los días y los llenamos de programación y de historias.">
+<meta name="twitter:card" content="summary">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=68">
+<link rel="stylesheet" href="css/sitio.css?v=156">
+<link rel="stylesheet" href="secciones/cierre-luz/cierre-luz.css?v=1">
+<link rel="stylesheet" href="secciones/aztlan-puntos/aztlan-puntos.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="contorno" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="gordo"/><feComposite in="gordo" in2="SourceAlpha" operator="out"/></filter></svg>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
 <header class="nav" data-nav>
@@ -46,7 +58,7 @@
         <li style="--i:1" data-luz="#f2002a"><a href="deporte.html"><span class="c-n">02</span><span class="c-m"><span>Deporte</span></span></a><ul class="c-sub"><li><a href="deporte.html#atlas" data-luz="#f2002a">Atlas FC</a></li><li><a href="deporte.html#estadio" data-luz="#f2002a">Nuevo Estadio Atlas</a></li><li><a href="deporte.html#pericos" data-luz="#00a54f">Pericos de Puebla</a></li><li><a href="deporte.html#gira" data-luz="#2563eb">Gira de Golf</a></li></ul></li>
         <li style="--i:2" data-luz="#9333ea"><a href="entretenimiento.html" aria-current="page"><span class="c-n">03</span><span class="c-m"><span>Entretenimiento</span></span></a><ul class="c-sub"><li><a href="entretenimiento.html#aztlan" data-luz="#9333ea">Aztlán</a></li><li><a href="entretenimiento.html#filiaz" data-luz="#ec4899">FILIAZ</a></li><li><a href="entretenimiento.html#acs" data-luz="#f26a67">Así Como Suena</a></li></ul></li>
       </ol>
-      <ul class="c-secund" style="--i:3"><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="index.html#contacto">Contacto</a></li><li><a href="https://grupoprodi.com" target="_blank" rel="noopener">Grupo PRODI ↗</a></li></ul>
+      <ul class="c-secund" style="--i:3"><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="https://grupoprodi.com" target="_blank" rel="noopener">Grupo PRODI ↗</a></li></ul>
       <div class="c-pie">
         <ul class="c-marcas" aria-label="Nuestras marcas"><li><a href="deporte.html#atlas" data-luz="#f2002a" aria-label="Atlas FC"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></a></li><li><a href="deporte.html#pericos" data-luz="#00a54f" aria-label="Pericos de Puebla"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></a></li><li><a href="deporte.html#gira" data-luz="#2563eb" aria-label="Gira de Golf Profesional Mexicana"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></a></li><li><a href="entretenimiento.html#aztlan" data-luz="#9333ea" aria-label="Aztlán Parque Urbano"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></a></li><li><a href="entretenimiento.html#filiaz" data-luz="#ec4899" aria-label="FILIAZ"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></a></li><li><a href="entretenimiento.html#acs" data-luz="#f26a67" aria-label="Así Como Suena"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></a></li></ul>
       </div>
@@ -56,138 +68,216 @@
 
 <main id="contenido">
 
-  <!-- 01 · Apertura (A) · negro con foco rojo -->
-  <section class="apertura" id="inicio" data-prod="Video de 10 s sin sonido por definir: la rueda de Aztlán al anochecer, familias caminando, una niña con un libro abierto, un micrófono encendido. Mientras, foto de Aztlán de noche.">
-    <div class="fondo"><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="" width="1600" height="893" fetchpriority="high"></div>
-    <div class="grid">
-      <h1 class="t-display">Lugares que vuelven <span class="g">a reunirnos.</span></h1>
-      <div class="abajo">
-        <p class="t-intro">Creamos experiencias que reúnen a las personas: recuperamos espacios emblemáticos, los operamos todos los días y los llenamos de programación y de historias.</p>
+  <!-- 01 · Portada: el parque, la feria del libro y los podcasts se relevan de fondo; titular en escalón -->
+  <section class="dep-hero" data-dep-hero>
+    <div class="dh-fondo" aria-hidden="true">
+      <video class="on" muted loop playsinline preload="auto" poster="../../sitio/assets/video/aztlan-home-poster.jpg" data-dep="0"><source src="../../sitio/assets/video/aztlan-home-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/aztlan-home-1080.mp4?v=hd" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/filiaz-home-poster.jpg" data-dep="1"><source src="../../sitio/assets/video/filiaz-home-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/filiaz-home-1080.mp4?v=hd" type="video/mp4"></video>
+      <video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/acs-home-poster.jpg?v=2" data-dep="2"><source src="../../sitio/assets/video/acs-home-720.mp4?v=hd2" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/acs-home-1080.mp4?v=hd2" type="video/mp4"></video>
+    </div>
+    <div class="dh-velo" aria-hidden="true"></div>
+    <div class="grid dh-in">
+      <p class="t-etiqueta dh-tag">Entretenimiento · PRODI Sports &amp; Entertainment Group</p>
+      <h1 class="dh-tit"><span class="dl"><span>Lugares que</span></span> <span class="dl"><span>vuelven a reunirnos.</span></span> <span class="dl dl-2"><span>Historias que</span></span> <span class="dl dl-2"><span>se quedan.</span></span></h1>
+      <div class="dh-abajo">
+        <p class="t-intro">Un parque en el corazón de Chapultepec, una feria del libro dentro de él y las historias que se cuentan desde ahí.</p>
+        <ol class="dh-dep" aria-label="Nuestras marcas"><li class="on" data-dep="0"><a href="#aztlan"><span>01</span>Parque</a></li><li data-dep="1"><a href="#filiaz"><span>02</span>Libros</a></li><li data-dep="2"><a href="#acs"><span>03</span>Podcasts</a></li></ol>
       </div>
-      <nav class="atajos" aria-label="En esta página"><a href="#aztlan">Aztlán Parque Urbano</a><a href="#filiaz">FILIAZ</a><a href="#acs">Así Como Suena</a><a href="#modelo">El modelo</a><a href="#alianzas">Alianzas</a></nav>
     </div>
   </section>
 
-  <!-- 02 · Aztlán (F + C) · capítulo morado con impacto -->
+  <!-- 02 · Aztlán Parque Urbano -->
+  <section class="cap-v tono-aztlan" id="aztlan" data-cap>
+    <div class="cv-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/aztlan-recorrido-poster.jpg"><source src="../../sitio/assets/video/aztlan-recorrido-720.mp4?v=1" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/aztlan-recorrido-1080.mp4?v=1" type="video/mp4"></video></div>
+    <div class="cv-velo" aria-hidden="true"></div>
+    <div class="cv-num"><b data-cuenta>85</b><span>metros de altura tiene la rueda de la fortuna</span></div>
+    <div class="grid cv-in">
+      <img class="cv-logo logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano" width="783" height="450" loading="lazy">
+      <p class="t-etiqueta">Aztlán Parque Urbano · Bosque de Chapultepec, CDMX</p>
+      <h2 class="cv-tit">Volvimos a Chapultepec.</h2>
+      <p class="t-intro">El antiguo parque de diversiones de Chapultepec, convertido en un parque urbano de nueva generación: juegos mecánicos, atracciones y gastronomía con identidad mexicana.</p>
+    </div>
+  </section>
+
+  <section class="sec det tono-aztlan">
+    <div class="grid det-in">
+      <div class="det-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="det-txt">Lo hicimos dos veces. Primero remodelamos La Feria en solo 100 días y la operamos siete años; después ganamos el concurso de la Ciudad de México para transformarla. La diseñamos, la construimos y hoy la operamos como Aztlán, con entrada libre al parque.</p></div>
+      
+      <div class="det-fuera"><a class="c-link" href="https://aztlanferiadechapultepec.com.mx" target="_blank" rel="noopener">Sitio oficial de Aztlán <i aria-hidden="true">↗</i></a><span>Boletos, horarios y atracciones.</span></div>
+    </div>
+  </section>
+
+  <!-- 02b · Aztlán en puntos: el parque en una nube de puntos, con atracciones y recorrido en dron (secciones/aztlan-puntos) -->
+  <section class="az tono-aztlan" id="aztlan-puntos" data-az aria-labelledby="az-titulo">
+    <canvas class="az-lienzo" aria-hidden="true"></canvas>
+    <div class="az-velo" aria-hidden="true"></div>
+
+    <header class="az-cab">
+      <p class="t-etiqueta">Aztlán Parque Urbano · Bosque de Chapultepec</p>
+      <h2 class="t-2" id="az-titulo">Seis hectáreas, <span class="g">punto por punto.</span></h2>
+      <p class="t-intro">Gíralo, elige una atracción o recórrelo en dron: de la rueda que se asoma sobre el bosque a la torre de caída libre.</p>
+      <button type="button" class="az-play" data-az-play><span class="az-play-tri" aria-hidden="true"></span><span>Recorrer el parque</span><span class="az-play-dur">1 min</span></button>
+    </header>
+
+    <nav class="az-indice" aria-label="Atracciones de Aztlán">
+      <ol></ol>
+    </nav>
+
+    <div class="az-marcas" aria-hidden="true"></div>
+
+    <div class="az-pie">
+      <article class="az-ficha" aria-live="polite" hidden>
+        <p class="az-ficha-n"></p>
+        <p class="t-etiqueta az-ficha-tipo"></p>
+        <h3 class="az-ficha-nombre"></h3>
+        <p class="az-ficha-texto"></p>
+        <div class="az-ficha-acciones">
+          <button type="button" class="az-btn" data-az-ant aria-label="Atracción anterior">←</button>
+          <button type="button" class="az-btn" data-az-sig aria-label="Atracción siguiente">→</button>
+          <button type="button" class="az-btn az-btn-txt" data-az-general>Vista general</button>
+          <a class="az-ficha-liga" target="_blank" rel="noopener">Sitio de Aztlán ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="az-vuelo" data-az-vuelo aria-hidden="true">
+      <div class="az-banda az-banda-a"></div>
+      <div class="az-banda az-banda-b"></div>
+      <p class="az-vuelo-rotulo" aria-live="polite"><span class="n"></span><span class="nom"></span><span class="dato"></span></p>
+      <div class="az-vuelo-barra"><span class="hecho"></span><span class="marcas"></span></div>
+      <div class="az-vuelo-pie">
+        <span class="t-etiqueta az-vuelo-titulo">Recorrido · Aztlán</span>
+        <div class="az-vuelo-ctrl">
+          <span class="az-vuelo-tiempo">0:00</span>
+          <button type="button" class="az-btn az-btn-txt" data-az-pausa aria-pressed="false">Pausa</button>
+          <button type="button" class="az-btn az-btn-txt" data-az-salir>Salir</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="az-pista"><span class="az-pista-txt" aria-hidden="true">Arrastra para girar el parque</span><span class="az-cuenta"></span><button type="button" class="az-repetir" data-az-repetir>Repetir la entrada</button></div>
+    <script>
+      // si el módulo 3D no llega a correr (CDN caído, navegador sin módulos), el texto y las cifras se muestran igual
+      setTimeout(() => { const s = document.querySelector('[data-az]'); if (s && !s.classList.contains('arranco')) s.classList.add('sin-gl', 'entra', 'listo'); }, 4000);
+    </script>
+    <noscript><p class="az-sinjs t-intro">Esta sección necesita JavaScript para dibujar el parque.</p></noscript>
+  </section>
+
   <div class="tono-aztlan">
-    <div class="tr-entra" aria-hidden="true"></div>
-    <section class="sec cap fondo-900 foco" id="aztlan">
-      <div class="grid collage">
-        <div class="texto">
-          <img class="logo-m logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano" width="783" height="450" loading="lazy">
-          <h2 class="t-2">Volvimos a Chapultepec.</h2>
-          <p class="t-intro">Aztlán transforma el antiguo parque de diversiones de Chapultepec en un parque urbano de nueva generación, con juegos mecánicos, atracciones, gastronomía y entretenimiento con identidad mexicana.</p>
-          <div class="papel"><p class="t-etiqueta">El papel de PRODI</p><p>Un reto de ciclo completo, dos veces. En 1993 obtuvimos la concesión de La Feria de Chapultepec, la remodelamos en 100 días y la operamos hasta el año 2000. En 2020 ganamos el concurso de la Ciudad de México para transformarla: diseñamos, construimos y hoy operamos Aztlán, con entrada libre al parque y energía 100 % renovable de nuestra central hidroeléctrica de Necaxa.</p></div>
-          <div class="fuera"><a class="enlace" href="https://aztlanferiadechapultepec.com.mx" target="_blank" rel="noopener">Sitio oficial de Aztlán ↗</a><span class="t-chico">Boletos, horarios y atracciones.</span></div>
-        </div>
-        <div class="mosaico">
-          <figure class="foto r169 a" data-prod="Foto por confirmar: vista aérea de Aztlán entre los árboles de Chapultepec. Actual: aérea del bosque al amanecer."><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="Vista aérea del Bosque de Chapultepec y Aztlán" width="1600" height="893" loading="lazy"></figure>
-          <figure class="foto r43 b"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt="Construcción de la rueda de la fortuna de Aztlán" width="1600" height="893" loading="lazy"><figcaption>La rueda de 85 metros, en obra.</figcaption></figure>
-          <div class="foto r34 c vacia" data-prod="Foto de archivo por conseguir."><span><b>Foto por elegir</b>La Feria de Chapultepec en los años sesenta o noventa.</span></div>
-        </div>
-      </div>
-      <div class="grid bloque">
-        <ol class="tl" style="--n:5">
-          <li><b>1964</b>Abre La Feria de Chapultepec.</li>
-          <li><b>1993</b>Grupo PRODI obtiene la concesión y la remodela en 100 días.</li>
-          <li><b>2020</b>Gana el concurso de la Ciudad de México para transformar el recinto.</li>
-          <li><b>2021</b>Inicia la construcción.</li>
-          <li><b>2024</b>Reabre al público como Aztlán.</li>
-        </ol>
-      </div>
-    </section>
-    <section class="impacto" aria-label="Aztlán en cifras" data-prod="Momento de impacto de la página (morado 500). En la etapa de animación: la rueda de la fortuna en partículas (respaldo v3).">
+    <section class="impacto" aria-label="Aztlán en cifras">
       <div class="grid imp">
-        <div class="izq"><p class="t-display">33</p><p class="t-intro">atracciones en Aztlán, entre ellas una rueda de la fortuna de 85 metros.</p></div>
-        <ul class="der"><li><b>6 ha</b><span>en la Segunda Sección del Bosque</span></li><li><b>+6,000</b><span>empleos durante la construcción</span></li><li><b>4,000 mdp</b><span>de inversión</span></li></ul>
+        <div class="izq"><p class="t-display" data-cuenta>33</p><p class="t-intro">atracciones en el corazón del Bosque de Chapultepec.</p></div>
+        <ul class="der"><li><b data-cuenta>+6,000</b><span>empleos durante la construcción</span></li><li><b data-cuenta>4,000 mdp</b><span>de inversión</span></li><li><b data-cuenta>100 %</b><span>energía renovable de Necaxa</span></li></ul>
       </div>
     </section>
-    <div class="tr-sale" aria-hidden="true" style="background:linear-gradient(180deg,var(--aztlan-900) 0%,var(--aztlan-950) 45%,var(--negro) 100%)"></div>
   </div>
-
-  <!-- 03 · FILIAZ (F) · capítulo rosa -->
-  <div class="tono-filiaz">
-    <div class="tr-entra" aria-hidden="true"></div>
-    <section class="sec cap fondo-900 foco" id="filiaz">
-      <div class="grid marca-cap giro">
-        <div class="media">
-          <div class="foto r43 vacia" data-prod="Foto por elegir: no hay fotos de FILIAZ en el proyecto todavía."><span><b>Foto por elegir</b>Niñas y niños leyendo en el pasto, con el parque detrás.</span></div>
-        </div>
-        <div class="info">
-          <img class="logo-m logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ" width="956" height="456" loading="lazy">
-          <h2 class="t-2">Un parque que también se lee.</h2>
-          <p class="t-intro">La Feria Internacional del Libro Infantil y Juvenil Aztlán acerca los libros a niñas, niños y jóvenes, con editoriales, autores, ilustradores, talleres y narraciones dentro del parque.</p>
-          <div class="papel"><p class="t-etiqueta">El papel de PRODI</p><p>Nace en 2025 dentro de Aztlán para darle al parque una programación cultural propia, con visitas escolares gratuitas entre semana. Demuestra que un espacio de entretenimiento también puede formar lectores.</p></div>
-          <ul class="datos"><li><b>2025</b>Primera edición</li><li><b>+70 mil</b>visitantes en su primera edición</li><li><b>+700</b>sellos editoriales en 2026</li><li><b>Portugal y la UE</b>invitados de honor de 2025 y 2026</li></ul>
-          <div class="fuera"><a class="enlace" href="https://filiaz.com.mx" target="_blank" rel="noopener">Sitio oficial de FILIAZ ↗</a><span class="t-chico">Programa, invitados y fechas.</span></div>
-        </div>
-      </div>
-    </section>
-    <div class="tr-sale" aria-hidden="true"></div>
-  </div>
-
-  <!-- 04 · Así Como Suena (F) · capítulo coral -->
-  <div class="tono-acs">
-    <div class="tr-entra" aria-hidden="true"></div>
-    <section class="sec cap fondo-900 foco" id="acs">
-      <div class="grid marca-cap">
-        <div class="media">
-          <div class="foto r11 vacia" data-prod="Foto por elegir: no hay fotos de Así Como Suena en el proyecto todavía."><span><b>Foto por elegir</b>Cabina de grabación: dos micrófonos y una conversación en curso.</span></div>
-        </div>
-        <div class="info">
-          <img class="logo-m logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena" width="480" height="101" loading="lazy" style="height:34px">
-          <h2 class="t-2">Historias que se escuchan.</h2>
-          <p class="t-intro">Plataforma mexicana de podcasts y producción sonora que cuenta el país, sus personajes y su realidad con periodismo, cultura y narrativas originales.</p>
-          <div class="papel"><p class="t-etiqueta">El papel de PRODI</p><p>Forma parte del ecosistema PRODI desde su fundación. Aporta lo que completa a los recintos, las historias: series propias de crónica, cultura y deporte, y podcasts de marca para empresas e instituciones.</p></div>
-          <ul class="datos"><li><b>2016</b>Fundación</li><li><b>+50</b>autores, periodistas y productores</li><li><b>Marca</b>Podcasts para empresas e instituciones</li><li><b>3 géneros</b>Crónica, cultura y deporte, con series propias</li></ul>
-          <div class="fuera"><a class="enlace" href="https://asicomosuena.mx" target="_blank" rel="noopener">Sitio oficial de Así Como Suena ↗</a><span class="t-chico">Series, episodios y producciones.</span></div>
-        </div>
-      </div>
-    </section>
-    <div class="tr-sale" aria-hidden="true"></div>
-  </div>
-
-  <!-- 05 · El modelo (D) · claro -->
-  <section class="sec claro" id="modelo">
-    <div class="grid tt ancho">
-      <h2 class="t-2 titulo">El lugar, lo que pasa ahí <span class="g">y las historias que se cuentan.</span></h2>
+  <section class="sec ciudad" aria-label="De La Feria a Aztlán">
+    <div class="grid tt">
+      <h2 class="t-2 titulo">De La Feria a Aztlán.</h2>
+      <div class="texto"><p class="t-intro">Seis décadas de historia en el mismo lugar del bosque.</p></div>
+    </div>
+    <div class="grid bloque ciu-fotos">
+      <figure class="ciu-f1"><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="Aztlán de noche, con la rueda de la fortuna iluminada" width="1600" height="893" loading="lazy"><figcaption>Aztlán de noche, en la Segunda Sección del Bosque.</figcaption></figure>
+      <figure class="ciu-f2"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt="Construcción de la rueda de la fortuna de Aztlán" width="1600" height="893" loading="lazy"><figcaption>La rueda de 85 metros, en obra.</figcaption></figure>
     </div>
     <div class="grid bloque">
-      <div class="cifras tres">
-        <div class="cifra texto"><span class="i">01</span><h3 class="t-3">Infraestructura</h3><p class="t-chico">Aztlán: recuperar un espacio emblemático y operarlo todos los días.</p></div>
-        <div class="cifra texto"><span class="i">02</span><h3 class="t-3">Programación</h3><p class="t-chico">FILIAZ: darle vida y propósito durante todo el año.</p></div>
-        <div class="cifra texto"><span class="i">03</span><h3 class="t-3">Contenido</h3><p class="t-chico">Así Como Suena: llevar las historias más allá del recinto.</p></div>
-      </div>
+      <ol class="ciu-tl cinco">
+        <li><b>1964</b><span>Abre La Feria de Chapultepec.</span></li>
+        <li><b>1993</b><span>Grupo PRODI obtiene la concesión y la remodela en 100 días.</span></li>
+        <li><b>2020</b><span>Gana el concurso de la Ciudad de México para transformarla.</span></li>
+        <li><b>2021</b><span>Inicia la construcción.</span></li>
+        <li><b>2024</b><span>Reabre al público como Aztlán.</span></li>
+      </ol>
     </div>
   </section>
 
-  <!-- 06 · Alianzas en el entretenimiento (B) · negro 2 -->
-  <section class="sec n2" id="alianzas">
-    <div class="grid tt ancho">
-      <h2 class="t-1 titulo">Un escenario para tu marca <span class="g">en el corazón de Chapultepec.</span></h2>
+  <!-- 03 · FILIAZ -->
+  <section class="cap-v tono-filiaz" id="filiaz" data-cap>
+    <div class="cv-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/filiaz-cap-poster.jpg"><source src="../../sitio/assets/video/filiaz-cap-720.mp4?v=1" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/filiaz-cap-1080.mp4?v=1" type="video/mp4"></video></div>
+    <div class="cv-velo" aria-hidden="true"></div>
+    <div class="cv-num"><b data-cuenta>2025</b><span>Primera edición</span></div>
+    <div class="grid cv-in">
+      <img class="cv-logo logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ" width="956" height="456" loading="lazy">
+      <p class="t-etiqueta">FILIAZ · Feria Internacional del Libro Infantil y Juvenil Aztlán</p>
+      <h2 class="cv-tit">Un parque que también se lee.</h2>
+      <p class="t-intro">Editoriales, autores, ilustradores, talleres y narraciones para niñas, niños y jóvenes, en medio del parque.</p>
     </div>
-    <div class="grid bloque" style="row-gap:36px">
-      <p class="t-intro">Eventos privados, activaciones, patrocinio de programación y contenido de marca.</p>
-      <div class="botones"><a class="boton" href="index.html#contacto"><span class="caja"><i>→</i></span><span>Hablemos</span></a><a class="boton fantasma" href="deporte.html"><span class="caja"><i>→</i></span><span>Conoce Deporte</span></a></div>
+  </section>
+
+  <section class="sec det tono-filiaz">
+    <div class="grid det-in">
+      <div class="det-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="det-txt">Nace dentro de Aztlán para darle al parque una programación cultural propia y abrirlo a las escuelas: entre semana, las visitas escolares son gratuitas. Es la prueba de que un espacio de entretenimiento también puede formar lectores.</p></div>
+      
+      <div class="det-cifras"><ul class="m-cifras"><li><p class="m-num"><b data-cuenta>+70</b> <span class="m-u">mil</span></p><p class="m-txt">visitantes en su primera edición</p></li><li><p class="m-num"><b data-cuenta>+700</b> <span class="m-u">sellos</span></p><p class="m-txt">editoriales en 2026</p></li><li><p class="m-num"><b data-cuenta>2</b> <span class="m-u">invitados de honor</span></p><p class="m-txt">Portugal en 2025 y la Unión Europea en 2026</p></li></ul></div>
+      <div class="det-fuera"><a class="c-link" href="https://filiaz.com.mx" target="_blank" rel="noopener">Sitio oficial de FILIAZ <i aria-hidden="true">↗</i></a><span>Programa, invitados y fechas.</span></div>
+    </div>
+  </section>
+
+  <!-- 04 · Así Como Suena -->
+  <section class="cap-v tono-acs" id="acs" data-cap>
+    <div class="cv-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/acs-cap-poster.jpg"><source src="../../sitio/assets/video/acs-cap-720.mp4?v=1" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/acs-cap-1080.mp4?v=1" type="video/mp4"></video></div>
+    <div class="cv-velo" aria-hidden="true"></div>
+    <div class="cv-num"><b data-cuenta>2016</b><span>Fundación</span></div>
+    <div class="grid cv-in">
+      <img class="cv-logo logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena" width="480" height="101" loading="lazy" style="height:clamp(34px, 4svh, 48px)">
+      <p class="t-etiqueta">Así Como Suena · podcasts y producción sonora</p>
+      <h2 class="cv-tit">Historias que se escuchan.</h2>
+      <p class="t-intro">Podcasts y producción sonora que cuentan el país, sus personajes y su realidad.</p>
+    </div>
+  </section>
+
+  <section class="sec det tono-acs">
+    <div class="grid det-in">
+      <div class="det-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="det-txt">Forma parte del ecosistema PRODI desde su fundación y le aporta lo que completa a los recintos: las historias. Produce series propias y podcasts de marca para empresas e instituciones.</p></div>
+      
+      <div class="det-cifras"><ul class="m-cifras"><li><p class="m-num"><b data-cuenta>+50</b> <span class="m-u">voces</span></p><p class="m-txt">entre autores, periodistas y productores</p></li><li><p class="m-num"><b data-cuenta>3</b> <span class="m-u">géneros</span></p><p class="m-txt">crónica, cultura y deporte</p></li></ul></div>
+      <div class="det-fuera"><a class="c-link" href="https://asicomosuena.mx" target="_blank" rel="noopener">Sitio oficial de Así Como Suena <i aria-hidden="true">↗</i></a><span>Series, episodios y producciones.</span></div>
+    </div>
+  </section>
+
+  <!-- 05 · El modelo · claro -->
+  <section class="sec claro" id="modelo">
+    <div class="grid tt">
+      <h2 class="t-2 titulo">El lugar, lo que pasa ahí y las historias que se cuentan.</h2>
+    </div>
+    <div class="grid bloque">
+      <ol class="etapas tres-c">
+        <li class="etapa"><span class="i">01</span><h3 class="t-3">Infraestructura</h3><p class="t-chico">Recuperar un espacio emblemático y operarlo todos los días.</p><span class="caso">Aztlán Parque Urbano</span></li>
+        <li class="etapa"><span class="i">02</span><h3 class="t-3">Programación</h3><p class="t-chico">Darle vida y propósito durante todo el año.</p><span class="caso">FILIAZ</span></li>
+        <li class="etapa"><span class="i">03</span><h3 class="t-3">Contenido</h3><p class="t-chico">Llevar las historias más allá del recinto.</p><span class="caso">Así Como Suena</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Cierre con luz (secciones/cierre-luz): tres barras rojas iluminan la pared y la frase, que no tiene color propio -->
+  <section class="cl" id="cierre" data-cl aria-labelledby="cl-frase">
+    <canvas class="cl-lienzo" aria-hidden="true"></canvas>
+    <div class="cl-txt">
+      <h2 class="cl-frase" id="cl-frase" data-cl-luz>Construimos el México del futuro.</h2>
     </div>
   </section>
 
 </main>
 
 <footer class="pie">
-  <div class="grid">
-    <div class="cols">
-      <div class="col"><span class="t-etiqueta">Deporte</span><ul><li><a href="deporte.html#atlas">Atlas FC</a></li><li><a href="deporte.html#estadio">Nuevo Estadio Atlas</a></li><li><a href="deporte.html#pericos">Pericos de Puebla</a></li><li><a href="deporte.html#gira">Gira de Golf Profesional Mexicana</a></li></ul></div>
-      <div class="col"><span class="t-etiqueta">Entretenimiento</span><ul><li><a href="#aztlan">Aztlán Parque Urbano</a></li><li><a href="#filiaz">FILIAZ</a></li><li><a href="#acs">Así Como Suena</a></li></ul></div>
-      <div class="col"><span class="t-etiqueta">División</span><ul><li><a href="index.html#papel">Nuestro papel</a></li><li><a href="index.html#ecosistema">Ecosistema</a></li><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></div>
-      <div class="col firma"><span class="t-etiqueta">Un negocio de</span><a href="https://grupoprodi.com" target="_blank" rel="noopener" aria-label="Grupo PRODI"><img src="../../sitio/assets/marca/prodi-logo.svg" alt="Grupo PRODI" width="280" height="68"></a></div>
+  <div class="grid pie-in">
+    <div class="pie-marca">
+      <a class="pie-logo" href="index.html" aria-label="PRODI Sports &amp; Entertainment Group, inicio"><img src="../../sitio/assets/marca/prodi-sports-entertainment.png" alt="PRODI Sports &amp; Entertainment Group" width="726" height="189" loading="lazy"></a>
+      <a class="pie-mail" href="contacto.html">Escríbenos</a>
     </div>
-    <div class="gran"><img src="../../sitio/assets/marca/prodi-sports-entertainment.png" alt="" width="726" height="189" loading="lazy"></div>
-    <div class="legal"><span>© 2026 PRODI Sports &amp; Entertainment Group</span><a href="#">Aviso de privacidad</a></div>
+    <nav class="pie-cols" aria-label="Pie de página">
+      <div class="col"><span class="t-etiqueta">Deporte</span><ul><li><a href="deporte.html#atlas">Atlas FC</a></li><li><a href="deporte.html#estadio">Nuevo Estadio Atlas</a></li><li><a href="deporte.html#pericos">Pericos de Puebla</a></li><li><a href="deporte.html#gira">Gira de Golf</a></li></ul></div>
+      <div class="col"><span class="t-etiqueta">Entretenimiento</span><ul><li><a href="entretenimiento.html#aztlan">Aztlán Parque Urbano</a></li><li><a href="entretenimiento.html#filiaz">FILIAZ</a></li><li><a href="entretenimiento.html#acs">Así Como Suena</a></li></ul></div>
+      <div class="col"><span class="t-etiqueta">La división</span><ul><li><a href="index.html#papel">Nuestro papel</a></li><li><a href="index.html#ecosistema">Ecosistema</a></li><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="col"><span class="t-etiqueta">Grupo PRODI</span><ul><li><a href="https://grupoprodi.com" target="_blank" rel="noopener">grupoprodi.com ↗</a></li><li><a href="https://grupoprodi.com/sala-de-prensa" target="_blank" rel="noopener">Sala de prensa ↗</a></li><li><a href="https://grupoprodi.com/aviso-de-privacidad" target="_blank" rel="noopener">Aviso de privacidad ↗</a></li></ul></div>
+    </nav>
   </div>
+  <div class="grid pie-legal"><span>© 2026 PRODI Sports &amp; Entertainment Group. Todos los derechos reservados.</span><span class="pie-firma">Un negocio de <a href="https://grupoprodi.com" target="_blank" rel="noopener" aria-label="Grupo PRODI"><img src="../../sitio/assets/marca/prodi-logo.svg" alt="Grupo PRODI" width="280" height="68"></a></span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=36"></script>
+<script src="js/sitio.js?v=88"></script>
+<script src="secciones/cierre-luz/cierre-luz.js?v=1"></script>
+<script type="module" src="secciones/aztlan-puntos/aztlan-puntos.js?v=1"></script>
 </body>
 </html>

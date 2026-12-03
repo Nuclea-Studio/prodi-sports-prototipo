@@ -3,29 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- prototipo: fuera de los buscadores -->
 <title>PRODI Sports &amp; Entertainment Group · Construir afición. Impulsar el juego.</title>
 <meta name="description" content="La plataforma de Deporte y Entretenimiento de Grupo PRODI: construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.">
 <meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="PRODI Sports &amp; Entertainment Group">
+<meta property="og:title" content="PRODI Sports &amp; Entertainment Group · Construir afición. Impulsar el juego.">
+<meta property="og:description" content="La plataforma de Deporte y Entretenimiento de Grupo PRODI: construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="css/sitio.css?v=68">
-<script>(function(d){d.classList.add('js');var q=location.search;if(!/[?&]carga=0/.test(q)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('cargando');}})(document.documentElement)</script>
+<link rel="stylesheet" href="css/sitio.css?v=156">
+<link rel="stylesheet" href="secciones/cierre-luz/cierre-luz.css?v=1">
+<!-- pantalla de carga: se ve al entrar directo, desde otro sitio (o la raíz que redirige) o al recargar; se salta al navegar dentro del sitio (otra página de v4/web o atrás/adelante), con #ancla, ?carga=0 o "reducir movimiento"; ?carga=1 la fuerza -->
+<script>(function(d){d.classList.add('js');var q=location.search,ver=true;try{var n=performance.getEntriesByType('navigation')[0],tipo=n?n.type:'navigate',ref=document.referrer?new URL(document.referrer):null,interna=!!ref&&ref.origin===location.origin&&ref.pathname.indexOf('/v4/web/')>-1;if(tipo==='back_forward'||(tipo==='navigate'&&interna))ver=false;}catch(e){}if(/[?&]carga=1/.test(q))ver=true;if(location.hash||/[?&]carga=0/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches)ver=false;if(ver)d.classList.add('cargando');})(document.documentElement)</script>
 </head>
 <body>
 <!-- Contorno limpio para las cifras gigantes: -webkit-text-stroke dibuja los trazos
      traslapados de la fuente variable (el "4" se veía cruzado); este filtro saca el
      contorno de la silueta ya unida, sin líneas internas. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="contorno" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius="1.4" result="gordo"/><feComposite in="gordo" in2="SourceAlpha" operator="out"/></filter></svg>
-<div class="carga" data-carga="a" aria-hidden="true">
+<div class="carga" data-carga="a" data-sonido="../../sitio/assets/audio/prodi-firma-sonora.mp3?v=f">
   <div class="carga-fondo"></div>
   <div class="carga-brillo"></div>
   <svg class="carga-trazo" viewBox="0 0 726 189" aria-hidden="true">
     <g class="base"><path pathLength="1000" d="M6.54 0.25 L131.00 0.26 L132.50 0.80 L137.00 1.00 L142.75 3.01 L148.50 7.04 L152.75 12.21 L154.59 15.75 L155.68 19.00 L156.44 23.50 L156.36 61.50 L155.75 65.62 L153.75 70.87 L151.50 74.24 L148.50 77.69 L144.75 80.59 L140.75 82.71 L137.00 83.78 L132.50 84.36 L48.50 84.33 L48.00 84.82 L47.86 85.75 L47.92 125.00 L47.75 125.63 L47.00 125.92 L6.75 125.92 L5.92 125.50 L5.89 74.00 L7.09 67.75 L10.00 61.98 L12.05 59.25 L14.25 57.06 L18.25 54.06 L22.75 52.00 L27.00 50.91 L29.75 50.68 L113.50 50.65 L114.16 50.25 L114.37 49.50 L114.31 34.75 L113.97 34.25 L113.00 34.02 L6.50 34.08 L6.01 33.75 L5.85 33.00 L5.85 1.75 L6.54 0.25Z"/><path pathLength="1000" d="M171.70 0.25 L296.00 0.26 L297.25 0.75 L302.00 1.05 L307.75 3.10 L312.44 6.25 L315.50 9.31 L317.69 12.25 L319.72 16.25 L320.82 20.00 L321.37 25.00 L321.42 60.00 L320.79 64.75 L319.66 68.50 L317.62 72.50 L315.50 75.35 L312.44 78.50 L307.75 81.61 L305.50 82.72 L301.75 83.84 L297.00 84.41 L287.75 84.36 L287.33 85.00 L320.83 125.00 L320.77 125.75 L277.38 125.75 L243.75 85.79 L242.50 84.55 L241.75 84.35 L213.75 84.31 L213.00 84.63 L212.67 85.75 L212.76 125.00 L212.34 125.75 L171.75 125.90 L170.76 125.50 L170.70 76.75 L171.03 71.50 L173.00 65.21 L175.06 61.75 L178.00 58.06 L181.50 55.17 L185.00 53.10 L187.82 52.00 L191.00 51.01 L193.50 50.69 L277.75 50.74 L279.16 50.25 L279.39 48.75 L279.38 35.25 L279.20 34.50 L278.50 34.07 L171.25 34.00 L170.65 33.00 L170.66 1.75 L171.00 0.75 L171.70 0.25Z"/><path pathLength="1000" d="M361.07 0.50 L478.00 0.26 L479.25 0.75 L483.75 1.02 L487.75 2.14 L491.50 4.08 L496.64 8.25 L499.67 12.25 L501.69 16.00 L502.75 19.59 L503.37 24.00 L503.41 102.00 L502.86 106.50 L501.57 110.75 L499.70 114.25 L496.50 118.35 L494.00 120.59 L491.00 122.74 L487.00 124.64 L482.72 125.75 L478.50 125.87 L358.00 125.86 L352.75 124.70 L350.25 123.63 L347.00 121.75 L343.08 118.50 L340.02 114.75 L338.08 111.25 L336.94 107.75 L336.04 103.25 L336.01 23.50 L337.07 18.25 L339.00 13.44 L341.12 10.25 L344.00 7.10 L348.03 4.00 L352.00 2.00 L356.00 0.96 L361.07 0.50Z"/><path pathLength="1000" d="M378.50 34.18 L378.10 34.75 L378.04 35.75 L378.02 91.00 L378.50 92.20 L460.75 92.21 L461.41 91.00 L461.38 36.00 L460.97 34.25 L460.00 34.02 L378.50 34.18Z"/><path pathLength="1000" d="M517.12 0.50 L642.00 0.34 L643.25 0.75 L647.75 0.98 L651.00 2.01 L655.25 4.10 L658.07 6.25 L662.75 11.22 L665.66 16.75 L666.79 21.25 L667.07 24.75 L667.06 101.00 L666.84 104.75 L665.69 109.50 L663.69 113.75 L661.53 116.75 L657.75 120.53 L654.75 122.69 L650.50 124.75 L645.75 125.80 L517.75 125.89 L516.46 125.50 L516.36 76.75 L517.00 70.59 L519.00 64.69 L521.12 61.25 L523.17 58.75 L528.75 54.10 L533.24 52.00 L536.25 51.14 L539.75 50.67 L557.00 50.68 L558.32 51.25 L558.34 91.00 L559.00 92.26 L624.00 92.44 L624.75 92.11 L625.08 91.00 L625.06 36.00 L624.75 34.24 L624.00 34.00 L559.75 34.04 L557.00 34.39 L517.25 34.35 L516.50 33.76 L516.34 33.00 L516.32 1.75 L517.12 0.50Z"/><path pathLength="1000" d="M683.73 0.50 L724.00 0.25 L725.45 1.50 L725.34 124.00 L725.58 125.00 L724.80 125.75 L684.25 125.87 L683.41 125.75 L683.01 125.25 L683.00 1.75 L683.73 0.50Z"/></g>
   </svg>
-  <canvas></canvas>
+  <canvas aria-hidden="true"></canvas>
   <div class="carga-sports" aria-hidden="true"><span>Sports &amp; Entertainment Group</span></div>
+  <div class="carga-espera" role="dialog" aria-label="Bienvenida">
+    <button class="ce-empezar" type="button" disabled><span class="ce-txt">Cargando</span></button>
+  </div>
 </div>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 
@@ -61,7 +73,7 @@
         <li style="--i:1" data-luz="#f2002a"><a href="deporte.html"><span class="c-n">02</span><span class="c-m"><span>Deporte</span></span></a><ul class="c-sub"><li><a href="deporte.html#atlas" data-luz="#f2002a">Atlas FC</a></li><li><a href="deporte.html#estadio" data-luz="#f2002a">Nuevo Estadio Atlas</a></li><li><a href="deporte.html#pericos" data-luz="#00a54f">Pericos de Puebla</a></li><li><a href="deporte.html#gira" data-luz="#2563eb">Gira de Golf</a></li></ul></li>
         <li style="--i:2" data-luz="#9333ea"><a href="entretenimiento.html"><span class="c-n">03</span><span class="c-m"><span>Entretenimiento</span></span></a><ul class="c-sub"><li><a href="entretenimiento.html#aztlan" data-luz="#9333ea">Aztlán</a></li><li><a href="entretenimiento.html#filiaz" data-luz="#ec4899">FILIAZ</a></li><li><a href="entretenimiento.html#acs" data-luz="#f26a67">Así Como Suena</a></li></ul></li>
       </ol>
-      <ul class="c-secund" style="--i:3"><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="index.html#contacto">Contacto</a></li><li><a href="https://grupoprodi.com" target="_blank" rel="noopener">Grupo PRODI ↗</a></li></ul>
+      <ul class="c-secund" style="--i:3"><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="https://grupoprodi.com" target="_blank" rel="noopener">Grupo PRODI ↗</a></li></ul>
       <div class="c-pie">
         <ul class="c-marcas" aria-label="Nuestras marcas"><li><a href="deporte.html#atlas" data-luz="#f2002a" aria-label="Atlas FC"><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy"></a></li><li><a href="deporte.html#pericos" data-luz="#00a54f" aria-label="Pericos de Puebla"><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy"></a></li><li><a href="deporte.html#gira" data-luz="#2563eb" aria-label="Gira de Golf Profesional Mexicana"><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy"></a></li><li><a href="entretenimiento.html#aztlan" data-luz="#9333ea" aria-label="Aztlán Parque Urbano"><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy"></a></li><li><a href="entretenimiento.html#filiaz" data-luz="#ec4899" aria-label="FILIAZ"><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy"></a></li><li><a href="entretenimiento.html#acs" data-luz="#f26a67" aria-label="Así Como Suena"><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy"></a></li></ul>
       </div>
@@ -76,7 +88,7 @@
     <section class="apertura portada-hero" id="inicio" data-prod="Video: PRODI Sports Video hero banner (28 s, sin sonido, en bucle), versión HD. Titular F.">
       <div class="fondo" style="background-image:url(../../sitio/assets/video/prodi-sports-hero-poster.jpg)">
         <img src="../../sitio/assets/video/prodi-sports-hero-poster.jpg" alt="" width="1600" height="900" fetchpriority="high">
-        <video data-hero muted loop playsinline autoplay preload="auto" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg" aria-hidden="true">
+        <video data-hero muted loop playsinline preload="auto" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg" aria-hidden="true">
           <source src="../../sitio/assets/video/prodi-sports-hero-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)">
           <source src="../../sitio/assets/video/prodi-sports-hero-1080.mp4?v=hd" type="video/mp4">
         </video>
@@ -89,8 +101,7 @@
           <span class="l l4 brillo" aria-hidden="true"><span>el juego.</span></span>
         </h1>
         <div class="grid portada-txt">
-          <p class="t-intro">Construimos y operamos los lugares donde México se reúne, e impulsamos a los equipos, torneos y contenidos que les dan vida.</p>
-          <div class="botones"><a class="boton" href="deporte.html"><span class="caja"><i>→</i></span><span>Deporte</span></a><a class="boton fantasma" href="entretenimiento.html"><span class="caja"><i>→</i></span><span>Entretenimiento</span></a></div>
+          <div class="botones"><a class="boton fantasma" href="deporte.html"><span class="caja"><i>→</i></span><span>Deporte</span></a><a class="boton fantasma" href="entretenimiento.html"><span class="caja"><i>→</i></span><span>Entretenimiento</span></a></div>
         </div>
       </div>
     </section>
@@ -116,351 +127,145 @@
         <div class="texto"><p class="t-intro">Un club, un parque, un torneo: son parte de la identidad de una comunidad y, como cualquier infraestructura, necesitan visión, inversión y operación de largo plazo para permanecer.</p></div>
       </div>
     </div>
-    <div class="rec" data-recorrido>
-      <div class="rec-escena" aria-hidden="true">
-        <div class="rec-medio" data-i="0"><video muted loop playsinline preload="none" poster="../../sitio/assets/video/prodi-sports-hero-poster.jpg"><source src="../../sitio/assets/video/prodi-sports-hero-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/prodi-sports-hero-1080.mp4?v=hd" type="video/mp4"></video></div>
-        <div class="rec-medio rec-pase" data-i="1"><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="" width="1600" height="893" loading="lazy"><img src="../../sitio/assets/fotos/m/aztlan-atardecer-aereo.jpg" alt="" width="1600" height="893" loading="lazy"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="" width="1600" height="893" loading="lazy"></div>
-        <div class="rec-tinte"></div>
-        <div class="rec-velo"></div>
-        <div class="rec-negro"></div>
-        <div class="rec-grano"></div>
-      </div>
-      <article class="rec-panel rec-intro tono-rojo" data-color="#f2002a" data-medio="0">
-        <div class="grid">
-          <div class="rec-intro-in">
-            <p class="lbl t-etiqueta">01 · Deporte</p>
-            <h3 class="rec-grande">Lo que <span class="g">se juega.</span></h3>
-            <p class="t-intro">Clubes y torneos que forman parte de la identidad de sus comunidades, y la infraestructura que necesitan para crecer.</p>
-            <ol class="rec-indice"><li><span>01</span>Atlas FC</li><li><span>02</span>Pericos de Puebla</li><li><span>03</span>Gira de Golf Profesional Mexicana</li></ol>
-          </div>
+    <div class="puertas2" data-puertas>
+      <a class="pu pu-dep tono-rojo" href="deporte.html">
+        <div class="pu-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/atlas-home-poster.jpg"><source src="../../sitio/assets/video/atlas-home-720.mp4?v=hd" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/atlas-home-1080.mp4?v=hd" type="video/mp4"></video></div>
+        <div class="pu-velo" aria-hidden="true"></div>
+        <div class="pu-in">
+          <span class="pu-n">01</span>
+          <h3 class="pu-tit">Deporte</h3>
+          <p class="pu-lema">Lo que se juega.</p>
+          <p class="pu-txt">Un club centenario, un equipo campeón y el principal circuito de golf del país.</p>
+          <ul class="pu-marcas"><li><img class="logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="Atlas FC" width="423" height="480" loading="lazy" style="--h:46px"></li><li><img class="logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="Pericos de Puebla" width="387" height="414" loading="lazy" style="--h:42px"></li><li><img class="logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="Gira de Golf Profesional Mexicana" width="527" height="463" loading="lazy" style="--h:44px"></li></ul>
+          <span class="pu-cta">Conoce Deporte <i aria-hidden="true">→</i></span>
         </div>
-      </article>
-      <div class="rec-panel rec-pista tono-rojo" data-pista data-color="#f2002a" data-medio="0" style="--n:2">
-        <div class="rec-vista">
-          <div class="rs-foto"><img src="../../sitio/assets/fotos/m/atlas-fc-cancha-humo-luces.jpg" alt="" width="1600" height="893" loading="lazy"><video class="rs-video" muted loop playsinline preload="none" poster="../../sitio/assets/video/atlas-home-poster.jpg"><source src="../../sitio/assets/video/atlas-home-720.mp4" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/atlas-home-1080.mp4" type="video/mp4"></video></div>
-          <div class="rs-tinte"></div>
-          <div class="rec-fila">
-            <article class="rec-slide rs-a" data-i="0">
-              <div class="rs-num" aria-hidden="true"><b>1916</b><span>Fundación</span></div>
-              <div class="rs-in grid">
-                <header class="rs-cab">
-                  <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/atlas-fc-on.png" alt="" width="423" height="480" loading="lazy">
-                  <p class="t-etiqueta">Atlas FC · Guadalajara, Jalisco</p>
-                  <h3 class="rec-tit">110 años de historia rojinegra.</h3>
-                  <p class="t-intro">Uno de los clubes más históricos de México, con una afición que ha sostenido su identidad durante más de un siglo.</p>
-                </header>
-              </div>
-            </article>
-            <article class="rec-slide rs-b" data-i="1">
-              <div class="rs-in grid">
-                <div class="rs-der">
-                  <blockquote class="rec-vision"><p>Fortalecerlo sin cambiar su esencia y devolverle su papel de formador de talento.</p></blockquote>
-                  <div class="rs-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">En julio de 2026 el Atlas se suma a Grupo PRODI con un plan de transformación integral: infraestructura, operación, tecnología y formación de talento. El club se queda en Guadalajara.</p></div>
-                  <ul class="rs-cifras"><li><b>2026</b><span>Se suma a Grupo PRODI</span></li><li><b>3</b><span>Títulos de liga</span></li><li><b>2030</b><span>Estrena casa</span></li></ul>
-                  <a class="rec-mas" href="deporte.html#atlas">Conoce el Atlas <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="rec-nav" aria-hidden="true"><span class="rn-plat">Deporte</span><span class="rn-marca">Atlas FC</span><ol><li data-i="0"><span>01</span>La marca</li><li data-i="1"><span>02</span>El papel de PRODI</li></ol></div>
+      </a>
+      <a class="pu pu-ent tono-aztlan" href="entretenimiento.html">
+        <div class="pu-fondo" aria-hidden="true"><video muted loop playsinline preload="none" data-poster="../../sitio/assets/video/aztlan-puerta-poster.jpg"><source src="../../sitio/assets/video/aztlan-puerta-720.mp4?v=1" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/aztlan-puerta-1080.mp4?v=1" type="video/mp4"></video></div>
+        <div class="pu-velo" aria-hidden="true"></div>
+        <div class="pu-in">
+          <span class="pu-n">02</span>
+          <h3 class="pu-tit">Entretenimiento</h3>
+          <p class="pu-lema">Lo que se vive.</p>
+          <p class="pu-txt">Un parque en el corazón de Chapultepec, una feria del libro dentro de él y una casa de podcasts.</p>
+          <ul class="pu-marcas"><li><img class="logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="Aztlán Parque Urbano" width="783" height="450" loading="lazy" style="--h:38px"></li><li><img class="logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="FILIAZ" width="956" height="456" loading="lazy" style="--h:32px"></li><li><img class="logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="Así Como Suena" width="480" height="101" loading="lazy" style="--h:22px"></li></ul>
+          <span class="pu-cta">Conoce Entretenimiento <i aria-hidden="true">→</i></span>
         </div>
-      </div>
-      <div class="rec-panel rec-pista tono-pericos" data-pista data-color="#00a54f" data-medio="0" style="--n:2">
-        <div class="rec-vista">
-          <div class="rs-foto"><img src="../../sitio/assets/fotos/m/pericos-de-puebla-bateador.jpg" alt="" width="1600" height="893" loading="lazy"><video class="rs-video" muted loop playsinline preload="none" poster="../../sitio/assets/video/pericos-home-poster.jpg"><source src="../../sitio/assets/video/pericos-home-720.mp4" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/pericos-home-1080.mp4" type="video/mp4"></video></div>
-          <div class="rs-tinte"></div>
-          <div class="rec-fila">
-            <article class="rec-slide rs-a" data-i="0">
-              <div class="rs-num" aria-hidden="true"><b>2023</b><span>Campeón de la Liga Mexicana</span></div>
-              <div class="rs-in grid">
-                <header class="rs-cab">
-                  <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/pericos-de-puebla.png" alt="" width="387" height="414" loading="lazy">
-                  <p class="t-etiqueta">Pericos de Puebla · Puebla</p>
-                  <h3 class="rec-tit">Del rescate al campeonato.</h3>
-                  <p class="t-intro">84 años de béisbol en Puebla y una de las aficiones más apasionadas del país.</p>
-                </header>
-              </div>
-            </article>
-            <article class="rec-slide rs-b" data-i="1">
-              <div class="rs-in grid">
-                <div class="rs-der">
-                  
-                  <div class="rs-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">En 2018, cuando el equipo estaba por quedarse sin temporada, lo incorporamos al grupo. Renovamos el Estadio Hermanos Serdán, abrimos una academia y en 2023 fue campeón.</p></div>
-                  <ul class="rs-cifras"><li><b>1942</b><span>Fundación</span></li><li><b>2018</b><span>Se suma a Grupo PRODI</span></li><li><b>6</b><span>Temporadas seguidas en postemporada</span></li></ul>
-                  <a class="rec-mas" href="deporte.html#pericos">Conoce a Pericos <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="rec-nav" aria-hidden="true"><span class="rn-plat">Deporte</span><span class="rn-marca">Pericos de Puebla</span><ol><li data-i="0"><span>01</span>La marca</li><li data-i="1"><span>02</span>El papel de PRODI</li></ol></div>
-        </div>
-      </div>
-      <div class="rec-panel rec-pista tono-gira" data-pista data-color="#2563eb" data-medio="0" style="--n:2">
-        <div class="rec-vista">
-          <div class="rs-foto"><img src="../../sitio/assets/historia/m/historia-2017-gira-de-golf.jpg" alt="" width="1600" height="893" loading="lazy"><video class="rs-video" muted loop playsinline preload="none" poster="../../sitio/assets/video/golf-home-poster.jpg"><source src="../../sitio/assets/video/golf-home-720.mp4" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/golf-home-1080.mp4" type="video/mp4"></video></div>
-          <div class="rs-tinte"></div>
-          <div class="rec-fila">
-            <article class="rec-slide rs-a" data-i="0">
-              <div class="rs-num" aria-hidden="true"><b>88</b><span>Torneos organizados</span></div>
-              <div class="rs-in grid">
-                <header class="rs-cab">
-                  <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/gira-golf-profesional-mexicana.png" alt="" width="527" height="463" loading="lazy">
-                  <p class="t-etiqueta">Gira de Golf Profesional Mexicana</p>
-                  <h3 class="rec-tit">Un circuito que México no tenía.</h3>
-                  <p class="t-intro">El principal circuito profesional de golf del país.</p>
-                </header>
-              </div>
-            </article>
-            <article class="rec-slide rs-b" data-i="1">
-              <div class="rs-in grid">
-                <div class="rs-der">
-                  
-                  <div class="rs-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">La fundamos en 2017 para cerrar una brecha: el talento existía, el camino profesional no. Hoy da puntos para el Ranking Mundial Oficial de Golf.</p></div>
-                  <ul class="rs-cifras"><li><b>2017</b><span>La fundamos</span></li><li><b>31</b><span>Nacionalidades</span></li><li><b>2023</b><span>Puntos para el Ranking Mundial</span></li></ul>
-                  <a class="rec-mas" href="deporte.html#gira">Conoce la Gira <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="rec-nav" aria-hidden="true"><span class="rn-plat">Deporte</span><span class="rn-marca">Gira de Golf</span><ol><li data-i="0"><span>01</span>La marca</li><li data-i="1"><span>02</span>El papel de PRODI</li></ol></div>
-        </div>
-      </div>
-      <article class="rec-panel rec-intro tono-aztlan" data-color="#9333ea" data-medio="1" data-tinte-k=".28">
-        <div class="grid">
-          <div class="rec-intro-in">
-            <p class="lbl t-etiqueta">02 · Entretenimiento</p>
-            <h3 class="rec-grande">Lo que <span class="g">se vive.</span></h3>
-            <p class="t-intro">Espacios, programación y contenidos que convierten el tiempo libre en experiencias compartidas.</p>
-            <ol class="rec-indice"><li><span>01</span>Aztlán Parque Urbano</li><li><span>02</span>FILIAZ</li><li><span>03</span>Así Como Suena</li></ol>
-          </div>
-        </div>
-      </article>
-      <div class="rec-panel rec-pista tono-aztlan" data-pista data-color="#9333ea" data-medio="1" style="--n:2">
-        <div class="rec-vista">
-          <div class="rs-foto"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt="" width="1600" height="893" loading="lazy"><video class="rs-video" muted loop playsinline preload="none" poster="../../sitio/assets/video/aztlan-home-poster.jpg"><source src="../../sitio/assets/video/aztlan-home-720.mp4" type="video/mp4" media="(max-width: 860px)"><source src="../../sitio/assets/video/aztlan-home-1080.mp4" type="video/mp4"></video></div>
-          <div class="rs-tinte"></div>
-          <div class="rec-fila">
-            <article class="rec-slide rs-a" data-i="0">
-              <div class="rs-num" aria-hidden="true"><b>85 m</b><span>La rueda de la fortuna</span></div>
-              <div class="rs-in grid">
-                <header class="rs-cab">
-                  <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/parque-aztlan.png" alt="" width="783" height="450" loading="lazy">
-                  <p class="t-etiqueta">Aztlán Parque Urbano · Chapultepec, CDMX</p>
-                  <h3 class="rec-tit">Volvimos a Chapultepec.</h3>
-                  <p class="t-intro">El antiguo parque de diversiones de Chapultepec, convertido en un parque urbano de nueva generación.</p>
-                </header>
-              </div>
-            </article>
-            <article class="rec-slide rs-b" data-i="1">
-              <div class="rs-in grid">
-                <div class="rs-der">
-                  
-                  <div class="rs-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">En 1993 remodelamos La Feria en 100 días y la operamos hasta el 2000. En 2020 ganamos el concurso para transformarla: diseñamos, construimos y hoy operamos Aztlán.</p></div>
-                  <ul class="rs-cifras"><li><b>2024</b><span>Reabre como Aztlán</span></li><li><b>33</b><span>Atracciones</span></li><li><b>100 %</b><span>Energía renovable</span></li></ul>
-                  <a class="rec-mas" href="entretenimiento.html#aztlan">Conoce Aztlán <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="rec-nav" aria-hidden="true"><span class="rn-plat">Entretenimiento</span><span class="rn-marca">Aztlán Parque Urbano</span><ol><li data-i="0"><span>01</span>La marca</li><li data-i="1"><span>02</span>El papel de PRODI</li></ol></div>
-        </div>
-      </div>
-      <div class="rec-panel rec-pista tono-filiaz" data-pista data-color="#ec4899" data-medio="1" style="--n:2" data-prod="Foto por elegir: niñas y niños leyendo en el pasto, con el parque detrás. Actual: juegos de Aztlán.">
-        <div class="rec-vista">
-          <div class="rs-foto"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="" width="1600" height="893" loading="lazy"></div>
-          <div class="rs-tinte"></div>
-          <div class="rec-fila">
-            <article class="rec-slide rs-a" data-i="0">
-              <div class="rs-num" aria-hidden="true"><b>+70 mil</b><span>Visitantes en su primera edición</span></div>
-              <div class="rs-in grid">
-                <header class="rs-cab">
-                  <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/filiaz.png" alt="" width="956" height="456" loading="lazy">
-                  <p class="t-etiqueta">FILIAZ · Feria del Libro Infantil y Juvenil</p>
-                  <h3 class="rec-tit">Un parque que también se lee.</h3>
-                  <p class="t-intro">Libros, autores, ilustradores y talleres para niñas, niños y jóvenes, dentro de Aztlán.</p>
-                </header>
-              </div>
-            </article>
-            <article class="rec-slide rs-b" data-i="1">
-              <div class="rs-in grid">
-                <div class="rs-der">
-                  
-                  <div class="rs-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">Nace en 2025 para darle al parque una programación cultural propia, con visitas escolares gratuitas entre semana.</p></div>
-                  <ul class="rs-cifras"><li><b>2025</b><span>Primera edición</span></li><li><b>+700</b><span>Sellos editoriales</span></li><li><b>Gratis</b><span>Visitas escolares</span></li></ul>
-                  <a class="rec-mas" href="entretenimiento.html#filiaz">Conoce FILIAZ <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="rec-nav" aria-hidden="true"><span class="rn-plat">Entretenimiento</span><span class="rn-marca">FILIAZ</span><ol><li data-i="0"><span>01</span>La marca</li><li data-i="1"><span>02</span>El papel de PRODI</li></ol></div>
-        </div>
-      </div>
-      <div class="rec-panel rec-pista tono-acs" data-pista data-color="#f26a67" data-medio="1" style="--n:2" data-prod="Foto o video por elegir: cabina de grabación, dos micrófonos y una conversación en curso. Actual: solo color.">
-        <div class="rec-vista">
-          <div class="rs-foto rs-sin-foto"></div>
-          <div class="rs-tinte"></div>
-          <div class="rec-fila">
-            <article class="rec-slide rs-a" data-i="0">
-              <div class="rs-num" aria-hidden="true"><b>+50</b><span>Voces</span></div>
-              <div class="rs-in grid">
-                <header class="rs-cab">
-                  <img class="rec-logo logo-blanco" src="../../sitio/assets/logos/asi-como-suena.png" alt="" width="480" height="101" loading="lazy">
-                  <p class="t-etiqueta">Así Como Suena · Podcasts y producción sonora</p>
-                  <h3 class="rec-tit">Historias que se escuchan.</h3>
-                  <p class="t-intro">Una plataforma mexicana de podcasts que cuenta el país con periodismo, cultura y narrativas originales.</p>
-                </header>
-              </div>
-            </article>
-            <article class="rec-slide rs-b" data-i="1">
-              <div class="rs-in grid">
-                <div class="rs-der">
-                  
-                  <div class="rs-papel"><p class="t-etiqueta">El papel de PRODI</p><p class="t-cuerpo">Parte del ecosistema PRODI desde su fundación: aporta lo que completa a los recintos, las historias, con series propias y podcasts de marca.</p></div>
-                  <ul class="rs-cifras"><li><b>2016</b><span>Fundación</span></li><li><b>3</b><span>Géneros: crónica, cultura y deporte</span></li><li><b>Marca</b><span>Podcasts para empresas</span></li></ul>
-                  <a class="rec-mas" href="entretenimiento.html#acs">Conoce Así Como Suena <i aria-hidden="true">→</i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="rec-nav" aria-hidden="true"><span class="rn-plat">Entretenimiento</span><span class="rn-marca">Así Como Suena</span><ol><li data-i="0"><span>01</span>La marca</li><li data-i="1"><span>02</span>El papel de PRODI</li></ol></div>
-        </div>
-      </div>
+      </a>
     </div>
-    <div class="grid rec-cierra"><p class="t-frase">En Grupo PRODI llevamos al deporte y al entretenimiento la misma forma de trabajar con la que participamos en la construcción del país.</p></div>
   </section>
 
   <!-- 03 · Nuestro papel (B + E) · claro -->
   <section class="sec claro" id="papel">
     <div class="grid tt">
-      <h2 class="t-2 titulo">Del plano <span class="g">a la tribuna.</span></h2>
-      <div class="texto"><p class="t-intro">La misma forma de trabajar con la que el grupo desarrolla aeropuertos, carreteras y energía, aplicada a clubes, torneos y recintos.</p></div>
+      <h2 class="t-2 titulo">Del plano a la tribuna.</h2>
     </div>
     <div class="grid bloque">
-      <div class="ciclo" data-ciclo>
-        <div class="ciclo-linea" aria-hidden="true"><i></i></div>
-        <div class="paso"><span class="i">01</span><h3 class="t-3">Imaginamos</h3><p class="t-chico">Identificamos lo que le hace falta a un deporte, a una comunidad o a un recinto para crecer.</p><span class="caso">Gira de Golf · un circuito que no existía</span></div>
-        <div class="paso"><span class="i">02</span><h3 class="t-3">Promovemos</h3><p class="t-chico">Sumamos a ligas, universidades, gobiernos y socios para hacerlo posible.</p><span class="caso">Nuevo Estadio Atlas · con la Universidad de Guadalajara</span></div>
-        <div class="paso"><span class="i">03</span><h3 class="t-3">Financiamos</h3><p class="t-chico">Invertimos con perspectiva de décadas, no de temporadas.</p><span class="caso">Nuevo Estadio Atlas · 5,000 mdp de inversión privada</span></div>
-        <div class="paso"><span class="i">04</span><h3 class="t-3">Desarrollamos</h3><p class="t-chico">Construimos y renovamos la infraestructura donde ocurre la experiencia.</p><span class="caso">Aztlán · +6,000 empleos en su construcción</span></div>
-        <div class="paso"><span class="i">05</span><h3 class="t-3">Operamos</h3><p class="t-chico">Hacemos funcionar recintos, torneos y equipos todos los días.</p><span class="caso">Pericos · 6 temporadas seguidas en postemporada</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · Dos plataformas (puertas) · negro 2 -->
-  <section class="sec n2" id="marcas">
-    <div class="grid tt">
-      <h2 class="t-2 titulo">Lo que se juega <span class="g">y lo que se vive.</span></h2>
-    </div>
-    <div class="grid bloque">
-      <div class="puertas">
-        <a class="puerta tono-rojo" href="deporte.html">
-          <figure class="foto" data-prod="Foto por confirmar: afición del Atlas de pie, bufandas arriba. Actual: celebración de gol."><img src="../../sitio/assets/fotos/m/atlas-fc-celebracion-gol.jpg" alt="Jugadores del Atlas celebran un gol" width="1600" height="1067" loading="lazy"></figure>
-          <div class="in">
-            <h3 class="t-2">Deporte</h3>
-            <p class="t-cuerpo"><b style="color:var(--blanco);font-weight:500">Lo que se juega.</b> Clubes y torneos que forman parte de la identidad de sus comunidades, y la infraestructura que necesitan para crecer.</p>
-            <ul class="mini"><li><b>110 años</b><span>Atlas FC</span></li><li><b>Campeón 2023</b><span>Pericos</span></li><li><b>31 nacionalidades</b><span>Gira de Golf</span></li></ul>
-            <p class="marcas">Atlas FC · Nuevo Estadio Atlas · Pericos de Puebla · Gira de Golf Profesional Mexicana</p>
-            <span class="boton fantasma"><span class="caja"><i>→</i></span><span>Conoce Deporte</span></span>
-          </div>
-        </a>
-        <a class="puerta tono-aztlan" href="entretenimiento.html">
-          <figure class="foto" data-prod="Foto por confirmar: Aztlán de noche, la rueda iluminada y familias en primer plano. Actual: Aztlán de noche."><img src="../../sitio/assets/historia/m/historia-2020-aztlan-noche.jpg" alt="Aztlán de noche, con la rueda de la fortuna iluminada" width="1600" height="893" loading="lazy"></figure>
-          <div class="in">
-            <h3 class="t-2">Entretenimiento</h3>
-            <p class="t-cuerpo"><b style="color:var(--blanco);font-weight:500">Lo que se vive.</b> Espacios, programación y contenidos que convierten el tiempo libre en experiencias compartidas.</p>
-            <ul class="mini"><li><b>33 atracciones</b><span>Aztlán</span></li><li><b>+700 sellos</b><span>FILIAZ</span></li><li><b>+50 voces</b><span>Así Como Suena</span></li></ul>
-            <p class="marcas">Aztlán Parque Urbano · FILIAZ · Así Como Suena</p>
-            <span class="boton fantasma"><span class="caja"><i>→</i></span><span>Conoce Entretenimiento</span></span>
-          </div>
-        </a>
-      </div>
+      <ol class="etapas">
+        <li class="etapa"><span class="i">01</span><h3 class="t-3">Imaginamos</h3><p class="t-chico">Identificamos lo que le hace falta a un deporte, a una comunidad o a un recinto para crecer.</p><span class="caso">FILIAZ · una feria del libro dentro de un parque</span></li>
+        <li class="etapa"><span class="i">02</span><h3 class="t-3">Promovemos</h3><p class="t-chico">Sumamos a ligas, universidades, gobiernos y socios para hacerlo posible.</p><span class="caso">Nuevo Estadio Atlas · con la Universidad de Guadalajara</span></li>
+        <li class="etapa"><span class="i">03</span><h3 class="t-3">Financiamos</h3><p class="t-chico">Invertimos con perspectiva de décadas, no de temporadas.</p><span class="caso">Aztlán · 4,000 mdp de inversión</span></li>
+        <li class="etapa"><span class="i">04</span><h3 class="t-3">Desarrollamos</h3><p class="t-chico">Construimos y renovamos la infraestructura donde ocurre la experiencia.</p><span class="caso">Estadio Hermanos Serdán · renovado para Pericos</span></li>
+        <li class="etapa"><span class="i">05</span><h3 class="t-3">Operamos</h3><p class="t-chico">Hacemos funcionar recintos, torneos y equipos todos los días.</p><span class="caso">Gira de Golf · 88 torneos organizados</span></li>
+      </ol>
     </div>
   </section>
 
   <!-- 05 · Ecosistema (D) · negro 2 -->
-  <section class="sec n2" id="ecosistema" style="padding-top:0">
+  <section class="sec claro" id="ecosistema">
     <div class="grid tt">
-      <h2 class="t-2 titulo">Lo que una marca sola <span class="g">no puede hacer.</span></h2>
-      <div class="texto"><p class="t-intro">Ser parte de un grupo con cinco plataformas permite conexiones que ningún club, parque o productora tendría por su cuenta.</p></div>
+      <h2 class="t-2 titulo">La ventaja de jugar en equipo.</h2>
+      <div class="texto"><p class="t-intro">Ningún club construye una línea de tren y ningún parque opera una hidroeléctrica. Grupo PRODI hace las dos cosas, y eso le da a cada marca lo que no lograría por su cuenta: conexiones, energía, capital y socios.</p></div>
     </div>
-    <div class="grid bloque">
-      <div class="eco">
-        <div class="vinculo"><span class="par">Nuevo Estadio Atlas × Línea 3</span><h3 class="t-3">Un estadio conectado</h3><p class="t-chico">Estará junto a la Línea 3 de Mi Tren, una obra en la que participó el grupo.</p><p class="plats"><span style="--c:var(--rojo)">Deporte</span><span style="--c:var(--movilidad)">Movilidad</span></p></div>
-        <div class="vinculo"><span class="par">Aztlán × Necaxa</span><h3 class="t-3">Un parque con energía propia</h3><p class="t-chico">Funciona con energía renovable de la central hidroeléctrica de Necaxa, de nuestra plataforma de energía.</p><p class="plats"><span style="--c:var(--aztlan)">Entretenimiento</span><span style="--c:var(--energia)">Energía</span></p></div>
-        <div class="vinculo"><span class="par">Gira de Golf × Atlas FC</span><h3 class="t-3">Un torneo de aniversario</h3><p class="t-chico">El Atlas Open llevó la Gira a Guadalajara para celebrar los 110 años del Atlas.</p><p class="plats"><span style="--c:var(--rojo)">Fútbol</span><span style="--c:var(--gira)">Golf</span></p></div>
-        <div class="vinculo"><span class="par">Aztlán × FILIAZ</span><h3 class="t-3">Un parque que forma lectores</h3><p class="t-chico">El parque es sede de una feria internacional del libro, con visitas escolares gratuitas.</p><p class="plats"><span style="--c:var(--aztlan)">Entretenimiento</span><span style="--c:var(--filiaz)">Cultura</span></p></div>
+    <!-- cuatro tarjetas en diagonal (12°, como la bandera de Deporte): la cápsula arranca con margen y redondeada
+         y llega a pantalla completa con el scroll; al entrar se desenvuelve de izquierda a derecha -->
+    <div class="dg-pista" data-diag>
+      <div class="dg-sticky">
+        <div class="dg-capsula">
+          <a class="dg-parte tono-rojo" href="deporte.html#estadio">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-aereo-noche.jpg" alt="Render aéreo del Nuevo Estadio Atlas de noche, con la afición alrededor" width="1600" height="892" loading="lazy" style="object-position:50% 50%"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <h3 class="t-3"><span class="l">Al estadio</span> <span class="l">se llega en tren.</span></h3>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+          <a class="dg-parte tono-aztlan" href="entretenimiento.html#aztlan">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/aztlan-atardecer-aereo.jpg" alt="Vista aérea de Aztlán al anochecer, con la rueda de la fortuna iluminada" width="1600" height="893" loading="lazy" style="object-position:46% 55%"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <h3 class="t-3"><span class="l">La rueda gira</span> <span class="l">con energía limpia.</span></h3>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+          <a class="dg-parte tono-gira" href="deporte.html#gira">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/gira-golf-swing.jpg" alt="Golfista de la Gira de Golf Profesional Mexicana en pleno swing" width="596" height="335" loading="lazy" style="object-position:54% 40%"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <h3 class="t-3"><span class="l">El golf también</span> <span class="l">juega para el Atlas.</span></h3>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+          <a class="dg-parte tono-filiaz" href="entretenimiento.html#filiaz">
+            <div class="dg-img"><img src="../../sitio/assets/fotos/m/filiaz-lectoras-aztlan.jpg" alt="Dos niñas con libros frente a los juegos de Aztlán" width="415" height="739" loading="lazy" style="object-position:50% 55%"></div>
+            <div class="dg-sombra"></div>
+            <div class="dg-txt">
+              <h3 class="t-3"><span class="l">Entre juegos,</span> <span class="l">también se lee.</span></h3>
+              <span class="dg-ir">Conocer <i></i></span>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 06 · Proyecto insignia (F) · capítulo rojo con impacto -->
   <div class="tono-rojo">
-    <div class="tr-entra de-n2" aria-hidden="true"></div>
-    <section class="sec cap fondo-900 foco" id="estadio">
-      <div class="grid marca-cap giro">
-        <div class="media">
-          <figure class="foto r43" data-prod="Render por confirmar: vista exterior del nuevo estadio, de noche. Actual: aérea al atardecer."><img src="../../sitio/assets/fotos/m/atlas-fc-estadio-cancha.jpg" alt="Render aéreo del Nuevo Estadio Atlas al atardecer" width="1600" height="893" loading="lazy"></figure>
-        </div>
-        <div class="info">
-          <h2 class="t-1">Nuevo Estadio Atlas.</h2>
-          <p class="t-intro">Una casa a la altura de 110 años de historia.</p>
-          <p class="t-cuerpo">Es el proyecto que mejor explica lo que hacemos: infraestructura que cambia la experiencia del aficionado y la vida de la zona donde se construye. Lo desarrollamos junto con la Universidad de Guadalajara, con inversión privada.</p>
-          <div class="botones"><a class="boton" href="deporte.html#estadio"><span class="caja"><i>→</i></span><span>Conoce el proyecto</span></a><a class="enlace" href="https://nuevoestadioatlas.com" target="_blank" rel="noopener">nuevoestadioatlas.com ↗</a></div>
-        </div>
+    <section class="estadio-v" id="estadio" data-estadio data-yt="lG6DwrfLboc" data-inicio="5">
+      <div class="ev-fondo" aria-hidden="true">
+        <img class="ev-poster" src="../../sitio/assets/fotos/m/atlas-fc-estadio-cancha.jpg" alt="" width="1600" height="893" loading="lazy">
+        <div class="ev-player"><div data-yt-player></div></div>
+      </div>
+      <div class="ev-velo" aria-hidden="true"></div>
+      <div class="grid ev-info">
+        <h2 class="t-1">Una casa para los próximos cien años.</h2>
+        <p class="t-intro">Nuevo Estadio Atlas · Ciudad UdeG, Zapopan</p>
+        <p class="t-cuerpo">Será la casa del Atlas y de los Leones Negros. Un estadio pensado para la afición y para la ciudad, desarrollado con la Universidad de Guadalajara y con inversión 100 % privada.</p>
+        <div class="botones"><a class="boton" href="contacto.html?motivo=patrocinios"><span class="caja"><i>→</i></span><span>Hablemos de naming y patrocinio</span></a><a class="enlace" href="https://nuevoestadioatlas.com" target="_blank" rel="noopener">nuevoestadioatlas.com ↗</a></div>
+      </div>
+      <button class="ev-play" type="button" aria-label="Ver el video del Nuevo Estadio Atlas con sonido"><span class="ev-circ" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="ev-txt">Ver video</span></button>
+      <div class="ev-controles">
+        <button class="ev-pausa" type="button" aria-label="Pausar video">Pausa</button>
+        <button class="ev-cerrar" type="button" aria-label="Cerrar video y volver al texto">Cerrar <i aria-hidden="true">×</i></button>
       </div>
     </section>
     <section class="impacto" aria-label="El nuevo estadio en cifras" data-prod="Momento de impacto de la página (rojo 500). En la etapa de animación: la cifra cuenta hacia arriba.">
       <div class="grid imp">
-        <div class="izq"><p class="t-display">40,000</p><p class="t-intro">lugares para la afición rojinegra en el Nuevo Estadio Atlas.</p></div>
-        <ul class="der"><li><b>16 ha</b><span>en Ciudad UdeG</span></li><li><b>+61,000 m²</b><span>de espacio público</span></li><li><b>2030</b><span>primer partido</span></li></ul>
+        <div class="izq"><p class="t-display" data-cuenta>40,000</p><p class="t-intro">lugares para la afición rojinegra en el Nuevo Estadio Atlas.</p></div>
+        <ul class="der"><li><b data-cuenta>16 ha</b><span>en Ciudad UdeG</span></li><li><b data-cuenta>5,000 mdp</b><span>de inversión privada</span></li><li><b data-cuenta>2030</b><span>primer partido</span></li></ul>
       </div>
     </section>
-    <div class="tr-sale" aria-hidden="true" style="background:linear-gradient(180deg,var(--rojo-900) 0%,var(--rojo-950) 45%,var(--negro) 100%)"></div>
   </div>
 
-  <!-- 07 · Dónde estamos · negro -->
-  <section class="sec" id="presencia" data-prod="En la etapa de animación: el mapa de puntos de México del respaldo v3, con las sedes y los estados de la Gira.">
-    <div class="grid presencia">
-      <h2 class="t-2 tit">De Guadalajara <span class="g">a Chapultepec.</span></h2>
-      <ul class="lugares">
-        <li><b>Guadalajara y Zapopan</b><span>Atlas FC · Nuevo Estadio Atlas · 110 años y 40,000 lugares en camino</span></li>
-        <li><b>Puebla</b><span>Pericos de Puebla · Estadio Hermanos Serdán · campeón 2023</span></li>
-        <li><b>Ciudad de México</b><span>Aztlán · FILIAZ · Así Como Suena · Bosque de Chapultepec</span></li>
-        <li><b>Todo el país</b><span>Gira de Golf · torneos en 16 estados y escuelas de calificación en tres países</span></li>
+  <!-- 08 · Impacto · claro, a pantalla completa, al estilo de grupoprodi.com -->
+  <section class="sec claro marcador" id="impacto">
+    <div class="grid">
+      <h2 class="m-tit">Más allá del marcador. <span>Lo que dejan nuestros proyectos cuando termina el partido o cierra el parque.</span></h2>
+      <ul class="m-cifras">
+        <li><p class="m-num"><b data-cuenta>4.87</b> <span class="m-u">millones</span></p><p class="m-txt">de asistentes al año en nuestra infraestructura deportiva y de entretenimiento.</p></li>
+        <li><p class="m-num"><b data-cuenta>+6,000</b> <span class="m-u">empleos</span></p><p class="m-txt">durante la construcción de Aztlán Parque Urbano.</p></li>
+        <li><p class="m-num"><b data-cuenta>+61,000</b> <span class="m-u">m²</span></p><p class="m-txt">de espacio público alrededor del Nuevo Estadio Atlas.</p></li>
+        <li><p class="m-num"><b data-cuenta>+20</b> <span class="m-u">egresados</span></p><p class="m-txt">de la academia de Pericos firmados con equipos de Grandes Ligas.</p></li>
+        <li><p class="m-num"><b data-cuenta>+70</b> <span class="m-u">mil</span></p><p class="m-txt">visitantes en la primera edición de FILIAZ.</p></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 08 · Impacto (D) · claro -->
-  <section class="sec claro" id="impacto">
-    <div class="grid tt">
-      <h2 class="t-2 titulo">Más allá <span class="g">del marcador.</span></h2>
-      <div class="texto"><p class="t-intro">Lo que dejan nuestros proyectos cuando termina el partido o cierra el parque.</p></div>
-    </div>
-    <div class="grid bloque">
-      <div class="cifras">
-        <div class="cifra"><span class="i">01</span><p class="t-cifra">+6,000</p><p class="t-chico">empleos durante la construcción de Aztlán.</p></div>
-        <div class="cifra"><span class="i">02</span><p class="t-cifra">+61,000 m²</p><p class="t-chico">de espacio público en el Nuevo Estadio Atlas.</p></div>
-        <div class="cifra"><span class="i">03</span><p class="t-cifra">+20</p><p class="t-chico">egresados de la academia de Pericos firmados con equipos de Grandes Ligas.</p></div>
-        <div class="cifra"><span class="i">04</span><p class="t-cifra txt">Entrada libre</p><p class="t-chico">a Aztlán, y visitas escolares gratuitas a FILIAZ.</p></div>
-      </div>
     </div>
   </section>
 
   <!-- 09 · Para aliados (E) · negro -->
   <section class="sec" id="alianzas">
     <div class="grid tt">
-      <h2 class="t-2 titulo">Una audiencia, <span class="g">seis plataformas.</span></h2>
-      <div class="texto"><p class="t-intro">Millones de personas viven cada año nuestros partidos, torneos, recintos y contenidos. Diseñamos alianzas que cruzan marcas y se activan donde ocurre la experiencia.</p></div>
-    </div>
-    <div class="grid bloque">
-      <div class="cifras">
-        <div class="cifra"><span class="i">01</span><p class="t-cifra">4.87 M</p><p class="t-chico">de asistentes al año</p></div>
-        <div class="cifra"><span class="i">02</span><p class="t-cifra">3</p><p class="t-chico">fútbol, béisbol y golf</p></div>
-        <div class="cifra"><span class="i">03</span><p class="t-cifra">+70 mil</p><p class="t-chico">visitantes en la primera edición de FILIAZ</p></div>
-        <div class="cifra"><span class="i">04</span><p class="t-cifra">40,000</p><p class="t-chico">lugares en el nuevo estadio</p></div>
-      </div>
+      <h2 class="t-2 titulo">Una audiencia, <span class="g">seis marcas.</span></h2>
+      <div class="texto"><p class="t-intro">Esa audiencia se reparte en seis marcas. Diseñamos alianzas que las cruzan y se activan donde ocurre la experiencia.</p></div>
     </div>
     <div class="grid bloque">
       <ul class="formatos">
@@ -469,68 +274,48 @@
         <li><span class="i">03</span><h3 class="t-3">Contenido</h3><p class="t-chico">Podcasts y series de marca con el equipo de producción de Así Como Suena.</p><span class="quien">Así Como Suena · Atlas · FILIAZ</span></li>
         <li><span class="i">04</span><h3 class="t-3">Eventos y activaciones</h3><p class="t-chico">Eventos corporativos, lanzamientos y experiencias en nuestros recintos.</p><span class="quien">Aztlán · estadios</span></li>
       </ul>
-      <div class="botones" style="margin-top:40px"><a class="boton" href="#contacto"><span class="caja"><i>→</i></span><span>Solicita la presentación comercial</span></a></div>
     </div>
   </section>
 
-  <!-- 10 · Contacto (B) · se tiñe hacia el rojo 950 -->
-  <section class="sec hacia-rojo" id="contacto">
-    <div class="grid contacto">
-      <div class="izq">
-        <h2 class="t-1">Hablemos.</h2>
-        <p class="t-intro">Cuéntanos qué te interesa y lo canalizamos con el equipo correcto.</p>
-        <p class="t-chico"><b style="color:var(--blanco);font-weight:500">Prensa:</b> los comunicados del área se publican en la <a class="enlace" href="https://grupoprodi.com/sala-de-prensa" target="_blank" rel="noopener">sala de prensa de Grupo PRODI ↗</a>.</p>
-        <p class="t-chico"><b style="color:var(--blanco);font-weight:500">¿Buscas boletos, horarios o partidos?</b> Visita el sitio oficial de cada marca: <a href="https://atlasfc.com.mx" target="_blank" rel="noopener">Atlas FC</a>, <a href="https://pericosdepuebla.com" target="_blank" rel="noopener">Pericos</a>, <a href="https://giramx.golf" target="_blank" rel="noopener">Gira de Golf</a>, <a href="https://aztlanferiadechapultepec.com.mx" target="_blank" rel="noopener">Aztlán</a>, <a href="https://filiaz.com.mx" target="_blank" rel="noopener">FILIAZ</a>, <a href="https://asicomosuena.mx" target="_blank" rel="noopener">Así Como Suena</a>.</p>
+  <!-- Cierre con luz (secciones/cierre-luz): tres barras rojas iluminan la pared y la frase, que no tiene color propio -->
+  <section class="cl" id="cierre" data-cl aria-labelledby="cl-frase">
+    <canvas class="cl-lienzo" aria-hidden="true"></canvas>
+    <div class="cl-txt">
+      <h2 class="cl-frase" id="cl-frase" data-cl-luz>Construimos el México del futuro.</h2>
+    </div>
+  </section>
+
+  <!-- 12 · Patrocinadores y aliados del grupo y sus marcas: cintilla discreta antes del pie -->
+  <section class="patro" aria-label="Patrocinadores y aliados" data-patro>
+    <div class="grid patro-in">
+      <div class="patro-cinta">
+        <ul class="patro-pista"><li><img src="../../sitio/assets/patrocinadores/mota-engil.svg?v=2" alt="Mota-Engil México" style="--h:20px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/caliente.svg" alt="Caliente" style="--h:30px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/charly.svg" alt="Charly" style="--h:24px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/seguros-atlas.png" alt="Seguros Atlas" style="--h:42px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/electrolit.png" alt="Electrolit" style="--h:36px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/berel.png" alt="Berel" style="--h:44px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/totalplay.svg" alt="Totalplay" style="--h:22px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/red-cola.svg" alt="Red Cola" style="--h:30px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/christus-muguerza.png" alt="Christus Muguerza" style="--h:34px" loading="lazy"></li></ul>
+        <ul class="patro-pista" aria-hidden="true"><li><img src="../../sitio/assets/patrocinadores/mota-engil.svg?v=2" alt="" style="--h:20px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/caliente.svg" alt="" style="--h:30px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/charly.svg" alt="" style="--h:24px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/seguros-atlas.png" alt="" style="--h:42px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/electrolit.png" alt="" style="--h:36px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/berel.png" alt="" style="--h:44px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/totalplay.svg" alt="" style="--h:22px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/red-cola.svg" alt="" style="--h:30px" loading="lazy"></li><li><img src="../../sitio/assets/patrocinadores/christus-muguerza.png" alt="" style="--h:34px" loading="lazy"></li></ul>
       </div>
-      <form class="der" data-contacto novalidate>
-        <fieldset class="motivos">
-          <legend class="t-etiqueta">Motivo</legend>
-          <label><input type="radio" name="motivo" value="patrocinios" checked><span>Patrocinios</span></label>
-          <label><input type="radio" name="motivo" value="eventos"><span>Eventos</span></label>
-          <label><input type="radio" name="motivo" value="prensa"><span>Prensa</span></label>
-          <label><input type="radio" name="motivo" value="trabajo"><span>Trabajo</span></label>
-          <label><input type="radio" name="motivo" value="otro"><span>Otro</span></label>
-        </fieldset>
-        <div class="form">
-          <label>Nombre<input type="text" name="nombre" autocomplete="name"></label>
-          <label>Empresa<input type="text" name="empresa" autocomplete="organization"></label>
-          <label>Correo<input type="email" name="correo" autocomplete="email"></label>
-          <label>Teléfono (opcional)<input type="tel" name="telefono" autocomplete="tel"></label>
-          <label class="ancho">Mensaje<textarea name="mensaje"></textarea></label>
-          <label class="check ancho"><input type="checkbox" name="aviso"> Acepto el aviso de privacidad.</label>
-          <button class="boton ancho" type="submit"><span class="caja"><i>→</i></span><span>Enviar</span></button>
-          <p class="aviso ancho" role="status"></p>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- 11 · Cierre (G) · claro -->
-  <section class="sec claro cierre">
-    <div class="grid" style="row-gap:28px">
-      <h2 class="t-2">Participamos activamente en la construcción <span class="g">del México del futuro.</span></h2>
-      <p class="t-intro">PRODI Sports &amp; Entertainment Group es la plataforma de Deporte y Entretenimiento de Grupo PRODI.</p>
-      <div class="botones"><a class="boton" href="https://grupoprodi.com" target="_blank" rel="noopener"><span class="caja"><i class="d">↗</i></span><span>Conoce Grupo PRODI</span></a></div>
     </div>
   </section>
 
 </main>
 
 <footer class="pie">
-  <div class="grid">
-    <div class="cols">
-      <div class="col"><span class="t-etiqueta">Deporte</span><ul><li><a href="deporte.html#atlas">Atlas FC</a></li><li><a href="deporte.html#estadio">Nuevo Estadio Atlas</a></li><li><a href="deporte.html#pericos">Pericos de Puebla</a></li><li><a href="deporte.html#gira">Gira de Golf Profesional Mexicana</a></li></ul></div>
-      <div class="col"><span class="t-etiqueta">Entretenimiento</span><ul><li><a href="entretenimiento.html#aztlan">Aztlán Parque Urbano</a></li><li><a href="entretenimiento.html#filiaz">FILIAZ</a></li><li><a href="entretenimiento.html#acs">Así Como Suena</a></li></ul></div>
-      <div class="col"><span class="t-etiqueta">División</span><ul><li><a href="index.html#papel">Nuestro papel</a></li><li><a href="index.html#ecosistema">Ecosistema</a></li><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></div>
-      <div class="col firma"><span class="t-etiqueta">Un negocio de</span><a href="https://grupoprodi.com" target="_blank" rel="noopener" aria-label="Grupo PRODI"><img src="../../sitio/assets/marca/prodi-logo.svg" alt="Grupo PRODI" width="280" height="68"></a></div>
+  <div class="grid pie-in">
+    <div class="pie-marca">
+      <a class="pie-logo" href="index.html" aria-label="PRODI Sports &amp; Entertainment Group, inicio"><img src="../../sitio/assets/marca/prodi-sports-entertainment.png" alt="PRODI Sports &amp; Entertainment Group" width="726" height="189" loading="lazy"></a>
+      <a class="pie-mail" href="contacto.html">Escríbenos</a>
     </div>
-    <div class="gran"><img src="../../sitio/assets/marca/prodi-sports-entertainment.png" alt="" width="726" height="189" loading="lazy"></div>
-    <div class="legal"><span>© 2026 PRODI Sports &amp; Entertainment Group</span><a href="#">Aviso de privacidad</a></div>
+    <nav class="pie-cols" aria-label="Pie de página">
+      <div class="col"><span class="t-etiqueta">Deporte</span><ul><li><a href="deporte.html#atlas">Atlas FC</a></li><li><a href="deporte.html#estadio">Nuevo Estadio Atlas</a></li><li><a href="deporte.html#pericos">Pericos de Puebla</a></li><li><a href="deporte.html#gira">Gira de Golf</a></li></ul></div>
+      <div class="col"><span class="t-etiqueta">Entretenimiento</span><ul><li><a href="entretenimiento.html#aztlan">Aztlán Parque Urbano</a></li><li><a href="entretenimiento.html#filiaz">FILIAZ</a></li><li><a href="entretenimiento.html#acs">Así Como Suena</a></li></ul></div>
+      <div class="col"><span class="t-etiqueta">La división</span><ul><li><a href="index.html#papel">Nuestro papel</a></li><li><a href="index.html#ecosistema">Ecosistema</a></li><li><a href="index.html#alianzas">Alianzas</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+      <div class="col"><span class="t-etiqueta">Grupo PRODI</span><ul><li><a href="https://grupoprodi.com" target="_blank" rel="noopener">grupoprodi.com ↗</a></li><li><a href="https://grupoprodi.com/sala-de-prensa" target="_blank" rel="noopener">Sala de prensa ↗</a></li><li><a href="https://grupoprodi.com/aviso-de-privacidad" target="_blank" rel="noopener">Aviso de privacidad ↗</a></li></ul></div>
+    </nav>
   </div>
+  <div class="grid pie-legal"><span>© 2026 PRODI Sports &amp; Entertainment Group. Todos los derechos reservados.</span><span class="pie-firma">Un negocio de <a href="https://grupoprodi.com" target="_blank" rel="noopener" aria-label="Grupo PRODI"><img src="../../sitio/assets/marca/prodi-logo.svg" alt="Grupo PRODI" width="280" height="68"></a></span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=36"></script>
-<script type="module" src="js/carga.js?v=12"></script>
+<script src="js/sitio.js?v=88"></script>
+<script src="secciones/cierre-luz/cierre-luz.js?v=1"></script>
+<script type="module" src="js/carga.js?v=20"></script>
 </body>
 </html>

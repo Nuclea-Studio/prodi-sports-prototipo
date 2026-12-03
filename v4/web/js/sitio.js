@@ -12,6 +12,7 @@
   let lenis = null;
   if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new window.Lenis({ lerp: .09, wheelMultiplier: .9, smoothWheel: true });
+    window.prodiLenis = lenis;   // lo usan secciones con su propio movimiento (p. ej. la bandera de Deporte)
     const corre = t => { lenis.raf(t); requestAnimationFrame(corre); };
     requestAnimationFrame(corre);
     // durante la pantalla de carga no se puede bajar
@@ -21,7 +22,8 @@
       const a = e.target.closest && e.target.closest('a[href*="#"]');
       if (!a || a.target) return;
       const u = new URL(a.href, location.href);
-      if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
+      const misma = x => x.replace(/index\.html$/, '');
+      if (misma(u.pathname) !== misma(location.pathname) || !u.hash || u.hash === '#') return;
       const destino = document.querySelector(u.hash);
       if (!destino) return;
       e.preventDefault();
@@ -31,7 +33,7 @@
   }
 
   // La barra se vuelve sólida al bajar
-  const claras = [...document.querySelectorAll('.claro')];
+  const claras = [...document.querySelectorAll('.claro, .nav-claro')];
   const solida = () => {
     if (!nav) return;
     nav.classList.toggle('solida', window.scrollY > 40 || document.body.classList.contains('sin-apertura'));
@@ -42,7 +44,8 @@
   window.addEventListener('scroll', solida, { passive: true });
 
   // Menú móvil
-  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
+  const atras = [...document.querySelectorAll('body > main, body > footer, body > .salto')];
+  const estado = abre => { atras.forEach(el => { el.inert = abre; }); if (abre) setTimeout(() => { const a = cortina.querySelector('.c-princ a'); if (a) a.focus({ preventScroll: true }); }, 350); else if (cortina.contains(document.activeElement)) menu.focus({ preventScroll: true }); cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
   const cerrar = () => { if (cortina && cortina.classList.contains('abierta')) estado(false); };
   if (menu && cortina) {
     menu.addEventListener('click', () => estado(!cortina.classList.contains('abierta')));
@@ -129,214 +132,115 @@
     tick();
   }
 
-  // Recorrido por el ecosistema: la escena fija cambia de foto y de color poco a
-  // poco según el panel que se lee (sin cortes: el color se mezcla en el último
-  // tramo de cada panel hacia el del siguiente, como nynjfwc26.com).
-  const rec = document.querySelector('[data-recorrido]');
-  if (rec) {
-    const paneles = [...rec.querySelectorAll('.rec-panel')];
-    const medios = [...rec.querySelectorAll('.rec-medio')];
-    const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
-    const cols = paneles.map(p => rgb(p.dataset.color || '#f2002a'));
-    const med = paneles.map(p => +p.dataset.medio || 0);
-    const kt = paneles.map(p => p.dataset.tinteK ? +p.dataset.tinteK : 1);
-    const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const video = rec.querySelector('.rec-medio video');
-    let pend = false, enVista = false;
-    const abre = document.querySelector('.rec-abre');
-    // el titular de apertura entra cuando su pantalla está a la vista
-    if (abre && 'IntersectionObserver' in window) {
+  const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const ancho = window.matchMedia('(min-width: 861px)');
+
+  // Apertura "Lo que nos identifica también se construye": entra al verse
+  const abre = document.querySelector('.rec-abre');
+  if (abre) {
+    if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { abre.classList.add('entra'); io.disconnect(); } }, { threshold: .5, rootMargin: '0px 0px -22% 0px' });
       io.observe(abre.querySelector('h2'));
-    } else if (abre) abre.classList.add('entra');
-    // la salida del titular sigue al scroll con inercia, para que se sienta suave
-    let saleVal = 0, saleMeta = 0, saleGira = false;
-    const saleAnima = () => {
-      saleVal += (saleMeta - saleVal) * (lenis ? .2 : .1);
-      if (Math.abs(saleMeta - saleVal) < .001) saleVal = saleMeta;
-      abre.style.setProperty('--sale', saleVal.toFixed(4));
-      if (saleVal !== saleMeta) requestAnimationFrame(saleAnima); else saleGira = false;
-    };
-    const pinta = () => {
-      pend = false;
-      if (abre) {
-        // 0 mientras se lee; llega a 1 antes de que el siguiente título entre a la pantalla
-        const a = abre.getBoundingClientRect(), viaje = a.height - innerHeight;
-        saleMeta = sinMov ? 0 : suave(.25, 1, -a.top / Math.max(1, viaje));
-        if (!saleGira) { saleGira = true; requestAnimationFrame(saleAnima); }
-      }
-      const r = rec.getBoundingClientRect();
-      enVista = r.top < innerHeight && r.bottom > 0;
-      rec.classList.toggle('en-vista', enVista);
-      if (video) { if (enVista && !sinMov && video.paused) video.play().catch(() => {}); else if (!enVista && !video.paused) video.pause(); }
-      if (!enVista) return;
-      const c = innerHeight * .5;
-      let i = paneles.findIndex(p => { const b = p.getBoundingClientRect(); return b.top <= c && b.bottom > c; });
-      if (i < 0) i = paneles[0].getBoundingClientRect().top > c ? 0 : paneles.length - 1;
-      const b = paneles[i].getBoundingClientRect();
-      const f = (c - b.top) / b.height;
-      const j = Math.min(i + 1, paneles.length - 1);
-      const t = j === i ? 0 : suave(.6, 1, f);
-      const col = cols[i].map((v, k) => Math.round(v + (cols[j][k] - v) * t));
-      rec.style.setProperty('--tinte', `rgb(${col.join(',')})`);
-      rec.style.setProperty('--tinte-k', (kt[i] + (kt[j] - kt[i]) * t).toFixed(3));
-      const op = new Array(medios.length).fill(0);
-      op[med[i]] += 1 - t; op[med[j]] += t;
-      medios.forEach((m, k) => { m.style.opacity = Math.min(1, op[k]).toFixed(3); });
-      // ruido discreto en las introducciones; se pierde al bajar a la primera marca
-      const grano = paneles[i].classList.contains('rec-intro') ? 1 - suave(.25, 1, f) : 0;
-      rec.style.setProperty('--grano', grano.toFixed(3));
-      // entre pantallas la escena pasa por negro: al final de cada introducción se
-      // oscurece antes de que llegue la pista, y al inicio de la siguiente se aclara
-      const esIntro = paneles[i].classList.contains('rec-intro');
-      let negro = 0;
-      if (esIntro) negro = Math.max(i > 0 ? 1 - suave(.05, .35, f) : 0, suave(.5, .9, f));
-      else negro = 1;
-      rec.style.setProperty('--negro-k', negro.toFixed(3));
-      // el titular de la introducción pasa a peso ligero unos segundos después de llegar
-      if (paneles[i].classList.contains('rec-intro') && !paneles[i].dataset.ligera && b.top <= innerHeight * .2) {
-        paneles[i].dataset.ligera = '1';
-        const p = paneles[i];
-        setTimeout(() => p.classList.add('ligera'), sinMov ? 0 : 2200);
-      }
-    };
-    // Pistas: cada marca tiene dos pantallas (la marca y el papel de PRODI) que pasan
-    // en horizontal; entre marcas el scroll es vertical, con fundido sin cortes. El
-    // movimiento sigue al scroll con inercia y cada capa corre a su propio ritmo.
-    const ancho = window.matchMedia('(min-width: 861px)');
-    const pistas = [...rec.querySelectorAll('[data-pista]')].map(el => ({
-      el, fila: el.querySelector('.rec-fila'), slides: [...el.querySelectorAll('.rec-slide')],
-      nav: [...el.querySelectorAll('.rec-nav li')], nv: el.querySelector('.rec-nav'), vista: el.querySelector('.rec-vista'), video: el.querySelector('.rs-video'), val: 0, meta: 0, dentro: false, cambio: false
-    }));
-    let pistaGira = false;
-    // pantalla activa: entra su contenido
-    const marcaActiva = (sl, on) => { if (sl.classList.contains('activa') !== on) sl.classList.toggle('activa', on); };
-    // video de la marca: empieza con la foto y arranca un segundo después de llegar
-    const marcaVideo = (P, on) => {
-      const v = P.video; if (!v || sinMov || P.vidOn === on) return;
-      P.vidOn = on; clearTimeout(v._t);
-      if (on) v._t = setTimeout(() => { v.play().then(() => v.classList.add('lista')).catch(() => {}); }, 1000);
-      else v._t = setTimeout(() => v.pause(), 1200);
-    };
-    rec.querySelectorAll('.rs-video').forEach(v => v.addEventListener('playing', () => v.classList.add('lista')));
-    const pistaPinta = () => {
-      let sigue = false;
-      pistas.forEach(P => {
-        const n = P.slides.length;
-        P.val += (P.meta - P.val) * (lenis ? .16 : .075);
-        if (Math.abs(P.meta - P.val) < .0005) P.val = P.meta; else sigue = true;
-        P.cambio = false;
-        P.fila.style.transform = `translate3d(${(-P.val * innerWidth).toFixed(1)}px, 0, 0)`;
-        P.slides.forEach((sl, k) => {
-          const d = k - P.val, a = Math.min(1, Math.abs(d));
-          sl.style.setProperty('--d', d.toFixed(4));
-          sl.style.setProperty('--a', a.toFixed(4));
-          marcaActiva(sl, a < .32 && P.dentro);
-        });
-        marcaVideo(P, P.dentro);
-        const on = Math.round(P.val);
-        P.nav.forEach((li, k) => li.classList.toggle('on', k === on));
-        if (P.nv) P.nv.style.setProperty('--avance', (P.val / Math.max(1, n - 1)).toFixed(4));
-      });
-      if (sigue) requestAnimationFrame(pistaPinta); else pistaGira = false;
-    };
-    const pistaMide = () => {
-      if (!ancho.matches) return;
-      pistas.forEach(P => {
-        const n = P.slides.length, r = P.el.getBoundingClientRect();
-        // la marca solo se activa cuando la pista ya llegó (no mientras entra o sale)
-        const dentro = r.top < innerHeight * .12 && r.bottom > innerHeight * .88;
-        if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
-        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-        // entre marcas no hay desplazamiento completo: la que se va se queda casi en su
-        // lugar (deriva lenta hacia arriba) y se desvanece, y la que llega aparece
-        // encima desde un poco más abajo; es un fundido, sin cambio brusco de dirección
-        const vh = innerHeight, v = P.vista;
-        const entra = Math.min(1, Math.max(0, r.top / vh));
-        const sale = Math.min(1, Math.max(0, (vh - r.bottom) / vh));
-        const dy = (sale - entra) * vh * .78;
-        const op = (1 - suave(.05, .8, entra)) * (1 - suave(.2, .95, sale));
-        v.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
-        v.style.opacity = op.toFixed(3);
-        // horizontal solo a la mitad del recorrido de la pista: antes y después hay
-        // una pausa larga para leer y para que el cambio de dirección no maree
-        P.meta = suave(.2, .6, p) * (n - 1);
-      });
-      if (!pistaGira) { pistaGira = true; requestAnimationFrame(pistaPinta); }
-    };
-    // en móvil van una debajo de otra: los elementos entran al aparecer
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) marcaActiva(e.target, e.isIntersecting); }), { threshold: .3 });
-      pistas.forEach(P => P.slides.forEach(sl => io.observe(sl)));
-      const iov = new IntersectionObserver(es => es.forEach(e => { if (!ancho.matches) { const P = pistas.find(x => x.vista === e.target); if (P) marcaVideo(P, e.isIntersecting); } }), { threshold: .4 });
-      pistas.forEach(P => { if (P.video) iov.observe(P.vista); });
-    }
-    // papel de PRODI ⇄ cifras: alternan solos mientras la marca está activa
-    const rotas = [...rec.querySelectorAll('.rs-rota')].map(el => ({ el, sl: el.closest('.rec-slide'), tabs: [...el.querySelectorAll('.rs-tabs button')], panes: [...el.querySelectorAll('.rs-pane')], barra: el.querySelector('.rs-tabs'), i: 0, t: 0, quieto: false }));
-    const pon = (R, i) => { R.i = i; R.t = 0; R.tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); }); R.panes.forEach((p, k) => p.classList.toggle('on', k === i)); };
-    rotas.forEach(R => {
-      R.tabs.forEach((b, k) => b.addEventListener('click', () => pon(R, k)));
-      R.el.addEventListener('pointerenter', () => { R.quieto = true; });
-      R.el.addEventListener('pointerleave', () => { R.quieto = false; });
+    } else abre.classList.add('entra');
+  }
+
+  // Ecosistema en diagonal, con la misma lógica que la bandera de Deporte (js/sports-bandera.js):
+  // - la cápsula arranca encogida (82 %, esquinas redondeadas sobre el claro) y llega a pantalla
+  //   completa en el primer 65 % del recorrido fijo;
+  // - las tarjetas son cortes a 12° (el ángulo del logo PRODI) que se tocan; al entrar se
+  //   desenvuelven de izquierda a derecha y los textos llegan escalonados;
+  // - con el cursor, la señalada gana ancho. En móvil son bandas diagonales apiladas (CSS).
+  const dg = document.querySelector('[data-diag]');
+  if (dg) {
+    const caja = dg.querySelector('.dg-sticky'), capsula = dg.querySelector('.dg-capsula');
+    const partes = [...dg.querySelectorAll('.dg-parte')], txts = partes.map(p => p.querySelector('.dg-txt')), imgs = partes.map(p => p.querySelector('.dg-img'));
+    const n = partes.length, tan = Math.tan(12 * Math.PI / 180), cl = (v, a, b) => Math.min(b, Math.max(a, v));
+    const expo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t), suave = t => t * t * (3 - 2 * t);
+    const peso = partes.map(() => 1), arriba = 1.24, abajo = (n - arriba) / (n - 1);
+    let hover = -1, entrada = sinMov ? 1 : 0, t0 = null, cerca = false, vivo = false, eraMovil = null;
+    partes.forEach((p, i) => {
+      p.addEventListener('mouseenter', () => { hover = i; }); p.addEventListener('mouseleave', () => { if (hover === i) hover = -1; });
+      p.addEventListener('focus', () => { hover = i; }); p.addEventListener('blur', () => { if (hover === i) hover = -1; });
     });
-    const DUR = [7, 5];
-    let rotaAntes = performance.now();
-    const rotaPaso = now => {
-      const dt = Math.min(.1, (now - rotaAntes) / 1000); rotaAntes = now;
-      rotas.forEach(R => {
-        if (!R.sl.classList.contains('activa')) { if (R.i || R.t) pon(R, 0); R.barra.style.setProperty('--p', 0); return; }
-        if (!R.quieto && !sinMov) R.t += dt;
-        const d = DUR[R.i] || 6;
-        if (R.t >= d) pon(R, (R.i + 1) % R.panes.length);
-        R.barra.style.setProperty('--p', (R.t / d).toFixed(3));
-      });
-      requestAnimationFrame(rotaPaso);
+    const limpia = () => { capsula.style.transform = capsula.style.clipPath = ''; partes.forEach((p, i) => { p.style.clipPath = ''; imgs[i].style.cssText = ''; txts[i].style.cssText = ''; }); };
+    const cuadro = now => {
+      if (!cerca) { vivo = false; return; }
+      const movil = innerWidth <= 860;
+      if (movil !== eraMovil) { eraMovil = movil; if (movil) limpia(); }
+      if (t0 !== null && entrada < 1) entrada = cl((now - t0) / 2200, 0, 1);
+      if (!movil) {
+        const W = caja.clientWidth, H = caja.clientHeight, s = H * tan;
+        const rp = dg.getBoundingClientRect();
+        const ec = sinMov ? 1 : suave(cl(cl(-rp.top / Math.max(rp.height - H, 1), 0, 1) / .65, 0, 1));
+        const k = .82 + .18 * ec, radio = (1 - ec) * 16 / k;
+        capsula.style.transform = `scale(${k.toFixed(4)})`;
+        capsula.style.clipPath = ec >= .999 ? 'none' : `inset(0 round ${radio.toFixed(1)}px)`;
+        partes.forEach((_, i) => { const obj = hover === -1 ? 1 : (i === hover ? arriba : abajo); peso[i] += (obj - peso[i]) * .08; });
+        // los cortes se reparten por abajo, donde va el texto: las cuatro miden lo mismo en la base;
+        // la primera tiene la orilla izquierda recta y la última sigue más allá del borde derecho
+        const suma = peso.reduce((x, y) => x + y, 0), b = [0];
+        peso.forEach(w => b.push(b[b.length - 1] + W * w / suma));
+        const E = expo(entrada), des = x => -s + (x + s) * E;
+        partes.forEach((p, i) => {
+          const A = des(b[i]) - (i ? 1 : 0), Z = des(b[i + 1]) + (i < n - 1 ? 1 : s + 60);
+          const izqA = i ? A + s : -60, izqB = i ? A : -60;
+          p.style.clipPath = `polygon(${izqA.toFixed(1)}px 0, ${(Z + s).toFixed(1)}px 0, ${Z.toFixed(1)}px ${H}px, ${izqB.toFixed(1)}px ${H}px)`;
+          imgs[i].style.left = izqB + 'px';
+          imgs[i].style.width = (Z + s - izqB) + 'px';
+          imgs[i].style.transform = `scale(${(1.04 - .03 * (peso[i] - 1)).toFixed(4)})`;
+          // título abajo a la izquierda, dentro de su corte: arranca donde la diagonal pasa por su parte de arriba
+          const t = txts[i], alto = t.offsetHeight, bajo = parseFloat(getComputedStyle(t).bottom), yArr = H - bajo - alto;
+          const izq = i ? A + s * (1 - yArr / H) + 28 : 32;
+          t.style.left = izq.toFixed(1) + 'px';
+          const e = cl(E * 1.5 - i * .14, 0, 1);
+          t.style.opacity = cl(e * 1.4 - .4, 0, 1).toFixed(3);
+          t.style.transform = `translate3d(${((1 - e) * 30).toFixed(1)}px, 0, 0)`;
+        });
+      }
+      requestAnimationFrame(cuadro);
     };
-    if (rotas.length) requestAnimationFrame(rotaPaso);
-    const pinta0 = pinta;
-    const pide = () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta0(); pistaMide(); }); } };
-    ancho.addEventListener('change', () => { pistas.forEach(P => { P.fila.style.transform = ''; P.vista.style.removeProperty('--pan'); P.vista.style.transform = ''; P.vista.style.opacity = ''; P.slides.forEach(sl => { sl.style.removeProperty('--d'); sl.style.removeProperty('--a'); if (!ancho.matches) sl.classList.add('activa'); }); }); pide(); });
-    addEventListener('scroll', pide, { passive: true });
-    addEventListener('resize', pide);
-    pinta(); pistaMide();
+    const enciende = () => { if (!vivo && cerca) { vivo = true; requestAnimationFrame(cuadro); } };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && t0 === null) t0 = performance.now(); }), { threshold: .15 }).observe(dg);
+      new IntersectionObserver(es => es.forEach(e => { cerca = e.isIntersecting; enciende(); }), { rootMargin: '30% 0px' }).observe(dg);
+    } else { entrada = 1; cerca = true; enciende(); }
   }
 
-  // Texto de la portada: se parte en renglones para que suba uno por uno tras su máscara
-  const intro = document.querySelector('.portada-txt .t-intro');
-  if (intro) {
-    const texto = intro.textContent.trim().replace(/\s+/g, ' ');
-    const parte = () => {
-      intro.textContent = '';
-      const ws = texto.split(' ').map((w, k) => { const e = document.createElement('span'); e.textContent = w; intro.append(e); if (k < texto.split(' ').length - 1) intro.append(' '); return e; });
-      const filas = [];
-      ws.forEach(e => { const t = e.offsetTop; const f = filas[filas.length - 1]; if (f && Math.abs(f.t - t) < 4) f.w.push(e.textContent); else filas.push({ t, w: [e.textContent] }); });
-      intro.textContent = '';
-      filas.forEach((f, k) => { const l = document.createElement('span'); l.className = 'lin'; l.style.setProperty('--k', k); const i = document.createElement('span'); i.textContent = f.w.join(' '); l.append(i); intro.append(l, ' '); });
-      intro.classList.add('partido');
-    };
-    const listo = () => { try { parte(); } catch (e) { intro.textContent = texto; } };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(listo);
-    let ancho = innerWidth, espera;
-    addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(listo, 200); });
+  // Dos puertas (Deporte y Entretenimiento): sus videos se preparan al acercarse y corren
+  // mientras se ven; la que tiene el cursor encima se abre más
+  const puertas = document.querySelector('[data-puertas]');
+  if (puertas && 'IntersectionObserver' in window) {
+    const vs = [...puertas.querySelectorAll('video')];
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vs.forEach(v => { if (v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); }); }), { rootMargin: '150% 0px' }).observe(puertas);
+    new IntersectionObserver(es => es.forEach(e => { if (sinMov) return; vs.forEach(v => { if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }); }), { threshold: .2 }).observe(puertas);
+    new IntersectionObserver(es => es.forEach(e => puertas.classList.toggle('entra', e.isIntersecting || puertas.classList.contains('entra'))), { threshold: .35 }).observe(puertas);
   }
 
-  // Del plano a la tribuna: la línea avanza con el scroll y cada paso aparece al alcanzarlo
-  const ciclo = document.querySelector('[data-ciclo]');
-  if (ciclo) {
-    const pasos = [...ciclo.querySelectorAll('.paso')];
-    const vertical = window.matchMedia('(max-width: 1100px)');
-    let pendC = false;
-    const avanza = () => {
-      pendC = false;
-      const r = ciclo.getBoundingClientRect(), vh = innerHeight;
-      // de que la línea entra (85 % de la pantalla) a que llega a la mitad
-      const p = sinMov ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (vertical.matches ? r.height + vh * .2 : vh * .5)));
-      ciclo.style.setProperty('--avance', p.toFixed(4));
-      pasos.forEach((el, k) => el.classList.toggle('ve', p > (vertical.matches ? k / pasos.length : k / pasos.length * .92) + .015));
+  // Scroll asistido (escritorio, rueda o trackpad): la cintilla de marcas, las puertas y el
+  // estadio quedan encuadrados; al soltar se cambia el destino de la misma inercia
+  if (lenis) {
+    let quieto = null, dir = 1, ultimaRueda = 0, inicioGesto = 0;
+    const banda = document.querySelector('[data-banda]');
+    const paradaBanda = () => { if (!banda || !ancho.matches) return null; return banda.getBoundingClientRect().bottom + window.scrollY - innerHeight; };
+    const completas = [...document.querySelectorAll('[data-puertas], [data-estadio]')];
+    const encuadra = () => {
+      if (!ancho.matches) return;
+      const yt = lenis.targetScroll;
+      // pantallas completas: si se suelta cerca, quedan encuadradas
+      for (const el of completas) {
+        const E = el.getBoundingClientRect().top + window.scrollY;
+        if (Math.abs(yt - E) < innerHeight * .55 && Math.abs(yt - E) > 4) { lenis.scrollTo(E, { lerp: .075 }); return; }
+      }
+      // si en un mismo gesto se baja desde antes de la cintilla, el scroll se detiene en ella
+      const B = paradaBanda();
+      if (B !== null && dir > 0 && inicioGesto < B - 8 && yt > innerHeight * .12 && yt < B + innerHeight * 1.7 && Math.abs(yt - B) > 4) lenis.scrollTo(B, { lerp: .075 });
     };
-    addEventListener('scroll', () => { if (!pendC) { pendC = true; requestAnimationFrame(avanza); } }, { passive: true });
-    addEventListener('resize', avanza);
-    avanza();
+    addEventListener('wheel', e => {
+      if (Math.abs(e.deltaY) > .5) dir = e.deltaY > 0 ? 1 : -1;
+      if (performance.now() - ultimaRueda > 320) inicioGesto = window.scrollY;
+      ultimaRueda = performance.now();
+      clearTimeout(quieto); quieto = setTimeout(encuadra, 110);
+    }, { passive: true });
   }
 
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.
@@ -346,16 +250,199 @@
     const marca = () => video.classList.add('lista');
     video.addEventListener('playing', marca);
     if (!video.paused && video.readyState >= 3) marca();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+    // no arranca hasta que llegas (su mejor cuadro es el inicial): con la pantalla de
+    // carga, al explotar; sin ella, de inmediato. Mientras, se ve su primer cuadro.
+    const arranca = () => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; try { video.currentTime = 0; } catch (e) {} video.play().catch(() => {}); };
+    if (raiz.classList.contains('cargando')) { document.addEventListener('carga-explota', arranca, { once: true }); document.addEventListener('carga-fin', () => { if (video.paused) arranca(); }, { once: true }); }
+    else arranca();
+  }
+
+  // Nuevo Estadio Atlas: video de YouTube de fondo, sin sonido y en loop. Con "Ver video"
+  // se van los textos y arranca desde el inicio con sonido; "Cerrar" regresa al fondo.
+  const est = document.querySelector('[data-estadio]');
+  if (est) {
+    const id = est.dataset.yt, inicio = +est.dataset.inicio || 0;
+    const btnPlay = est.querySelector('.ev-play'), btnPausa = est.querySelector('.ev-pausa'), btnCerrar = est.querySelector('.ev-cerrar');
+    let player = null, listo = false, conSonido = false, visible = false, pedido = false, muestraT = 0;
+    // subtítulos apagados
+    const sinSubs = () => { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) {} };
+    const fondo = () => { if (!player || !listo) return; if (conSonido) return; player.mute(); if (visible && !sinMov) player.playVideo(); else player.pauseVideo(); };
+    const crea = () => {
+      if (player || !window.YT || !window.YT.Player) return;
+      player = new window.YT.Player(est.querySelector('[data-yt-player]'), {
+        videoId: id, host: 'https://www.youtube-nocookie.com',
+        playerVars: { autoplay: sinMov ? 0 : 1, mute: 1, controls: 0, cc_load_policy: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, start: inicio },
+        events: {
+          onReady: () => { listo = true; const f = player.getIframe(); f.setAttribute('title', 'Video del Nuevo Estadio Atlas'); f.setAttribute('tabindex', '-1'); sinSubs(); fondo(); },
+          onStateChange: e => {
+            // el reproductor se muestra solo cuando ya corre (sus controles de carga no se asoman)
+            clearTimeout(muestraT);
+            if (e.data === 1) { sinSubs(); muestraT = setTimeout(() => est.classList.add('yt-listo'), conSonido ? 3000 : 2600); }
+            else if (!conSonido && (e.data === 3 || e.data === -1)) est.classList.remove('yt-listo');
+            if (e.data === 0) { if (conSonido) cierra(); else { player.seekTo(inicio, true); player.playVideo(); } }
+          }
+        }
+      });
+    };
+    const carga = () => {
+      if (pedido) return; pedido = true;
+      const previo = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (previo) previo(); crea(); };
+      if (window.YT && window.YT.Player) crea();
+      else { const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.async = true; document.head.appendChild(sc); }
+    };
+    const abre = () => {
+      carga(); conSonido = true; est.classList.add('reproduce'); est.classList.remove('yt-listo'); // la foto cubre el salto al inicio
+      const va = () => { if (!listo) { setTimeout(va, 150); return; } player.seekTo(0, true); player.unMute(); player.setVolume(100); player.playVideo(); };
+      va(); btnPausa.textContent = 'Pausa'; setTimeout(() => btnCerrar.focus({ preventScroll: true }), 500);
+    };
+    const cierra = () => {
+      conSonido = false; est.classList.remove('reproduce', 'yt-listo');
+      if (listo) { player.mute(); player.seekTo(inicio, true); }
+      fondo(); btnPlay.focus({ preventScroll: true });
+    };
+    btnPlay.addEventListener('click', abre);
+    // un clic en el fondo (fuera de enlaces y botones) hace lo mismo que "Ver video"
+    est.addEventListener('click', e => { if (conSonido || e.target.closest('a, button, .ev-controles, .ev-info > *')) return; abre(); });
+    btnCerrar.addEventListener('click', cierra);
+    btnPausa.addEventListener('click', () => { if (!listo) return; if (player.getPlayerState() === 1) { player.pauseVideo(); btnPausa.textContent = 'Seguir'; } else { player.playVideo(); btnPausa.textContent = 'Pausa'; } });
+    est.addEventListener('keydown', e => { if (e.key === 'Escape' && conSonido) cierra(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) carga(); }), { rootMargin: '120% 0px' }).observe(est);
+      // fuera de pantalla se pausa; si estaba con sonido, vuelve a su estado de fondo
+      new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (!visible && conSonido) cierra(); else fondo(); }), { threshold: .15 }).observe(est);
+    } else carga();
+  }
+
+  // Deporte · portada: fútbol, béisbol y golf se relevan de fondo cada pocos segundos;
+  // el siguiente video se carga justo antes de entrar. El titular entra en escalón.
+  const dh = document.querySelector('[data-dep-hero]');
+  if (dh) {
+    const vids = [...dh.querySelectorAll('.dh-fondo video')], marcas = [...dh.querySelectorAll('.dh-dep li')];
+    let k = 0, tRel = 0;
+    const prepara = v => { if (v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); if (v.preload === 'none') { v.preload = 'auto'; v.load(); } };
+    const pon = j => {
+      const v = vids[j]; prepara(v);
+      v.currentTime = 0; v.play().catch(() => {});
+      vids.forEach((x, i) => x.classList.toggle('on', i === j));
+      marcas.forEach((m, i) => m.classList.toggle('on', i === j));
+      vids.forEach((x, i) => { if (i !== j) setTimeout(() => { if (!x.classList.contains('on')) x.pause(); }, 1800); });
+      prepara(vids[(j + 1) % vids.length]);
+    };
+    const sigue = () => { clearTimeout(tRel); if (sinMov) return; tRel = setTimeout(() => { k = (k + 1) % vids.length; pon(k); sigue(); }, 6500); };
+    if (!sinMov) { vids[0].play().catch(() => {}); sigue(); }
+    requestAnimationFrame(() => setTimeout(() => dh.classList.add('entra'), 150));
+    // como en el Inicio: al empezar a bajar, los textos de la portada salen antes de que suba la cintilla
+    if (dh.closest('.dep-portada')) { const baja = () => dh.classList.toggle('bajo', window.scrollY > innerHeight * .06); addEventListener('scroll', baja, { passive: true }); baja(); }
+    // pasar el cursor por un deporte lo muestra de inmediato
+    marcas.forEach((m, i) => m.addEventListener('mouseenter', () => { if (sinMov || i === k) return; k = i; pon(i); sigue(); }));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { vids[k].play().catch(() => {}); sigue(); } else { clearTimeout(tRel); vids.forEach(v => v.pause()); } }), { threshold: .1 }).observe(dh);
+  }
+  // Deporte · capítulos de marca: su video se prepara al acercarse y corre solo mientras se ve
+  document.querySelectorAll('[data-cap]').forEach(cap => {
+    const v = cap.querySelector('video'); if (!v || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && v.dataset.poster && !v.getAttribute('poster')) v.setAttribute('poster', v.dataset.poster); }), { rootMargin: '150% 0px' }).observe(cap);
+    new IntersectionObserver(es => es.forEach(e => { if (sinMov) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 }).observe(cap);
+  });
+
+  // Deporte · Lo que cambia para Guadalajara: una tarjeta releva los renders (con su pie) y la otra
+  // corre el video; ambas solo se mueven mientras se ven
+  document.querySelectorAll('[data-galeria]').forEach(g => {
+    const fotos = [...g.querySelectorAll('.ciu-marco img')], pie = g.querySelector('figcaption');
+    if (fotos.length < 2 || !('IntersectionObserver' in window)) return;
+    let i = 0, t = 0, vis = false;
+    const pon = j => {
+      fotos[i].classList.remove('on'); i = j; fotos[i].classList.add('on');
+      pie.classList.add('cambia'); setTimeout(() => { pie.textContent = fotos[i].dataset.pie; pie.classList.remove('cambia'); }, 380);
+    };
+    const sigue = () => { clearTimeout(t); if (sinMov || !vis) return; t = setTimeout(() => { pon((i + 1) % fotos.length); sigue(); }, 4200); };
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) sigue(); else clearTimeout(t); }), { threshold: .25 }).observe(g);
+  });
+  document.querySelectorAll('.ciu-video video').forEach(v => {
+    v.addEventListener('playing', () => v.classList.add('lista'));
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => es.forEach(e => { if (sinMov) return; if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 }).observe(v);
+  });
+
+  // Entradas generales: los elementos suben y aparecen al llegar, en orden dentro de su grupo
+  const grupos = [
+    '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
+    '.marcador .m-tit', '.m-cifras li',
+    '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
+    '.contacto .izq > *', '.contacto .der', '.pie .pie-marca', '.pie .col',
+    '.cv-in > *', '.cv-num', '.det-papel > *', '.det-extra > *', '.det-fuera', '.ciu-cuatro li', '.ciu-fotos figure', '.ciu-tl li',
+    '.sec .tt > *', '.marca-cap .info > *', '.marca-cap .media > *', '.datos li'
+  ];
+  const vistos = new Set();
+  grupos.forEach(sel => {
+    const porPadre = new Map();
+    document.querySelectorAll(sel).forEach(el => {
+      if (vistos.has(el) || el.closest('.rec-abre, .cortina, .portada, .banda-marcas')) return;
+      vistos.add(el);
+      const k = porPadre.get(el.parentNode) || 0; porPadre.set(el.parentNode, k + 1);
+      el.classList.add('rv'); el.style.setProperty('--rd', (Math.min(k, 8) * .09).toFixed(2) + 's');
+    });
+  });
+  // cifras que cuentan hacia arriba al aparecer (con decimales, comas, prefijos y unidades)
+  const contar = el => {
+    const fin = el.dataset.fin || el.textContent; el.dataset.fin = fin;
+    const m = fin.match(/^([^\d]*)([\d][\d.,]*)(.*)$/s);
+    if (!m || sinMov) { el.textContent = fin; return; }
+    const coma = m[2].includes(','), dec = (m[2].split('.')[1] || '').length, n = parseFloat(m[2].replace(/,/g, ''));
+    const desde = (!coma && !dec && n >= 1900 && n <= 2100) ? n - 28 : 0;
+    const t0 = performance.now(), dur = 2000 + Math.min(700, String(Math.round(n)).length * 120);
+    // el número reserva desde el inicio el ancho de su valor final (la unidad de al lado no se mueve)
+    el.textContent = fin; const w = el.getBoundingClientRect().width;
+    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+    el.style.minWidth = Math.ceil(w) + 'px';
+    const paso = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = desde + (n - desde) * e;
+      const txt = dec ? v.toFixed(dec) : (coma ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
+      el.textContent = m[1] + txt + m[3];
+      if (p < 1) requestAnimationFrame(paso); else el.style.minWidth = '';
+    };
+    requestAnimationFrame(paso);
+  };
+  const cuentan = [...document.querySelectorAll('[data-cuenta]')];
+  if ('IntersectionObserver' in window && !sinMov) {
+    const ir = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vis'); ir.unobserve(e.target);
+      e.target.querySelectorAll('[data-cuenta]').forEach((c, k) => setTimeout(() => contar(c), 250 + k * 120));
+      if (e.target.matches('[data-cuenta]')) setTimeout(() => contar(e.target), 250);
+    }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(el => ir.observe(el));
+    cuentan.filter(c => !c.closest('.rv')).forEach(c => ir.observe(c));
+  } else document.querySelectorAll('.rv').forEach(el => el.classList.add('vis'));
+
+
+  // Lo que se anima en bucle se pausa cuando no se ve (cintilla, brillo del titular, degradados)
+  if ('IntersectionObserver' in window) {
+    const enBucle = [...document.querySelectorAll('[data-banda], [data-portada], [data-patro], .sec:has(.g)')];
+    const iob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('pausado', !e.isIntersecting)), { rootMargin: '10% 0px' });
+    enBucle.forEach(el => iob.observe(el));
   }
 
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
   const form = document.querySelector('[data-contacto]');
   if (form) {
+    // si se llega desde un botón de patrocinio, el motivo ya viene elegido (?motivo=patrocinios)
+    const motivo = new URLSearchParams(location.search).get('motivo');
+    if (motivo) { const r = form.querySelector(`input[name="motivo"][value="${CSS.escape(motivo)}"]`); if (r) r.checked = true; }
     form.addEventListener('submit', e => {
       e.preventDefault();
       const aviso = form.querySelector('.aviso');
-      if (aviso) aviso.textContent = 'Prototipo: el formulario todavía no envía datos.';
+      const campos = [
+        [form.nombre, v => v.trim().length > 1, 'Escribe tu nombre.'],
+        [form.correo, v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Escribe un correo válido.'],
+        [form.mensaje, v => v.trim().length > 4, 'Cuéntanos brevemente qué te interesa.'],
+        [form.aviso, (v, el) => el.checked, 'Acepta el aviso de privacidad para continuar.']
+      ];
+      let error = null;
+      campos.forEach(([el, ok, txt]) => { if (!el) return; const bien = ok(el.value || '', el); el.setAttribute('aria-invalid', String(!bien)); if (!bien && !error) error = [el, txt]; });
+      if (error) { if (aviso) aviso.textContent = error[1]; error[0].focus(); return; }
+      if (aviso) aviso.textContent = 'Gracias. Este prototipo todavía no envía datos: en la versión final tu mensaje llegará al equipo correcto.';
     });
+    form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
   }
 })();

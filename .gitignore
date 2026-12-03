@@ -2,3 +2,6 @@
 .env*
 .vercel/
 node_modules/
+
+# Notas locales de Claude Code con identificadores que no se publican
+CLAUDE.local.md

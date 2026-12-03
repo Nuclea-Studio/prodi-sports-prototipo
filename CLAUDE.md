@@ -5,9 +5,14 @@ Proyecto **independiente** del sitio corporativo grupoprodi.com. Mismo grupo, pr
 ## Reglas de independencia (obligatorias)
 - **Nunca** leer, editar, mover ni borrar nada en `~/Downloads/grupo-prodi-v1-2026-11-06` (sitio de Grupo PRODI). Si algo de ahí hace falta, pedirlo al usuario y **copiarlo** aquí; nunca enlaces simbólicos, rutas relativas hacia esa carpeta ni scripts que la lean.
 - **Nunca** usar el repositorio `Nuclea-Studio/Grupo-PRODI` como remoto ni empujar a él. El repositorio propio de este proyecto es `Nuclea-Studio/prodi-sports-prototipo` (público, creado el 3 dic 2026 por decisión del usuario para colaborar en el diseño; remoto `origin`). Aun así, cada push se pregunta antes.
-- **Nunca** usar el equipo/proyecto de Vercel de grupoprodi.com, su `vercel.json`, sus dominios ni su DNS. Si el prototipo se publica, será en un proyecto de Vercel nuevo, con confirmación explícita.
+- **Nunca** usar el equipo/proyecto de Vercel de grupoprodi.com, su `vercel.json`, sus dominios ni su DNS.
+- **Publicación (3 dic 2026, pedida por el usuario para presentar):** GitHub Pages del repositorio propio, desde la rama `v4/sitio-3-dic` (raíz): https://nuclea-studio.github.io/prodi-sports-prototipo/ (la raíz lleva a `v4/web/`). Las páginas llevan `noindex`. Cualquier otro destino (Vercel nuevo, dominio propio) se pregunta antes.
 - **Nunca** reutilizar llaves, tokens ni listas de servicios del sitio PRODI (p. ej. Brevo de la sala de prensa). Cualquier integración aquí usa credenciales propias, y nunca se guardan en el repositorio.
 - Publicar, hacer push, crear proyectos en servicios externos o tocar DNS: siempre preguntar antes y esperar un sí explícito.
+
+## Vercel: salvaguardas
+- Los identificadores de la cuenta, el equipo y el proyecto de producción de grupoprodi.com que no se tocan viven en `CLAUDE.local.md`, fuera del repositorio (que es público). Leerlo antes de cualquier acción con Vercel.
+- Con el conector de Vercel solo se hacen lecturas mientras el usuario no defina dónde va el prototipo, y se pide un sí explícito antes de crear, publicar o subir cualquier cosa.
 
 ## Lo que se copió del sitio PRODI (diciembre 2026)
 Solo imágenes, sin código ni configuración:
@@ -39,7 +44,7 @@ El usuario pidió reiniciar desde cero y paso a paso: la v3 se adelantó a lo vi
 - No adelantar una etapa: cada una se aprueba antes de pasar a la siguiente.
 - Es una propuesta: no se valida nada con PRODI por ahora; se trabaja con lo que ya hay (grupoprodi.com y fuentes públicas) y se pule después. Sin marcas de "validar" en las páginas.
 - Grupo PRODI y Mota-Engil México son el mismo grupo: lo atribuido a Mota-Engil México (p. ej. Aztlán) se cuenta como de PRODI.
-- Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento. No hay páginas por marca.
+- Sitio de **tres páginas**: Inicio (la división), Deporte y Entretenimiento, más una página de **Contacto** (`v4/web/contacto.html`, pedida el 3 dic para acortar el home). No hay páginas por marca.
 - Ángulo de todo el texto: **el papel de PRODI** en cada marca (funda, incorpora, construye, opera), no lo que ya cuentan los sitios oficiales. Tono: el de grupoprodi.com con más pulso; "la emoción abre, PRODI explica".
 
 ## Respaldo de la carga B
