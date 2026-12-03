@@ -347,8 +347,6 @@ body.menu-abierto .nav { background: transparent; -webkit-backdrop-filter: none;
 .form .aviso { font-size: 13px; color: var(--t500, var(--rojo)); min-height: 1.4em; margin: 0; }
 
 /* G · Cierre y pie */
-.cierre { padding-bottom: clamp(56px, 6vw, 96px); }
-.cierre .t-2 { max-width: 18ch; }
 .pie { background: var(--blanco); color: var(--negro); padding: clamp(56px, 6vw, 88px) 0 28px; border-top: 1px solid var(--linea-clara); }
 
 .pie .col { grid-column: span 3; display: grid; gap: 10px; align-content: start; }
@@ -674,13 +672,6 @@ html.cargando, .cargando body { overflow: hidden; }
 .contacto-fijo { position: sticky; top: var(--tope, 0px); z-index: 0; background: linear-gradient(180deg, var(--negro) 0%, #120001 100%); }
 .contacto-fijo::after { content: ''; position: absolute; inset: 0; background: #000; opacity: calc(var(--cubre, 0) * .7); pointer-events: none; }
 .contacto-fijo > .grid { transform: scale(calc(1 - var(--cubre, 0) * .05)) translateY(calc(var(--cubre, 0) * -4vh)); transform-origin: 50% 0; }
-.cierre { position: relative; z-index: 1; min-height: 100svh; display: flex; align-items: center; padding: clamp(110px, 14svh, 160px) 0; color: var(--blanco);
-  background: radial-gradient(70% 55% at 50% 0%, rgba(140, 0, 20, .5), transparent 72%), linear-gradient(180deg, var(--tinto) 0%, var(--tinto-2) 55%, var(--negro) 100%);
-  box-shadow: 0 -40px 80px rgba(0, 0, 0, .45); }
-.cierre .grid { row-gap: 28px; }
-.cierre .t-2 { grid-column: 1 / span 9; max-width: 20ch; font-size: clamp(44px, 5.4vw, 96px); line-height: 1; letter-spacing: -.04em; }
-.cierre .t-intro { grid-column: 1 / span 6; color: rgba(244, 245, 245, .72); }
-.cierre .botones { grid-column: 1 / -1; }
 
 /* ---------- Pie negro con el logo en contorno ---------- */
 .pie { background: var(--negro); color: var(--blanco); border-top: 0; }
@@ -688,7 +679,7 @@ html.cargando, .cargando body { overflow: hidden; }
 .pie .col a { color: var(--gris-claro); transition: color .3s ease; }
 .pie .col a:hover { color: var(--blanco); }
 
-@media (max-width: 860px) { .cierre .t-2, .cierre .t-intro { grid-column: 1 / -1; } .contacto-fijo { position: relative; top: 0; } .contacto-fijo > .grid { transform: none; } .contacto-fijo::after { display: none; } }
+@media (max-width: 860px) { .contacto-fijo { position: relative; top: 0; } .contacto-fijo > .grid { transform: none; } .contacto-fijo::after { display: none; } }
 
 /* ---------- Sala de espera: precarga y botón para entrar (con la firma sonora) ---------- */
 .carga:not(.corre) { cursor: default; }
@@ -742,7 +733,6 @@ html.cargando, .cargando body { overflow: hidden; }
 .pagina-contacto .grid { width: 100%; }
 
 /* ---------- Cierre: discreto, sin espacio muerto; el rojo baja al pie, detrás del logo ---------- */
-.cierre { min-height: 0; padding: clamp(110px, 13vw, 200px) 0 clamp(64px, 7vw, 110px); background: var(--negro); box-shadow: none; }
 .pie { padding-top: clamp(40px, 4vw, 64px); background: radial-gradient(70% 60% at 50% 100%, rgba(120, 0, 16, .42), rgba(60, 0, 8, .14) 55%, transparent 80%), var(--negro); }
 /* ---------- Sala de espera mínima: solo un botón discreto al centro ---------- */
 .carga:not(.corre) .carga-trazo, .carga:not(.corre) .carga-sports, .carga:not(.corre) .carga-brillo { opacity: 0 !important; }
@@ -968,7 +958,6 @@ html.cargando, .cargando body { overflow: hidden; }
 
 /* ---------- Alianzas sin botón y con menos aire antes del cierre ---------- */
 #alianzas { padding-bottom: clamp(48px, 5vw, 80px); }
-.cierre { padding-top: clamp(72px, 8vw, 130px); }
 
 /* ---------- Pie: el rojo del fondo más intenso y llamativo ---------- */
 .pie { background:
@@ -1069,7 +1058,7 @@ html.cargando, .cargando body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .ciu-par .ciu-c, .ciu-galeria .ciu-marco img { transition: none; } }
 /* Patrocinadores y aliados (Inicio, antes del pie): nombres en gris que corren despacio; se detienen con el cursor */
-.patro { background: var(--negro); padding: clamp(26px, 3vw, 40px) 0; border-top: 1px solid rgba(244, 245, 245, .08); }
+.patro { background: var(--negro); padding: clamp(26px, 3vw, 40px) 0; }
 .patro-in { align-items: center; row-gap: 14px; }
 .patro-cinta { grid-column: 1 / -1; display: flex; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }

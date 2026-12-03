@@ -681,3 +681,16 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - Berel: solo el símbolo y la palabra, porque la insignia redonda se volvía un disco blanco.
   - Christus Muguerza y Seguros Atlas: sin lema.
   - Mota-Engil: la versión del 80 aniversario (la de su sitio hoy). Su logotipo vertical se veía como una mancha en silueta.
+
+## Cierre con luz en las tres páginas y cintilla sin línea (3 dic 2026)
+
+- **Cierre con luz** (del zip `prodi-cierre-luz`, en `v4/web/secciones/cierre-luz/`):
+  - Reemplaza los tres cierres con botones: Inicio ("Participamos activamente…" con "Conoce Grupo PRODI"), Deporte ("Fútbol, béisbol y golf en una sola conversación.") y Entretenimiento ("Un escenario para tu marca…").
+  - Es una pared negra con tres barras de luz roja. Su luz cae sobre la frase "Construimos el México del futuro.", que no tiene color propio.
+  - Sin subtítulo, sin botón y sin animación: se dibuja una vez con WebGL2 y se vuelve a dibujar solo si cambia el tamaño o llega la tipografía.
+  - Sin WebGL2, se ve con CSS (barras, resplandor fijo y la frase en rojo). El texto es real (un `<h2>`).
+- **Revisado antes de integrarlo:** no hace peticiones a la red, no inyecta HTML y todo vive bajo `.cl`. No se copió la demostración.
+- **Sin la clase `cl-de-rojo`:** el zip la pensó para una sección de contacto en rojo que ya no está. Arriba quedan Alianzas (Inicio), Cómo trabajamos (Deporte) y El modelo (Entretenimiento).
+- **El contacto sigue a mano:** en Deporte y Entretenimiento ya no están los botones "Hablemos…" del cierre; el contacto queda en el menú y en "Escríbenos" del pie.
+- **Limpieza:** salen las reglas de `.cierre`, su entrada en `sitio.js` y el bloque `[data-final]`, que ya no existía en ninguna página.
+- **Cintilla de patrocinadores:** sin la línea gris de arriba; el negro del cierre pasa directo a los logotipos.

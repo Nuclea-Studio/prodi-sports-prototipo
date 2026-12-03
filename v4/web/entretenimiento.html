@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/sitio.css?v=155">
+<link rel="stylesheet" href="css/sitio.css?v=156">
+<link rel="stylesheet" href="secciones/cierre-luz/cierre-luz.css?v=1">
 <link rel="stylesheet" href="secciones/aztlan-puntos/aztlan-puntos.css?v=1">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -247,12 +248,11 @@
     </div>
   </section>
 
-  <!-- 06 · Cierre: alianzas en el entretenimiento -->
-  <section class="sec cierre" id="alianzas">
-    <div class="grid">
-      <h2 class="t-2">Un escenario para tu marca en el corazón de Chapultepec.</h2>
-      <p class="t-intro">Eventos privados, activaciones, patrocinio de programación y contenido de marca.</p>
-      <div class="botones"><a class="boton" href="contacto.html?motivo=eventos"><span class="caja"><i>→</i></span><span>Hablemos de tu evento</span></a><a class="boton fantasma" href="deporte.html"><span class="caja"><i>→</i></span><span>Conoce Deporte</span></a></div>
+  <!-- Cierre con luz (secciones/cierre-luz): tres barras rojas iluminan la pared y la frase, que no tiene color propio -->
+  <section class="cl" id="cierre" data-cl aria-labelledby="cl-frase">
+    <canvas class="cl-lienzo" aria-hidden="true"></canvas>
+    <div class="cl-txt">
+      <h2 class="cl-frase" id="cl-frase" data-cl-luz>Construimos el México del futuro.</h2>
     </div>
   </section>
 
@@ -275,7 +275,8 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=87"></script>
+<script src="js/sitio.js?v=88"></script>
+<script src="secciones/cierre-luz/cierre-luz.js?v=1"></script>
 <script type="module" src="secciones/aztlan-puntos/aztlan-puntos.js?v=1"></script>
 </body>
 </html>

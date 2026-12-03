@@ -369,7 +369,7 @@
     '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
     '.marcador .m-tit', '.m-cifras li',
     '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
-    '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .pie-marca', '.pie .col',
+    '.contacto .izq > *', '.contacto .der', '.pie .pie-marca', '.pie .col',
     '.cv-in > *', '.cv-num', '.det-papel > *', '.det-extra > *', '.det-fuera', '.ciu-cuatro li', '.ciu-fotos figure', '.ciu-tl li',
     '.sec .tt > *', '.marca-cap .info > *', '.marca-cap .media > *', '.datos li'
   ];
@@ -415,16 +415,6 @@
     cuentan.filter(c => !c.closest('.rv')).forEach(c => ir.observe(c));
   } else document.querySelectorAll('.rv').forEach(el => el.classList.add('vis'));
 
-  // Cierre: el formulario se queda fijo y la invitación final entra encima, sin otra sección larga
-  const final = document.querySelector('[data-final]');
-  if (final) {
-    const cto = final.querySelector('.contacto-fijo'), cierre = final.querySelector('.cierre');
-    const mide = () => { cto.style.setProperty('--tope', Math.min(0, innerHeight - cto.offsetHeight) + 'px'); };
-    const cubre = () => { const r = cierre.getBoundingClientRect(), vh = innerHeight; const c = Math.min(1, Math.max(0, (vh - r.top) / vh)); cto.style.setProperty('--cubre', c.toFixed(3)); };
-    mide(); cubre();
-    addEventListener('resize', () => { mide(); cubre(); });
-    addEventListener('scroll', () => requestAnimationFrame(cubre), { passive: true });
-  }
 
   // Lo que se anima en bucle se pausa cuando no se ve (cintilla, brillo del titular, degradados)
   if ('IntersectionObserver' in window) {
