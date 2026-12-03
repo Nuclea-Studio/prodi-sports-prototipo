@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="css/sitio.css?v=95">
+<link rel="stylesheet" href="css/sitio.css?v=97">
 <script>(function(d){d.classList.add('js');var q=location.search;if(!/[?&]carga=0/.test(q)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('cargando');}})(document.documentElement)</script>
 </head>
 <body>
@@ -345,11 +345,35 @@
       <div class="texto"><p class="t-intro">Ser parte de un grupo con cinco plataformas permite conexiones que ningún club, parque o productora tendría por su cuenta.</p></div>
     </div>
     <div class="grid bloque">
-      <div class="eco">
-        <div class="vinculo"><span class="par">Nuevo Estadio Atlas × Línea 3</span><h3 class="t-3">Un estadio conectado</h3><p class="t-chico">Estará junto a la Línea 3 de Mi Tren, una obra en la que participó el grupo.</p><p class="plats"><span style="--c:var(--rojo)">Deporte</span><span style="--c:var(--movilidad)">Movilidad</span></p></div>
-        <div class="vinculo"><span class="par">Aztlán × Necaxa</span><h3 class="t-3">Un parque con energía propia</h3><p class="t-chico">Funciona con energía renovable de la central hidroeléctrica de Necaxa, de nuestra plataforma de energía.</p><p class="plats"><span style="--c:var(--aztlan)">Entretenimiento</span><span style="--c:var(--energia)">Energía</span></p></div>
-        <div class="vinculo"><span class="par">Gira de Golf × Atlas FC</span><h3 class="t-3">Un torneo de aniversario</h3><p class="t-chico">El Atlas Open llevó la Gira a Guadalajara para celebrar los 110 años del Atlas.</p><p class="plats"><span style="--c:var(--rojo)">Fútbol</span><span style="--c:var(--gira)">Golf</span></p></div>
-        <div class="vinculo"><span class="par">Aztlán × FILIAZ</span><h3 class="t-3">Un parque que forma lectores</h3><p class="t-chico">El parque es sede de una feria internacional del libro, con visitas escolares gratuitas.</p><p class="plats"><span style="--c:var(--aztlan)">Entretenimiento</span><span style="--c:var(--filiaz)">Cultura</span></p></div>
+      <div class="eco" data-eco>
+        <a class="vinculo" href="deporte.html#estadio" style="--i:0">
+          <figure class="v-foto"><img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-plaza-aficionados.jpg" alt="Plaza de aficionados del Nuevo Estadio Atlas" width="1600" height="893" loading="lazy"></figure>
+          <span class="par">Nuevo Estadio Atlas × Línea 3</span>
+          <div class="v-tit"><h3 class="t-3">Un estadio conectado</h3><i class="v-fl" aria-hidden="true">→</i></div>
+          <p class="t-chico">Estará junto a la Línea 3 de Mi Tren, una obra en la que participó el grupo.</p>
+          <p class="plats"><span style="--c:var(--rojo)">Deporte</span><span style="--c:var(--movilidad)">Movilidad</span></p>
+        </a>
+        <a class="vinculo" href="entretenimiento.html#aztlan" style="--i:1">
+          <figure class="v-foto"><img src="../../sitio/assets/fotos/m/aztlan-atardecer-aereo.jpg" alt="Vista aérea de Aztlán al atardecer" width="1600" height="893" loading="lazy"></figure>
+          <span class="par">Aztlán × Necaxa</span>
+          <div class="v-tit"><h3 class="t-3">Un parque con energía propia</h3><i class="v-fl" aria-hidden="true">→</i></div>
+          <p class="t-chico">Funciona con energía renovable de la central hidroeléctrica de Necaxa, de nuestra plataforma de energía.</p>
+          <p class="plats"><span style="--c:var(--aztlan)">Entretenimiento</span><span style="--c:var(--energia)">Energía</span></p>
+        </a>
+        <a class="vinculo" href="deporte.html#gira" style="--i:2">
+          <figure class="v-foto"><img src="../../sitio/assets/historia/m/historia-2017-gira-de-golf.jpg" alt="Torneo de la Gira de Golf Profesional Mexicana" width="1600" height="893" loading="lazy"></figure>
+          <span class="par">Gira de Golf × Atlas FC</span>
+          <div class="v-tit"><h3 class="t-3">Un torneo de aniversario</h3><i class="v-fl" aria-hidden="true">→</i></div>
+          <p class="t-chico">El Atlas Open llevó la Gira a Guadalajara para celebrar los 110 años del Atlas.</p>
+          <p class="plats"><span style="--c:var(--rojo)">Fútbol</span><span style="--c:var(--gira)">Golf</span></p>
+        </a>
+        <a class="vinculo" href="entretenimiento.html#filiaz" style="--i:3">
+          <figure class="v-foto"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-juegos.jpg" alt="Familias en los juegos de Aztlán Parque Urbano" width="1600" height="893" loading="lazy"></figure>
+          <span class="par">Aztlán × FILIAZ</span>
+          <div class="v-tit"><h3 class="t-3">Un parque que forma lectores</h3><i class="v-fl" aria-hidden="true">→</i></div>
+          <p class="t-chico">El parque es sede de una feria internacional del libro, con visitas escolares gratuitas.</p>
+          <p class="plats"><span style="--c:var(--aztlan)">Entretenimiento</span><span style="--c:var(--filiaz)">Cultura</span></p>
+        </a>
       </div>
     </div>
   </section>
@@ -490,7 +514,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=51"></script>
+<script src="js/sitio.js?v=54"></script>
 <script type="module" src="js/carga.js?v=14"></script>
 </body>
 </html>

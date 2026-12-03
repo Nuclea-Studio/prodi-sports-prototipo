@@ -155,6 +155,9 @@
     const video = rec.querySelector('.rec-medio video');
     let pend = false, enVista = false;
     const abre = document.querySelector('.rec-abre');
+    // Ecosistema: las tarjetas entran una por una al llegar
+    const eco = document.querySelector('[data-eco]');
+    if (eco) { if ('IntersectionObserver' in window) { const ie = new IntersectionObserver(es => { if (es[0].isIntersecting) { eco.classList.add('entra'); ie.disconnect(); } }, { threshold: .2, rootMargin: '0px 0px -12% 0px' }); ie.observe(eco); } else eco.classList.add('entra'); }
     // el titular de apertura entra cuando su pantalla está a la vista
     if (abre && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { abre.classList.add('entra'); io.disconnect(); } }, { threshold: .5, rootMargin: '0px 0px -22% 0px' });
@@ -428,7 +431,15 @@
       if (sinMov) p = 1;
       ciclo.style.setProperty('--avance', p.toFixed(4));
       pasos.forEach((el, k) => el.classList.toggle('ve', p > (vertical.matches ? k / pasos.length : k / pasos.length * .92) + .015));
+      actual = pasos.filter(el => el.classList.contains('ve')).length - 1;
+      fotos();
     };
+    // en escritorio se ve una sola foto a la vez: la del último paso alcanzado; cuando la
+    // línea termina, el cursor sobre un paso muestra la suya
+    let actual = -1, encima = null;
+    const fotos = () => { const k = encima !== null && actual === pasos.length - 1 ? encima : actual; pasos.forEach((el, j) => el.classList.toggle('con-foto', j === k)); };
+    pasos.forEach((el, k) => el.addEventListener('mouseenter', () => { encima = k; fotos(); }));
+    ciclo.addEventListener('mouseleave', () => { encima = null; fotos(); });
     addEventListener('scroll', () => { if (!pendC) { pendC = true; requestAnimationFrame(avanza); } }, { passive: true });
     addEventListener('resize', avanza);
     avanza();

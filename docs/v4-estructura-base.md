@@ -244,3 +244,17 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
   - La primera pantalla ya no se apaga al pasar a la segunda.
   - La entrada de cada marca arranca a medio camino de su llegada vertical, no después.
   - El encuadre asistido redirige la misma inercia de la rueda o el trackpad hacia la parada (Lenis `scrollTo` con `lerp`), sin frenar y volver a arrancar. Con teclado o barra sigue esperando a que el scroll se detenga.
+
+## Ecosistema en tarjetas y fotos del plano (3 dic 2026)
+
+- **"Lo que una marca sola no puede hacer"** (`#ecosistema`): las cuatro conexiones pasan a tarjetas con foto, al estilo de la referencia CL16.
+  - Tarjetas oscuras con la foto cuadrada arriba, etiqueta del par, título con flecha, texto y puntos de plataforma.
+  - Van escalonadas: cada una un poco más abajo que la anterior; en 2 columnas solo bajan las pares y en móvil van parejas.
+  - Entran una por una al llegar a la sección.
+  - Hover: la tarjeta sube, la foto se aviva y la flecha avanza.
+  - Ahora son enlaces: estadio → `deporte.html#estadio`, Necaxa → `entretenimiento.html#aztlan`, Atlas Open → `deporte.html#gira`, lectores → `entretenimiento.html#filiaz`.
+  - Fotos: plaza del Nuevo Estadio Atlas, Aztlán de noche (aérea con la rueda), Gira de Golf 2017, aérea de Aztlán.
+- **"Del plano a la tribuna"** (`#papel`):
+  - En escritorio se ve una sola foto a la vez: la del último paso que alcanzó la línea. Al terminar la línea, el cursor sobre un paso muestra la suya.
+  - La sección es un poco más alta (340svh) para que cada paso tenga más recorrido.
+  - En móvil y tablet siguen apareciendo todas, una por paso.
