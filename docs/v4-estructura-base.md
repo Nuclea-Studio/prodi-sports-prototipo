@@ -498,3 +498,20 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
   - Mismo golpe a los 0.3 s, con la multitud extendida hasta los 6.4 s: acompaña toda la entrada y se apaga con la explosión (a los 6.1 s).
   - Solo se desvanece a la fuerza si alguien salta la animación antes de tiempo.
 - "De Guadalajara a Chapultepec" ya se había quitado en la auditoría de copy.
+
+## Deporte: Protagonistas, Próximos juegos y escudo del Atlas en nube de puntos (3 dic 2026)
+
+- **Portada de Deporte, más corta:** "Se gana en la cancha. / Se construye fuera.", con la intro "Estructura, inversión e infraestructura para que su historia siga escribiéndose.".
+- **Bandera:** sin el rótulo "Deporte" y con aire blanco arriba (`.sp-aire`, que además pone la barra en su versión oscura al pasar).
+- **Protagonistas** (zip `prodi-protagonistas`): banda tipo Stories con jugadores de Atlas, Pericos y la Gira. Cada círculo abre un visor a pantalla completa.
+- **Próximos juegos** (zip `prodi-proximos-juegos`): tira con filtros por disciplina, cuenta regresiva y calendarios oficiales.
+- **Cómo se integraron las dos bandas:**
+  - Van justo después de la bandera, como una franja "en vivo" antes de los capítulos.
+  - Se copiaron a `v4/web/secciones/` sin las páginas de demostración y siguiendo su LEEME: hojas tras `sitio.css`, scripts con `defer` y `data-img` apuntando a su carpeta.
+  - Revisadas antes de integrarlas: todo vive bajo sus propias clases, sin estilos globales; no se conectan a la red salvo enlaces a los sitios oficiales, y los `innerHTML` solo pintan sus datos fijos.
+  - La Inter Tight itálica se carga desde 500.
+- **Escudo del Atlas en nube de puntos** (de `respaldo-v3/atlas.html`), en `js/escudo-atlas.js`:
+  - Va en el bloque del Atlas, en la columna derecha, arriba de la cita, sobre el tinto oscuro.
+  - Los puntos salen de los pixeles de `atlas-fc.png`: rojo, la A en blanco y la parte negra en gris tenue.
+  - Al llegar, pasa de polvo al escudo en 2.6 s; después gira apenas y sigue al cursor.
+  - Three.js se carga solo cerca del bloque y el render se pausa fuera de pantalla. Con "reducir movimiento" se ve el escudo fijo.

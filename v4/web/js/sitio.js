@@ -33,7 +33,7 @@
   }
 
   // La barra se vuelve sólida al bajar
-  const claras = [...document.querySelectorAll('.claro')];
+  const claras = [...document.querySelectorAll('.claro, .nav-claro')];
   const solida = () => {
     if (!nav) return;
     nav.classList.toggle('solida', window.scrollY > 40 || document.body.classList.contains('sin-apertura'));

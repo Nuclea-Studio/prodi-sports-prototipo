@@ -69,3 +69,7 @@
 
 /* integración en el sitio: foco visible con teclado */
 .sp-parte:focus-visible{outline:2px solid var(--blanco);outline-offset:-8px}
+
+/* integración: más aire arriba, en blanco, antes de la cápsula */
+.sp-aire { height: clamp(72px, 12svh, 140px); background: #fff; }
+@media (max-width: 860px) { .sp-aire { height: 48px; } }
