@@ -387,3 +387,11 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - **Logo del pie:**
   - Todo en gris oscuro sólido (#1d1d20), sin contorno.
   - Al llegar, sube tras su máscara. Con el cursor encima, una luz suave lo aclara alrededor del puntero (segunda capa con máscara radial).
+
+## Pie simple (3 dic 2026)
+
+- Pie con la estructura del de grupoprodi.com, en las cuatro páginas:
+  - el logo de la división a tamaño normal y "Escríbenos" (a contacto);
+  - cuatro columnas con etiqueta gris: Deporte, Entretenimiento, La división y Grupo PRODI (sitio, sala de prensa, aviso de privacidad);
+  - una línea legal con "Un negocio de Grupo PRODI".
+- Se quitó el logo gigante y su código.

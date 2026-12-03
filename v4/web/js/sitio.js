@@ -490,7 +490,7 @@
     '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
     '#presencia .tit', '.lugares li', '.marcador .m-tit', '.m-cifras li',
     '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
-    '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .col', '.pie .gran',
+    '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .pie-marca', '.pie .col',
     '.sec .tt > *', '.marca-cap .info > *', '.marca-cap .media > *', '.datos li'
   ];
   const vistos = new Set();
@@ -540,21 +540,6 @@
     mide(); cubre();
     addEventListener('resize', () => { mide(); cubre(); });
     addEventListener('scroll', () => requestAnimationFrame(cubre), { passive: true });
-  }
-
-  // Logo grande del pie: el logo vectorizado en gris oscuro sólido; al llegar sube tras su
-  // máscara y, con el cursor encima, una luz suave lo aclara alrededor del puntero
-  const gran = document.querySelector('[data-logo-contorno]');
-  if (gran) {
-    fetch(gran.dataset.logoContorno).then(r => r.ok ? r.text() : Promise.reject()).then(svg => {
-      gran.innerHTML = `<div class="gran-base">${svg}</div><div class="gran-luz" aria-hidden="true">${svg}</div>`;
-      gran.querySelectorAll('svg').forEach(s => { s.setAttribute('aria-hidden', 'true'); s.removeAttribute('width'); s.removeAttribute('height'); s.querySelectorAll('[id]').forEach(n => { n.classList.add('l-' + n.id); n.removeAttribute('id'); }); });
-      const luz = gran.querySelector('.gran-luz');
-      gran.addEventListener('pointermove', e => { const r = gran.getBoundingClientRect(); luz.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); luz.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%'); gran.classList.add('encima'); });
-      gran.addEventListener('pointerleave', () => gran.classList.remove('encima'));
-      const sube = () => gran.classList.add('dibuja');
-      if ('IntersectionObserver' in window && !sinMov) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { sube(); io.disconnect(); } }, { threshold: .25 }); io.observe(gran); } else sube();
-    }).catch(() => {});
   }
 
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
