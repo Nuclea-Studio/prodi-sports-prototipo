@@ -12,14 +12,10 @@
   window.addEventListener('scroll', solida, { passive: true });
 
   // Menú móvil
-  const cerrar = () => { if (!cortina) return; cortina.classList.remove('abierta'); menu.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; };
+  const cerrar = () => { if (cortina && cortina.classList.contains('abierta')) estado(false); };
   if (menu && cortina) {
-    menu.addEventListener('click', () => {
-      const abre = !cortina.classList.contains('abierta');
-      cortina.classList.toggle('abierta', abre);
-      menu.setAttribute('aria-expanded', String(abre));
-      document.body.style.overflow = abre ? 'hidden' : '';
-    });
+    menu.addEventListener('click', () => estado(!cortina.classList.contains('abierta')));
     cortina.addEventListener('click', e => { if (e.target.closest('a')) cerrar(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
   }

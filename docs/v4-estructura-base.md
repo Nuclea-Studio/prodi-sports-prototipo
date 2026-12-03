@@ -10,14 +10,25 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 - **Diseño:** el del paso 1 aprobado (`docs/v4-diseno-base.md`).
   - `sitio.css` ya trae los valores aprobados como valores por defecto: Helvetica Neue Regular en títulos, texto como grupoprodi.com, paleta con escalas 100–950, transiciones y retícula.
   - Las alternativas descartadas solo viven en la hoja de diseño base.
-- **Componentes resueltos en la página** (base para pulir):
-  - Navegación fija: transparente sobre la apertura y sólida al bajar.
-  - Menú móvil a pantalla completa.
-  - Botón con caja roja.
-  - Enlace con subrayado rojo.
-  - Etiqueta con cuadro de color.
-  - Esquina diagonal.
-  - Pie en claro: columnas, firma de Grupo PRODI y logo grande de la división.
+- **Componentes** (ajustados el 2 dic con la revisión de la apertura):
+  - **Navegación:** solo el logo y un botón de hamburguesa (dos líneas que se vuelven X). Todo lo demás va adentro de un menú a pantalla completa: las cinco secciones grandes y numeradas en rojo, la lista de marcas y el enlace a Grupo PRODI.
+  - **Botones:** píldora con un chip circular de flecha y sin subrayados.
+    - Primario: rojo.
+    - Secundario: vidrio sobre fondos oscuros y contorno negro sobre claros.
+    - Al pasar el cursor, el fondo se llena desde abajo (blanco, o negro en secciones claras), el chip se vuelve rojo y la flecha sale y vuelve a entrar.
+  - **Enlaces sueltos** (sitios oficiales, nuevoestadioatlas.com): píldora fina de contorno. Dentro de un párrafo, solo color rojo claro.
+  - **Atajos de página y motivos de contacto:** píldoras.
+  - **Pie en claro:** columnas, firma de Grupo PRODI y logo grande de la división.
+- **Sin etiquetas:** se quitaron todas las etiquetas pequeñas en mayúsculas sobre los títulos, incluidas las de la apertura.
+  - Las que daban contexto pasaron a otro formato: el nombre de cada marca ahora lo da su logo, arriba del título, y "Lo que la afición puede esperar" y "Lo que cambia para Guadalajara" quedaron como subtítulos.
+  - Se mantienen: "El papel de PRODI", los índices numerados, los puntos de plataforma en el ecosistema, la leyenda del formulario y los encabezados del pie.
+- **Apertura del Inicio:**
+  - Capa sobre el video unos 15 puntos más clara, sobre todo arriba.
+  - Sin la cifra 4.87 M.
+  - Botones a la derecha.
+  - Marcas juntas a la izquierda, con el escudo del Atlas en su versión de contorno (`atlas-fc-on.png`) para que se lea.
+  - Botón de pausa al final de la franja.
+- **Interlineado de títulos:** más abierto (display 1, título 1 1.03, título 2 1.06, título 3 1.12), porque las descendentes rozaban la línea de abajo.
 - **Sin animaciones:** solo transiciones de estado (hover). Todas llegan en la etapa 4.
 - **Formulario de contacto:** no envía datos. Muestra un aviso de prototipo hasta definir el servicio propio de la división.
 - **Notas de producción:** el botón amarillo, abajo a la izquierda, muestra en cada pantalla qué foto, video o animación falta decidir. Se guarda por navegador y está apagado por defecto.
