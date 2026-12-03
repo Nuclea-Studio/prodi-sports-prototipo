@@ -214,7 +214,7 @@
         const n = P.slides.length, r = P.el.getBoundingClientRect();
         // la marca solo se activa cuando la pista ya llegó (no mientras entra o sale)
         const dentro = r.top < innerHeight * .2 && r.bottom > innerHeight * .8;
-        if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; }
+        if (dentro !== P.dentro) { P.dentro = dentro; P.cambio = true; P.el.classList.toggle('dentro', dentro); }
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
         // bordes suaves al entrar y salir en vertical: la pista se funde con la escena
         const h = innerHeight * .5, borde = innerHeight * .38;
