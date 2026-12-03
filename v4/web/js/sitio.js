@@ -21,7 +21,8 @@
       const a = e.target.closest && e.target.closest('a[href*="#"]');
       if (!a || a.target) return;
       const u = new URL(a.href, location.href);
-      if (u.pathname !== location.pathname || !u.hash || u.hash === '#') return;
+      const misma = x => x.replace(/index\.html$/, '');
+      if (misma(u.pathname) !== misma(location.pathname) || !u.hash || u.hash === '#') return;
       const destino = document.querySelector(u.hash);
       if (!destino) return;
       e.preventDefault();
@@ -42,7 +43,8 @@
   window.addEventListener('scroll', solida, { passive: true });
 
   // Menú móvil
-  const estado = abre => { cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
+  const atras = [...document.querySelectorAll('body > main, body > footer, body > .salto')];
+  const estado = abre => { atras.forEach(el => { el.inert = abre; }); if (abre) setTimeout(() => { const a = cortina.querySelector('.c-princ a'); if (a) a.focus({ preventScroll: true }); }, 350); else if (cortina.contains(document.activeElement)) menu.focus({ preventScroll: true }); cortina.classList.toggle('abierta', abre); menu.setAttribute('aria-expanded', String(abre)); menu.setAttribute('aria-label', abre ? 'Cerrar menú' : 'Abrir menú'); document.body.classList.toggle('menu-abierto', abre); document.body.style.overflow = abre ? 'hidden' : ''; if (lenis) abre ? lenis.stop() : lenis.start(); };
   const cerrar = () => { if (cortina && cortina.classList.contains('abierta')) estado(false); };
   if (menu && cortina) {
     menu.addEventListener('click', () => estado(!cortina.classList.contains('abierta')));
@@ -383,7 +385,17 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const aviso = form.querySelector('.aviso');
-      if (aviso) aviso.textContent = 'Prototipo: el formulario todavía no envía datos.';
+      const campos = [
+        [form.nombre, v => v.trim().length > 1, 'Escribe tu nombre.'],
+        [form.correo, v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()), 'Escribe un correo válido.'],
+        [form.mensaje, v => v.trim().length > 4, 'Cuéntanos brevemente qué te interesa.'],
+        [form.aviso, (v, el) => el.checked, 'Acepta el aviso de privacidad para continuar.']
+      ];
+      let error = null;
+      campos.forEach(([el, ok, txt]) => { if (!el) return; const bien = ok(el.value || '', el); el.setAttribute('aria-invalid', String(!bien)); if (!bien && !error) error = [el, txt]; });
+      if (error) { if (aviso) aviso.textContent = error[1]; error[0].focus(); return; }
+      if (aviso) aviso.textContent = 'Gracias. Este prototipo todavía no envía datos: en la versión final tu mensaje llegará al equipo correcto.';
     });
+    form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') e.target.setAttribute('aria-invalid', 'false'); });
   }
 })();

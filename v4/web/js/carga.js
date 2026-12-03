@@ -13,6 +13,7 @@ const raiz = document.documentElement;
 const capa = document.querySelector('[data-carga="a"]');
 
 const fin = () => {
+  try { sessionStorage.setItem('prodi-carga', '1'); } catch (e) {}
   document.querySelectorAll('[inert]').forEach(e => { e.inert = false; });
   raiz.classList.remove('cargando');
   if (capa) capa.remove();
