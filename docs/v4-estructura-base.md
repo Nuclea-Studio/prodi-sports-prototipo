@@ -178,6 +178,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
 
 ## Fotos y video: por decidir pantalla a pantalla
 
+- **Arranque del video de la portada (3 dic):** ya no se reproduce detrás de la pantalla de carga. Espera en su primer cuadro, que es el mejor, y arranca desde cero cuando la carga explota; sin carga, al llegar.
 - **Video de apertura del Inicio (2 dic):**
   - Origen: "PRODI Sports Video hero banner" (HEVC 1918×1080, 28 s, 33 MB), entregado por el usuario. Se copió y convirtió; el original no se guarda en el repositorio.
   - Archivos en `sitio/assets/video/`:

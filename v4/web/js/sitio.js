@@ -422,7 +422,11 @@
     const marca = () => video.classList.add('lista');
     video.addEventListener('playing', marca);
     if (!video.paused && video.readyState >= 3) marca();
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+    // no arranca hasta que llegas (su mejor cuadro es el inicial): con la pantalla de
+    // carga, al explotar; sin ella, de inmediato. Mientras, se ve su primer cuadro.
+    const arranca = () => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; try { video.currentTime = 0; } catch (e) {} video.play().catch(() => {}); };
+    if (raiz.classList.contains('cargando')) { document.addEventListener('carga-explota', arranca, { once: true }); document.addEventListener('carga-fin', () => { if (video.paused) arranca(); }, { once: true }); }
+    else arranca();
   }
 
   // Contacto: el prototipo no envía datos hasta definir el servicio de la división
