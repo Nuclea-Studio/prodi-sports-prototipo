@@ -88,6 +88,7 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Cada marca descansa un momento al centro y el cambio a la siguiente es rápido, siguiendo al scroll con inercia.
     - Paralaje por capas: la foto corre más lento que la marca y la cifra gigante más rápido; el titular y la columna derecha, a ritmos distintos.
     - Entrada de elementos al llegar al centro: la cifra entra de lado y el logo, la etiqueta, el titular, la entrada, el papel, las cifras y el enlace suben escalonados. Al irse se desvanecen rápido.
+    - El contorno de las cifras no usa `-webkit-text-stroke`, porque dibuja los trazos traslapados de la fuente variable (el "4" y el "+" salían cruzados). Se hace con un filtro SVG (`#contorno`, dilatar y restar la silueta) que contornea la forma ya unida.
     - Composición mezclada, sin tabla: una cifra gigante en contorno arriba a la derecha (1916, 40,000, 2023, 88, 85 m, +70 mil, +50) mezclada con la foto; el titular abajo a la izquierda; el papel de PRODI con una línea de color; tres cifras chicas en fila y el enlace.
     - Color de la marca leve en toda la foto y más intenso en la esquina superior derecha.
     - Abajo, una barra con la plataforma, los nombres de las marcas (la actual en blanco) y el avance.
