@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Inter:wght@400;500&family=Inter+Tight:wght@200..900&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="css/sitio.css?v=83">
+<link rel="stylesheet" href="css/sitio.css?v=84">
 <script>(function(d){d.classList.add('js');var q=location.search;if(!/[?&]carga=0/.test(q)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('cargando');}})(document.documentElement)</script>
 </head>
 <body>
@@ -319,7 +319,8 @@
   </section>
 
   <!-- 03 · Nuestro papel (B + E) · claro -->
-  <section class="sec claro" id="papel">
+  <section class="claro" id="papel" data-papel>
+    <div class="papel-fijo">
     <div class="grid tt">
       <h2 class="t-2 titulo">Del plano <span class="g">a la tribuna.</span></h2>
       <div class="texto"><p class="t-intro">La misma forma de trabajar con la que el grupo desarrolla aeropuertos, carreteras y energía, aplicada a clubes, torneos y recintos.</p></div>
@@ -327,12 +328,13 @@
     <div class="grid bloque">
       <div class="ciclo" data-ciclo>
         <div class="ciclo-linea" aria-hidden="true"><i></i></div>
-        <div class="paso"><span class="i">01</span><h3 class="t-3">Imaginamos</h3><p class="t-chico">Identificamos lo que le hace falta a un deporte, a una comunidad o a un recinto para crecer.</p><span class="caso">Gira de Golf · un circuito que no existía</span></div>
-        <div class="paso"><span class="i">02</span><h3 class="t-3">Promovemos</h3><p class="t-chico">Sumamos a ligas, universidades, gobiernos y socios para hacerlo posible.</p><span class="caso">Nuevo Estadio Atlas · con la Universidad de Guadalajara</span></div>
-        <div class="paso"><span class="i">03</span><h3 class="t-3">Financiamos</h3><p class="t-chico">Invertimos con perspectiva de décadas, no de temporadas.</p><span class="caso">Nuevo Estadio Atlas · 5,000 mdp de inversión privada</span></div>
-        <div class="paso"><span class="i">04</span><h3 class="t-3">Desarrollamos</h3><p class="t-chico">Construimos y renovamos la infraestructura donde ocurre la experiencia.</p><span class="caso">Aztlán · +6,000 empleos en su construcción</span></div>
-        <div class="paso"><span class="i">05</span><h3 class="t-3">Operamos</h3><p class="t-chico">Hacemos funcionar recintos, torneos y equipos todos los días.</p><span class="caso">Pericos · 6 temporadas seguidas en postemporada</span></div>
+        <div class="paso"><figure class="paso-foto"><img src="../../sitio/assets/historia/m/historia-2017-gira-de-golf.jpg" alt="Torneo de la Gira de Golf" width="1600" height="893" loading="lazy"></figure><span class="i">01</span><h3 class="t-3">Imaginamos</h3><p class="t-chico">Identificamos lo que le hace falta a un deporte, a una comunidad o a un recinto para crecer.</p><span class="caso">Gira de Golf · un circuito que no existía</span></div>
+        <div class="paso"><figure class="paso-foto"><img src="../../sitio/assets/fotos/m/nuevo-estadio-atlas-plaza-aficionados.jpg" alt="Plaza del Nuevo Estadio Atlas" width="1600" height="893" loading="lazy"></figure><span class="i">02</span><h3 class="t-3">Promovemos</h3><p class="t-chico">Sumamos a ligas, universidades, gobiernos y socios para hacerlo posible.</p><span class="caso">Nuevo Estadio Atlas · con la Universidad de Guadalajara</span></div>
+        <div class="paso"><figure class="paso-foto"><img src="../../sitio/assets/fotos/m/render-interior-nuevo-estadio-atlas.jpg" alt="Interior del Nuevo Estadio Atlas" width="1600" height="893" loading="lazy"></figure><span class="i">03</span><h3 class="t-3">Financiamos</h3><p class="t-chico">Invertimos con perspectiva de décadas, no de temporadas.</p><span class="caso">Nuevo Estadio Atlas · 5,000 mdp de inversión privada</span></div>
+        <div class="paso"><figure class="paso-foto"><img src="../../sitio/assets/fotos/m/aztlan-parque-urbano-obra-rueda-fortuna.jpg" alt="Obra de la rueda de Aztlán" width="1600" height="893" loading="lazy"></figure><span class="i">04</span><h3 class="t-3">Desarrollamos</h3><p class="t-chico">Construimos y renovamos la infraestructura donde ocurre la experiencia.</p><span class="caso">Aztlán · +6,000 empleos en su construcción</span></div>
+        <div class="paso"><figure class="paso-foto"><img src="../../sitio/assets/historia/m/historia-2018-pericos-de-puebla.jpg" alt="Pericos de Puebla" width="1600" height="893" loading="lazy"></figure><span class="i">05</span><h3 class="t-3">Operamos</h3><p class="t-chico">Hacemos funcionar recintos, torneos y equipos todos los días.</p><span class="caso">Pericos · 6 temporadas seguidas en postemporada</span></div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -519,7 +521,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/sitio.js?v=42"></script>
+<script src="js/sitio.js?v=43"></script>
 <script type="module" src="js/carga.js?v=12"></script>
 </body>
 </html>

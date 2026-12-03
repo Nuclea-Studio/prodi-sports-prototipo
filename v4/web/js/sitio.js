@@ -393,9 +393,17 @@
     let pendC = false;
     const avanza = () => {
       pendC = false;
-      const r = ciclo.getBoundingClientRect(), vh = innerHeight;
-      // de que la línea entra (85 % de la pantalla) a que llega a la mitad
-      const p = sinMov ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (vertical.matches ? r.height + vh * .2 : vh * .5)));
+      const vh = innerHeight;
+      let p;
+      if (vertical.matches) {
+        const r = ciclo.getBoundingClientRect();
+        p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .2)));
+      } else {
+        // escritorio: la sección está fija; la línea avanza con el scroll dentro de ella
+        const sec = ciclo.closest('[data-papel]'), r = sec.getBoundingClientRect();
+        p = Math.min(1, Math.max(0, (-r.top - vh * .15) / ((r.height - vh) * .72)));
+      }
+      if (sinMov) p = 1;
       ciclo.style.setProperty('--avance', p.toFixed(4));
       pasos.forEach((el, k) => el.classList.toggle('ve', p > (vertical.matches ? k / pasos.length : k / pasos.length * .92) + .015));
     };
