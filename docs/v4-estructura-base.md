@@ -700,3 +700,13 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - El capítulo de Aztlán en Entretenimiento usa un video nuevo: un recorrido por varias atracciones (sillas voladoras, la rueda, la torre, los peluches). Así ya no repite el de la portada, que es la montaña rusa en primera persona.
 - Archivos: `video/aztlan-recorrido-1080.mp4` (11 MB) y `-720.mp4` (4.9 MB), de 22 s, H.264 con faststart y sin audio, más su póster. El original venía en HEVC con audio.
 - Salen los cortes `aztlan-cap-*`, que eran del mismo video de la portada.
+
+## Publicado en GitHub Pages (3 dic 2026)
+
+- **Dirección para presentar:** https://nuclea-studio.github.io/prodi-sports-prototipo/
+  - La raíz lleva directo a `v4/web/`, el Inicio.
+  - Las demás páginas: `…/v4/web/deporte.html`, `…/entretenimiento.html` y `…/contacto.html`.
+- **De dónde se publica:** de la rama del pull request (`v4/sitio-3-dic`, raíz), porque `main` aún no tiene este trabajo. Al aceptar el PR conviene pasar Pages a `main` (Settings → Pages) antes de borrar la rama.
+- **Archivos para Pages:** `.nojekyll`, para servir los archivos tal cual, y un `index.html` en la raíz con la redirección.
+- **Fuera de los buscadores:** las cuatro páginas llevan `noindex, nofollow`, porque es una propuesta y no debe aparecer como sitio oficial.
+- La pantalla de carga se ve al entrar con el enlace. Para saltarla en una presentación, agrega `?carga=0`.
