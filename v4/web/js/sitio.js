@@ -321,7 +321,7 @@
   // Entradas generales: los elementos suben y aparecen al llegar, en orden dentro de su grupo
   const grupos = [
     '#papel .tt > *', '.etapas .etapa', '#ecosistema .tt > *', '.ev-info > *', '.imp .izq > *', '.imp .der li',
-    '#presencia .tit', '.lugares li', '.marcador .m-tit', '.m-cifras li',
+    '.marcador .m-tit', '.m-cifras li',
     '#alianzas .tt > *', '.formatos li', '#alianzas .bloque > .botones',
     '.contacto .izq > *', '.contacto .der', '.cierre .grid > *', '.pie .pie-marca', '.pie .col',
     '.cv-in > *', '.cv-num', '.det-papel > *', '.det-extra > *', '.det-fuera', '.ciu-cuatro li', '.ciu-fotos figure', '.ciu-tl li',

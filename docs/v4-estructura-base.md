@@ -439,3 +439,36 @@ Se quitaron las fotos sueltas, los atajos de la portada y la estructura anterior
 - El home pasa de unos 20,000 a unos 11,000 px.
 - **`sitio.js`:** se quitó todo el código del carrusel. La entrada y salida de la apertura, la entrada de Ecosistema y el scroll asistido (cintilla, puertas y estadio a pantalla completa) quedaron como bloques independientes.
 - **Limpieza (hecha):** se quitaron de `sitio.css` las 165 reglas del carrusel sin uso (`.rec`, `.rec-*` salvo `.rec-abre`, `.rs-*`, `.rn-*`, los estados `activa`, `mision` y `en-vista`, y la animación `rs-entra`). La hoja pasó de 1,334 a 1,160 líneas (129 KB → 111 KB). Se comparó el estilo calculado de cada elemento de las cuatro páginas, en escritorio y móvil, antes y después: cero diferencias.
+
+## Auditoría completa: funcionamiento, animaciones, responsive y copy (3 dic 2026)
+
+**Funcionamiento**
+- **Corregido:** las subpáginas no tenían la clase `js` en `<html>`, así que en Deporte, Entretenimiento y Contacto no corrían las animaciones de entrada (titular en escalón, textos que suben). Ahora las cuatro la ponen en el `<head>`.
+- **Menú:**
+  - al abrirlo, lo de atrás queda inerte (el Tab no se escapa a la página);
+  - el foco entra al primer enlace y, al cerrar, regresa al botón.
+- **Enlaces a secciones del Inicio:** `/` e `index.html` cuentan como la misma página; antes se recargaba todo en lugar de deslizarse.
+- **Pantalla de carga:** sale solo la primera vez por sesión y nunca al llegar a una sección (#). `?carga=1` la fuerza.
+- **Formulario:** valida nombre, correo, mensaje y aviso, marca el campo con error y lleva el foco ahí. El aviso de privacidad enlaza al de grupoprodi.com, también en el pie.
+- **Metadatos:** og (tipo, idioma, sitio, título y descripción) en las cuatro páginas; falta la imagen hasta tener dominio.
+- **CSS sin uso:** se quitaron 68 clases más de versiones anteriores, 194 reglas. La hoja quedó en unas mil líneas, 93 KB. La comparación de estilos calculados en las cuatro páginas, escritorio y móvil, dio cero diferencias.
+- **Verificado sin problemas:** enlaces internos y anclas, archivos, ids únicos, un h1 por página, orden de encabezados, `alt`, etiquetas del formulario, `rel="noopener"` y el salto al contenido.
+
+**Animaciones**
+- Lo que corre en bucle (cintilla, brillo del titular, degradados) se pausa cuando no se ve.
+- El pulso del botón del estadio solo corre con foco, porque el botón es solo para teclado.
+- Las cifras que cuentan reservan desde el inicio el ancho de su valor final, así que la unidad de al lado ya no se mueve.
+- La curva distinta de la portada se unificó con la del resto.
+- **Verificado:** "reducir movimiento" cubre entradas, videos y conteos, y no hay `transition: all`.
+
+**Responsive** (de 320 a 1920, más pantallas bajas de 1280 × 680)
+- En móvil, los enlaces del pie, el logo de la barra y los enlaces a sitios oficiales tienen un área táctil de al menos 40 px, sin mover el diseño. Los números de "Fútbol / Béisbol / Golf" pasan a 11 px.
+- **Verificado:** sin desbordes en ningún tamaño; portadas, capítulos y puertas caben en 680 px de alto.
+
+**Copy y narrativa:** diagnóstico, principios y el antes y después completo en `docs/v4-auditoria-copy.md`. En resumen:
+- cada dato aparece una vez por página;
+- se quitaron las listas que repetían el párrafo del papel de PRODI;
+- sale "De Guadalajara a Chapultepec";
+- copys más concretos en puertas, portada de Entretenimiento, alianzas y cierre;
+- "Lo que ninguna marca lograría sola" pasa a "La ventaja de jugar en equipo." con una explicación real;
+- "seis plataformas" pasa a "seis marcas".
