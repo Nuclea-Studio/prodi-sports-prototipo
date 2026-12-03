@@ -80,14 +80,11 @@ El usuario pidió pasar a una estructura base con el formato ya aplicado, sin mu
     - Entrada al llegar: cada línea se desliza en horizontal desde su lado (la primera desde la izquierda, la segunda desde la derecha). Los dos renglones quedan desfasados: el segundo, sangrado 1.4 em. Solo "construye." va en rojo desde el inicio; lo que se mueve es su degradado, que fluye despacio de rojo a rosa y de regreso (9 s, en bucle). El texto de la derecha aparece de último.
   1. **Deporte** ("Lo que se juega.", sobre el video de la portada), con Atlas FC, Pericos de Puebla y Gira de Golf. El Nuevo Estadio Atlas salió del recorrido (3 dic) para no alargarlo; tiene su propia sección más abajo.
   2. **Entretenimiento** ("Lo que se vive.", sobre Aztlán de noche), con Aztlán, FILIAZ y Así Como Suena.
-  - **Introducciones (ajuste del 2 dic):** "Lo que se vive." (rehecho el 3 dic, se sentía muerta):
-    - "se vive." lleva un degradado con los colores de las luces de la rueda (violeta, morado, rosa y ámbar) que se mueve despacio de lado a lado. Su peso final es 500, no ligero, para que el color tenga presencia.
-    - El fondo son tres fotos del parque que se relevan solas cada 7 s con un acercamiento lento: Aztlán de noche, el atardecer aéreo (nueva, entregada por el usuario) y los juegos.
-    - El tinte morado de la escena baja al 28 % para que se vean los colores reales de las fotos.
-    - En "se juega." domina el rojo y un brillo muy discreto lo recorre despacio (12 s, ida y vuelta).
-    - Unos 2 s después de que el titular queda a la vista, pasa de bold (800) a ligero (300) con una transición lenta.
-    - "01 · Deporte" ya no lleva estilo de etiqueta: es texto simple, sin cuadro, un poco más grande y más claro para que no se pierda.
-    - La escena lleva un ruido de película muy discreto encima, que se va perdiendo al bajar hacia la primera marca.
+  - **Introducciones (ajuste del 2 dic):** "Lo que se vive." (rehecha el 3 dic, se sentía muerta y sucia):
+    - Sin capa negra al llegar (solo un instante), sin grano y con mucho menos velo (58 %) y tinte (18 %); las fotos van más claras (86 %).
+    - El texto entra desde la derecha, escalonado. "se vive." llega en blanco y a los 1.7 s toma un degradado solo de morado (#a855f7) a rosa (#f0499b), que fluye despacio; el cambio de color es una transición de las variables `--v1` y `--v2` registradas con `@property`. Peso final 500.
+    - Tres fotos del parque que se relevan cada 7 s con un acercamiento y desplazamiento marcados (de 1.32 a 1.06 y de 1.04 a 1.28, alternando dirección): Aztlán de noche, el atardecer aéreo (nueva) y los juegos.
+    - La sección es más larga (230 svh) para que el fundido hacia Aztlán no se encime.
   - **Escena fija detrás:** foto o video por marca con una capa leve de color de la marca (multiply + soft-light). Al bajar, el color y la foto se mezclan poco a poco hacia la siguiente marca en el último 40 % de cada panel, sin cortes, como nynjfwc26.com.
   - **Marcas: horizontal solo dentro de cada marca (ajuste del 3 dic, para no marear):** el vertical es la norma. Cada marca es su propia pista fija con dos pantallas que pasan en horizontal: (1) la marca, con su logo, titular, entrada y cifra gigante, y (2) el papel de PRODI, con la visión (Atlas), el papel, las cifras y el enlace. De una marca a la siguiente se pasa en vertical, con fundido por arriba y por abajo sobre negro. La foto o el video son de la marca y se comparten entre sus dos pantallas; se quedan fijos y solo el contenido de encima pasa en horizontal. Abajo se muestran la plataforma, la marca y sus dos pantallas, sin barra de avance; desaparecen mientras la pista entra o sale.
     - Cada marca descansa un momento al centro y el cambio a la siguiente es rápido, siguiendo al scroll con inercia.

@@ -140,6 +140,7 @@
     const cols = paneles.map(p => rgb(p.dataset.color || '#f2002a'));
     const med = paneles.map(p => +p.dataset.medio || 0);
     const kt = paneles.map(p => p.dataset.tinteK ? +p.dataset.tinteK : 1);
+    const kv = paneles.map(p => p.dataset.veloK ? +p.dataset.veloK : 1);
     const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     const video = rec.querySelector('.rec-medio video');
     let pend = false, enVista = false;
@@ -180,23 +181,26 @@
       const col = cols[i].map((v, k) => Math.round(v + (cols[j][k] - v) * t));
       rec.style.setProperty('--tinte', `rgb(${col.join(',')})`);
       rec.style.setProperty('--tinte-k', (kt[i] + (kt[j] - kt[i]) * t).toFixed(3));
+      rec.style.setProperty('--velo-k', (kv[i] + (kv[j] - kv[i]) * t).toFixed(3));
       const op = new Array(medios.length).fill(0);
       op[med[i]] += 1 - t; op[med[j]] += t;
       medios.forEach((m, k) => { m.style.opacity = Math.min(1, op[k]).toFixed(3); });
       // ruido discreto en las introducciones; se pierde al bajar a la primera marca
-      const grano = paneles[i].classList.contains('rec-intro') ? 1 - suave(.25, 1, f) : 0;
+      const grano = paneles[i].classList.contains('rec-intro') && !paneles[i].classList.contains('rec-vive') ? 1 - suave(.25, 1, f) : 0;
       rec.style.setProperty('--grano', grano.toFixed(3));
       // entre pantallas la escena pasa por negro: al final de cada introducción se
       // oscurece antes de que llegue la pista, y al inicio de la siguiente se aclara
       const esIntro = paneles[i].classList.contains('rec-intro');
       let negro = 0;
-      if (esIntro) negro = Math.max(i > 0 ? 1 - suave(.05, .35, f) : 0, suave(.5, .9, f));
+      if (esIntro) negro = Math.max(i > 0 ? 1 - suave(0, .12, f) : 0, suave(.62, .95, f));
       else negro = 1;
       rec.style.setProperty('--negro-k', negro.toFixed(3));
       // el titular de la introducción pasa a peso ligero unos segundos después de llegar
       if (paneles[i].classList.contains('rec-intro') && !paneles[i].dataset.ligera && b.top <= innerHeight * .2) {
         paneles[i].dataset.ligera = '1';
         const p = paneles[i];
+        p.classList.add('entra');
+        setTimeout(() => p.classList.add('color'), sinMov ? 0 : 1700);
         setTimeout(() => p.classList.add('ligera'), sinMov ? 0 : 2200);
       }
     };
