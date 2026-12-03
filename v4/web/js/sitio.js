@@ -312,6 +312,25 @@
     addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(listo, 200); });
   }
 
+  // Del plano a la tribuna: la línea avanza con el scroll y cada paso aparece al alcanzarlo
+  const ciclo = document.querySelector('[data-ciclo]');
+  if (ciclo) {
+    const pasos = [...ciclo.querySelectorAll('.paso')];
+    const vertical = window.matchMedia('(max-width: 1100px)');
+    let pendC = false;
+    const avanza = () => {
+      pendC = false;
+      const r = ciclo.getBoundingClientRect(), vh = innerHeight;
+      // de que la línea entra (85 % de la pantalla) a que llega a la mitad
+      const p = sinMov ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (vertical.matches ? r.height + vh * .2 : vh * .5)));
+      ciclo.style.setProperty('--avance', p.toFixed(4));
+      pasos.forEach((el, k) => el.classList.toggle('ve', p > (vertical.matches ? k / pasos.length : k / pasos.length * .92) + .015));
+    };
+    addEventListener('scroll', () => { if (!pendC) { pendC = true; requestAnimationFrame(avanza); } }, { passive: true });
+    addEventListener('resize', avanza);
+    avanza();
+  }
+
   // Video de apertura: aparece con opacidad solo cuando ya reproduce.
   // Con "reducir movimiento" activado no arranca solo y se queda el póster.
   const video = document.querySelector('video[data-hero]');
